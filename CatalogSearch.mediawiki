@@ -2,7 +2,7 @@
 
 This page explains the details behind the "CatSearch" functionality of netatalk. This is significant for performing file & folder searches from a Mac (OS X) client.
 
-Note that CatSearch *predates* Spotlight, it is/was a method for providing fast/efficient filesystem search functionality and was the search method available since Mac OS 8, used before Spotlight came along .
+Note that CatSearch *predates* [[Spotlight]], it is/was a method for providing fast/efficient filesystem search functionality and was the search method available since Mac OS 8, used before Spotlight came along .
 
 Since Mac OS X 10.4 CatSearch is '''not''' used for search queries, '''if''' the queried filesystem supports Spotlight. For AFP filesystems, the AFP server must support Spotlight, which up to Netatalk 3.0 is still not the case, because Apple didn't document the relevant AFP functionality. The Netatalk team reverse engineered it so the one of the next Netatalk versions should add support for [http://netatalk.sourceforge.net/wiki/index.php/Spotlight_Technology_Preview Spotlight].
 
@@ -18,7 +18,7 @@ These facts makes searching the entire volume for files, e.g. by their name or d
 
 Therefore, Apple soon added special file system API functions to search an entire HFS volume. The functions are called PBCatSearch (Mac OS 7), FSCatalogSearch (Mac OS 8.5 and later) and searchfs (of OS X's BSD calls). On the user interface end, Apple offered apps such as Find File and Sherlock to make use of these fast search operations. These tools allow the user to search for files by name, date range and similar file and folder attributes.
 
-When Apple introduced their Spotlight technology in OS X 10.4, which focuses on searching ''content'', the old CatSearch specific search options were mostly hidden in the user interface. 3rd party apps such as EasyFind and Find Any File are now giving access to the specific CatSearch options on OS X.
+When Apple introduced their [[Spotlight]] technology in OS X 10.4, which focuses on searching ''content'', the old CatSearch specific search options were mostly hidden in the user interface. 3rd party apps such as EasyFind and Find Any File are now giving access to the specific CatSearch options on OS X.
 
 Note: Since not all file systems can efficiently offer such an optimized search operation, the CatSearch functionality is optional - an application on Mac OS can inquire a volume's parameters to tell if the underlying file system supports CatSearch - if it doesn't, the app can take suitable measure, e.g. perform a classic directory tree walk.
 
@@ -40,7 +40,8 @@ A call to CatSearch can request the results for the following conditions:
 * Match of Mac OS Creator code
 * Match either files or folders only
 * And a few more...
-All these rows may be combined in a single search so that all conditions must be met (there's not "or" operation). Furthermore, the entire condition set may be negated - then all items are returned that do ''not'' match the conditions.
+
+All these rows may be combined in a single search so that all conditions must be met (there's no "or" operation). Furthermore, the entire condition set may be negated - then all items are returned that do ''not'' match the conditions.
 
 == CatSearch support by netatalk ==
 
@@ -56,7 +57,7 @@ Version 2.2 of netatalk introduces a new option "searchdb" that can be set in th
 
 If enabled, it can speed up searches via CatSearch significantly in special cases: It then uses a separate database (dbd) that's normally used by netatalk to remember the correlation between a file and the "CNID" (which is practically a reference number to any file or folder on a disk that Mac OS uses in place of a directory path). It can use that db to look up items by name, making this lookup much much faster than performing the dir tree walk to match the names.
 
-The use of the dbd for this is quite, though: It can only find names that begin with the name to be matched. Since the CatSearch conditions do not provide a "name begins with" classifier, the only CatSearch condition that can be used here is "name matches exactly" - which is rarely used by a user - he usually searches for partial name matches.
+The use of the dbd for this is quite, though: It can only find names that ''begin'' with the name to be matched. Since the CatSearch conditions do not provide a "name begins with" classifier, the only CatSearch condition that can be used here is "name matches exactly" - which is rarely used by a user - he usually searches for partial name matches.
 
 In cases where netatalk can't use the dbd to look up a name, it automatically falls back to the classic tree search mode.
 
@@ -71,5 +72,3 @@ If you consistently don't get all the results that you expect, this could be rel
 This can happen if the searchdb option is enabled. It happens due to a little bug in the searchdb optimization code, and has been fixed on [[http://netatalk.git.sourceforge.net/git/gitweb.cgi?p=netatalk/netatalk;a=commitdiff;h=b3f8a44b104a8a1a493fac65e9b4415459e0b8bd 24 Feb 2012]].
 
 The only work-around is to disable searchdb support until the fix is applied.
-
-[[Category:Mainpage]]
