@@ -10,5 +10,3 @@ The official documentation for compiling and using Netatalk with Spotlight suppo
 * STP4: add support for the older Tracker 0.6 RDF API, eg on Solaris and derived platforms
 * 3.1.0-alpha1: add support for Tracker from OpenCSW on Solaris
 * 3.1.0-beta1: moved documentation to the main manual
-
-[[Category:Mainpage]]
