@@ -1,1 +1,7 @@
-Welcome to the Netatalk wiki!
+Welcome to the Netatalk wiki.
+
+The original wiki can be found on sourceforce.net, but it can't be edited there any more:
+
+http://netatalk.sourceforge.net/wiki/index.php
+
+Instead, to edit a Wiki page from sourceforge, copy it over here first, please.
