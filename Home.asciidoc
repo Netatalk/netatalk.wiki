@@ -4,4 +4,8 @@ The original wiki can be found on sourceforce.net, but it can't be edited there 
 
 http://netatalk.sourceforge.net/wiki/index.php
 
+And an overview of its articles:
+
+http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage
+
 Instead, to edit a Wiki page from sourceforge, copy it over here first, please.
