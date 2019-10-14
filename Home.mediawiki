@@ -1,0 +1,25 @@
+Welcome to the Netatalk wiki.
+
+The original wiki can be found on sourceforce.net, but it can't be edited there any more:
+
+* [http://netatalk.sourceforge.net/wiki/index.php Old wiki index page]
+* [http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Overview of sourceforge wiki articles]
+
+Instead, to edit a wiki page from sourceforge, copy it over here first, please.
+
+== Original page from sourceforge below ==
+
+=== The Netatalk Wiki ===
+
+The Netatalk Wiki allows non-developers to add information about the project.
+
+If you would like to contribute, contact one of the netatalk developers or admins to get access permissions to this wiki.
+
+=== Links ===
+* [http://netatalk.sourceforge.net/3.0/htmldocs/ Netatalk 3.0 Manual]
+* [http://netatalk.sourceforge.net/3.1/htmldocs/ Netatalk 3.1 Manual]
+* [http://netatalk-doc-ja.osdn.jp/3.1/htmldocs/ Netatalk 3.1 Manual (Japanized)]
+* [[:Category:Mainpage|Articles]]
+* [[:Category:Howtos|How-Tos]]
+* [[FAQ]]
+* Consult the [http://meta.wikimedia.org/wiki/Help:Contents MediaWiki User's Guide] for information on using the wiki software.
