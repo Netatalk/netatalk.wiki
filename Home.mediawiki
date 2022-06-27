@@ -19,6 +19,7 @@ If you would like to contribute, contact one of the netatalk developers or admin
 * [http://netatalk.sourceforge.net/3.0/htmldocs/ Netatalk 3.0 Manual]
 * [http://netatalk.sourceforge.net/3.1/htmldocs/ Netatalk 3.1 Manual]
 * [http://netatalk-doc-ja.osdn.jp/3.1/htmldocs/ Netatalk 3.1 Manual (Japanized)]
+* [https://netatalk.sourceforge.io/2.2/htmldocs/ Netatalk 2.2 Manual (legacy)]
 * [[:Category:Mainpage|Articles]]
 * [[:Category:Howtos|How-Tos]]
 * [[FAQ]]
