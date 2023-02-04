@@ -1,19 +1,13 @@
 Welcome to the Netatalk wiki.
 
-The original wiki can be found on sourceforce.net, but it can't be edited there any more:
+The original wiki used to be hosted on sourceforce.net, but it is no longer online:
 
-* [http://netatalk.sourceforge.net/wiki/index.php Old wiki index page]
-* [http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Overview of sourceforge wiki articles]
+* [https://web.archive.org/web/20190121142658/http://netatalk.sourceforge.net/wiki/index.php/Main_Page Old wiki index page] (archive.org)
+* [https://web.archive.org/web/20190121142654/http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Overview of sourceforge wiki articles] (archive.org)
 
-Instead, to edit a wiki page from sourceforge, copy it over here first, please.
-
-== Original page from sourceforge below ==
-
-=== The Netatalk Wiki ===
+Instead, to edit a wiki page from Sourceforge, copy it over here first, please.
 
 The Netatalk Wiki allows non-developers to add information about the project.
-
-If you would like to contribute, contact one of the netatalk developers or admins to get access permissions to this wiki.
 
 === Links ===
 * [http://netatalk.sourceforge.net/3.1/htmldocs/ Netatalk 3.1 Manual]
@@ -23,4 +17,4 @@ If you would like to contribute, contact one of the netatalk developers or admin
 * [[:Category:Mainpage|Articles]]
 * [[:Category:Howtos|How-Tos]]
 * [[FAQ]]
-* Consult the [http://meta.wikimedia.org/wiki/Help:Contents MediaWiki User's Guide] for information on using the wiki software.
+* Consult the [https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github Quickstart for writing on GitHub] for information on using the wiki software.
