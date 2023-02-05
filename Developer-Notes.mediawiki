@@ -11,7 +11,7 @@ Netatalk source code is now hosted in a shared git repository to which only Neta
 * [http://www.opensource.apple.com/source/CarbonHeaders/CarbonHeaders-9A581/Finder.h CarbonHeaders source]
 * [http://www.opensource.apple.com/source/xnu/xnu-1486.2.11/bsd/vfs/vfs_xattr.c Mac OS X 10.6.2 source]
 * [http://users.phg-online.de/tk/netatalk/doc/Apple/v1/ AppleSingle and AppleDouble v1 format internals]
-* [[Media:AppleSingle_AppleDouble.pdf|AppleSingle/AppleDouble Formats for Foreign Files Developer's Note (version2)]]
+* [https://archive.org/details/AppleSingle_AppleDouble AppleSingle/AppleDouble Formats for Foreign Files Developer's Note (version2)]
 
 == Git Installation ==
 
