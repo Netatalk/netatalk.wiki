@@ -2,7 +2,7 @@
 
 Netatalk source code is now hosted in a shared git repository to which only Netatalk Team members are allowed to push into.
 
-== Links to Developer Ressources ==
+== Links to Developer Resources ==
 * [https://developer.apple.com/library/mac/#documentation/Networking/Conceptual/AFP/Introduction/Introduction.html AFP Programming Guide]
 * [https://developer.apple.com/library/mac/#documentation/Networking/Reference/AFP_Reference/Reference/reference.html AFP Reference Guide]
 * [http://developer.apple.com/legacy/mac/library/documentation/mac/toolbox/Toolbox-463.html Inside Macintosh: Macintosh Toolbox Essentials Chapter 7 - Finder Interface]
@@ -20,7 +20,6 @@ Netatalk source code is now hosted in a shared git repository to which only Neta
 * You should probably familiarize yourself with the [http://www.kernel.org/pub/software/scm/git/docs/gittutorial.html Git tutorial].
 
 The examples in the following sections are based off of the tools and syntax used by git v1.5.3 or later.  Either apt-get, yum, or make install the tools.  See [http://www.kernel.org/pub/software/scm/git/ Git documentation] for more details on this part.
-Note that under Debian or Ubuntu, git is distributed in the git-core package.  The git package contains the "GNU Interactive Tools". 
 
 == Branching model ==
 
@@ -56,21 +55,21 @@ At the end the author adds his signed-off tag.
 
 == Basic Netatalk Git ==
 
-The master git repository is located at ''git://netatalk.git.sourceforge.net/gitroot/netatalk/netatalk''.  There is also a [http://netatalk.git.sourceforge.net/git/gitweb-index.cgi GitWeb installation].
+The master git repository is located at ''https://github.com/Netatalk/Netatalk.git''.
 
 Step Zero is to set your name and email address for commits:
   $ git config --global user.email Your.Email@domain.com
   $ git config --global user.name "Your Real Name"
 
 Next, clone the repository:
-  $ git clone git://netatalk.git.sourceforge.net/gitroot/netatalk/netatalk
+  $ git clone https://github.com/Netatalk/Netatalk.git
   Initialized empty Git repository in /home/frank/test/.git/
   remote: Counting objects: 31503, done.
   remote: Compressing objects: 100% (11427/11427), done.
   remote: Total 31503 (delta 24830), reused 25450 (delta 19869)
   Receiving objects: 100% (31503/31503), 6.52 MiB | 2.38 MiB/s, done.
   Resolving deltas: 100% (24830/24830), done.
-  $ cd netatalk
+  $ cd Netatalk
 
 List local  and remote branches:
 <pre>
