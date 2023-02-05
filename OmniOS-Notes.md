@@ -19,3 +19,6 @@ make all
 
 # PAM support
 TODO: Configuration in `/etc/pam.conf` is required
+
+# AppleTalk kernel module
+TODO: Build the module in `sys/solaris`
