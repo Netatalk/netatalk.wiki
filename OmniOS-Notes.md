@@ -15,6 +15,7 @@ Here we assume a bootstrapped tarball release is used, so we skip the bootstrap 
 ```
 ./configure --with-bdb=/opt/ooce
 make all
+make install
 ```
 
 # PAM support
