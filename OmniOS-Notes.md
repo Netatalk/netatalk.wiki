@@ -40,3 +40,6 @@ Ex.
 sudo /etc/rc2.d/S90netatalk start
 sudo /etc/rc2.d/S90netatalk stop
 ```
+
+# Links
+* https://www.adamretter.org.uk/blog.xql?tag=AFP
