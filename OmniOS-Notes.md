@@ -21,4 +21,10 @@ make all
 TODO: Configuration in `/etc/pam.conf` is required
 
 # [2.2] AppleTalk kernel module
-TODO: Build the module in `sys/solaris`
+The AppleTalk kernel module code is located in `sys/solaris` and should be built by make by default on a Solaris derived OS.
+
+To install the kernel, do as root:
+```
+cd sys/solaris
+make kinstall
+```
