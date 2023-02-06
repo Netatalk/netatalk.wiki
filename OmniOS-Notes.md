@@ -29,6 +29,8 @@ cd sys/solaris
 make kinstall
 ```
 
+TODO: The Makefile is hard coded for SPARC architecture. To figure out how to get it work with x86/amd64 systems.
+
 # Controlling the Netatalk service
 Use the init script in `/etc/rc2.d/S90netatalk` to control the Netatalk service.
 
