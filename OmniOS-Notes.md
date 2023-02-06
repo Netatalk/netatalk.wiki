@@ -28,3 +28,12 @@ To install the kernel, do as root:
 cd sys/solaris
 make kinstall
 ```
+
+# Controlling the Netatalk service
+Use the init script in `/etc/rc2.d/S90netatalk` to control the Netatalk service.
+
+Ex.
+```
+sudo /etc/rc2.d/S90netatalk start
+sudo /etc/rc2.d/S90netatalk stop
+```
