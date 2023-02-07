@@ -16,4 +16,5 @@ The Netatalk Wiki allows non-developers to add information about the project.
 * [http://netatalk-doc-ja.osdn.jp/3.1/htmldocs/ Netatalk 3.1 Manual (Japanized)]
 * [http://netatalk.sourceforge.net/3.0/htmldocs/ Netatalk 3.0 Manual]
 * [https://netatalk.sourceforge.io/2.2/htmldocs/ Netatalk 2.2 Manual]
+* [https://sourceforge.net/p/netatalk/mailman/ Netatalk mailing list archives]
 * Consult the [https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github Quickstart for writing on GitHub] for information on using the wiki software.
