@@ -6,7 +6,7 @@ Using Netatalk's AFP 3 compliant file-server leads to significantly higher trans
 == Why do you distribute both version 3.1 and 2.2? ==
 Netatalk 3.1 has the best support for Mac OS X / macOS, and seamless interoperability with Samba. It is AFP 3.4 (the final version of the spec) compliant, and supports Spotlight and macOS style EA metadata. However, it is less useful for classic Mac OS or Apple II clients.
 
-Netatalk 2.2 on the other hand speaks AppleTalk, the legacy Apple network stack. File sharing works seamlessly with older clients, while providing capabilities to print to AppleTalk-only printers. Starting with version 2.0, Netatalk seamlessly interacts with CUPS on the server, enabling older Macs or Apple IIGS clients to print to modern printers. Netatalk 2.2 can be used to act as an AppleTalk router, providing both segmentation and zone names in Macintosh networks. In addition, optional time server (timelord) and Apple II netboot (a2boot) services are available.
+Netatalk 2.2 on the other hand speaks AppleTalk, the legacy Apple network stack. File sharing works out of the box with older clients, while providing capabilities to print to AppleTalk-only printers. Starting with version 2.0, Netatalk seamlessly interacts with CUPS on the server, enabling older Macs or Apple IIGS clients to print to modern printers. Netatalk 2.2 can be used to act as an AppleTalk router, providing both segmentation and zone names in Macintosh networks. In addition, optional time server (timelord) and Apple II netboot (a2boot) services are available.
 
 == What changed between Netatalk 1.x and 2.x? ==
 Let's have a look at what has changed compared to 1.6.4:
