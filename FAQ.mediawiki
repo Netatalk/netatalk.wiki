@@ -1,39 +1,40 @@
 == What is Netatalk for? What can I do with it? ==
-Netatalk is an OpenSource software package, that can be used to turn an inexpensive *NIX machine into an extremely performant and reliable file and print server for Macintosh computers.
+Netatalk is an Open Source software package, that can be used to turn an inexpensive *NIX machine into an extremely performant and reliable file and print server for Macintosh computers.
 
-Using Netatalk's AFP 3.1 compliant file-server leads to significantly higher transmissions speeds compared with Macs accessing a server via SaMBa/NFS while providing clients with the best user experience (full support for Macintosh metadata, flawlessly supporting mixed environments of classic MacOS and MacOS X clients).
+Using Netatalk's AFP 3 compliant file-server leads to significantly higher transmissions speeds for older Macs compared with accessing a server via Samba/NFS while providing clients with the best user experience (full support for Macintosh metadata, flawlessly supporting mixed environments of classic Mac OS and Mac OS X / macOS clients).
 
-Due to Netatalk speaking AppleTalk, the print-server task can provide printing clients with full AppleTalk support as well as the server itself with printing capabilities for AppleTalk-only printers. Starting with version 2.0, Netatalk seamlessly interacts with CUPS on the server
+== Why do you distribute both version 3.1 and 2.2? ==
+Netatalk 3.1 has the best support for Mac OS X / macOS. It is AFP 3.4 (the final version of the spec) compliant, and supports Spotlight and macOS style EA metadata. However, it is less useful for classic Mac OS or Apple II clients.
 
-After all, Netatalk can be used to act as an AppleTalk router, providing both segmentation and zone names in Macintosh networks.
+Netatalk 2.2 on the other hand speaks AppleTalk, the legacy Apple network stack. File sharing works seamlessly with older clients, while providing capabilities to print to AppleTalk-only printers. Starting with version 2.0, Netatalk seamlessly interacts with CUPS on the server, enabling older Macs or Apple IIGS clients to print to modern printers. Netatalk 2.2 can be used to act as an AppleTalk router, providing both segmentation and zone names in Macintosh networks. In addition, optional time server (timelord) and Apple II netboot (a2boot) services are available.
 
-== I use an older Netatalk version. Should I upgrade to 2.0? ==
+== What changed between Netatalk 1.x and 2.x? ==
 Let's have a look at what has changed compared to 1.6.4:
-# Netatalk's file server, afpd, now speaking AFP 3.1 allows long filenames, UTF-8 names, large file support and full MacOS X compatibility
+# Netatalk's file server, afpd, now speaking AFP 3.1 allows long filenames, UTF-8 names, large file support and full Mac OS X compatibility
 # The print server task, papd, can directly interact with CUPS, automagically sharing all CUPS queues
 # Kerberos V support, allowing true "Single Sign On"
-# Whole rework of the CNID subsystem, providing reliable and persistant storage of file and directory IDs
+# Whole rework of the CNID subsystem, providing reliable and persistent storage of file and directory IDs
 # Huge improvements regarding product documentation making Netatalk's features accessible more easily
 # Tons of bugs fixed compared to all previous versions
 To make a long story short, everyone not using symlinks inside Netatalk shares (this violation of AFP specs is not supported any longer) and willing to complete the sometimes extensive upgrade process should switch to 2.0.
 But be sure to read carefully the chapter about upgrading in the docs first.
 
-== I think, I found a bug in netatalk. Where should I report it? ==
-First of all, try to isolate the problem and see whether it's not a feature instead (some of the underlying mac-related basics like file/folder IDs and the like, look irritating for people newly entering the world of cross-platform networking)
+== I think, I found a bug in Netatalk. Where should I report it? ==
+First of all, try to isolate the problem and see whether it's not a feature instead (some of the underlying Mac-related basics like file/folder IDs and the like, look irritating for people newly entering the world of cross-platform networking)
 
 Then have a look in the archives of both netatalk-admins and netatalk-devel list whether it's a known bug, already being worked on, or something special.
-# [http://marc.theaimsgroup.com/?l=netatalk Netatalk-Admins-Mailinglist-Archive]
-# [http://marc.theaimsgroup.com/?l=netatalk-devel Netatalk-Devel-Mailinglist-Archive]
-If that doesn't help, consider asking the lists whether some others might have an idea what's going on (try to avoid using the  SourceForge discussion forums since most experienced users and developers only monitor the mailing lists).
+# [https://sourceforge.net/p/netatalk/mailman/netatalk-admins/ Netatalk-Admins-Mailinglist-Archive]
+# [https://sourceforge.net/p/netatalk/mailman/netatalk-devel/ Netatalk-Devel-Mailinglist-Archive]
+If that doesn't help, consider asking the lists whether some others might have an idea what's going on.
 
-Before asking the list, try to understand and accept the  basic principles for reporting bugs and asking for help If you're finally sure you found a bug, then please report it at the SF Bugs section and post it to the netatalk-devel list as well.
+Before asking the list, try to understand and accept the  basic principles for reporting bugs and asking for help If you're finally sure you found a bug, then please report it at the [https://github.com/Netatalk/Netatalk/issues GitHub Issue tracker] and post it to the netatalk-devel list as well.
 
-In case, the developers want you to provide more details about crashing processes, have a look at [[How to use gdb]].
+In case, the developers want you to provide more details about crashing processes, have a look at [[Using GDB to Analyze a Crash]].
 
 == Which CNID scheme should I choose for my volumes? ==
 "dbd". Only in the case user homes you could consider using "cdb" instead. You can switch between those 2 CNID backends without any hassles if afpd isn't running while you're changing the backend definition in your AppleVolumes.default file.
 
-The "last" backend is only suitable for sharing HFS CD-ROMs directly with netatalk. Avoid at all if possible as this backend can lead to duplicate IDs which can cause data loss!
+The "last" backend is only suitable for sharing HFS CD-ROMs directly with Netatalk. Avoid at all if possible as this backend can lead to duplicate IDs which can cause data loss!
 
 Compare with the relevant chapter in the docs. [http://netatalk.sourceforge.net/2.0/htmldocs/upgrade.html#choosecnidscheme]
 
