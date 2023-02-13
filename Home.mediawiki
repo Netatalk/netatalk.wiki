@@ -5,16 +5,18 @@ The Netatalk Wiki allows developers and non-developers alike to add information 
 == Old Wiki ==
 The original wiki used to be hosted on sourceforce.net, but it is no longer online:
 
-* [https://web.archive.org/web/20190121142658/http://netatalk.sourceforge.net/wiki/index.php/Main_Page Old wiki index page] (archive.org)
-* [https://web.archive.org/web/20190121142654/http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Articles] (archive.org)
-* [https://web.archive.org/web/20190121142705/http://netatalk.sourceforge.net/wiki/index.php/Category:Howtos Howtos] (archive.org)
+Mirrors on archive.org:
+* [https://web.archive.org/web/20190121142658/http://netatalk.sourceforge.net/wiki/index.php/Main_Page Old wiki index page]
+* [https://web.archive.org/web/20190121142654/http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Articles]
+* [https://web.archive.org/web/20190121142705/http://netatalk.sourceforge.net/wiki/index.php/Category:Howtos Howtos]
 
-Instead, to edit a wiki page from Sourceforge, copy it over here first, please.
+Needless to say, the mirrors are read-only so if you want to edit a page copy it over here first, please.
 
 == Links ==
+* [https://netatalk.sourceforge.io Netatalk Home Page]
+* [https://sourceforge.net/projects/netatalk/files/netatalk/ Release archive on SourceForge]
 * [http://netatalk.sourceforge.net/3.1/htmldocs/ Netatalk 3.1 Manual]
 * [http://netatalk-doc-ja.osdn.jp/3.1/htmldocs/ Netatalk 3.1 Manual (Japanized)]
 * [http://netatalk.sourceforge.net/3.0/htmldocs/ Netatalk 3.0 Manual]
 * [https://netatalk.sourceforge.io/2.2/htmldocs/ Netatalk 2.2 Manual]
 * [https://sourceforge.net/p/netatalk/mailman/ Netatalk mailing list archives]
-* Consult the [https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github Quickstart for writing on GitHub] for information on using the wiki software.
