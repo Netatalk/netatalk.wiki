@@ -264,7 +264,7 @@ If you have to update VERSION_INFO again, commit the change, rebootstrap and con
  $ git reset HEAD^
 ```
 
-This will keep your local changes and you can make any additional changes before re-committing the new work.  Also see the `git commit --amend` command and the `git reset` man page for other examples.
+This will keep your local changes and you can make any additional changes before re-committing the new work.  Also see the "git commit --amend" command and the "git reset" man page for other examples.
 
 If the branch has already been pushed to remote, you can force-push the amended branch. Please be careful with force pushing, since it can be a destructive action.
 
