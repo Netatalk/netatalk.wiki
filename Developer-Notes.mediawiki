@@ -134,17 +134,17 @@ Assuming your patches are the last three commits on your current local git branc
 
   $ git format-patch -3
 
-This will create three patch files in your current directory that you can then send to the samba-technical mailing list.
+This will create three patch files in your current directory that you can then send to the netatalk-devel mailing list.
 
 Note that if you have a number of patches against a specific branch and don't feel like counting them, the following works as well (e.g. against the develop branch):
 
   $ git format-patch origin/develop
 
-This will create one patch file for every patch that is in your local branch but not in origin/develop.
+This will create one patch file for every patch that is in your local branch but not in origin/master.
 
 If you have more patches which belong together it's sometimes useful to export them into one file:
 
-  $ git format-patch --stdout origin/develop > develop-featureX-01.patches.txt
+  $ git format-patch --stdout origin/master > develop-featureX-01.patches.txt
 
 == Debugging process crashes ==
 
