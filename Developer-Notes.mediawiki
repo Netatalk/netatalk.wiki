@@ -258,23 +258,37 @@ If you have to update VERSION_INFO again, commit the change, rebootstrap and con
 
 '''Q.''' How do I revert a commit?
 
-'''A.''' The "git reset" command allows you to reset the HEAD of the branch to any given point in history.  To go back one commit, run "git reset HEAD^".  This will keep your local changes and you can make any additional changes before re-commiting the new work.  Also see the "git commit --amend" command and the "git reset" man page for other examples.
+'''A.''' The "git reset" command allows you to reset the HEAD of the branch to any given point in history.  To go back one commit, run
+
+```
+ $ git reset HEAD^
+```
+
+This will keep your local changes and you can make any additional changes before re-committing the new work.  Also see the `git commit --amend` command and the `git reset` man page for other examples.
+
+If the branch has already been pushed to remote, you can force-push the amended branch. Please be careful with force pushing, since it can be a destructive action.
+
+```
+ $ git push origin my-work-branch --force
+```
 
 
 '''Q.''' How can I maintain a feature branch against the upstream Netatalk branches?
 
 '''A.''' You clone the Netatalk repository as per the instructions above. Then you make a new feature branch:
+```
  $ git checkout -b feature_foo master
+```
 
 Now you do your development in your feature branch. Any time the master branch gets too different to the code in your feature branch you should rebase your feature branch. The rebase rewinds your feature branch to the point there it was branched. Then it updates you feature branch to the HEAD of the master branch and re-applies your changes.
 
+```
  $ git rebase master
  First, rewinding head to replay your work on top of it...
  HEAD is now at 357f003... Add WERR_SERVICE_ALREADY_RUNNING.
  ...
  Wrote tree 02299ef7c1cfa093248bfd9c6e3812805718845e
  Committed: e20a8c521d7860d9b7bd724ed5ea19c7306530ab
+```
 
 Rebase works best when you use it for local branches that are never pushed to a public repository, see [http://git.or.cz/gitwiki/GitFaq#head-c1dc263aca199d347f28872249e6c1f5d519a2df Why won't "git push" work after I rebased a branch?].
-
-[[Category:Mainpage]]
