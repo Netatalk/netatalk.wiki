@@ -25,6 +25,11 @@ For DHX2 authentication support, required for Mac OS X 10.2 or later, install li
 $ apt install libgcrypt20-dev
 ```
 
+To use the TCP wrapper install tcpd.
+```
+$ apt install tcpd
+```
+
 ## Fedora Server
 ```
 $ dnf install openssl-devel libgcrypt-devel libdb-devel automake libtool avahi-devel cups-devel
