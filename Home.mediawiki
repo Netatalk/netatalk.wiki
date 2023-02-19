@@ -17,6 +17,10 @@ Needless to say, the mirrors are read-only so if you want to edit a page copy it
 * [https://sourceforge.net/projects/netatalk/files/netatalk/ Release archive on SourceForge]
 * [http://netatalk.sourceforge.net/3.1/htmldocs/ Netatalk 3.1 Manual]
 * [http://netatalk-doc-ja.osdn.jp/3.1/htmldocs/ Netatalk 3.1 Manual (Japanized)]
-* [http://netatalk.sourceforge.net/3.0/htmldocs/ Netatalk 3.0 Manual]
 * [https://netatalk.sourceforge.io/2.2/htmldocs/ Netatalk 2.2 Manual]
 * [https://sourceforge.net/p/netatalk/mailman/ Netatalk mailing list archives]
+
+=== Older Manuals ===
+* [http://netatalk.sourceforge.net/3.0/htmldocs/ Netatalk 3.0 Manual]
+* [http://netatalk.sourceforge.net/2.1/htmldocs/ Netatalk 2.1 Manual]
+* [http://netatalk.sourceforge.net/2.0/htmldocs/ Netatalk 2.0 Manual]
