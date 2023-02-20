@@ -128,6 +128,11 @@ To present your patchset properly to other developers, please rebase your patche
   $ git rebase origin/master
 Obviously replace "origin/master" by whatever branch you are developing against. If you have created a mess in your local patch queue, "git rebase -i" might help you out.
 
+== Updating Documentation ==
+The Netatalk documentation consists of two parts: the man pages and the manual on the website. Both are managed in docbook XML format under the `doc/` directory in the source tree.
+
+When making code changes that warrant an update to the documentation, such as adding, changing or deprecating functionality, please make sure the updates to the documentation are included as part of the changeset in your PR. When it comes to the man pages, please make sure you run `make` to generate the updated man pages in the `man/` dir, and commit those too to the changeset.
+
 == Creating patches ==
 
 Assuming your patches are the last three commits on your current local git branch, this is the easiest way to create patches from them:
@@ -175,17 +180,24 @@ Every time make runs inside libatalk a symbol file '''libatalk.abi.tmp''' is aut
 Developers doing releases are expected to have a working understanding of the ABI checking infrastructure and must use the --enable-developer configure option.
 
 * Bump VERSION
+```
   $ vi VERSION
   $ git commit -a -m "Bump version to x.x.x"
+```
 
 * Update NEWS as necessary:
+```
   $ vi NEWS
   $ git commit -a -m "Update NEWS"
+```
 
 * Re-run configure so the VERSION bump gets passed to the build system
+```
   $ ./configure ...
+```
 
 * Run make, this will create library ABI files
+```
   $ make clean && make
   ...
   make[3]: Entering directory `/home/frank/netatalk/develop/libatalk'
@@ -202,17 +214,21 @@ Developers doing releases are expected to have a working understanding of the AB
   #
   #	libatalk/libatalk-3.0beta2.abi
   nothing added to commit but untracked files present (use "git add" to track)
+```
 
 * Add ABI file to git and appropriate Makefile.am (eg libatatalk/Makefile.am for libatalk) ABI files
+```
   $ git add libatalk/libatalk-3.0beta2.abi
   $ git commit -m "Import libatalk-3.0-beta2 ABI file"
   $ emacs libatalk/Makefile.am
   ...
   $ ./bootstrap && ./configure ... (ensure the Makefile.am change takes effect) && make
+```
 This make run should now pass without error.
 
 * Compare the ABI file to the previous version, verify VERSION_INFO, update Makefile.am version history
 Update VERSION_INFO as necessary, update libatalk/Makefile.am version history. Note that VERSION_INFO info might already have been updated by the ongoing ABI checks by a developer when working on develop.
+```
   $ git diff
   @@ -28,6 +26,7 @@ VERSION_INFO = 1:0:0
    #   3.0.0-alpha2    0:0:0
@@ -227,40 +243,41 @@ Update VERSION_INFO as necessary, update libatalk/Makefile.am version history. N
    EXTRA_DIST = \
           libatalk-3.0beta1.abi \
   +       libatalk-3.0beta2.abi
+```
 
 If you have to update VERSION_INFO again, commit the change, rebootstrap and configure.
 
-* Run make distcheck, fix any errors
+* Run `make distcheck`, fix any errors
 
 * Regenerate manpages from XML sources
+```
   $ make html
   $ git commit -a -m "Generate manpages from XML"
+```
 
 * Update and upload release notes:
+```
   $ cd doc/
   doc/ $ vi www/ReleaseNotes
   doc/ $ git commit -a -m "Update release notes"
   doc/ $ USER=netatalk-sourceforge-adminuser make upload-release-notes
+```
 
 * Tag, release and roll tarballs
+```
   $ git tag TAG
   $ git push SOURCEFORGE-GIT-REPO TAG
   $ make dist
   $ make dist-bzip2
+```
 
-* Upload updates online manual:
+* Upload updates to online manual:
+```
   $ cd doc/manual/
   doc/manual/ $ USER=netatalk-sourceforge-adminuser make html-upload
+```
 
 * Reset VERSION to eg 3.0.8dev
-
-== Updating Documentation ==
-The Netatalk documentation consists of two parts: the man pages and the manual on the website. Both are managed in docbook XML format under the `doc/` directory in the source tree.
-
-When making code changes that warrant an update to the documentation, such as adding, changing or deprecating functionality, please make sure the updates to the documentation are included as part of the changeset in your PR. When it comes to the man pages, please make sure you run `make` to generate the updated man pages in the `man/` dir, and commit those too to the changeset.
-
-=== Admins Only ===
-After each release, make sure to run the script for updating and uploading man pages and html pages to the website, so that they are up do date with the latest release.
 
 == FAQ ==
 
