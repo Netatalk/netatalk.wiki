@@ -45,7 +45,9 @@ This is the same process used in [https://wiki.samba.org/index.php/CodeReview Sa
 
 Commit messages should have a short, descriptive first summary line that begins with the affected component, eg
 
+```
   afpd: new options "force user" and "force group"
+```
 
 This is helpful when browing a git log in oneline mode.
 
@@ -58,10 +60,13 @@ At the end the author adds his signed-off tag.
 The master git repository is located at ''https://github.com/Netatalk/Netatalk.git''.
 
 Step Zero is to set your name and email address for commits:
+```
   $ git config --global user.email Your.Email@domain.com
   $ git config --global user.name "Your Real Name"
+```
 
 Next, clone the repository:
+```
   $ git clone https://github.com/Netatalk/Netatalk.git
   Initialized empty Git repository in /home/frank/test/.git/
   remote: Counting objects: 31503, done.
@@ -70,9 +75,10 @@ Next, clone the repository:
   Receiving objects: 100% (31503/31503), 6.52 MiB | 2.38 MiB/s, done.
   Resolving deltas: 100% (24830/24830), done.
   $ cd Netatalk
+```
 
 List local  and remote branches:
-<pre>
+```
   $ git branch
     * master
 
@@ -83,18 +89,23 @@ List local  and remote branches:
   origin/branch-netatalk-3-0
   origin/branch-netatalk-3-1
   origin/master
-</pre>
+```
 
 Creating your own working branch from master:
+```
   $ git checkout -b my_branch
   Branch my_branch set up to track remote branch refs/remotes/origin/develop.
   Switched to a new branch "my_branch"
+```
 
 Do your own local work:
+```
   $ mkdir git-test
   $ echo "hello" > git-test/README
+```
 
 View status of changes
+```
   $ git status
   # On branch my_branch
   # Untracked files:
@@ -102,8 +113,10 @@ View status of changes
   # 
   #       git-test/
   nothing added to commit but untracked files present (use "git add" to track)
+```
 
 Add our new file to the local branch index:
+```
   $ git add git-test
   $ git status
   # On branch my_branch
@@ -112,20 +125,27 @@ Add our new file to the local branch index:
   #
   #       new file:   git-test/README
   #
+```
 
 Commit changes
+```
   $ git commit -m "Example file for HOWTO"
   Created commit ad9a1eb: Example file for HOWTO
    1 files changed, 1 insertions(+), 0 deletions(-)
    create mode 100644 git-test/README
+```
 
 Do some more work and commit local changes....
 
 Now fetch the remote branch history:
+```
   $ git fetch
+```
 
 To present your patchset properly to other developers, please rebase your patches against the branch you are developing against:
+```
   $ git rebase origin/master
+```
 Obviously replace "origin/master" by whatever branch you are developing against. If you have created a mess in your local patch queue, "git rebase -i" might help you out.
 
 == Updating Documentation ==
@@ -137,37 +157,49 @@ When making code changes that warrant an update to the documentation, such as ad
 
 Assuming your patches are the last three commits on your current local git branch, this is the easiest way to create patches from them:
 
+```
   $ git format-patch -3
+```
 
 This will create three patch files in your current directory that you can then send to the netatalk-devel mailing list.
 
 Note that if you have a number of patches against a specific branch and don't feel like counting them, the following works as well (e.g. against the develop branch):
 
+```
   $ git format-patch origin/develop
+```
 
 This will create one patch file for every patch that is in your local branch but not in origin/master.
 
 If you have more patches which belong together it's sometimes useful to export them into one file:
 
+```
   $ git format-patch --stdout origin/master > develop-featureX-01.patches.txt
+```
 
 == Debugging process crashes ==
 
 We need a stack-backtrace (SBT) from a corefile with debugging symbols.
 
 * Compile Netatalk with debugging symbols and without optimizations, eg for gcc
+```
   CFLAGS="-g -O0" ./configure ... && make && make install
+```
 
 * Enable global corefile generation ([http://www.google.com/search?q=linux+enable+core+dump Linux], [http://www.google.com/search?q=man+coreadm Solaris])
 * Enable corefile generation for Netatalk by adding
+```
   ulimit -c unlimited
+```
 at the beginning of the Netatalk start script and restart Netatalk.
 * Reproduce issue
 * Get SBT (example for a crash of afpd and gdb):
+```
   $ gdb path/to/afpd path/to/corefile
   (gdb) bt full
   ...
   (gdb) exit
+```
 
 == ABI checking ==
 
@@ -247,7 +279,7 @@ Update VERSION_INFO as necessary, update libatalk/Makefile.am version history. N
 
 If you have to update VERSION_INFO again, commit the change, rebootstrap and configure.
 
-* Run `make distcheck`, fix any errors
+* Run make distcheck, fix any errors
 
 * Regenerate manpages from XML sources
 ```
