@@ -254,6 +254,14 @@ If you have to update VERSION_INFO again, commit the change, rebootstrap and con
 
 * Reset VERSION to eg 3.0.8dev
 
+== Updating Documentation ==
+The Netatalk documentation consists of two parts: the man pages and the manual on the website. Both are managed in docbook XML format under the `doc/` directory in the source tree.
+
+When making code changes that warrant an update to the documentation, such as adding, changing or deprecating functionality, please make sure the updates to the documentation are included as part of the changeset in your PR. When it comes to the man pages, please make sure you run `make` to generate the updated man pages in the `man/` dir, and commit those too to the changeset.
+
+=== Admins Only ===
+After each release, make sure to run the script for updating and uploading man pages and html pages to the website, so that they are up do date with the latest release.
+
 == FAQ ==
 
 '''Q.''' How do I revert a commit?
