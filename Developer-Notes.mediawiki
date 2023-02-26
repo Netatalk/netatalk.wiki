@@ -23,12 +23,12 @@ The examples in the following sections are based off of the tools and syntax use
 
 == Branching model ==
 
-* the "master" branch is where development on new features is taking place
+* the "main" branch is where development on new features is taking place
 * branches named "branch-netatalk-x.y" for stable releases
 * currently stable release branch ''branch-netatalk-3-1''
-* commits go to master (after a review, more on that below)  
-* commits can only go into a release branch if a bugreport exists
-* the bugreport must be referenced in the commit message
+* commits go to main (after a review, more on that below)  
+* commits can only go into a release branch if a bug report exists
+* the bug report must be referenced in the commit message
 * no branch merges
 
 == Review process ==
@@ -37,27 +37,27 @@ We now require formal review of all patches.
 
 The author of patch should add a signed-off tag and the reviewer adds a reviewed-by tag. Very formal, but it encourages better coding and documentation.
 
-This means every commit in master should have been reviewed by two team members (if the author is a team member, only one review by another team member needed).
+This means every commit in main should have been reviewed by two team members (if the author is a team member, only one review by another team member needed).
 
 This is the same process used in [https://wiki.samba.org/index.php/CodeReview Samba]
 
 == Commit messages ==
 
-Commit messages should have a short, descriptive first summary line that begins with the affected component, eg
+Commit messages should have a short, descriptive first summary line that begins with the affected component, e.g.
 
 ```
   afpd: new options "force user" and "force group"
 ```
 
-This is helpful when browing a git log in oneline mode.
+This is helpful when browsing a git log in oneline mode.
 
 Then the commit message should explain what the change is about, the more, the better.
 
-At the end the author adds his signed-off tag.
+At the end the author adds their signed-off tag.
 
 == Basic Netatalk Git ==
 
-The master git repository is located at ''https://github.com/Netatalk/Netatalk.git''.
+The master git repository is located at ''https://github.com/Netatalk/netatalk.git''.
 
 Step Zero is to set your name and email address for commits:
 ```
@@ -67,7 +67,7 @@ Step Zero is to set your name and email address for commits:
 
 Next, clone the repository:
 ```
-  $ git clone https://github.com/Netatalk/Netatalk.git
+  $ git clone https://github.com/Netatalk/netatalk.git
   Initialized empty Git repository in /home/frank/test/.git/
   remote: Counting objects: 31503, done.
   remote: Compressing objects: 100% (11427/11427), done.
@@ -80,7 +80,7 @@ Next, clone the repository:
 List local  and remote branches:
 ```
   $ git branch
-    * master
+    * main
 
   $ git branch -r
   origin/branch-netatalk-2-0
@@ -88,11 +88,12 @@ List local  and remote branches:
   origin/branch-netatalk-2-2
   origin/branch-netatalk-3-0
   origin/branch-netatalk-3-1
-  origin/master
+  origin/main
 ```
 
-Creating your own working branch from master:
+Creating your own working branch from main:
 ```
+  $ git checkout main
   $ git checkout -b my_branch
   Branch my_branch set up to track remote branch refs/remotes/origin/develop.
   Switched to a new branch "my_branch"
@@ -144,14 +145,14 @@ Now fetch the remote branch history:
 
 To present your patchset properly to other developers, please rebase your patches against the branch you are developing against:
 ```
-  $ git rebase origin/master
+  $ git rebase origin/main
 ```
-Obviously replace "origin/master" by whatever branch you are developing against. If you have created a mess in your local patch queue, "git rebase -i" might help you out.
+Obviously replace "origin/main" by whatever branch you are developing against. If you have created a mess in your local patch queue, "git rebase -i" might help you out.
 
 == Updating Documentation ==
 The Netatalk documentation consists of two parts: the man pages and the manual on the website. Both are managed in docbook XML format under the `doc/` directory in the source tree.
 
-When making code changes that warrant an update to the documentation, such as adding, changing or deprecating functionality, please make sure the updates to the documentation are included as part of the changeset in your PR. When it comes to the man pages, please make sure you run `make` to generate the updated man pages in the `man/` dir, and commit those too to the changeset.
+When making code changes that warrant an update to the documentation, such as adding, changing or deprecating functionality, please make sure the updates to the documentation are included as part of the changeset in your PR.
 
 == Creating patches ==
 
@@ -163,25 +164,25 @@ Assuming your patches are the last three commits on your current local git branc
 
 This will create three patch files in your current directory that you can then send to the netatalk-devel mailing list.
 
-Note that if you have a number of patches against a specific branch and don't feel like counting them, the following works as well (e.g. against the develop branch):
+Note that if you have a number of patches against a specific branch and don't feel like counting them, the following works as well (e.g. against the main branch):
 
 ```
-  $ git format-patch origin/develop
+  $ git format-patch origin/main
 ```
 
-This will create one patch file for every patch that is in your local branch but not in origin/master.
+This will create one patch file for every patch that is in your local branch but not in origin/main.
 
 If you have more patches which belong together it's sometimes useful to export them into one file:
 
 ```
-  $ git format-patch --stdout origin/master > develop-featureX-01.patches.txt
+  $ git format-patch --stdout origin/main > develop-featureX-01.patches.txt
 ```
 
 == Debugging process crashes ==
 
 We need a stack-backtrace (SBT) from a corefile with debugging symbols.
 
-* Compile Netatalk with debugging symbols and without optimizations, eg for gcc
+* Compile Netatalk with debugging symbols and without optimizations, e.g. for gcc
 ```
   CFLAGS="-g -O0" ./configure ... && make && make install
 ```
@@ -287,14 +288,6 @@ If you have to update VERSION_INFO again, commit the change, rebootstrap and con
   $ git commit -a -m "Generate manpages from XML"
 ```
 
-* Update and upload release notes:
-```
-  $ cd doc/
-  doc/ $ vi www/ReleaseNotes
-  doc/ $ git commit -a -m "Update release notes"
-  doc/ $ USER=netatalk-sourceforge-adminuser make upload-release-notes
-```
-
 * Tag, release and roll tarballs
 ```
   $ git tag TAG
@@ -334,13 +327,13 @@ If the branch has already been pushed to remote, you can force-push the amended 
 
 '''A.''' You clone the Netatalk repository as per the instructions above. Then you make a new feature branch:
 ```
- $ git checkout -b feature_foo master
+ $ git checkout -b feature_foo main
 ```
 
-Now you do your development in your feature branch. Any time the master branch gets too different to the code in your feature branch you should rebase your feature branch. The rebase rewinds your feature branch to the point there it was branched. Then it updates you feature branch to the HEAD of the master branch and re-applies your changes.
+Now you do your development in your feature branch. Any time the main branch gets too different to the code in your feature branch you should rebase your feature branch. The rebase rewinds your feature branch to the point there it was branched. Then it updates your feature branch to the HEAD of the main branch and re-applies your changes.
 
 ```
- $ git rebase master
+ $ git rebase main
  First, rewinding head to replay your work on top of it...
  HEAD is now at 357f003... Add WERR_SERVICE_ALREADY_RUNNING.
  ...
