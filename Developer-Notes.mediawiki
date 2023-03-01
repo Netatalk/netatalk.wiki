@@ -16,7 +16,7 @@ Netatalk source code is now hosted in a shared git repository to which only Neta
 == Git Installation ==
 
 * The git source code is available from [http://www.kernel.org/pub/software/scm/git/ http://www.kernel.org/pub/software/scm/git/].
-* The project home page is located at [http://git.or.cz/ http://git.or.cz/].
+* The project home page is located at [https://git-scm.com https://git-scm.com].
 * You should probably familiarize yourself with the [http://www.kernel.org/pub/software/scm/git/docs/gittutorial.html Git tutorial].
 
 The examples in the following sections are based off of the tools and syntax used by git v1.5.3 or later.  Either apt-get, yum, or make install the tools.  See [http://www.kernel.org/pub/software/scm/git/ Git documentation] for more details on this part.
