@@ -291,7 +291,7 @@ If you have to update VERSION_INFO again, commit the change, rebootstrap and con
 * Tag, release and roll tarballs
 ```
   $ git tag TAG
-  $ git push SOURCEFORGE-GIT-REPO TAG
+  $ git push origin TAG
   $ make dist
   $ make dist-bzip2
 ```
