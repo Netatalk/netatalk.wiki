@@ -280,10 +280,13 @@ Update VERSION_INFO as necessary, update libatalk/Makefile.am version history. N
 
 If you have to update VERSION_INFO again, commit the change, rebootstrap and configure.
 
-* Run make distcheck, fix any errors
+* Run <code>make distcheck</code>, fix any errors
 
 * Regenerate manpages from XML sources
+
+Put the docbook stylesheet sources in doc/ and configure with <code>--with-docbook</code>; the latest recommended version is ''docbook-xsl-1.79.1''.
 ```
+  $ ./configure --with-docbook=docbook-xsl-1.79.1
   $ make html
   $ git commit -a -m "Generate manpages from XML"
 ```
