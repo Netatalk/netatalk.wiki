@@ -236,7 +236,7 @@ Developers doing releases are expected to have a working understanding of the AB
   make[3]: Entering directory `/home/frank/netatalk/develop/libatalk'
   **********************************************************************************************************
                                   created ABI file libatalk-3.0beta2.abi
-      check https://sourceforge.net/apps/mediawiki/netatalk/index.php?title=Developer_Infos#ABI_checking
+                 check https://github.com/Netatalk/netatalk/wiki/Developer-Notes#abi-checking"
   **********************************************************************************************************
   make[3]: *** [all-local] Error 1
   ...
