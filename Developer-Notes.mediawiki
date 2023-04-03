@@ -226,7 +226,7 @@ Developers doing releases are expected to have a working understanding of the AB
 
 * Re-run configure so the VERSION bump gets passed to the build system
 ```
-  $ ./configure ...
+  $ ./configure --enable-developer
 ```
 
 * Run make, this will create library ABI files
