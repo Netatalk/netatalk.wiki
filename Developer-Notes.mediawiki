@@ -210,8 +210,6 @@ When the <code>--enable-developer</code> configure flag is enabled, every time m
 
 == Making a release ==
 
-Developers doing releases are expected to have a working understanding of the ABI checking infrastructure and must use the <code>--enable-developer</code> configure option.
-
 * Bump VERSION
 ```
   $ vi VERSION
@@ -226,59 +224,8 @@ Developers doing releases are expected to have a working understanding of the AB
 
 * Re-run configure so the VERSION bump gets passed to the build system
 ```
-  $ ./configure --enable-developer
+  $ ./configure
 ```
-
-* Run make, this will create library ABI files
-```
-  $ make clean && make
-  ...
-  make[3]: Entering directory `/home/frank/netatalk/develop/libatalk'
-  **********************************************************************************************************
-                                  created ABI file libatalk-3.0beta2.abi
-                 check https://github.com/Netatalk/netatalk/wiki/Developer-Notes#abi-checking"
-  **********************************************************************************************************
-  make[3]: *** [all-local] Error 1
-  ...
-  $ git status
-  # On branch release-3.0beta2
-  # Untracked files:
-  #   (use "git add <file>..." to include in what will be committed)
-  #
-  #	libatalk/libatalk-3.0beta2.abi
-  nothing added to commit but untracked files present (use "git add" to track)
-```
-
-* Add ABI file to git and appropriate Makefile.am (eg libatatalk/Makefile.am for libatalk) ABI files
-```
-  $ git add libatalk/libatalk-3.0beta2.abi
-  $ git commit -m "Import libatalk-3.0-beta2 ABI file"
-  $ emacs libatalk/Makefile.am
-  ...
-  $ ./bootstrap && ./configure ... (ensure the Makefile.am change takes effect) && make
-```
-This make run should now pass without error.
-
-* Compare the ABI file to the previous version, verify VERSION_INFO, update Makefile.am version history
-Update VERSION_INFO as necessary, update libatalk/Makefile.am version history. Note that VERSION_INFO info might already have been updated by the ongoing ABI checks by a developer when working on develop.
-```
-  $ git diff
-  @@ -28,6 +26,7 @@ VERSION_INFO = 1:0:0
-   #   3.0.0-alpha2    0:0:0
-   #   3.0.0-alpha3    0:0:0
-   #   3.0.0-beta1     0:0:0
-  +#   3.0.0-beta2     1:0:0
-   
-   SUBDIRS = acl adouble bstring compat cnid dsi iniparser tdb util unicode vfs
-   
-  @@ -85,3 +84,4 @@ all-local: .libs/libatalk.so
-  
-   EXTRA_DIST = \
-          libatalk-3.0beta1.abi \
-  +       libatalk-3.0beta2.abi
-```
-
-If you have to update VERSION_INFO again, commit the change, rebootstrap and configure.
 
 * Run <code>make distcheck</code>, fix any errors
 
