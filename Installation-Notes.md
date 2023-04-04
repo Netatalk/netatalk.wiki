@@ -7,10 +7,10 @@ This page is intended to serve as a companion to the [Installation chapter](http
 **For Debian Linux (and derivates), there is an [automated installation script](https://github.com/rdmark/Netatalk-2.x/blob/branch-netatalk-2-x/contrib/shell_utils/debian_install.sh) that configures and installs the universal Netatalk setup described below.**
 
 ```
-$ apt install libssl-dev libdb-dev autotools-dev automake libtool pkg-config
+$ apt install libssl-dev libdb-dev autotools-dev automake libtool libtool-bin pkg-config libevent-dev
 ```
 
-For *papd* printer server support, install CUPS packages.
+For *papd* printer server support, install CUPS packages. (netatalk2 only)
 ```
 $ apt install libcups2-dev cups
 ```
@@ -28,6 +28,11 @@ $ apt install libgcrypt20-dev
 To use the TCP wrapper install tcpd.
 ```
 $ apt install tcpd
+```
+
+To enable Spotlight install tracker. (netatalk3 only)
+```
+$ apt install tracker libtracker-sparql-X.Y-dev
 ```
 
 ## Fedora Server
