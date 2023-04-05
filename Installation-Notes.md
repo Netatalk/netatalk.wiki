@@ -30,12 +30,12 @@ To use the TCP wrapper install tcpd.
 $ apt install tcpd
 ```
 
-To enable dbus support, instal libdbus. (netatalk3 only)
+To enable afpstats support, install libdbus. (netatalk3 only)
 ```
 $ apt install libdbus-1-dev libdbus-glib-1-dev
 ```
 
-To enable Spotlight, install tracker. (netatalk3 only)
+To enable Spotlight, install tracker and libdbus (above). (netatalk3 only)
 ```
 $ apt install tracker libtracker-sparql-X.Y-dev
 ```
