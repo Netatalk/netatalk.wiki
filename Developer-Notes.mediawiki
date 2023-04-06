@@ -74,7 +74,7 @@ Next, clone the repository:
   remote: Total 31503 (delta 24830), reused 25450 (delta 19869)
   Receiving objects: 100% (31503/31503), 6.52 MiB | 2.38 MiB/s, done.
   Resolving deltas: 100% (24830/24830), done.
-  $ cd Netatalk
+  $ cd netatalk
 ```
 
 List local  and remote branches:
@@ -155,6 +155,8 @@ The Netatalk documentation consists of two parts: the man pages and the manual o
 When making code changes that warrant an update to the documentation, such as adding, changing or deprecating functionality, please make sure the updates to the documentation are included as part of the changeset in your PR.
 
 == Creating patches ==
+
+This describes the traditional method of creating plain text patch files. It can be useful when requesting feedback for your code on the mailing lists, or when contributing patches downstream to distro repositories.
 
 Assuming your patches are the last three commits on your current local git branch, this is the easiest way to create patches from them:
 
