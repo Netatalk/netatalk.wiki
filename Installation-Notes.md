@@ -45,6 +45,11 @@ $ apt install tracker libtracker-sparql-X.Y-dev
 $ dnf install openssl-devel libgcrypt-devel libdb-devel automake libtool avahi-devel cups-devel
 ```
 
+For the asip-status.pl script
+```
+$ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
+```
+
 ## OmniOSce
 **Note:** These packages may apply also to other OpenSolaris / Illumos distros, or even to Solaris proper.
 
