@@ -51,8 +51,14 @@ $ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
 ```
 
 ## OmniOSce
-**Note:** These packages may apply also to other OpenSolaris / Illumos distros, or even to Solaris proper.
+**Note:** These packages may apply also to other OpenSolaris / Illumos distros.
 
 ```
 $ pkg install git libtool automake gcc7 bdb
+```
+
+To run bootstrap:
+
+```
+$ pkg install pkg-config
 ```
