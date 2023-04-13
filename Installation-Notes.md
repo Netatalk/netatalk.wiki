@@ -57,8 +57,25 @@ $ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
 $ pkg install git libtool automake gcc7 bdb
 ```
 
-To run bootstrap:
+To bootstrap:
 
 ```
 $ pkg install pkg-config
+```
+
+## FreeBSD
+
+To bootstrap:
+```
+$ pkg install pkgconf autoconf libtool automake
+```
+
+To build:
+```
+$ pkg install libgcrypt db5 libevent
+```
+
+Zeroconf support:
+```
+$ pkg install avahi
 ```
