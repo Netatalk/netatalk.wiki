@@ -204,6 +204,15 @@ at the beginning of the Netatalk start script and restart Netatalk.
   (gdb) exit
 ```
 
+== Integration tests ==
+
+In order to run the integration tests located in test/ run make with the <code>check</code> target:
+
+```
+  $ make -j
+  $ make check
+```
+
 == Making a release ==
 
 * Bump VERSION
