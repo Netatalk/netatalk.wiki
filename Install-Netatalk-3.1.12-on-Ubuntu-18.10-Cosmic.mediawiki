@@ -366,5 +366,5 @@ Ex:
 
 [My Time Machine Volume]
     path = /export/timemachine
-;   fruit:time machine = yes
+    time machine = yes
 ```
