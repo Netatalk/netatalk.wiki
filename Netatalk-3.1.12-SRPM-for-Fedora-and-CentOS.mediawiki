@@ -49,7 +49,8 @@ You that are to use mock must be added to the <tt>mock</tt> group.
 Using the mock command, you can create rpm file.
 
 ```
-$ mock -r <configname> --rebuild netatalk-X.X.X-XXX.XXX.src.rpm```
+$ mock -r <configname> --rebuild netatalk-X.X.X-XXX.XXX.src.rpm
+```
 
 where <tt>&lt;configname&gt;</tt> is the name of a configuration file from <tt>/etc/mock/</tt>, without the <tt>/etc/mock</tt> path prefix and without the .cfg suffix.
 
