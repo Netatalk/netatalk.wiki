@@ -11,7 +11,7 @@ This page introduces a stopgap SRPM.
 
 == Download the SRPM ==
 
-Download <tt>[http://www003.upp.so-net.ne.jp/hat/files/netatalk-3.1.12-0.1.fc29.src.rpm netatalk-3.1.12-0.1.fc29.src.rpm]</tt>
+Download [http://www003.upp.so-net.ne.jp/hat/files/netatalk-3.1.12-0.1.fc29.src.rpm netatalk-3.1.12-0.1.fc29.src.rpm]
 
 == Install the Mock ==
 
