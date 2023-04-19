@@ -4,8 +4,7 @@ When compiling Netatalk from scratch, you will need to install a number of requi
 This page is intended to serve as a companion to the [Installation chapter](https://netatalk.sourceforge.io/3.1/htmldocs/installation.html) ([2.2](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html)) of the Netatalk manual. Distros come and go and package names change, so this kind of fluid documentation is more suited for a wiki.
 
 ## Debian Linux
-**For Debian Linux (and derivates), there is an [automated installation script](https://github.com/rdmark/Netatalk-2.x/blob/branch-netatalk-2-x/contrib/shell_utils/debian_install.sh) that configures and installs the universal Netatalk setup described below.**
-
+Mandatory packages.
 ```
 $ apt install libssl-dev libdb-dev autotools-dev automake libtool libtool-bin pkg-config libevent-dev
 ```
