@@ -23,43 +23,29 @@ The packages for building:
 
 == Build ==
 Extract a tarball.
-<blockquote>
-<tt>
-<pre>
+```
 $ tar -xvf netatalk-3.1.6.tar.bz2
 $ cd netatalk-3.1.6
-</pre>
-</tt>
-</blockquote>
+```
 
 You should read the help message, in order to know configure options.
 
 If the applicable libraries are installed, many options will be detected automatically.
 
-<blockquote>
-<tt>
-<pre>
+```
 $ ./configure --help
-</pre>
-</tt>
-</blockquote>
+```
 
 Do configure! The following options are not auto-detected.
-<blockquote>
-<tt>
-<pre>
+```
 $ ./configure \
     --with-init-style=solaris \
     --enable-krbV-uam \
     --with-dbus-sysconf-dir=/etc/dbus-1/system.d
-</pre>
-</tt>
-</blockquote>
+```
 
 On successful completion, you will see a report similar to the following:
-<blockquote>
-<tt>
-<pre>
+```
 Compilation summary:
     CPPFLAGS       = -I$(top_srcdir)/include -I$(top_builddir)/include -I$(top_srcdir) 
     CFLAGS         = -D_U_="__attribute__((unused))" -g -O2
@@ -134,9 +120,7 @@ configure: WARNING:  If you're running Solaris or BSD you'll have to edit /etc/p
 configure: WARNING:  You can also re-run configure and specify --without-pam to disable PAM support.
     Documentation:
          Docbook:                 no
-</pre>
-</tt>
-</blockquote>
+```
 Since the version of Tracker is 0.5.11, Spotlight feature cannot be used. See [http://netatalk.sourceforge.net/3.1/htmldocs/installation.html#spotlight-compile Netatalk 3.1 Manual - Chapter 2. Installation - Compiling Netatalk - Spotlight].
 
 Unfortunately, there is no cracklib package.
@@ -146,20 +130,14 @@ Docbook is not needed because it is for developers only.
 The mysql CNID backend cannot be used. See [http://marc.info/?l=netatalk&m=139496475903793&w=2 Netatalk-admins ML].
 
 Make and install.
-<blockquote>
-<tt>
-<pre>
+```
 $ make
 # make install
-</pre>
-</tt>
-</blockquote>
+```
 
 == Check ==
 Check features and paths, using "<tt>afpd -V</tt>".
-<blockquote>
-<tt>
-<pre>
+```
 $ /usr/local/sbin/afpd -V
 afpd 3.1.6 - Apple Filing Protocol (AFP) daemon of Netatalk
 
@@ -192,17 +170,13 @@ afpd has been compiled with support for these features:
       afp_voluuid.conf: /usr/local/var/netatalk/afp_voluuid.conf
        UAM search path: /usr/local/lib/netatalk//
   Server messages path: /usr/local/var/netatalk/msg/
-</pre>
-</tt>
-</blockquote>
+```
 
 == Setting Up ==
 Edit "<tt>/usr/local/etc/afp.conf</tt>".
 
 Ex:
-<blockquote>
-<tt>
-<pre>
+```
 [Global]
 
 [Homes]
@@ -215,30 +189,20 @@ Ex:
     path = /export/timemachine
     time machine = yes
     vol size limit = 512000
-</pre>
-</tt>
-</blockquote>
+```
 
 You should check firewall. AFP's port number is <tt>548</tt>. Zeroconf's port number is <tt>5353</tt>.
 
 == Starting ==
 Start mDNSResponder.
-<blockquote>
-<tt>
-<pre>
+```
 # svcadm enable svc:/network/dns/multicast:default
-</pre>
-</tt>
-</blockquote>
+```
 
 Start Netatalk.
-<blockquote>
-<tt>
-<pre>
+```
 # svcadm enable svc:/network/netatalk:default
-</pre>
-</tt>
-</blockquote>
+```
 
 == See also ==
 *[http://wiki.openindiana.org/oi/Netatalk OpenIndiana Wiki]
