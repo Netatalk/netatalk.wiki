@@ -52,20 +52,20 @@ Using the mock command, you can create rpm file.
 $ mock -r <configname> --rebuild netatalk-X.X.X-XXX.XXX.src.rpm
 ```
 
-where <tt>&lt;configname&gt;</tt> is the name of a configuration file from <tt>/etc/mock/</tt>, without the <tt>/etc/mock</tt> path prefix and without the .cfg suffix.
+where <tt><configname></tt> is the name of a configuration file from <tt>/etc/mock/</tt>, without the <tt>/etc/mock</tt> path prefix and without the .cfg suffix.
 
-If your environment is CentOS 6 i686, <tt>&lt;configname&gt;</tt> is <tt>epel-6-i386</tt>.
+If your environment is CentOS 6 i686, <tt><configname></tt> is <tt>epel-6-i386</tt>.
 
-If your environment is Fedora 28 x86_64, <tt>&lt;configname&gt;</tt> is <tt>fedora-28-x86_64</tt>.
+If your environment is Fedora 28 x86_64, <tt><configname></tt> is <tt>fedora-28-x86_64</tt>.
 
 If the mock fails, the cause may be locale. Try to set environment variable <tt>LANG</tt> to <tt>C</tt>.
 
 == Install from RPM ==
 
-The RPM package is generated into "'''/var/lib/mock/&lt;configname&gt;/result/'''" directory already.
+The RPM package is generated into "'''/var/lib/mock/<configname>/result/'''" directory already.
 
 ```
-$ cd /var/lib/mock/&lt;configname&gt;/result/
+$ cd /var/lib/mock/<configname>/result/
 ```
 
 Install by using "'''dnf install''''" or "'''yum install''''" command.<br />
@@ -81,7 +81,7 @@ or
 ```
 
 == Check ==
-Check features and paths, using "<tt>netatalk -V</tt>" and "<tt>afpd -V</tt>".
+Check features and paths, using "<code>netatalk -V</code>" and "<code>afpd -V</code>".
 ```
 $ /usr/sbin/netatalk -V
 netatalk 3.1.12 - Netatalk AFP server service controller daemon
@@ -643,7 +643,7 @@ Ex:
 *remove a gcc warning: 'static' is not at beginning of declaration
 *use the right test for noadouble volumes
 *remove a gcc warning: 'suggest parentheses around assignment used as truth value'
-*in setfilparam when switching to a symlink use of_stat rathert than lstat, of_stat also set path-&gt;errno
+*in setfilparam when switching to a symlink use of_stat rathert than lstat, of_stat also set path->errno
 *log type_configs data is used by uams modules, define it as UAM_MODULE_EXPORT
 *keep the source file open when parsing parameters in afp_copyfile. Really return an error if dest dir is not a dir, AFAIK this parameter is always empty
 *OSX return AFPERR_NOOBJ rather than AFPERR_PARAM
@@ -682,7 +682,7 @@ Ex:
 
 2010.01.27 (4:2.1.0-0.1.64.dev)
 *CVS (Wed Jan 27 12:36:42 UTC 2010)
-*don't send a server notification on volume time modification if AFP &gt; 3.1, client able to speak 3.2 are now smart enough
+*don't send a server notification on volume time modification if AFP > 3.1, client able to speak 3.2 are now smart enough
 *return the right error code when deleting afp current directory if it's already been deleted by another afpd process
 *Remove mtab CNID backend
 *use the right test for file/dir invisible attribute bit modification and parent directory modification date update
@@ -829,7 +829,7 @@ Ex:
 *EA VFS: chmod for files and directorires
 *Default and empty FinderInfo for dirs are not all 0 like files are
 *afp_dsi.c: don't reset timer each time afpd get a request
-*ad_lock.c: ad_lock rename user --&gt; fork, this code is confusing enough
+*ad_lock.c: ad_lock rename user --> fork, this code is confusing enough
 *ad_lock.c: lock use F_GETLK for testing lock
 *factorize lock test (fewer fcntl calls)
 *Convert EA names from UTF8-MAC to volcharset with CONV_ESCAPEHEX
@@ -892,7 +892,7 @@ Ex:
 2009.09.05 (4:2.1.0-0.1.47.dev)
 
 *CVS (Fri Sep 04 15:27:21 UTC 2009)
-*Support for BerkeleyDB lib updates. BerkeleyDB cursors API requires db &gt;= 4.6. (CVS HEAD only)
+*Support for BerkeleyDB lib updates. BerkeleyDB cursors API requires db >= 4.6. (CVS HEAD only)
 *Remove --with-logfile configure option. It was obsolete and broken anyway. (CVS HEAD only)
 *Add ad.1 manpage (CVS HEAD only)
 *Enable CNID caching/backup in AppleDouble files by default. (CVS HEAD only)
@@ -907,7 +907,7 @@ Ex:
 
 2009.08.25 (4:2.1.0-0.1.45.dev)
 
-*check BDB version &gt;= 4.4
+*check BDB version >= 4.4
 *CVS (Tue Aug 25 09:40:24 UTC 2009)
 *Fix uniconv -d option. Merge from branch-2-0 (CVS)
 
@@ -962,8 +962,8 @@ Ex:
 *Overhaul CNID dbd backend, make it default, txn only... See #2724774 (CVS HEAD Only)
 *Add cnid_dbd logging option to netatalk.conf and to all startup scripts. Also deactivate atalkd in netatalk.conf (AT will be gone in 10.6 anyway!) (CVS HEAD Only)
 *Implement runtime logging config option to cnid dbd backend. See #2721956. (CVS HEAD Only)
-*New option: -l &lt;logconfig&gt;. cnid_metad passed that to cnid_dbd ! (CVS HEAD Only)
-*Force LOG message for every AFP call at beginning and end if loglevel&gt;=debug (CVS HEAD Only)
+*New option: -l <logconfig>. cnid_metad passed that to cnid_dbd ! (CVS HEAD Only)
+*Force LOG message for every AFP call at beginning and end if loglevel>=debug (CVS HEAD Only)
 *-setuplog can now be called multiple times. (CVS HEAD Only)
 *Align cnid_[metad|dbd] default logging with apfd: log_note (CVS HEAD Only)
 *logger: Change time format to also output microseconds (CVS HEAD Only)
@@ -1018,7 +1018,7 @@ Ex:
 2009.01.23 (4:2.1.0-0.1.33.dev)
 *CVS (Fri Jan 23 13:01 UTC 2009)
 *Allow line continuation using \ in afpd.conf.  Courtesy of Frank Lahm. (CVS)
-*afp_config.c: test for line continuation only if line length &gt; 1 (CVS)
+*afp_config.c: test for line continuation only if line length > 1 (CVS)
 *remove signed/unsigned gcc warning (CVS)
 *remove bogus default ppd _PATH_PAPDPPDFILE, from Olaf Hering (CVS)
 *dhx2 logincont packet size, from Frank Lahm (CVS)
