@@ -6,7 +6,11 @@ Then install the dependencies:
 
 `brew install berkeley-db libtool automake autoconf libevent libgcrypt mysql openssl@1.1 libressl pkg-config`
 
-Clone the Netatalk repository and cd to that folder.
+Then clone the Netatalk repository and cd to that folder:
+
+`git clone https://github.com/Netatalk/netatalk.git`
+
+`cd /path/to/netatalk/clone`
 
 **The paths for your SSL and BDB installations can be found by typing:**
 
