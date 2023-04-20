@@ -2,11 +2,11 @@ When installing Netatalk on Macs running Mojave (10.14) onwards the dependencies
 
 `/bin/bash -c "$(curl -fsS https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
-Then install the dependencies:
+**Then install the dependencies:**
 
 `brew install berkeley-db libtool automake autoconf libevent libgcrypt mysql openssl@1.1 libressl pkg-config`
 
-Then clone the Netatalk repository and cd to that folder:
+**Then clone the Netatalk repository and cd to that folder:**
 
 `git clone https://github.com/Netatalk/netatalk.git`
 
@@ -20,11 +20,14 @@ Then clone the Netatalk repository and cd to that folder:
 
 **To compile run the following commands:**
 
-```./bootstrap
+`./bootstrap`
 
-./configure --with-ssl-dir=/path/to/openssl/installation --with-bdb=/path/to/bdb/installation
+`./configure --with-ssl-dir=/path/to/openssl/installation --with-bdb=/path/to/bdb/installation`
 
-make
+`make`
 
-sudo make install`
+**To install:**
+
+`sudo make install`
+
 
