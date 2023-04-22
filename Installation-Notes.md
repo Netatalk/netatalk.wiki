@@ -49,6 +49,16 @@ For the asip-status.pl script
 $ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
 ```
 
+## CentOS 9 Stream
+```
+$ dnf install openssl-devel libgcrypt-devel libdb-devel automake libtool avahi-libs libevent-devel krb5-devel
+```
+
+For the asip-status.pl script
+```
+$ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
+```
+
 ## OmniOSce
 **Note:** These packages may apply also to other OpenSolaris / Illumos distros.
 
