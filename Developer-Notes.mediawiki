@@ -152,7 +152,7 @@ Obviously replace "origin/main" by whatever branch you are developing against. I
 == Updating Documentation ==
 The Netatalk documentation consists of two parts: the man pages and the manual on the website. Both are managed in docbook XML format under the `doc/` directory in the source tree.
 
-When making code changes that warrant an update to the documentation, such as adding, changing or deprecating functionality, please make sure the updates to the documentation are included as part of the changeset in your PR.
+When making code changes that warrant an update to the documentation, such as adding, changing or deprecating functionality, please make sure the updates to the xml sources for the documentation are included as part of the changeset in your PR.
 
 == Creating patches ==
 
@@ -236,10 +236,13 @@ In order to run the integration tests located in test/ run make with the <code>c
 
 * Regenerate manpages from XML sources
 
-Put the docbook stylesheet sources in doc/ and configure with <code>--with-docbook</code>; the latest recommended version is ''docbook-xsl-1.79.1''.
+Download the [https://sourceforge.net/projects/docbook/files/docbook-xsl/ docbook-xsl styleshet package] and unpack it somewhere, then configure with <code>--with-docbook</code> pointing to the absolute path of the docbook-xsl directory.
+
+The latest recommended version of docbook-xsl is ''docbook-xsl-1.79.1''.
 ```
-  $ ./configure --with-docbook=docbook-xsl-1.79.1
+  $ ./configure --with-docbook=/path/to/docbook-xsl-1.79.1
   $ make html
+  $ git add man
   $ git commit -a -m "Generate manpages from XML"
 ```
 
