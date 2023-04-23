@@ -2,16 +2,6 @@ Welcome to the Netatalk wiki.
 
 The Netatalk Wiki allows developers and non-developers alike to add information about the project.
 
-== Old Wiki ==
-The original wiki used to be hosted on sourceforce.net, but it is no longer online:
-
-Mirrors on archive.org:
-* [https://web.archive.org/web/20190121142658/http://netatalk.sourceforge.net/wiki/index.php/Main_Page Old wiki index page]
-* [https://web.archive.org/web/20190121142654/http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Articles]
-* [https://web.archive.org/web/20190121142705/http://netatalk.sourceforge.net/wiki/index.php/Category:Howtos Howtos]
-
-Needless to say, the mirrors are read-only so if you want to edit a page copy it over here first, please.
-
 == Links ==
 * [https://netatalk.sourceforge.io Netatalk Home Page]
 * [https://sourceforge.net/projects/netatalk/files/netatalk/ Release archive on SourceForge]
@@ -20,7 +10,15 @@ Needless to say, the mirrors are read-only so if you want to edit a page copy it
 * [https://netatalk.sourceforge.io/2.2/htmldocs/ Netatalk 2.2 Manual]
 * [https://sourceforge.net/p/netatalk/mailman/ Netatalk mailing list archives]
 
-=== Older Manuals ===
+=== Old Manuals ===
 * [http://netatalk.sourceforge.net/3.0/htmldocs/ Netatalk 3.0 Manual]
 * [http://netatalk.sourceforge.net/2.1/htmldocs/ Netatalk 2.1 Manual]
 * [http://netatalk.sourceforge.net/2.0/htmldocs/ Netatalk 2.0 Manual]
+
+=== Old Wiki ===
+The previous netatalk wiki used to be hosted on sourceforce.net, but it is no longer online. Most of the still-relevant articles have been migrated over to this wiki. If you find material, don't hesitate to copy paste the source markup, and publish it in MediaWiki format.
+
+Mirrors on archive.org:
+* [https://web.archive.org/web/20190121142658/http://netatalk.sourceforge.net/wiki/index.php/Main_Page Old wiki index page]
+* [https://web.archive.org/web/20190121142654/http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Articles]
+* [https://web.archive.org/web/20190121142705/http://netatalk.sourceforge.net/wiki/index.php/Category:Howtos Howtos]
