@@ -16,7 +16,7 @@ The Netatalk Wiki allows developers and non-developers alike to add information 
 * [http://netatalk.sourceforge.net/2.0/htmldocs/ Netatalk 2.0 Manual]
 
 === Old Wiki ===
-The previous netatalk wiki used to be hosted on sourceforce.net, but it is no longer online. Most of the still-relevant articles have been migrated over to this wiki. If you find material, don't hesitate to copy paste the source markup, and publish it in MediaWiki format.
+The previous netatalk wiki used to be hosted on sourceforce.net, but it is no longer online. Most of the still-relevant articles have been migrated over to this wiki. If you find useful material, don't hesitate to copy paste the source markup, and publish it in MediaWiki format.
 
 Mirrors on archive.org:
 * [https://web.archive.org/web/20190121142658/http://netatalk.sourceforge.net/wiki/index.php/Main_Page Old wiki index page]
