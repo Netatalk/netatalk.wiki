@@ -154,9 +154,11 @@ The Netatalk documentation consists of two parts: the man pages and the manual o
 
 When making code changes that warrant an update to the documentation, such as adding, changing or deprecating functionality, please make sure the updates to the xml sources for the documentation are included as part of the changeset in your PR.
 
+If the changeset of your PR warrants a bullet point in the changelog, please include an update to NEWS as part of your changeset as well.
+
 == Creating patches ==
 
-This describes the traditional method of creating plain text patch files. It can be useful when requesting feedback for your code on the mailing lists, or when contributing patches downstream to distro repositories.
+This describes the traditional method of creating plain text patch files. It can be useful when requesting feedback for your code on the mailing lists, or when contributing patches downstream to distro repositories. These steps are optional if you're submitting a PR on GitHub.
 
 Assuming your patches are the last three commits on your current local git branch, this is the easiest way to create patches from them:
 
