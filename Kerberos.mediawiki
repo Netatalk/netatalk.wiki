@@ -24,5 +24,3 @@ Example:
  ...
  k5 keytab = /etc/krb5/afp.keytab
  uam list = uams_dhx2.so uams_guest.so uams_gss.so
-
-[[Category:Mainpage]]
