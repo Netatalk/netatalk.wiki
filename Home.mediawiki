@@ -2,7 +2,26 @@ Welcome to the Netatalk wiki.
 
 The Netatalk Wiki allows developers and non-developers alike to add information about the project.
 
-== Links ==
+== Resources ==
+* [[FAQ]]
+* [[Troubleshooting]]
+* [[Developer Notes]]
+
+=== Installation Guides ===
+* [[Installation Notes]]
+* [[Installing on macOS]]
+* [[Install Netatalk 3.1.12 on Ubuntu 18.10 Cosmic]]
+* [[Install Netatalk 3.1.6 on OpenIndiana 151a9]]
+* [[Install Netatalk 2.2.8 on OmniOS r151044]]
+
+=== Technical Docs ===
+* [[CatalogSearch]]
+* [[Kerberos]]
+* [[Special Files and Folders]]
+* [[Spotlight]]
+* [[Using GDB to Analyze a Crash]]
+
+== External Links ==
 * [https://netatalk.sourceforge.io Netatalk Home Page]
 * [https://sourceforge.net/projects/netatalk/files/netatalk/ Release archive on SourceForge]
 * [http://netatalk.sourceforge.net/3.1/htmldocs/ Netatalk 3.1 Manual]
