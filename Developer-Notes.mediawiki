@@ -301,4 +301,4 @@ Now you do your development in your feature branch. Any time the main branch get
  Committed: e20a8c521d7860d9b7bd724ed5ea19c7306530ab
 ```
 
-Rebase works best when you use it for local branches that are never pushed to a public repository, see [http://git.or.cz/gitwiki/GitFaq#head-c1dc263aca199d347f28872249e6c1f5d519a2df Why won't "git push" work after I rebased a branch?].
+Rebase works best when you use it for local branches that are never pushed to a public repository, see [https://archive.kernel.org/oldwiki/git.wiki.kernel.org/index.php/GitFaq.html#Why_won.27t_.22git_push.22_work_after_I_rebase_a_branch.3F Why won't "git push" work after I rebased a branch?].
