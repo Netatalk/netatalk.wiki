@@ -1,7 +1,5 @@
 This page contains notes on configuring and installing Netatalk on [OmniOS Community Edition](https://omnios.org). 
 
-They may apply on other OpenSolaris derivatives, or even on Solaris itself.
-
 # Prepare environment
 A git client as well as the autotools, gcc compiler and Berkeley DB are needed.
 
