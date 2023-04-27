@@ -223,6 +223,8 @@ In order to run the integration tests located in test/ run make with the <code>c
   $ git commit -a -m "Bump version to x.x.x"
 ```
 
+'''IMPORTANT''' No newline must enter VERSION, or else bootstrapping will fail. You may have to configure vi/vim to not insert a newline with the <code>:set noeol</code> setting. The GitHub web code editor also silently inserts a newline, so please avoid using it to edit this file.
+
 * Update NEWS as necessary:
 ```
   $ vi NEWS
