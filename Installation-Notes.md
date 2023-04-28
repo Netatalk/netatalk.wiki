@@ -84,11 +84,6 @@ To build:
 $ pkg install libgcrypt db5 libevent
 ```
 
-Zeroconf support:
-```
-$ pkg install avahi
-```
-
 With FreeBSD 13.1, the libevent library lives in non-standard location /usr/local/lib so the linker flag must be set appropriately when configuring:
 
 ```
