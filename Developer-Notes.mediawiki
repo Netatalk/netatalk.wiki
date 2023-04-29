@@ -43,10 +43,10 @@ This is the same process used in [https://wiki.samba.org/index.php/CodeReview Sa
 
 == Commit messages ==
 
-Commit messages should have a short, descriptive first summary line that begins with the affected component, e.g.
+Commit messages should have a short, descriptive first summary line that begins with the affected component, and ends with the GitHub issue ticket # e.g.
 
 ```
-  afpd: new options "force user" and "force group"
+  afpd: new options "force user" and "force group", #1234
 ```
 
 This is helpful when browsing a git log in oneline mode.
