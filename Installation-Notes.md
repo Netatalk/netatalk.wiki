@@ -84,7 +84,7 @@ To build:
 $ pkg install libgcrypt db5 libevent
 ```
 
-With FreeBSD 13.1, the libevent library lives in non-standard location /usr/local/lib so the linker flag must be set appropriately when configuring:
+With FreeBSD 13.1, due to a bug in netatalk bootstrap the linker flag must be manually set when configuring in order to find libevent. This will be fixed in the next version after 3.1.15.
 
 ```
 $ LDFLAGS="-L/usr/local/lib" ./configure
