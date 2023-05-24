@@ -219,11 +219,9 @@ In order to run the integration tests located in test/ run make with the <code>c
 
 * Bump VERSION
 ```
-  $ echo -n "x.x.x" > VERSION
+  $ echo "x.x.x" > VERSION
   $ git commit -a -m "Bump version to x.x.x"
 ```
-
-'''IMPORTANT''' No newline must enter VERSION, or else bootstrapping will fail. If you use vi/vim, configure the <code>set nofixeol</code> setting. At the time of writing, the GitHub web code editor also silently inserts a newline, so please avoid using it to edit this file.
 
 * Update NEWS as necessary:
 ```
