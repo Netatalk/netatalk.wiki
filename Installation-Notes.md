@@ -59,6 +59,17 @@ For the asip-status.pl script
 $ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
 ```
 
+## Alpine Linux
+For bootstrap:
+```
+$ apk add libtool autoconf automake pkgconfig
+```
+
+For compilation:
+```
+$ apk add clang
+```
+
 ## OmniOSce
 **Note:** These packages may apply also to other OpenSolaris / Illumos distros.
 
