@@ -32,4 +32,9 @@ When installing Netatalk on Macs running Mojave (10.14) onwards the dependencies
 
 `sudo make install`
 
+**To enable the launchd daemon**
 
+```
+sudo launchctl enable system/com.netatalk.daemon
+launchctl start netatalk
+```
