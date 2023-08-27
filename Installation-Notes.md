@@ -60,6 +60,7 @@ $ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
 ```
 
 ## Alpine Linux
+### netatalk2
 For bootstrap:
 ```
 $ apk add libtool autoconf automake pkgconfig
