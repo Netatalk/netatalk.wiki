@@ -242,7 +242,7 @@ Source a non-namespaced copy of docbook-xsl, f.e. from your OS's package repo (u
 
 At the time of writing, the final non-namespaced docbook-xsl release is ''docbook-xsl-1.79.1'' on SourceForge. The packages published on GitHub are namespaced by default. See [https://github.com/docbook/xslt10-stylesheets/issues/65 this upstream bug] for more info.
 
-'''Note:''' [https://github.com/Netatalk/netatalk/blob/branch-netatalk-2-2/doc/manual/README Netatalk 2 uses a different mechanism] for generating and uploading man and html pages.
+'''Note:''' [https://github.com/Netatalk/netatalk/blob/branch-netatalk-2-2/doc/manual/README Netatalk 2 has a different workflow] for generating and uploading man and html pages.
 
 ```
   $ ./configure --with-docbook=/absolute/path/to/docbook-xsl-1.79.1
