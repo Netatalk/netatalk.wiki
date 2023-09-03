@@ -240,7 +240,7 @@ In order to run the integration tests located in test/ run make with the <code>c
 
 Source a non-namespaced copy of docbook-xsl, f.e. from your OS's package repo (use the package ''without'' the <code>-ns</code> suffix) or from [https://sourceforge.net/projects/docbook/files/docbook-xsl/ SourceForge], then configure with <code>--with-docbook</code> pointing to the absolute path of the docbook-xsl directory.
 
-At the time of writing, the final non-namespaced docbook-xsl release is ''docbook-xsl-1.79.1'' on SourceForge. The packages published on GitHub are namespaced by default. See (this upstream bug)[https://github.com/docbook/xslt10-stylesheets/issues/65] for more info.
+At the time of writing, the final non-namespaced docbook-xsl release is ''docbook-xsl-1.79.1'' on SourceForge. The packages published on GitHub are namespaced by default. See [https://github.com/docbook/xslt10-stylesheets/issues/65 this upstream bug] for more info.
 ```
   $ ./configure --with-docbook=/absolute/path/to/docbook-xsl-1.79.1
   $ make html
