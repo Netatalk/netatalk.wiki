@@ -36,7 +36,7 @@ In case, the developers want you to provide more details about crashing processe
 
 The "last" backend is only suitable for sharing HFS CD-ROMs directly with Netatalk. Avoid at all if possible as this backend can lead to duplicate IDs which can cause data loss!
 
-Compare with the relevant chapter in the docs. [http://netatalk.sourceforge.net/2.0/htmldocs/upgrade.html#choosecnidscheme]
+Compare with the [https://netatalk.sourceforge.io/2.2/htmldocs/upgrade.html#choosecnidscheme relevant chapter in the docs].
 
 == I want to create a new volume to share via Netatalk. How should I start? ==
 Always follow these steps unless you know exactly what you do:
