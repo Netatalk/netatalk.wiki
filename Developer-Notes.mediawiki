@@ -1,4 +1,4 @@
-= Development Process =
+= Code Contribution Process =
 Netatalk source code is hosted in a shared git repository.
 
 This section describes the general workflow and lifecycle of code contributions in the Netatalk Project, and how to get new code accepted into release branches. It is applicable to Netatalk Team members and external contributors alike. Please read this thoroughly and familiarize yourself with the process before submitting code to the project.
