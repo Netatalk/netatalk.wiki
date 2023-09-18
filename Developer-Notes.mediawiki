@@ -1,9 +1,7 @@
-= Overview =
-
-Netatalk source code is hosted in a shared git repository to which only Netatalk Team members are allowed to push into.
-
 = Development Process =
-This section describes the general workflow and lifecycle of code contributions in the Netatalk Project. It is applicable to Netatalk Team members and external contributors alike. Please read this thoroughly and familiarize yourself with the process before submitting code to the project.
+Netatalk source code is hosted in a shared git repository.
+
+This section describes the general workflow and lifecycle of code contributions in the Netatalk Project, and how to get new code accepted into release branches. It is applicable to Netatalk Team members and external contributors alike. Please read this thoroughly and familiarize yourself with the process before submitting code to the project.
 
 == Git Installation ==
 If you haven't used git before, you should probably familiarize yourself with the [http://www.kernel.org/pub/software/scm/git/docs/gittutorial.html Git tutorial].
