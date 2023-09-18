@@ -1,23 +1,9 @@
 == Overview ==
 
-Netatalk source code is now hosted in a shared git repository to which only Netatalk Team members are allowed to push into.
-
-== Links to Developer Resources ==
-* [https://developer.apple.com/library/mac/#documentation/Networking/Conceptual/AFP/Introduction/Introduction.html AFP Programming Guide]
-* [https://developer.apple.com/library/mac/#documentation/Networking/Reference/AFP_Reference/Reference/reference.html AFP Reference Guide]
-* [http://developer.apple.com/legacy/mac/library/documentation/mac/toolbox/Toolbox-463.html Inside Macintosh: Macintosh Toolbox Essentials Chapter 7 - Finder Interface]
-* [http://developer.apple.com/legacy/mac/library/documentation/Carbon/Reference/Finder_Interface/Reference/reference.html Finder Interface Reference]
-* [http://developer.apple.com/mac/library/technotes/tn/tn1150.html#FinderInfo Technical Note TN1150  HFS Plus Volume Format]
-* [http://www.opensource.apple.com/source/CarbonHeaders/CarbonHeaders-9A581/Finder.h CarbonHeaders source]
-* [http://www.opensource.apple.com/source/xnu/xnu-1486.2.11/bsd/vfs/vfs_xattr.c Mac OS X 10.6.2 source]
-* [http://users.phg-online.de/tk/netatalk/doc/Apple/v1/ AppleSingle and AppleDouble v1 format internals]
-* [https://archive.org/details/AppleSingle_AppleDouble AppleSingle/AppleDouble Formats for Foreign Files Developer's Note (version2)]
+Netatalk source code is hosted in a shared git repository to which only Netatalk Team members are allowed to push into.
 
 == Git Installation ==
-
-* The git source code is available from [http://www.kernel.org/pub/software/scm/git/ http://www.kernel.org/pub/software/scm/git/].
-* The project home page is located at [https://git-scm.com https://git-scm.com].
-* You should probably familiarize yourself with the [http://www.kernel.org/pub/software/scm/git/docs/gittutorial.html Git tutorial].
+If you haven't used git before, you should probably familiarize yourself with the [http://www.kernel.org/pub/software/scm/git/docs/gittutorial.html Git tutorial].
 
 The examples in the following sections are based off of the tools and syntax used by git v1.5.3 or later.  Either apt-get, yum, or make install the tools.  See [http://www.kernel.org/pub/software/scm/git/ Git documentation] for more details on this part.
 
@@ -27,19 +13,19 @@ The examples in the following sections are based off of the tools and syntax use
 * branches named "branch-netatalk-x.y" for stable releases
 * currently stable release branch ''branch-netatalk-3-1''
 * commits go to main (after a review, more on that below)  
-* commits can only go into a release branch if a bug report exists
-* the bug report must be referenced in the commit message
-* no branch merges
+* commits can only go into a release branch if an issue report exists
+* the issue report must be referenced in the commit message
+* rebase merges only; no branch merges
 
 == Review process ==
 
-We now require formal review of all patches.
+We require formal review of all patches with more than trivial code changes.
 
 The author of patch should add a signed-off tag and the reviewer adds a reviewed-by tag. Very formal, but it encourages better coding and documentation.
 
 This means every commit in main should have been reviewed by two team members (if the author is a team member, only one review by another team member needed).
 
-This is the same process used in [https://wiki.samba.org/index.php/CodeReview Samba]
+This is inspired by the process used in the [https://wiki.samba.org/index.php/CodeReview Samba] project.
 
 == Commit messages ==
 
@@ -57,7 +43,11 @@ At the end the author adds their signed-off tag.
 
 == Basic Netatalk Git ==
 
-The master git repository is located at ''https://github.com/Netatalk/netatalk.git''.
+The mother git repository is located at ''https://github.com/Netatalk/netatalk.git''.
+
+If you are a Netatalk team member, you create and push work branches directly in the mother repository.
+
+If you are an external code contributor (thank you for contributing!) then work from your own fork of the Netatalk repository. Please follow the [https://docs.github.com/en/get-started/quickstart/fork-a-repo GitHub workflow to create your fork], and then clone that fork in the steps below.
 
 Step Zero is to set your name and email address for commits:
 ```
@@ -77,7 +67,7 @@ Next, clone the repository:
   $ cd netatalk
 ```
 
-List local  and remote branches:
+List local and remote branches:
 ```
   $ git branch
     * main
@@ -148,6 +138,13 @@ To present your patchset properly to other developers, please rebase your patche
   $ git rebase origin/main
 ```
 Obviously replace "origin/main" by whatever branch you are developing against. If you have created a mess in your local patch queue, "git rebase -i" might help you out.
+
+== Pull Requests ==
+All new code must go through the GitHub Pull Request workflow, which involves at least one project member doing code review and signing off on it, before merging to the target branch.
+
+The description of the workflow can be read in [https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests GitHub documentation] and will not be repeated here.
+
+In the PR summary, make sure you add a description of the purpose of the PR, and a link back to the GitHub issue ticket.
 
 == Updating Documentation ==
 The Netatalk documentation consists of two parts: the man pages and the manual on the website. Both are managed in docbook XML format under the `doc/` directory in the source tree.
@@ -309,3 +306,14 @@ Now you do your development in your feature branch. Any time the main branch get
 ```
 
 Rebase works best when you use it for local branches that are never pushed to a public repository, see [https://archive.kernel.org/oldwiki/git.wiki.kernel.org/index.php/GitFaq.html#Why_won.27t_.22git_push.22_work_after_I_rebase_a_branch.3F Why won't "git push" work after I rebased a branch?].
+
+== Links to Developer Resources ==
+* [https://developer.apple.com/library/mac/#documentation/Networking/Conceptual/AFP/Introduction/Introduction.html AFP Programming Guide]
+* [https://developer.apple.com/library/mac/#documentation/Networking/Reference/AFP_Reference/Reference/reference.html AFP Reference Guide]
+* [http://developer.apple.com/legacy/mac/library/documentation/mac/toolbox/Toolbox-463.html Inside Macintosh: Macintosh Toolbox Essentials Chapter 7 - Finder Interface]
+* [http://developer.apple.com/legacy/mac/library/documentation/Carbon/Reference/Finder_Interface/Reference/reference.html Finder Interface Reference]
+* [http://developer.apple.com/mac/library/technotes/tn/tn1150.html#FinderInfo Technical Note TN1150  HFS Plus Volume Format]
+* [http://www.opensource.apple.com/source/CarbonHeaders/CarbonHeaders-9A581/Finder.h CarbonHeaders source]
+* [http://www.opensource.apple.com/source/xnu/xnu-1486.2.11/bsd/vfs/vfs_xattr.c Mac OS X 10.6.2 source]
+* [http://users.phg-online.de/tk/netatalk/doc/Apple/v1/ AppleSingle and AppleDouble v1 format internals]
+* [https://archive.org/details/AppleSingle_AppleDouble AppleSingle/AppleDouble Formats for Foreign Files Developer's Note (version2)]
