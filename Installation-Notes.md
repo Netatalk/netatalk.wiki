@@ -39,25 +39,35 @@ To enable Spotlight, install tracker and libdbus (above). (netatalk3 only)
 $ apt install tracker libtracker-sparql-X.Y-dev
 ```
 
-## Fedora Server
+## Red Hat
+
+General usage notes for Red Hat derived distros.
+
+For the asip-status script, Perl socket libraries are required.
+```
+$ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
+```
+
+With Netatalk 2 and AppleTalk networking, you may have to remove the blacklisting of the `appletalk` kernel module.
+
+On Fedora 38, this is accomplished by deleting this file:
+
+```
+/etc/modprobe.d/appletalk-blacklist.conf
+```
+
+### Fedora Server
 ```
 $ dnf install openssl-devel libgcrypt-devel libdb-devel automake libtool avahi-devel cups-devel
 ```
 
-For the asip-status.pl script
-```
-$ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
 ```
 
-## CentOS 9 Stream
+### CentOS 9 Stream
 ```
 $ dnf install openssl-devel libgcrypt-devel libdb-devel automake libtool avahi-libs libevent-devel krb5-devel
 ```
 
-For the asip-status.pl script
-```
-$ dnf install perl-IO-Socket-IP perl-IO-Socket-INET6
-```
 
 ## Alpine Linux
 ### netatalk2
