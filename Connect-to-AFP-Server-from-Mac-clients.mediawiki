@@ -1,3 +1,4 @@
+= Classic Mac Network Basics =
 Getting started with Netatalk, or AFP file sharing in general, on Classic Mac OS and earlier OSX can be a daunting task. This page aims to summarize a handful of tips & tricks for getting started with and troubleshooting your vintage Mac network.
 
 == Connect with AppleTalk ==
