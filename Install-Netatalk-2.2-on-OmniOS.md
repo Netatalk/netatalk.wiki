@@ -1,4 +1,4 @@
-This page contains notes on configuring and installing Netatalk on [OmniOS Community Edition](https://omnios.org). 
+This page contains notes on configuring and installing Netatalk on [OmniOS Community Edition](https://omnios.org); specific version used for this article was r151044. 
 
 # Prepare environment
 A git client as well as the autotools, gcc compiler and Berkeley DB are needed.
