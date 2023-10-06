@@ -52,10 +52,10 @@ Mirrors on archive.org:
 * [https://web.archive.org/web/20190121142654/http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Articles]
 * [https://web.archive.org/web/20190121142705/http://netatalk.sourceforge.net/wiki/index.php/Category:Howtos Howtos]
 
-== Third Party Links ==
+== Adjacent Projects ==
 * [https://macipgw.sourceforge.io/ macipgw]
 * [https://github.com/jasonking3/macipgw macipgw (Linux port)]
 * [https://appleii.ivanx.com/a2server/ A2SERVER]
 * [https://github.com/danmons/retronas RetroNAS]
-* [https://www.piscsi.com PiSCSI]
+* [https://www.piscsi.com/ PiSCSI]
 * [https://www.macip.net/ MacIP.net]
