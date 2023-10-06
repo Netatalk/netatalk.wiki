@@ -15,9 +15,9 @@ Therefore, the Netatalk 2.2 branch is still being maintained. You will see a mix
 * [[Installation Notes]]
 * [[Installing Netatalk 3 on macOS]]
 * [[Installing Netatalk 2.2 on macOS]]
-* [[Install Netatalk 3.1.12 on Ubuntu 18.10 Cosmic]]
-* [[Install Netatalk 3.1.6 on OpenIndiana 151a9]]
-* [[Install Netatalk 2.2.8 on OmniOS r151044]]
+* [[Installing Netatalk 3.1 on Ubuntu]]
+* [[Installing Netatalk 3.1 on OpenIndiana]]
+* [[Installing Netatalk 2.2 on OmniOS]]
 
 === Technical Docs ===
 * [[CatalogSearch]]
