@@ -1,6 +1,8 @@
 == Netatalk Package ==
 '''netatalk''' is distributed as a package in most Ubuntu and other Debian derived Linux distros.
 
+It was dropped from Debian Bookworm, so you either have to pull it from the Unstable repos, of build from scratch as described here.
+
 This page describes how to install it from scratch if you want to use a different version than the one that is distributed.
 
 == Required Packages ==
@@ -26,9 +28,11 @@ Install the following packages by "<tt>sudo apt install</tt>".
 *<tt>libdbus-glib-1-dev</tt> (used by afpstats command)
 *<tt>libglib2.0-dev</tt> (used by afpstats command)
 *<tt>libio-socket-inet6-perl</tt> (used by asip-status.pl command)
+*<tt>libtalloc-dev</tt> (used for spotlight indexing)
 *<tt>tracker</tt> (used for spotlight indexing)
-*<tt>libtracker-sparql-'''2.0'''-dev</tt> (used for spotlight indexing) (version number may differ)
-*<tt>libtracker-miner-'''2.0'''-dev</tt> (used for spotlight indexing) (version number may differ)
+*<tt>libtracker-sparql-'''3.0'''-dev</tt> (used for spotlight indexing) (version number may differ)
+*<tt>quota</tt> (used for quota)
+*<tt>libtirpc-dev</tt> (used for quota)
 
 If tracker's version is unknown, you can know using command "<tt>apt search libtracker</tt>".
 
@@ -37,8 +41,8 @@ Get the tarball from [http://netatalk.sourceforge.net/ Netatalk Web Site].
 
 Extract the tarball.
 ```
-$ tar xvf netatalk-3.1.12.tar.bz2
-$ cd netatalk-3.1.12
+$ tar xvf netatalk-3.1.18.tar.xz
+$ cd netatalk-3.1.18
 ```
 
 You should read the help message, in order to know configure options.
@@ -53,19 +57,19 @@ Do configure! The following options are not auto-detected.
 ```
 $ ./configure \
         --with-init-style=debian-systemd \
-        --without-libevent \
+        --without-talloc \
         --without-tdb \
         --with-cracklib \
         --enable-krbV-uam \
         --with-pam-confdir=/etc/pam.d \
         --with-dbus-daemon=/usr/bin/dbus-daemon \
         --with-dbus-sysconf-dir=/etc/dbus-1/system.d \
-        --with-tracker-pkgconfig-version=2.0
+        --with-tracker-pkgconfig-version=3.0
 ```
 
 If you use Ubuntu 14.10 or earlier, the value of "<tt>--with-init-style</tt>" option is "<tt>debian-sysv</tt>", not "<tt>debian-systemd</tt>".
 
-The version 2.0 <tt>--with-tracker-pkgconfig-version=2.0</tt> must match the pkg-config version of the installed Tracker libraries. Use the following commands for finding the version info:
+The version 3.0 <tt>--with-tracker-pkgconfig-version=3.0</tt> must match the pkg-config version of the installed Tracker libraries. Use the following commands for finding the version info:
 ```
 $ pkg-config --list-all | grep tracker
 ...
@@ -155,7 +159,7 @@ Configure summary:
     Documentation:
          Docbook:                 no
 ```
-Docbook is not needed because it is for developers only.
+Docbook is not needed unless you want to create fresh manual pages.
 
 Make and install.
 ```
