@@ -15,7 +15,7 @@ AppleTalk packets are of a format that aren't compatible with standard Wi-Fi net
 
 The atalkd daemon will attempt to auto detect the loopback interface and update its own atalkd.conf config file with address ranges and phase settings. If the default configuration fails, edit the config file manually to f.e. change to a different network interface. If atalkd insists in rewriting its own config file in unwanted ways, make the file global read-only with file system privileges (chmod).
 
-Inspect the AppleTalk network with the `nbplkup` (uses the NBP protocol to look up registered servers.) For instance, turn on personal file sharing on a Classic Mac OS system on the network (Apple's own AFP server software) in addition to Netatalk. When you run `nbplkup` you should see both the Mac's AFP server, as well as the Netatalk AFP server. If you can see only the latter, the routing between the Netatalk *NIX server and the Mac isn't working.
+Inspect the AppleTalk network with the <code>nbplkup</code> (uses the NBP protocol to look up registered servers.) For instance, turn on personal file sharing on a Classic Mac OS system on the network (Apple's own AFP server software) in addition to Netatalk. When you run <code>nbplkup</code> you should see both the Mac's AFP server, as well as the Netatalk AFP server. If you can see only the latter, the routing between the Netatalk *NIX server and the Mac isn't working.
 
 == Connect with TCP ==
 With AFP over TCP, you have to enter the IP address to the AFP file server manually with the stock AppleShare Client in Classic Mac OS.
@@ -33,7 +33,7 @@ If you have configured Netatalk with support for SLP (for Mac OS X 10.0 and 10.1
 On Mac OS 9, you can use a 3rd party extension to enable support for Zeroconf service discovery: https://github.com/dgsga/netatalk/blob/macos/extension/Multicast%20DNS%20%26%20DNS-SD.sit
 
 === Troubleshooting ===
-Netatalk comes with a handy tool for inquiring the status of an AFP server, `asip-status`, regardless of whether it's run by Netatalk or a real Mac. Pass the ip (v4/v6) address or "localhost" to the script to get a status summary of a running AFP server.
+Netatalk comes with a handy tool for inquiring the status of an AFP server, <code>asip-status</code>, regardless of whether it's run by Netatalk or a real Mac. Pass the ip (v4/v6) address or "localhost" to the script to get a status summary of a running AFP server.
 
 == Mac Emulators ==
 
