@@ -1,3 +1,5 @@
+This article describes how to install Netatalk 3.1 on OpenIndiana 151a9
+
 == Required Packages ==
 The packages for building:
 *<tt>system/library/security/libgcrypt</tt> (DHX2 auth)
