@@ -43,7 +43,7 @@ Netatalk comes with a handy tool for inquiring the status of an AFP server, <cod
 
 The AFP share can be accessed also from within a Mac emulator with a network bridge, such as Basilisk II.
 
-In Basilisk II or SheepShaver, make sure you configure the emulator with the ''slirp'' network interface, and install the AppleShare Client / Open Transport software on the emulated system as instructed above. In the TCP/IP control panel, configure DHCP and make sure you can ping the host Pi with OTTool or similar utility. At this point, you should be able to reach the shared drive through TCP, if not DDP.
+In Basilisk II or SheepShaver, make sure you configure the emulator with the ''slirp'' network interface, and install the AppleShare Client / Open Transport software on the emulated system as instructed above. In the TCP/IP control panel, configure DHCP and make sure you can ping the host system with OTTool or similar utility. At this point, you should be able to reach the shared drive through TCP, if not DDP.
 
 = See Also =
 * [http://www.applefool.com/se30/#afpnetwork Classic Mac Networking Guide] by Mk.558
