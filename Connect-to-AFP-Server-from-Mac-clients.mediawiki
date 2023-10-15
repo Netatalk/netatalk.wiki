@@ -30,7 +30,7 @@ On System 6.0.x and later, open up Chooser and select AppleTalk. The file server
 
 On Mac OS X 10.8 or earlier, open the Finder and select Network from the left drawer. The file server should be detected automatically.
 
-=== AppleTalk Troubleshooting ===
+=== Troubleshooting ===
 Bootstrapping an AppleTalk network can be fiddly on a modern network.
 
 AppleTalk packets are of a format that aren't compatible with standard Wi-Fi network frames. For AppleTalk routing to work on Wi-Fi, a wireless router must be explicitly AppleTalk compatible, for instance early Apple AirPort routers.
