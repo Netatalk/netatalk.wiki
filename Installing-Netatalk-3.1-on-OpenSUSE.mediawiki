@@ -34,9 +34,8 @@ Get the tarball from [http://netatalk.sourceforge.net/ Netatalk Web Site].
 Extract the tarball.
 <blockquote>
 <tt>
-<pre>
 $ tar xvf netatalk-3.1.11.tar.bz2
-$ cd netatalk-3.1.11</pre>
+$ cd netatalk-3.1.11
 </tt>
 </blockquote>
 
@@ -46,16 +45,13 @@ If the applicable libraries are installed, many options will be detected automat
 
 <blockquote>
 <tt>
-<pre>
 $ ./configure --help
-</pre>
 </tt>
 </blockquote>
 
 Do configure! The following options are not auto-detected.
 <blockquote>
 <tt>
-<pre>
 $ ./configure \
     --with-init-style=suse-systemd \
     --without-libevent \
@@ -64,24 +60,21 @@ $ ./configure \
     --enable-krbV-uam \
     --with-pam-confdir=/etc/pam.d \
     --with-dbus-sysconf-dir=/etc/dbus-1/system.d \
-    --with-tracker-pkgconfig-version=1.0</pre>
+    --with-tracker-pkgconfig-version=1.0
 </tt>
 </blockquote>
 
 The version 1.0 <tt>--with-tracker-pkgconfig-version=1.0</tt> must match the pkg-config version of the installed Tracker libraries. Use the following commands for finding the version info:
 <blockquote>
 <tt>
-<pre>
 $ pkg-config --list-all | grep tracker
 ...
-</pre>
 </tt>
 </blockquote>
 
 On successful completion, you will see a report similar to the following:
 <blockquote>
 <tt>
-<pre>
 Compilation summary:
     CPPFLAGS       = -I$(top_srcdir)/include -I$(top_builddir)/include -I$(top_srcdir) 
     CFLAGS         = -D_U_="__attribute__((unused))" -g -O2
@@ -163,7 +156,6 @@ Configure summary:
          pam config directory:    /etc/pam.d
     Documentation:
          Docbook:                 no
-</pre>
 </tt>
 </blockquote>
 Docbook is not needed because it is for developers only.
@@ -171,10 +163,8 @@ Docbook is not needed because it is for developers only.
 Make and install.
 <blockquote>
 <tt>
-<pre>
 $ make
 # make install
-</pre>
 </tt>
 </blockquote>
 
@@ -182,7 +172,7 @@ $ make
 Check features and paths, using "<tt>netatalk -V</tt>" and "<tt>afpd -V</tt>".
 <blockquote>
 <tt>
-<pre>
+
 $ /usr/local/sbin/netatalk -V
 netatalk 3.1.11 - Netatalk AFP server service controller daemon
 
@@ -203,13 +193,12 @@ netatalk has been compiled with support for these features:
               afp.conf: /usr/local/etc/afp.conf
      dbus-session.conf: /usr/local/etc/dbus-session.conf
     netatalk lock file: /var/lock/netatalk
-</pre>
+
 </tt>
 </blockquote>
 
 <blockquote>
 <tt>
-<pre>
 $ /usr/local/sbin/afpd -V
 afpd 3.1.11 - Apple Filing Protocol (AFP) daemon of Netatalk
 
@@ -242,7 +231,6 @@ afpd has been compiled with support for these features:
       afp_voluuid.conf: /usr/local/var/netatalk/afp_voluuid.conf
        UAM search path: /usr/local/lib/netatalk//
   Server messages path: /usr/local/var/netatalk/msg/
-</pre>
 </tt>
 </blockquote>
 
@@ -252,7 +240,6 @@ Edit "<tt>/usr/local/etc/afp.conf</tt>".
 Ex:
 <blockquote>
 <tt>
-<pre>
 [Global]
 
 [Homes]
@@ -264,7 +251,7 @@ Ex:
 [My Time Machine Volume]
     path = /export/timemachine
     time machine = yes
-</pre>
+
 </tt>
 </blockquote>
 
@@ -275,9 +262,8 @@ If you use ext2,3 or 4, you should check it by "<tt>getfattr</tt>" and "<tt>setf
 Ex:
 <blockquote>
 <tt>
-<pre>
+
 /dev/sdc2    /mountpoint    ext4    defaults,user_xattr,acl    0 2
-</pre>
 </tt>
 </blockquote>
 
@@ -288,12 +274,10 @@ You must run Avahi ahead of Netatalk.
 
 <blockquote>
 <tt>
-<pre>
 # systemctl enable avahi-daemon
 # systemctl enable netatalk
 # systemctl start avahi-daemon
 # systemctl start netatalk
-</pre>
 </tt>
 </blockquote>
 
@@ -307,7 +291,6 @@ Set "<tt>spotlight = no</tt>" for Time Machine's volume. The mining for sparsebu
 Ex:
 <blockquote>
 <tt>
-<pre>
 [Global]
     spotlight = yes
 
@@ -321,7 +304,6 @@ Ex:
     path = /export/timemachine
     time machine = yes
     spotlight = no
-</pre>
 </tt>
 </blockquote>
 
@@ -347,7 +329,6 @@ Edit "<tt>/usr/local/etc/afp.conf</tt>".
 Ex:
 <blockquote>
 <tt>
-<pre>
 [Global]
     vol preset = my default values
 
@@ -363,7 +344,6 @@ Ex:
 [My Time Machine Volume]
     path = /export/timemachine
     time machine = yes
-</pre>
 </tt>
 </blockquote>
 
@@ -385,7 +365,6 @@ Edit "<tt>/etc/samba/smb.conf</tt>".
 Ex:
 <blockquote>
 <tt>
-<pre>
 [global]
     foo = bar
     baz = qux
@@ -408,6 +387,5 @@ Ex:
 
 ;[My Time Machine Volume]
 ;   path = /export/timemachine
-</pre>
 </tt>
 </blockquote>
