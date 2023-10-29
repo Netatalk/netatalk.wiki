@@ -61,7 +61,6 @@ On Fedora 38, this is accomplished by deleting this file:
 $ dnf install openssl-devel libgcrypt-devel libdb-devel automake libtool avahi-devel cups-devel
 ```
 
-```
 
 ### CentOS 9 Stream
 ```
