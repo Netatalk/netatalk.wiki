@@ -18,6 +18,7 @@ Therefore, the Netatalk 2.2 branch is still being maintained. You will see a mix
 * [[Installing Netatalk 2.2 on macOS]]
 * [[Installing Netatalk 3.1 on Ubuntu]]
 * [[Installing Netatalk 3.1 on OpenIndiana]]
+* [[Installing Netatalk 3.1 on OpenSUSE]]
 * [[Installing Netatalk 2.2 on OmniOS]]
 
 === Netatalk 2 Specific ===
