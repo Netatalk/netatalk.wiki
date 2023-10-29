@@ -251,7 +251,6 @@ Ex:
 [My Time Machine Volume]
     path = /export/timemachine
     time machine = yes
-
 </tt>
 </blockquote>
 
