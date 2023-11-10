@@ -39,6 +39,11 @@ To enable Spotlight, install tracker and libdbus (above). (netatalk3 only)
 apt install tracker libtracker-sparql-X.Y-dev
 ```
 
+To enable password strength check for the randnum UAM
+```
+apt install libcrack2-dev
+```
+
 ## Red Hat
 
 General usage notes for Red Hat derived distros.
