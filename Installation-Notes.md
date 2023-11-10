@@ -6,7 +6,7 @@ This page is intended to serve as a companion to the [Installation chapter](http
 ## Debian Linux
 Mandatory packages.
 ```
-apt install libssl-dev libdb-dev autotools-dev automake libtool libtool-bin pkg-config libevent-dev
+apt install build-essential libssl-dev libdb-dev autotools-dev automake libtool libtool-bin pkg-config libevent-dev
 ```
 
 For *papd* printer server support, install CUPS packages. (netatalk2 only)
