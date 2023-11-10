@@ -22,7 +22,7 @@ Install the following packages by "<tt>sudo apt install</tt>".
 *<tt>libavahi-client-dev</tt> (Bonjour support)
 *<tt>libacl1-dev</tt> (ACL support)
 *<tt>libldap2-dev</tt> (enhanced ACL support)
-*<tt>libcrack2-dev</tt> (password ckeck)
+*<tt>libcrack2-dev</tt> (password check)
 *<tt>systemtap-sdt-dev</tt> (DTrace-compatible)
 *<tt>libdbus-1-dev</tt> (used by afpstats command)
 *<tt>libdbus-glib-1-dev</tt> (used by afpstats command)
