@@ -26,6 +26,9 @@ When installing Netatalk on Macs running Mojave (10.14) onwards the dependencies
 
 `./configure --with-ssl-dir=/path/to/openssl/installation --with-bdb=/path/to/bdb/installation`
 
+If `.configure` fails because it can't find `libevent`, you may need to export the path to `libevent`'s `pkgconfig`:
+`export PKG_CONFIG_PATH="/opt/homebrew/opt/libevent/lib/pkgconfig"`
+
 `make`
 
 **To install:**
