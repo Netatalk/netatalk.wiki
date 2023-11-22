@@ -1,9 +1,11 @@
 Netatalk 2.2 works well on Fedora (tested on Fedora 38 and 39 for x86-64) with just a few wrinkles.  The steps are the same for Fedora Workstation and Fedora Server.  This guide does not replace [the full documentation](https://netatalk.sourceforge.io/2.2/htmldocs/); instead it supplements it.
 
+# Prepare the environment
 First up, the prerequisites.  Install them with this command:
 
 `dnf install openssl-devel libgcrypt-devel libdb-devel automake libtool avahi-devel cups-devel`
 
+# Compiling and installing
 After that, untar netatalk and go into its directory.  (I'm using 2.2.10 here as an example, adjust the filenames as required for other versions).
 
 Type `tar jxvf netatalk-2.2.10.tar.bz2` to untar and then `cd netatalk-2.2.10`
@@ -19,6 +21,10 @@ And install (you must be root here or use `sudo`):
 
 Once installed, you'll need to remove Fedora's default blacklist of the atalk kernel module, by typing the following, either when logged in as root or with `sudo`:
 `rm /etc/modprobe.d/appletalk-blacklist.conf`
+
+This will allow Fedora to load the `atalk` kernel module.
+
+# Some quick configuration examples
 
 The configuration files after install can be found in `/usr/local/etc/netatalk`.  
 
