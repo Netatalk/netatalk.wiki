@@ -1,7 +1,7 @@
 == Netatalk Package ==
 '''netatalk''' is distributed as a package in most Ubuntu and other Debian derived Linux distros.
 
-It was dropped from Debian Bookworm, so you either have to pull it from the Unstable repos, of build from scratch as described here.
+It was dropped from Debian Bookworm, so you either have to pull it from the Unstable repos, or build from scratch as described here.
 
 This page describes how to install it from scratch if you want to use a different version than the one that is distributed.
 
