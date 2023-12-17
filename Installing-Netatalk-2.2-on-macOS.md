@@ -30,7 +30,7 @@ When installing Netatalk 2.2 on Macs running Mojave (10.14) onwards the dependen
 
 `make`
 
-The `--disable-ddp` flag is required, since macOS doesn't have an AppleTalk network stack at the time of writing.
+Note: The `--disable-ddp` flag is required, since macOS doesn't have an AppleTalk network stack at the time of writing.
 
 **To install:**
 
