@@ -26,9 +26,11 @@ When installing Netatalk 2.2 on Macs running Mojave (10.14) onwards the dependen
 
 `./bootstrap`
 
-`./configure --with-ssl-dir=/path/to/openssl/installation --with-bdb=/path/to/bdb/installation`
+`./configure --disable-ddp --with-ssl-dir=/path/to/openssl/installation --with-bdb=/path/to/bdb/installation`
 
 `make`
+
+The `--disable-ddp` flag is required, since macOS doesn't have an AppleTalk network stack at the time of writing.
 
 **To install:**
 
