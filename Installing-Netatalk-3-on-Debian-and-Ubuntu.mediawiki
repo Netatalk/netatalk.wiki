@@ -62,7 +62,6 @@ $ ./configure \
         --without-talloc \
         --without-tdb \
         --with-cracklib \
-        --enable-krbV-uam \
         --with-pam-confdir=/etc/pam.d \
         --with-dbus-daemon=/usr/bin/dbus-daemon \
         --with-dbus-sysconf-dir=/etc/dbus-1/system.d \
