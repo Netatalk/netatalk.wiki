@@ -32,7 +32,7 @@ Install the following packages by "<tt>sudo apt install</tt>".
 *<tt>libio-socket-inet6-perl</tt> (used by asip-status.pl command)
 *<tt>libtalloc-dev</tt> (used for spotlight indexing)
 *<tt>tracker</tt> (used for spotlight indexing)
-*<tt>libtracker-sparql-'''3.0'''-dev</tt> (used for spotlight indexing) (version number may differ)
+*<tt>libtracker-sparql-3.0-dev</tt> (used for spotlight indexing) (version number may differ)
 *<tt>quota</tt> (used for quota)
 *<tt>libtirpc-dev</tt> (used for quota)
 
