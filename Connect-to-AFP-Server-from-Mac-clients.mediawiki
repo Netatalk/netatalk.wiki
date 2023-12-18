@@ -26,6 +26,8 @@ AppleTalk is compatible with the oldest version of the Macintosh System Software
 
 AFP over classic AppleTalk (DDP) is plug and play, with available servers detected automatically if the <code>atalkd</code> daemon is running and has registered the AFP server.
 
+If your Mac has both LocalTalk (modem/printer port) and EtherTalk (Ethernet) support, you can switch between the two in the AppleTalk control panel. Make sure you have the correct AppleTalk network configured before opening the Chooser.
+
 On System 6.0.x and later, open up Chooser and select AppleTalk. The file server should be detected automatically.
 
 On Mac OS X 10.8 or earlier, open the Finder and select Network from the left drawer. The file server should be detected automatically.
