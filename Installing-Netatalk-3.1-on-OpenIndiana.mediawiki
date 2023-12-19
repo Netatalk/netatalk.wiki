@@ -41,7 +41,7 @@ $ ./configure --help
 Do configure! The following options are not auto-detected.
 ```
 $ ./configure \
-PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
+    PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
     --with-init-style=solaris \
     --enable-krbV-uam \
     --with-dbus-sysconf-dir=/etc/dbus-1/system.d
@@ -81,11 +81,11 @@ Compilation summary:
         LIBS   =  -lldap
         CFLAGS = 
     LIBEVENT:
-        LIBS.  = -levent2
-        CFLAGS =
+        LIBS.  = -levent-2.1
+        CFLAGS = -I/usr/include/libevent2
     TALLOC:
-        LIBS   =  -ltalloc
-        CFLAGS =
+        LIBS   =  -L/usr/local/lib -Wl, -rpath,/usr/local/lib -ltalloc
+        CFLAGS =  -I/usr/local/include
 Configure summary:
     INIT STYLE:
          solaris
