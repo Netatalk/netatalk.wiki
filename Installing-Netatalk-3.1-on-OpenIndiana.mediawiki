@@ -81,9 +81,11 @@ Compilation summary:
         LIBS   =  -lldap
         CFLAGS = 
     LIBEVENT:
-        bundled
-    TDB:
-        bundled
+        LIBS.  = -levent2
+        CFLAGS =
+    TALLOC:
+        LIBS   =  -ltalloc
+        CFLAGS =
 Configure summary:
     INIT STYLE:
          solaris
@@ -135,7 +137,7 @@ The mysql CNID backend cannot be used. See [http://marc.info/?l=netatalk&m=13949
 Make and install.
 ```
 $ make
-# make install
+# sudo make install
 ```
 
 == Check ==
