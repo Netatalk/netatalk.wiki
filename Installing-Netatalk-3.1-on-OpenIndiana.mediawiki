@@ -1,4 +1,4 @@
-This article describes how to install Netatalk 3.1 on OpenIndiana 151a9
+This article describes how to install Netatalk 3.1 on OpenIndiana Hipster
 
 == Required Packages ==
 The packages for building:
@@ -26,8 +26,8 @@ The packages for building:
 == Build ==
 Extract a tarball.
 ```
-$ tar -xvf netatalk-3.1.6.tar.bz2
-$ cd netatalk-3.1.6
+$ tar -xvf netatalk-3.1.8.tar.bz2
+$ cd netatalk-3.1.8
 ```
 
 You should read the help message, in order to know configure options.
@@ -41,6 +41,7 @@ $ ./configure --help
 Do configure! The following options are not auto-detected.
 ```
 $ ./configure \
+PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
     --with-init-style=solaris \
     --enable-krbV-uam \
     --with-dbus-sysconf-dir=/etc/dbus-1/system.d
@@ -89,7 +90,7 @@ Configure summary:
     AFP:
          Extended Attributes: ad | sys
          ACL support: yes
-         Spotlight: no
+         Spotlight: yes
     CNID:
          backends:  dbd last tdb
     UAMS:
