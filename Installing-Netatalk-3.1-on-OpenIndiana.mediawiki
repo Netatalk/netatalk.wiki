@@ -1,27 +1,10 @@
 This article describes how to install Netatalk 3.1 on OpenIndiana Hipster
 
-== Required Packages ==
-The packages for building:
-*<tt>system/library/security/libgcrypt</tt> (DHX2 auth)
-*<tt>library/security/openssl</tt> (DHX auth aka DHCAST128)
-*<tt>service/network/dns/mdns</tt> (Bonjour support)
-*<tt>naming/ldap</tt> (enhanced ACL support)
-*<tt>system/library/iconv/unicode</tt> (conversion table for legacy mac charset)
-*<tt>system/library/dbus</tt> (used by afpstats command)
-*<tt>system/library/libdbus</tt> (used by afpstats command)
-*<tt>system/library/libdbus-glib</tt> (used by afpstats command)
-*<tt>library/python-2/python-dbus-26</tt> (used by afpstats command)
-*<tt>database/berkeleydb-5</tt> (dbd CNID backend)
-
-== Packages for developers ==
-*<tt>developer/gcc-3</tt>
-*<tt>developer/gnome/gettext</tt>
-*<tt>developer/gnu</tt>
-*<tt>developer/gnu-binutils</tt>
-*<tt>developer/build/automake-110</tt>
-*<tt>developer/build/libtool</tt>
-*<tt>developer/build/autoconf</tt>
-*<tt>system/library/math/header-math</tt>
+== Update system and install compiler toolchain==
+```
+$ sudo pfexec pkg image-update
+$ sudo pkg install build-essential
+```
 
 == Build and install libtalloc==
 ```
