@@ -3,7 +3,7 @@ This article describes how to install Netatalk 3.1 on OpenIndiana Hipster
 == Update system and install compiler toolchain==
 ```
 $ sudo pfexec pkg image-update
-$ sudo pkg install build-essential
+$ sudo pkg install build-essential crackle
 ```
 
 == Build and install libtalloc==
@@ -40,7 +40,8 @@ $ ./configure \
     --enable-krbV-uam \
     --with-dbus-sysconf-dir=/etc/dbus-1/system.d \
     --with-pam-confdir=/etc/pam.d \
-    --with-tracker-plgconfig-version=1.0
+    --with-tracker-plgconfig-version=1.0 \
+    --with-cracklib
 ```
 
 On successful completion, you will see a report similar to the following:
@@ -74,17 +75,17 @@ Compilation summary:
         LIBS   =  -ldb-5.1 -R/usr/lib
         CFLAGS = 
     GSSAPI:
-        LIBS   = -lgss -lsocket -lnsl 
-        CFLAGS = -D_U_="__attribute__((unused))" -g -O2
+        LIBS   =  -L/usr/lib -lgss -lkrb5 
+        CFLAGS =  -I/usr/include/kerberosv5
     ZEROCONF:
-        LIBS   =  -ldns_sd
-        CFLAGS = 
+        LIBS   =  -lavahi-common -lavahi-client
+        CFLAGS =  -D_REENTRANT
     LDAP:
         LIBS   =  -lldap
         CFLAGS = 
     LIBEVENT:
-        LIBS.  = -levent-2.1
-        CFLAGS = -I/usr/include/libevent2
+        LIBS.  =  -levent-2.1
+        CFLAGS =  -I/usr/include/libevent2
     TALLOC:
         LIBS   =  -L/usr/local/lib -Wl, -rpath,/usr/local/lib -ltalloc
         CFLAGS =  -I/usr/local/include
@@ -110,7 +111,7 @@ Configure summary:
          quota support:           yes
          admin group support:     yes
          valid shell check:       yes
-         cracklib support:        no
+         cracklib support:        yes
          ACL support:             auto
          Kerberos support:        yes
          LDAP support:            yes
@@ -128,8 +129,6 @@ Configure summary:
     Documentation:
          Docbook:                 no
 ```
-Unfortunately, there is no cracklib package.
-
 Docbook is not needed because it is for developers only.
 
 The mysql CNID backend cannot be used. See [http://marc.info/?l=netatalk&m=139496475903793&w=2 Netatalk-admins ML].
@@ -160,7 +159,7 @@ afpd has been compiled with support for these features:
          Quota support: Yes
    Admin group support: Yes
     Valid shell checks: Yes
-      cracklib support: No
+      cracklib support: Yes
             EA support: ad | sys
            ACL support: Yes
           LDAP support: Yes
