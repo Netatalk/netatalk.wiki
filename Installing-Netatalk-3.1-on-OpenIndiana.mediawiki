@@ -9,7 +9,7 @@ $ sudo pkg install build-essential
 == Build and install libtalloc==
 ```
 $ wget https://www.samba.org/ftp/talloc/talloc-2.4.1.tar.gz
-$ tar -xvzf talloc-2.4.1.tar.gz
+$ tar xvzf talloc-2.4.1.tar.gz
 $ cd talloc-2.4.1
 $ ./configure CC=gcc
 $ make
@@ -19,7 +19,7 @@ $ sudo make install
 == Build ==
 Extract a tarball.
 ```
-$ tar -xvf netatalk-3.1.8.tar.bz2
+$ tar xvf netatalk-3.1.8.tar.bz2
 $ cd netatalk-3.1.8
 ```
 
