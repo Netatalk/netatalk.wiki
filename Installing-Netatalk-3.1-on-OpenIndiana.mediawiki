@@ -54,8 +54,10 @@ Compilation summary:
         CFLAGS = -D_REENTRANT -pthreads
     TRACKER:
         LIBS   =  -ltracker-sparql-1.0 -lgio-2.0 -lgobject-2.0 -lgmodule-2.0 -lglib-2.0
-        CFLAGS =  -DFFI_NO_RAW_API -pthread -I/usr/include/tracker-1.0 -I/usr/include/tracker-1.0/libtracker-sparql
-                  -I/usr/lib/amd64/libffi-3.2.1/include -I/usr/include/glib-2.0 -I/usr/lib/amd64/glib-2.0/include -I/usr/include/pcre
+        CFLAGS =  -DFFI_NO_RAW_API -pthread -I/usr/include/tracker-1.0
+                  -I/usr/include/tracker-1.0/libtracker-sparql
+                  -I/usr/lib/amd64/libffi-3.2.1/include -I/usr/include/glib-2.0
+                  -I/usr/lib/amd64/glib-2.0/include -I/usr/include/pcre
     SSL:
         LIBS   =  -lcrypto -R/usr/lib -R/usr
         CFLAGS =  -I/usr/include/openssl
