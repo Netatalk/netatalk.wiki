@@ -23,6 +23,16 @@ The packages for building:
 *<tt>developer/build/autoconf</tt>
 *<tt>system/library/math/header-math</tt>
 
+== Build and install libtalloc==
+```
+$ wget https://www.samba.org/ftp/talloc/talloc-2.4.1.tar.gz
+$ tar -xvzf talloc-2.4.1.tar.gz
+$ cd talloc-2.4.1
+$ ./configure CC=gcc
+$ make
+$ sudo make install
+```
+
 == Build ==
 Extract a tarball.
 ```
@@ -44,7 +54,9 @@ $ ./configure \
     PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
     --with-init-style=solaris \
     --enable-krbV-uam \
-    --with-dbus-sysconf-dir=/etc/dbus-1/system.d
+    --with-dbus-sysconf-dir=/etc/dbus-1/system.d \
+    --with-pam-confdir=/etc/pam.d \
+    --with-tracker-plgconfig-version=1.0
 ```
 
 On successful completion, you will see a report similar to the following:
@@ -56,6 +68,10 @@ Compilation summary:
     PTHREADS:
         LIBS   = 
         CFLAGS = -D_REENTRANT -pthreads
+    TRACKER:
+        LIBS   =  -ltracker-sparql-1.0 -lgio-2.0 -lgobject-2.0 -lgmodule-2.0 -lglib-2.0
+        CFLAGS =  -DFFI_NO_RAW_API -pthread -I/usr/include/tracker-1.0 -I/usr/include/tracker-1.0/libtracker-sparql
+                  -I/usr/lib/amd64/libffi-3.2.1/include -I/usr/include/glib-2.0 -I/usr/lib/amd64/glib-2.0/include -I/usr/include/pcre
     SSL:
         LIBS   =  -lcrypto -R/usr/lib -R/usr
         CFLAGS =  -I/usr/include/openssl
@@ -118,16 +134,14 @@ Configure summary:
          Netatalk lockfile:       /var/spool/locks/netatalk
          init directory:          /lib/svc/manifest/network/
          dbus system directory:   /etc/dbus-1/system.d
-
-configure: WARNING:  PAM support was configured for your system, but the netatalk PAM configuration file
-configure: WARNING:  cannot be installed. Please install the config/netatalk.pamd file manually.
-configure: WARNING:  If you're running Solaris or BSD you'll have to edit /etc/pam.conf to get PAM working.
-configure: WARNING:  You can also re-run configure and specify --without-pam to disable PAM support.
+         dubs daemon path:        /bin/dbus-daemon
+         tracker prefix:          /usr
+         tracker install prefix:  /usr
+         tracker manager:         /usr/bin/tracker daemon
+         pam config directory:    /etc/pam.d
     Documentation:
          Docbook:                 no
 ```
-Since the version of Tracker is 0.5.11, Spotlight feature cannot be used. See [http://netatalk.sourceforge.net/3.1/htmldocs/installation.html#spotlight-compile Netatalk 3.1 Manual - Chapter 2. Installation - Compiling Netatalk - Spotlight].
-
 Unfortunately, there is no cracklib package.
 
 Docbook is not needed because it is for developers only.
