@@ -151,7 +151,7 @@ The mysql CNID backend cannot be used. See [http://marc.info/?l=netatalk&m=13949
 Make and install.
 ```
 $ make
-# sudo make install
+$ sudo make install
 ```
 
 == Check ==
