@@ -35,6 +35,7 @@ Do configure! The following options are not auto-detected.
 ```
 $ ./configure \
     PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
+    CFLAGS=-I/usr/include/gssapi \
     --with-init-style=solaris \
     --enable-krbV-uam \
     --with-dbus-sysconf-dir=/etc/dbus-1/system.d \
