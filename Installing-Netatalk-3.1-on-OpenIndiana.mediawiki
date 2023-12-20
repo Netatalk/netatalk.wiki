@@ -165,7 +165,7 @@ afpd has been compiled with support for these features:
            ACL support: Yes
           LDAP support: Yes
          D-Bus support: Yes
-     Spotlight support: No
+     Spotlight support: Yes
          DTrace probes: Yes
 
               afp.conf: /usr/local/etc/afp.conf
