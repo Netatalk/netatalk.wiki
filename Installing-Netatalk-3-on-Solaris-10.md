@@ -13,13 +13,18 @@ PATH=$PATH:/opt/csw/bin
 # Install required packages
 
 ```
-pkgutil -y -i git libtool automake autoconf pkgconfig gcc5core berkeleydb48_devel
+pkgutil -y -i git libtool automake autoconf pkgconfig gcc5core berkeleydb48_devel libgcrypt_dev libevent_dev
 ```
 
 # Configure and compile
 
 ```
 ./bootstrap
-./configure --with-init-style=solaris
+env PKG_CONFIG_PATH=/opt/csw/lib/pkgconfig ./configure \
+	--with-init-style=solaris \
+	--with-libgcrypt-dir=/opt/csw \
+	--with-pam-confdir=/etc/pam.d \
+	--with-bdb=/opt/csw/bdb48 \
+	--with-mysql-config=no
 make
 ```
