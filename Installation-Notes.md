@@ -96,7 +96,7 @@ As of [Alpine 3.13.0](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine
 6. Configure netatalk with e.g.: `./configure --with-bdb=/usr/local/BerkeleyDB.5.3`
 
 ## OmniOSce
-**Note:** These packages may apply also to other OpenSolaris / Illumos distros.
+To build a bootstrapped tarball:
 
 ```
 pkg install git libtool automake gcc7 bdb
