@@ -4,10 +4,10 @@ Tested on [Solaris 10 (1/13)](https://www.oracle.com/solaris/solaris10/downloads
 
 Install the [OpenCSW](https://www.opencsw.org/manual/for-administrators/getting-started.html) repository and package manager.
 
-Add `/opt/csw/bin` to the PATH variable, e.g. by adding this line to .profile
+Add paths to development tools the PATH variable, e.g. by adding this line to .profile
 
 ```
-PATH=$PATH:/opt/csw/bin
+PATH=$PATH:/usr/ccs/bin:/usr/sfw/bin:/opt/csw/bin
 ```
 
 # Install required packages
