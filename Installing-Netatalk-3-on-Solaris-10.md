@@ -30,8 +30,7 @@ make
 make install
 ```
 
-
-== Starting ==
+# Starting
 
 Start Netatalk.
 ```
