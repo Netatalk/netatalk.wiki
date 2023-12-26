@@ -18,6 +18,8 @@ Therefore, the Netatalk 2.2 branch is still being maintained. You will see a mix
 * [[Installing Netatalk 2.2 on macOS]]
 * [[Installing Netatalk 2.2 on Fedora]]
 * [[Installing Netatalk 3 on Debian and Ubuntu]]
+* [[Installing Netatalk 3 on Fedora]]
+* [[Installing Netatalk 3 on Solaris 10]]
 * [[Installing Netatalk 3.1 on OpenIndiana]]
 * [[Installing Netatalk 3.1 on OpenSUSE]]
 * [[Installing Netatalk 2.2 on OmniOS]]
@@ -37,9 +39,9 @@ Therefore, the Netatalk 2.2 branch is still being maintained. You will see a mix
 * [https://netatalk.sourceforge.io Netatalk Home Page]
 * [https://sourceforge.net/projects/netatalk/files/ Release archive on SourceForge]
 * [http://netatalk.sourceforge.net/3.1/htmldocs/ Netatalk 3.1 Manual]
-* [http://netatalk-doc-ja.osdn.jp/3.1/htmldocs/ Netatalk 3.1 Manual (Japanized)]
 * [https://netatalk.sourceforge.io/2.2/htmldocs/ Netatalk 2.2 Manual]
 * [https://sourceforge.net/p/netatalk/mailman/ Netatalk mailing list archives]
+* [https://web.archive.org/web/19961220161411/http://www.umich.edu/~rsug/netatalk/ Netatalk home page from 1996] (via archive.org)
 
 === Old Manuals ===
 * [http://netatalk.sourceforge.net/3.0/htmldocs/ Netatalk 3.0 Manual]
