@@ -27,4 +27,13 @@ env PKG_CONFIG_PATH=/opt/csw/lib/pkgconfig ./configure \
 	--with-bdb=/opt/csw/bdb48 \
 	--with-mysql-config=no
 make
+make install
+```
+
+
+== Starting ==
+
+Start Netatalk.
+```
+# svcadm enable svc:/network/netatalk:default
 ```
