@@ -212,6 +212,12 @@ At the time of writing, the final non-namespaced docbook-xsl release is ''docboo
 
 * Update the [https://github.com/Netatalk/netatalk-web website]
 
+After updating the website resources, push to the SourceForge webserver with:
+
+```
+scp -r *.php css gfx [adminuser]@web.sourceforge.net:/home/project-web/netatalk/htdocs/
+```
+
 
 = Technical Information =
 
