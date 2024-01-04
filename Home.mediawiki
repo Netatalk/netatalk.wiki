@@ -1,10 +1,10 @@
 Welcome to the '''Netatalk''' wiki.
 
-Netatalk is an open source implementation of AFP, Apple's legacy file sharing protocol. This is what Classic Mac OS as well as earlier versions of Mac OS X (until 10.8) uses for file sharing. With Mac OS X 10.9 onwards, Apple deprecated AFP in favor of SMB.
+Netatalk is an open source implementation of AFP, Apple's legacy file sharing protocol. This is what Classic Mac OS as well as earlier versions of Mac OS X (until 10.8) uses for file sharing. With Mac OS X 10.9 onward, Apple made SMB the preferred file sharing protocol.
 
-As of Netatalk 3.0, support for Apple's legacy AppleTalk (DDP) protocol was dropped. AppleTalk is mandatory for file sharing with very old Macs, as well as Apple IIe and IIGS computers. Additionally, AppleTalk support brings the convenience of a printer server (''papd'') which can act as a two-way bridge for using modern printers on old Macs, a time server (''timelord''), and an Apple II netboot server (''a2boot''.)
+As of Netatalk 3.0, support for Apple's legacy AppleTalk protocol suite was dropped. AppleTalk is required for file sharing with very old Macs as well as Apple IIe and IIGS computers, that don't support AFP over TCP. Additionally, AppleTalk support brings the convenience of automatic service discovery, a printer server (''papd'') which can act as a two-way bridge for using modern printers on old Macs, a time server (''timelord''), and an Apple II netboot server (''a2boot''.)
 
-Therefore, the Netatalk 2.2 branch is still being maintained. You will see a mix of documentation for Netatalk 3.1 and 2.2 on this wiki.
+Therefore, the older Netatalk 2 branch is still being maintained. You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 == Resources ==
 * [[FAQ]]
@@ -67,8 +67,9 @@ This is a list of projects that have been build on top of Netatalk, or integrate
 * [https://www.piscsi.com/ PiSCSI]
 * [https://www.macip.net/ MacIP.net]
 * [https://github.com/mabam/CAP Columbia AppleTalk Package]
-* [https://github.com/mgcaret/davex-mg-utils MG's davex utils] – contains a tardis client for Apple II ProDOS
+* [https://github.com/mgcaret/davex-mg-utils MG's davex utils] – contains a ''tardis'' client for Apple II ProDOS which can be used with netatalk's ''timelord'' time server
 
 == Classic Mac Software ==
 
 * [https://macintoshgarden.org/apps/pgpuam PGPuam] – the Classic Mac OS UAM for which netatalk's uams_pgp.so was built
+* [https://github.com/dgsga/netatalk/blob/macos/extension/Multicast%20DNS%20%26%20DNS-SD.sit Multicast DNS & DNS-SD extension] for Rendezvous / Bonjour support on Classic Mac OS
