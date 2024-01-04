@@ -39,12 +39,13 @@ Therefore, the Netatalk 2.2 branch is still being maintained. You will see a mix
 * [https://netatalk.sourceforge.io Netatalk Home Page]
 * [https://sourceforge.net/projects/netatalk/files/ Release archive on SourceForge]
 * [http://netatalk.sourceforge.net/3.1/htmldocs/ Netatalk 3.1 Manual]
-* [https://netatalk.sourceforge.io/2.2/htmldocs/ Netatalk 2.2 Manual]
+* [https://netatalk.sourceforge.io/2.3/htmldocs/ Netatalk 2.3 Manual]
 * [https://sourceforge.net/p/netatalk/mailman/ Netatalk mailing list archives]
 * [https://web.archive.org/web/19961220161411/http://www.umich.edu/~rsug/netatalk/ Netatalk home page from 1996] (via archive.org)
 
 === Old Manuals ===
 * [http://netatalk.sourceforge.net/3.0/htmldocs/ Netatalk 3.0 Manual]
+* [https://netatalk.sourceforge.io/2.2/htmldocs/ Netatalk 2.2 Manual]
 * [http://netatalk.sourceforge.net/2.1/htmldocs/ Netatalk 2.1 Manual]
 * [http://netatalk.sourceforge.net/2.0/htmldocs/ Netatalk 2.0 Manual]
 
