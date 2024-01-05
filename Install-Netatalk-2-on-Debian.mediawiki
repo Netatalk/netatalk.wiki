@@ -2,7 +2,7 @@
 Install required packages with the package manager of your choice:
 
 ```
-$ sudo apt install apt install build-essential libssl-dev libdb-dev autotools-dev automake libtool libtool-bin pkg-config libevent-dev libcups2-dev cups libavahi-client-dev libgcrypt20-dev tcpd libcrack2-dev
+$ sudo apt install build-essential libssl-dev libdb-dev autotools-dev automake libtool libtool-bin pkg-config libevent-dev libcups2-dev cups libavahi-client-dev libgcrypt20-dev tcpd libcrack2-dev
 ```
 
 * libcups2-dev is required for CUPS support. If you don't need an AppleTalk printer server, you can omit this.
