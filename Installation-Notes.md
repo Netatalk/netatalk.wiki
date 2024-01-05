@@ -125,3 +125,12 @@ With FreeBSD 13.1, due to a bug in netatalk bootstrap the linker flag must be ma
 ```
 LDFLAGS="-L/usr/local/lib" ./configure
 ```
+
+## NetBSD 9.3
+
+Make sure you have a working pgksrc environment: http://www.netbsd.org/docs/misc/index.html#package-management
+
+### netatalk 2
+```
+pkg_add git mozilla-rootcerts-openssl gcc13 autoconf automake libtool pkg-config db5 libgcrypt libressl gmake cups cracklib
+```
