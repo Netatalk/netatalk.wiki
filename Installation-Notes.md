@@ -1,7 +1,7 @@
 # Recommended packages
 When compiling Netatalk from scratch, you will need to install a number of required and optional packages to get a fully functional installation.
 
-This page is intended to serve as a companion to the [Installation chapter](https://netatalk.sourceforge.io/3.1/htmldocs/installation.html) ([2.2](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html)) of the Netatalk manual. Distros come and go and package names change, so this kind of fluid documentation is more suited for a wiki.
+This page is intended to serve as a companion to the [Installation chapter](https://netatalk.sourceforge.io/3.1/htmldocs/installation.html) ([2.3](https://netatalk.sourceforge.io/2.3/htmldocs/installation.html)) of the Netatalk manual. Distros come and go and package names change, so this kind of fluid documentation is more suited for a wiki.
 
 ## Debian Linux
 Mandatory packages.
