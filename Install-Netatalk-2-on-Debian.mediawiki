@@ -14,7 +14,7 @@ Get the latest release tarball of Netatalk 2, or clone the netatalk git reposito
 If you chose the latter option, you need to first bootstrap the build system with autoconf to generate the configure script:
 
 ```
-./bootstrap
+$ ./bootstrap
 ```
 
 Run the configure script with the following parameters, then compile and install the software:
