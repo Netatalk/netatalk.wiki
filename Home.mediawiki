@@ -14,14 +14,15 @@ Therefore, the older Netatalk 2 branch is still being maintained. You will see a
 
 === Installation Guides ===
 * [[Installation Notes]]
-* [[Installing Netatalk 3 on macOS]]
-* [[Installing Netatalk 2.2 on macOS]]
-* [[Installing Netatalk 2.2 on Fedora]]
 * [[Installing Netatalk 3 on Debian and Ubuntu]]
 * [[Installing Netatalk 3 on Fedora]]
+* [[Installing Netatalk 3 on macOS]]
 * [[Installing Netatalk 3 on Solaris 10]]
 * [[Installing Netatalk 3.1 on OpenIndiana]]
 * [[Installing Netatalk 3.1 on OpenSUSE]]
+* [[Installing Netatalk 2 on Debian]]
+* [[Installing Netatalk 2.2 on Fedora]]
+* [[Installing Netatalk 2.2 on macOS]]
 * [[Installing Netatalk 2.2 on OmniOS]]
 
 === Netatalk 2 Specific ===
