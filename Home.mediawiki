@@ -74,3 +74,4 @@ This is a list of projects that have been build on top of Netatalk, or integrate
 
 * [https://macintoshgarden.org/apps/pgpuam PGPuam] – the Classic Mac OS UAM for which netatalk's uams_pgp.so was built
 * [https://github.com/dgsga/netatalk/blob/macos/extension/Multicast%20DNS%20%26%20DNS-SD.sit Multicast DNS & DNS-SD extension] for Rendezvous / Bonjour support on Classic Mac OS
+* [http://macintoshgarden.org/apps/tardis-and-timelord Tardis Chooser extension] for use with the timelord daemon
