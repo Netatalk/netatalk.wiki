@@ -66,12 +66,14 @@ This is a list of projects that have been build on top of Netatalk, or integrate
 * [https://appleii.ivanx.com/a2server/ A2SERVER]
 * [https://github.com/danmons/retronas RetroNAS]
 * [https://www.piscsi.com/ PiSCSI]
-* [https://www.macip.net/ MacIP.net]
 * [https://github.com/mabam/CAP Columbia AppleTalk Package]
-* [https://github.com/mgcaret/davex-mg-utils MG's davex utils] – contains a ''tardis'' client for Apple II ProDOS which can be used with netatalk's ''timelord'' time server
+
+== Apple II Software ==
+
+* [https://github.com/mgcaret/davex-mg-utils MG's davex utils] – contains a ''tardis'' client for ProDOS which can be used with netatalk's ''timelord'' daemon
 
 == Classic Mac Software ==
 
 * [https://macintoshgarden.org/apps/pgpuam PGPuam] – the Classic Mac OS UAM for which netatalk's uams_pgp.so was built
 * [https://github.com/dgsga/netatalk/blob/macos/extension/Multicast%20DNS%20%26%20DNS-SD.sit Multicast DNS & DNS-SD extension] for Rendezvous / Bonjour support on Classic Mac OS
-* [http://macintoshgarden.org/apps/tardis-and-timelord Tardis Chooser extension] for use with the timelord daemon
+* [http://macintoshgarden.org/apps/tardis-and-timelord Tardis Chooser extension] for use with the ''timelord'' daemon
