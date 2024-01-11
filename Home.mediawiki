@@ -58,8 +58,8 @@ Mirrors on archive.org:
 * [https://web.archive.org/web/20190121142654/http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Articles]
 * [https://web.archive.org/web/20190121142705/http://netatalk.sourceforge.net/wiki/index.php/Category:Howtos Howtos]
 
-== Adjacent Projects ==
-This is a list of projects that have been build on top of Netatalk, or integrate with Netatalk.
+== Familiar Projects ==
+This is a list of projects that either rely on Netatalk for some of its functionality, or can be used alongside Netatalk. 
 
 * [https://macipgw.sourceforge.io/ macipgw]
 * [https://github.com/jasonking3/macipgw macipgw (Linux port)]
@@ -67,6 +67,7 @@ This is a list of projects that have been build on top of Netatalk, or integrate
 * [https://github.com/danmons/retronas RetroNAS]
 * [https://www.piscsi.com/ PiSCSI]
 * [https://github.com/mabam/CAP Columbia AppleTalk Package]
+* [https://sourceforge.net/projects/afpfs-ng/ afpfs-ng], cross-platform AFP client
 
 == Apple II Software ==
 
