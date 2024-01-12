@@ -365,8 +365,8 @@ In order to run the integration tests located in test/ run make with the
 ```
 $ make -j
 $ make check
-
 ```
+
 ## FAQ
 
 **Q.** How do I revert a commit?
@@ -388,8 +388,8 @@ destructive action.
 
 ```
 $ git push origin my-work-branch --force
-
 ```
+
 **Q.** How can I maintain a feature branch against the upstream Netatalk
 branches?
 
@@ -404,7 +404,6 @@ branch gets too different to the code in your feature branch you should
 rebase your feature branch. The rebase rewinds your feature branch to
 the point there it was branched. Then it updates your feature branch to
 the HEAD of the main branch and re-applies your changes.
-
 
 ```
 $ git rebase main
