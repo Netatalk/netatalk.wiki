@@ -73,20 +73,6 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 -   [Netatalk 2.1 Manual](http://netatalk.sourceforge.net/2.1/htmldocs/)
 -   [Netatalk 2.0 Manual](http://netatalk.sourceforge.net/2.0/htmldocs/)
 
-## Familiar Projects
-
-This is a list of projects that either rely on Netatalk for some of its
-functionality, or can be used alongside Netatalk.
-
--   [macipgw](https://macipgw.sourceforge.io/)
--   [macipgw (Linux port)](https://github.com/jasonking3/macipgw)
--   [A2SERVER](https://appleii.ivanx.com/a2server/)
--   [RetroNAS](https://github.com/danmons/retronas)
--   [PiSCSI](https://www.piscsi.com/)
--   [Columbia AppleTalk Package](https://github.com/mabam/CAP)
--   [afpfs-ng](https://sourceforge.net/projects/afpfs-ng/),
-    cross-platform AFP client
-
 ## Apple II Software
 
 -   [MG's davex utils](https://github.com/mgcaret/davex-mg-utils) –
