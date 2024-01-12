@@ -18,49 +18,49 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 ## Resources
 
--   [FAQ](FAQ "wikilink")
--   [Troubleshooting](Troubleshooting "wikilink")
--   [Developer Notes](Developer_Notes "wikilink")
+-   [FAQ](FAQ)
+-   [Troubleshooting](Troubleshooting)
+-   [Developer Notes](Developer_Notes)
 -   [Connect to AFP Server from Mac
-    clients](Connect_to_AFP_Server_from_Mac_clients "wikilink")
+    clients](Connect_to_AFP_Server_from_Mac_clients)
 
 ### Installation Guides
 
--   [Installation Notes](Installation_Notes "wikilink")
+-   [Installation Notes](Installation_Notes)
 -   [Installing Netatalk 3 on Debian and
-    Ubuntu](Installing_Netatalk_3_on_Debian_and_Ubuntu "wikilink")
+    Ubuntu](Installing_Netatalk_3_on_Debian_and_Ubuntu)
 -   [Installing Netatalk 3 on
-    Fedora](Installing_Netatalk_3_on_Fedora "wikilink")
+    Fedora](Installing_Netatalk_3_on_Fedora)
 -   [Installing Netatalk 3 on
-    macOS](Installing_Netatalk_3_on_macOS "wikilink")
+    macOS](Installing_Netatalk_3_on_macOS)
 -   [Installing Netatalk 3 on Solaris
-    10](Installing_Netatalk_3_on_Solaris_10 "wikilink")
+    10](Installing_Netatalk_3_on_Solaris_10)
 -   [Installing Netatalk 3.1 on
-    OpenIndiana](Installing_Netatalk_3.1_on_OpenIndiana "wikilink")
+    OpenIndiana](Installing_Netatalk_3.1_on_OpenIndiana)
 -   [Installing Netatalk 3.1 on
-    OpenSUSE](Installing_Netatalk_3.1_on_OpenSUSE "wikilink")
+    OpenSUSE](Installing_Netatalk_3.1_on_OpenSUSE)
 -   [Installing Netatalk 2 on
-    Debian](Installing_Netatalk_2_on_Debian "wikilink")
+    Debian](Installing_Netatalk_2_on_Debian)
 -   [Installing Netatalk 2.2 on
-    Fedora](Installing_Netatalk_2.2_on_Fedora "wikilink")
+    Fedora](Installing_Netatalk_2.2_on_Fedora)
 -   [Installing Netatalk 2.2 on
-    macOS](Installing_Netatalk_2.2_on_macOS "wikilink")
+    macOS](Installing_Netatalk_2.2_on_macOS)
 -   [Installing Netatalk 2.2 on
-    OmniOS](Installing_Netatalk_2.2_on_OmniOS "wikilink")
+    OmniOS](Installing_Netatalk_2.2_on_OmniOS)
 
 ### Netatalk 2 Specific
 
--   [AppleTalk Kernel Module](AppleTalk_Kernel_Module "wikilink")
--   [Print Server](Print_Server "wikilink")
+-   [AppleTalk Kernel Module](AppleTalk_Kernel_Module)
+-   [Print Server](Print_Server)
 
 ### Technical Docs
 
--   [CatalogSearch](CatalogSearch "wikilink")
--   [Kerberos](Kerberos "wikilink")
--   [Special Files and Folders](Special_Files_and_Folders "wikilink")
--   [Spotlight](Spotlight "wikilink")
+-   [CatalogSearch](CatalogSearch)
+-   [Kerberos](Kerberos)
+-   [Special Files and Folders](Special_Files_and_Folders)
+-   [Spotlight](Spotlight)
 -   [Using GDB to Analyze a
-    Crash](Using_GDB_to_Analyze_a_Crash "wikilink")
+    Crash](Using_GDB_to_Analyze_a_Crash)
 
 ## External Links
 
