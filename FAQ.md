@@ -67,8 +67,8 @@ principles for reporting bugs and asking for help. If you're finally sure
 you found a bug, then please report it at the issue tracker.
 
 In case, the developers want you to provide more details about crashing
-processes, have a look at [Using GDB to Analyze a
-Crash](Using_GDB_to_Analyze_a_Crash).
+processes, have a look at [[Using GDB to Analyze a
+Crash]].
 
 ## Which CNID scheme should I choose for my volumes?
 
