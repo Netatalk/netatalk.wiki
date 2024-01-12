@@ -33,7 +33,7 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 -   [[Installing Netatalk 3 on OpenIndiana]]
 -   [[Installing Netatalk 3 on OpenSUSE]]
 
-### 2.x
+#### 2.x
 -   [[Installing Netatalk 2 on Debian]]
 -   [[Installing Netatalk 2 on Fedora]]
 -   [[Installing Netatalk 2 on macOS]]
