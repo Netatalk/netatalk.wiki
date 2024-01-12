@@ -83,7 +83,6 @@ $ ./configure \
        --with-dbus-daemon=/usr/bin/dbus-daemon \
        --with-dbus-sysconf-dir=/etc/dbus-1/system.d \
        --with-tracker-pkgconfig-version=3.0
-
 ```
 
 If you use Ubuntu 14.10 or earlier, the value of `--with-init-style`
@@ -94,7 +93,8 @@ pkg-config version of the installed Tracker libraries. Use the following
 commands for finding the version info:
 
 ```
-$ pkg-config --list-all | grep tracker ...
+$ pkg-config --list-all | grep tracker
+...
 ```
 
 On successful completion, you will see a report similar to the
@@ -186,7 +186,6 @@ ll prefix:  /usr
         pam config directory:    /etc/pam.d
    Documentation:
         Docbook:                 no
-
 ```
 
 Docbook is not needed unless you want to create fresh manual
@@ -194,7 +193,8 @@ pages.
 
 Make and install.
 ```
-$ make $ sudo make install
+$ make
+$ sudo make install
 ```
 
 ## Check
@@ -222,7 +222,6 @@ netatalk has been compiled with support for these features:
              afp.conf: /usr/local/etc/afp.conf
     dbus-session.conf: /usr/local/etc/dbus-session.conf
    netatalk lock file: /var/lock/netatalk
-
 ```
 
 ```
