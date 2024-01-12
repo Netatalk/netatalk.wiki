@@ -1,4 +1,4 @@
-## What is Netatalk?
+# What is Netatalk?
 
 Netatalk is an open source implementation of AFP (Apple Filing
 Protocol), the protocol used for file sharing on Apple II, Classic Mac
@@ -16,16 +16,17 @@ a time server (*timelord*), and an Apple II netboot server (*a2boot*.)
 
 You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
-## Resources
+# Resources
 
 -   [[FAQ]]
 -   [[Troubleshooting]]
 -   [[Developer Notes]]
 -   [[Connect to AFP Server from Mac clients]]
 
-### Installation Guides
-#### 3.x
+## Installation Guides
 -   [[Installation Notes]]
+
+### 3.x
 -   [[Installing Netatalk 3 on Fedora]]
 -   [[Installing Netatalk 3 on macOS]]
 -   [[Installing Netatalk 3 on Solaris 10]]
@@ -33,18 +34,18 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 -   [[Installing Netatalk 3 on OpenSUSE]]
 -   [[Installing Netatalk 3 on Ubuntu]]
 
-#### 2.x
+### 2.x
 -   [[Installing Netatalk 2 on Debian]]
 -   [[Installing Netatalk 2 on Fedora]]
 -   [[Installing Netatalk 2 on macOS]]
 -   [[Installing Netatalk 2 on OmniOS]]
 
-### Netatalk 2 Specific
+## Netatalk 2 Specific
 
 -   [[AppleTalk Kernel Module]]
 -   [[Print Server]]
 
-### Technical Docs
+## Technical Docs
 
 -   [[CatalogSearch]]
 -   [[Kerberos]]
@@ -52,7 +53,7 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 -   [[Spotlight]]
 -   [[Using GDB to Analyze a Crash]]
 
-## External Links
+# External Links
 
 -   [Netatalk Home Page](https://netatalk.sourceforge.io)
 -   [Release archive on
@@ -65,7 +66,7 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
     1996](https://web.archive.org/web/19961220161411/http://www.umich.edu/~rsug/netatalk/)
     (via archive.org)
 
-### Old Manuals
+## Old Manuals
 
 -   [Netatalk 3.0 Manual](http://netatalk.sourceforge.net/3.0/htmldocs/)
 -   [Netatalk 2.2 Manual](https://netatalk.sourceforge.io/2.2/htmldocs/)
