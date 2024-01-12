@@ -4,18 +4,15 @@ This page explains the details behind the "CatSearch" functionality of
 netatalk. This is significant for performing file & folder searches from
 a Mac (OS X) client.
 
-Note that CatSearch *predates* [Spotlight](Spotlight), it
+Note that CatSearch *predates* [[Spotlight]], it
 is/was a method for providing fast/efficient filesystem search
 functionality and was the search method available since Mac OS 8, used
 before Spotlight came along .
 
 Since Mac OS X 10.4 CatSearch is **not** used for search queries, **if**
 the queried filesystem supports Spotlight. For AFP filesystems, the AFP
-server must support Spotlight, which up to Netatalk 3.0 is still not the
-case, because Apple didn't document the relevant AFP functionality. The
-Netatalk team reverse engineered it so the one of the next Netatalk
-versions should add support for
-[Spotlight](Spotlight).
+server must support Spotlight. The
+Netatalk team reverse engineered it and introduced it with version 3.1.
 
 ## Background
 
@@ -43,7 +40,7 @@ and Sherlock to make use of these fast search operations. These tools
 allow the user to search for files by name, date range and similar file
 and folder attributes.
 
-When Apple introduced their [Spotlight](Spotlight "wikilink") technology
+When Apple introduced their Spotlight technology
 in OS X 10.4, which focuses on searching *content*, the old CatSearch
 specific search options were mostly hidden in the user interface. 3rd
 party apps such as EasyFind and Find Any File are now giving access to
