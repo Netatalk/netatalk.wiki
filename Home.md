@@ -26,12 +26,12 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 ### Installation Guides
 #### 3.x
 -   [[Installation Notes]]
--   [[Installing Netatalk 3 on Ubuntu]]
 -   [[Installing Netatalk 3 on Fedora]]
 -   [[Installing Netatalk 3 on macOS]]
 -   [[Installing Netatalk 3 on Solaris 10]]
 -   [[Installing Netatalk 3 on OpenIndiana]]
 -   [[Installing Netatalk 3 on OpenSUSE]]
+-   [[Installing Netatalk 3 on Ubuntu]]
 
 #### 2.x
 -   [[Installing Netatalk 2 on Debian]]
