@@ -18,49 +18,37 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 ## Resources
 
--   [FAQ](FAQ)
--   [Troubleshooting](Troubleshooting)
--   [Developer Notes](Developer-Notes)
--   [Connect to AFP Server from Mac
-    clients](Connect-to-AFP-Server-from-Mac-clients)
+-   [[FAQ]]
+-   [[Troubleshooting]]
+-   [[Developer Notes]]
+-   [[Connect to AFP Server from Mac clients]]
 
 ### Installation Guides
 
--   [Installation Notes](Installation-Notes)
--   [Installing Netatalk 3 on Debian and
-    Ubuntu](Installing-Netatalk-3-on-Debian-and-Ubuntu)
--   [Installing Netatalk 3 on
-    Fedora](Installing-Netatalk-3-on-Fedora)
--   [Installing Netatalk 3 on
-    macOS](Installing-Netatalk-3-on-macOS)
--   [Installing Netatalk 3 on Solaris
-    10](Installing-Netatalk-3-on-Solaris-10)
--   [Installing Netatalk 3.1 on
-    OpenIndiana](Installing-Netatalk-3.1-on-OpenIndiana)
--   [Installing Netatalk 3.1 on
-    OpenSUSE](Installing-Netatalk-3.1-on-OpenSUSE)
--   [Installing Netatalk 2 on
-    Debian](Installing-Netatalk-2-on-Debian)
--   [Installing Netatalk 2.2 on
-    Fedora](Installing-Netatalk-2.2-on-Fedora)
--   [Installing Netatalk 2.2 on
-    macOS](Installing-Netatalk-2.2-on-macOS)
--   [Installing Netatalk 2.2 on
-    OmniOS](Installing-Netatalk-2.2-on-OmniOS)
+-   [[Installation Notes]]
+-   [[Installing Netatalk 3 on Debian and Ubuntu]]
+-   [[Installing Netatalk 3 on Fedora]]
+-   [[Installing Netatalk 3 on macOS]]
+-   [[Installing Netatalk 3 on Solaris 10]]
+-   [[Installing Netatalk 3.1 on OpenIndiana]]
+-   [[Installing Netatalk 3.1 on OpenSUSE]]
+-   [[Installing Netatalk 2 on Debian]]
+-   [[Installing Netatalk 2.2 on Fedora]]
+-   [[Installing Netatalk 2.2 on macOS]]
+-   [[Installing Netatalk 2.2 on OmniOS]]
 
 ### Netatalk 2 Specific
 
--   [AppleTalk Kernel Module](AppleTalk-Kernel-Module)
--   [Print Server](Print-Server)
+-   [[AppleTalk Kernel Module]]
+-   [[Print Server]]
 
 ### Technical Docs
 
--   [CatalogSearch](CatalogSearch)
--   [Kerberos](Kerberos)
--   [Special Files and Folders](Special-Files-and-Folders)
--   [Spotlight](Spotlight)
--   [Using GDB to Analyze a
-    Crash](Using-GDB-to-Analyze-a-Crash)
+-   [[CatalogSearch]]
+-   [[Kerberos]]
+-   [[Special Files and Folders]]
+-   [[Spotlight]]
+-   [[Using GDB to Analyze a Crash]]
 
 ## External Links
 
