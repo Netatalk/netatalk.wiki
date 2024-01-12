@@ -24,18 +24,20 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 -   [[Connect to AFP Server from Mac clients]]
 
 ### Installation Guides
-
+#### 3.x
 -   [[Installation Notes]]
 -   [[Installing Netatalk 3 on Ubuntu]]
 -   [[Installing Netatalk 3 on Fedora]]
 -   [[Installing Netatalk 3 on macOS]]
 -   [[Installing Netatalk 3 on Solaris 10]]
--   [[Installing Netatalk 3.1 on OpenIndiana]]
--   [[Installing Netatalk 3.1 on OpenSUSE]]
+-   [[Installing Netatalk 3 on OpenIndiana]]
+-   [[Installing Netatalk 3 on OpenSUSE]]
+
+### 2.x
 -   [[Installing Netatalk 2 on Debian]]
--   [[Installing Netatalk 2.2 on Fedora]]
--   [[Installing Netatalk 2.2 on macOS]]
--   [[Installing Netatalk 2.2 on OmniOS]]
+-   [[Installing Netatalk 2 on Fedora]]
+-   [[Installing Netatalk 2 on macOS]]
+-   [[Installing Netatalk 2 on OmniOS]]
 
 ### Netatalk 2 Specific
 
