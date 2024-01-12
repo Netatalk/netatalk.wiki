@@ -1,10 +1,10 @@
 Welcome to the '''Netatalk''' wiki.
 
-Netatalk is an open source implementation of AFP, Apple's legacy file sharing protocol. This is what Classic Mac OS as well as earlier versions of Mac OS X (until 10.8) uses for file sharing. With Mac OS X 10.9 onward, Apple made SMB the preferred file sharing protocol.
+Netatalk is an open source implementation of AFP (Apple Filing Protocol), the protocol used for file sharing on Apple II, Classic Mac OS, and Mac OS X 10.0 ~ 10.8. With Mac OS X 10.9 onward, Apple made SMB the preferred file sharing protocol, but macOS Sonoma still ships with an AFP client.
 
-As of Netatalk 3.0, support for Apple's legacy AppleTalk protocol suite was dropped. AppleTalk is required for file sharing with very old Macs as well as Apple IIe and IIGS computers, that don't support AFP over TCP. Additionally, AppleTalk support brings the convenience of automatic service discovery, a printer server (''papd'') which can act as a two-way bridge for using modern printers on old Macs, a time server (''timelord''), and an Apple II netboot server (''a2boot''.)
+Netatalk supports "AFP over TCP", and if you use the legacy Netatalk v2 also "AFP over AppleTalk". AppleTalk is required for file sharing with very old Macs as well as Apple IIe and IIGS computers, that don't support AFP over TCP. Additionally, AppleTalk support brings the convenience of automatic service discovery, a printer server (''papd'') which can act as a two-way bridge for using modern printers on old Macs, a time server (''timelord''), and an Apple II netboot server (''a2boot''.)
 
-Therefore, the older Netatalk 2 branch is still being maintained. You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
+You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 == Resources ==
 * [[FAQ]]
@@ -49,14 +49,6 @@ Therefore, the older Netatalk 2 branch is still being maintained. You will see a
 * [https://netatalk.sourceforge.io/2.2/htmldocs/ Netatalk 2.2 Manual]
 * [http://netatalk.sourceforge.net/2.1/htmldocs/ Netatalk 2.1 Manual]
 * [http://netatalk.sourceforge.net/2.0/htmldocs/ Netatalk 2.0 Manual]
-
-=== Old Wiki ===
-The previous netatalk wiki used to be hosted on sourceforce.net, but it is no longer online. Most of the still-relevant articles have been migrated over to this wiki. If you find useful material, don't hesitate to copy paste the source markup, and publish it in MediaWiki format.
-
-Mirrors on archive.org:
-* [https://web.archive.org/web/20190121142658/http://netatalk.sourceforge.net/wiki/index.php/Main_Page Old wiki index page]
-* [https://web.archive.org/web/20190121142654/http://netatalk.sourceforge.net/wiki/index.php/Category:Mainpage Articles]
-* [https://web.archive.org/web/20190121142705/http://netatalk.sourceforge.net/wiki/index.php/Category:Howtos Howtos]
 
 == Familiar Projects ==
 This is a list of projects that either rely on Netatalk for some of its functionality, or can be used alongside Netatalk. 
