@@ -20,47 +20,47 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 -   [FAQ](FAQ)
 -   [Troubleshooting](Troubleshooting)
--   [Developer Notes](Developer_Notes)
+-   [Developer Notes](Developer-Notes)
 -   [Connect to AFP Server from Mac
-    clients](Connect_to_AFP_Server_from_Mac_clients)
+    clients](Connect-to-AFP-Server-from-Mac-clients)
 
 ### Installation Guides
 
--   [Installation Notes](Installation_Notes)
+-   [Installation Notes](Installation-Notes)
 -   [Installing Netatalk 3 on Debian and
-    Ubuntu](Installing_Netatalk_3_on_Debian_and_Ubuntu)
+    Ubuntu](Installing-Netatalk-3-on-Debian-and-Ubuntu)
 -   [Installing Netatalk 3 on
-    Fedora](Installing_Netatalk_3_on_Fedora)
+    Fedora](Installing-Netatalk-3-on-Fedora)
 -   [Installing Netatalk 3 on
-    macOS](Installing_Netatalk_3_on_macOS)
+    macOS](Installing-Netatalk-3-on-macOS)
 -   [Installing Netatalk 3 on Solaris
-    10](Installing_Netatalk_3_on_Solaris_10)
+    10](Installing-Netatalk-3-on-Solaris-10)
 -   [Installing Netatalk 3.1 on
-    OpenIndiana](Installing_Netatalk_3.1_on_OpenIndiana)
+    OpenIndiana](Installing-Netatalk-3.1-on-OpenIndiana)
 -   [Installing Netatalk 3.1 on
-    OpenSUSE](Installing_Netatalk_3.1_on_OpenSUSE)
+    OpenSUSE](Installing-Netatalk-3.1-on-OpenSUSE)
 -   [Installing Netatalk 2 on
-    Debian](Installing_Netatalk_2_on_Debian)
+    Debian](Installing-Netatalk-2-on-Debian)
 -   [Installing Netatalk 2.2 on
-    Fedora](Installing_Netatalk_2.2_on_Fedora)
+    Fedora](Installing-Netatalk-2.2-on-Fedora)
 -   [Installing Netatalk 2.2 on
-    macOS](Installing_Netatalk_2.2_on_macOS)
+    macOS](Installing-Netatalk-2.2-on-macOS)
 -   [Installing Netatalk 2.2 on
-    OmniOS](Installing_Netatalk_2.2_on_OmniOS)
+    OmniOS](Installing-Netatalk-2.2-on-OmniOS)
 
 ### Netatalk 2 Specific
 
--   [AppleTalk Kernel Module](AppleTalk_Kernel_Module)
--   [Print Server](Print_Server)
+-   [AppleTalk Kernel Module](AppleTalk-Kernel-Module)
+-   [Print Server](Print-Server)
 
 ### Technical Docs
 
 -   [CatalogSearch](CatalogSearch)
 -   [Kerberos](Kerberos)
--   [Special Files and Folders](Special_Files_and_Folders)
+-   [Special Files and Folders](Special-Files-and-Folders)
 -   [Spotlight](Spotlight)
 -   [Using GDB to Analyze a
-    Crash](Using_GDB_to_Analyze_a_Crash)
+    Crash](Using-GDB-to-Analyze-a-Crash)
 
 ## External Links
 
