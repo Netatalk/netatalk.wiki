@@ -26,7 +26,7 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 ### Installation Guides
 
 -   [[Installation Notes]]
--   [[Installing Netatalk 3 on Debian and Ubuntu]]
+-   [[Installing Netatalk 3 on Ubuntu]]
 -   [[Installing Netatalk 3 on Fedora]]
 -   [[Installing Netatalk 3 on macOS]]
 -   [[Installing Netatalk 3 on Solaris 10]]
