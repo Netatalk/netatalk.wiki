@@ -16,43 +16,6 @@ a time server (*timelord*), and an Apple II netboot server (*a2boot*.)
 
 You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
-# Resources
-
--   [[FAQ]]
--   [[Troubleshooting]]
--   [[Developer Notes]]
--   [[Connect to AFP Server from Mac clients]]
-
-## Installation Guides
--   [[Installation Notes]]
-
-### 3.x
--   [[Installing Netatalk 3 on Fedora]]
--   [[Installing Netatalk 3 on macOS]]
--   [[Installing Netatalk 3 on Solaris 10]]
--   [[Installing Netatalk 3 on OpenIndiana]]
--   [[Installing Netatalk 3 on OpenSUSE]]
--   [[Installing Netatalk 3 on Ubuntu]]
-
-### 2.x
--   [[Installing Netatalk 2 on Debian]]
--   [[Installing Netatalk 2 on Fedora]]
--   [[Installing Netatalk 2 on macOS]]
--   [[Installing Netatalk 2 on OmniOS]]
-
-## Netatalk 2 Specific
-
--   [[AppleTalk Kernel Module]]
--   [[Print Server]]
-
-## Technical Docs
-
--   [[CatalogSearch]]
--   [[Kerberos]]
--   [[Special Files and Folders]]
--   [[Spotlight]]
--   [[Using GDB to Analyze a Crash]]
-
 # External Links
 
 -   [Netatalk Home Page](https://netatalk.sourceforge.io)
