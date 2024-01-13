@@ -1,6 +1,6 @@
 # What is Netatalk?
 
-Netatalk is an open source implementation of AFP (Apple Filing
+Netatalk is a cross-platform open source implementation of AFP (Apple Filing
 Protocol), the protocol used for file sharing on Apple II, Classic Mac
 OS, and Mac OS X 10.0 ~ 10.8. With Mac OS X 10.9 onward, Apple made SMB
 the preferred file sharing protocol, but macOS Sonoma still ships with
