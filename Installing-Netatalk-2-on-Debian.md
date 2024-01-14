@@ -50,7 +50,7 @@ The following example uses the a user called "pi", a single shared
 directory, and a single routerless AppleTalk network without Zones.
 
 ```
-$ mkdir \~/afpshare $ chmod 2775 \~/afpshare
+$ mkdir ~/afpshare $ chmod 2775 ~/afpshare
 ```
 
 Edit the following configuration files:
@@ -65,7 +65,7 @@ At the bottom of the file, add this line:
 /home/pi/afpshare "File Server"
 ```
 
-Tip: You can append *adouble:v1 volcharset:ASCII* if you are having
+Tip: You can append `adouble:v1 volcharset:ASCII` if you are having
 issues with very old versions of Mac OS.
 
 Next file to edit:
@@ -80,21 +80,23 @@ Add this to the bottom of the file:
 - -transall -uamlist uams_guest.so,uams_clrtxt.so,uams_dhx2.so -nosavepassword
 ```
 
-You may customize the *-uamlist* option to disable and enable various
+You may customize the `-uamlist` option to disable and enable various
 authentication methods. For instance, remove uams_guest.so if you want
 to disallow guest access.
 
-Note that the *-nosavepassword* is for additional security, and you may
+Note that the `-nosavepassword` is for additional security, and you may
 opt omit this if you're on a private network.
 
 If your Mac OS system is using a codepage different from MAC_ROMAN, e.g.
-MAC_CYRILLIC, you can specify this in *-maccodepage*. See the afpd.conf
+MAC_CYRILLIC, you can specify this in `-maccodepage`. See the afpd.conf
 documentation for more info. Similarly, if your host system uses a
 different codepage than UTF-8, you can specify that with
-*-unixcodepage*.
+`-unixcodepage`.
 
-For troubleshooting, append something like this: -setuplog "default
-log_maxdebug /var/log/afpd.log"
+For troubleshooting, append something like this:
+```
+-setuplog "default log_maxdebug /var/log/afpd.log"
+```
 
 See the man page for 'afpd.conf' for a breakdown of all of the options
 available.
