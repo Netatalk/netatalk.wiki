@@ -1,15 +1,16 @@
 ## Netatalk Package
 
-**netatalk** is distributed as a package in most Ubuntu and other Debian
-derived Linux distros.
+**Note:** This guide was written for Ubuntu, but is likely to apply for Debian and other Debian-derived distros.
 
-It was dropped from Debian Bookworm, so if you use that OS you either
-have to [pin the netatalk package with the Unstable repo](https://github.com/Netatalk/netatalk/discussions/574),
-or build from scratch as described here.
+**netatalk** is distributed as a package in Ubuntu.
 
 Ubuntu is currently syncing the Unstable netatalk package with their
 production repository, so the package can be installed with apt on
 Ubuntu.
+
+Netatalk was dropped from Debian Bookworm, so if you use that OS you either
+have to [pin the netatalk package with the Unstable repo](https://github.com/Netatalk/netatalk/discussions/574),
+or build from scratch as described here.
 
 This page describes how to install it from scratch if you want to use a
 different version than the one that is distributed.
