@@ -40,4 +40,4 @@ sudo /etc/rc2.d/S90netatalk stop
 ```
 
 # Links
-* https://www.adamretter.org.uk/blog.xql?tag=AFP
+* [Installation Guide for OpenIndiana](https://www.adamretter.org.uk/blog.xql?tag=AFP)
