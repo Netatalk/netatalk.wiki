@@ -18,17 +18,6 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 # External Links
 
--   [Netatalk Home Page](https://netatalk.sourceforge.io)
--   [Release archive on
-    SourceForge](https://sourceforge.net/projects/netatalk/files/)
--   [Netatalk 3.1 Manual](http://netatalk.sourceforge.net/3.1/htmldocs/)
--   [Netatalk 2.3 Manual](https://netatalk.sourceforge.io/2.3/htmldocs/)
--   [Netatalk mailing list
-    archives](https://sourceforge.net/p/netatalk/mailman/)
--   [Netatalk home page from
-    1996](https://web.archive.org/web/19961220161411/http://www.umich.edu/~rsug/netatalk/)
-    (via archive.org)
-
 ## Apple II Software
 
 -   [MG's davex utils](https://github.com/mgcaret/davex-mg-utils) –
