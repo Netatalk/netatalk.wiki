@@ -228,7 +228,7 @@ $ ./configure
 -   Regenerate manpages from XML sources using docbook-xsl stylesheets
 
 Source a non-namespaced copy of docbook-xsl, f.e. from your OS's package
-repo (use the package *without* the `-ns` suffix) or from
+repo (on Debian use the package *without* the `-ns` suffix) or from
 [SourceForge](https://sourceforge.net/projects/docbook/files/docbook-xsl/),
 then configure with `--with-docbook` pointing to the absolute path of
 the docbook-xsl directory.
@@ -239,12 +239,8 @@ are namespaced by default. See [this upstream
 bug](https://github.com/docbook/xslt10-stylesheets/issues/65) for more
 info.
 
-**Note:** [Netatalk 2 has a different
-workflow](https://github.com/Netatalk/netatalk/blob/branch-netatalk-2-3/doc/manual/README)
-for generating and uploading man and html pages.
-
 ```
-$ ./configure --with-docbook=/absolute/path/to/docbook-xsl-1.79.1
+$ ./configure --with-docbook=/usr/share/xml/docbook/stylesheet/docbook-xsl
 $ make html
 $ git add man
 $ git commit -a -m "Generate manpages from XML"
@@ -275,14 +271,6 @@ $ USER=netatalk-sourceforge-adminuser make html-upload
     release.
 
 -   Update the [website](https://github.com/Netatalk/netatalk-homepage)
-
-After updating the website resources, push to the SourceForge webserver
-with:
-
-```
- scp -r *.php css gfx
-[adminuser]@web.sourceforge.net:/home/project-web/netatalk/htdocs/
-```
 
 # Technical Information
 
