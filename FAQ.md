@@ -31,17 +31,17 @@ services are available.
 
 Let's have a look at what has changed compared to 1.6.4:
 
-1.  Netatalk's file server, afpd, now speaking AFP 3.1 allows long
+1. Netatalk's file server, afpd, now speaking AFP 3.1 allows long
     filenames, UTF-8 names, large file support and full Mac OS X
     compatibility
-2.  The print server task, papd, can directly interact with CUPS,
+1. The print server task, papd, can directly interact with CUPS,
     automagically sharing all CUPS queues
-3.  Kerberos V support, allowing true "Single Sign On"
-4.  Whole rework of the CNID subsystem, providing reliable and
+1. Kerberos V support, allowing true "Single Sign On"
+1. Whole rework of the CNID subsystem, providing reliable and
     persistent storage of file and directory IDs
-5.  Huge improvements regarding product documentation making Netatalk's
+1. Huge improvements regarding product documentation making Netatalk's
     features accessible more easily
-6.  Tons of bugs fixed compared to all previous versions
+1. Tons of bugs fixed compared to all previous versions
 
 To make a long story short, everyone not using symlinks inside Netatalk
 shares (this violation of AFP specs is not supported any longer) and
@@ -49,7 +49,7 @@ willing to complete the sometimes extensive upgrade process should
 switch to 2.0. But be sure to read carefully the chapter about upgrading
 in the docs first.
 
-## I think, I found a bug in Netatalk. Where should I report it?
+## I think I found a bug in Netatalk. Where should I report it?
 
 First of all, try to isolate the problem and see whether it's not a
 feature instead (some of the underlying Mac-related basics like
@@ -67,8 +67,7 @@ principles for reporting bugs and asking for help. If you're finally sure
 you found a bug, then please report it at the issue tracker.
 
 In case, the developers want you to provide more details about crashing
-processes, have a look at [[Using GDB to Analyze a
-Crash]].
+processes, have a look at [[Using GDB to Analyze a Crash]].
 
 ## Which CNID scheme should I choose for my volumes?
 
