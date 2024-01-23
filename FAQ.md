@@ -115,27 +115,21 @@ It depends. There are a couple of problems:
     Additionally, this option breaks saving to Netatalk volumes for
     several applications, i.e. OfficeX.
 -   Hiding the metadata stuff from the other platform: You might want to
-    hide all the directories and files described in the [Special Files
-    and Folders](Special_Files_and_Folders) entry by using
+    hide all the directories and files described in the [Special Files and Folders](Special_Files_and_Folders) entry by using
     Samba's veto option. You can do the same for Mac clients too using
     Netatalk's veto option. For samba:
 
-`veto files = /:2eFBCLockFolder/.FBCLockFolder/:2eFBCIndex/.FBCIndex/TheVolumeSettingsFolder/TheFindByContentFolder/Temporary Items/\`  
-`             Network Trash Folder/.AppleDB/:2eVolumeIcon.icns/.VolumeIcon.icns/Icon/.AppleDouble/.AppleDesktop/desktop.ini/RECYCLER/`  
-`delete veto files = Yes`
+```
+veto files = /:2eFBCLockFolder/.FBCLockFolder/:2eFBCIndex/.FBCIndex/TheVolumeSettingsFolder/TheFindByContentFolder/Temporary Items/\
+             Network Trash Folder/.AppleDB/:2eVolumeIcon.icns/.VolumeIcon.icns/Icon/.AppleDouble/.AppleDesktop/desktop.ini/RECYCLER/
+delete veto files = Yes
+```
 
--   File locking: partially working as Netatalk is using POSIX locks and
-    SAMBA uses them too. But SAMBA usually also uses oplocks which
-    should be disabled for interoperating with Netatalk. More
-    importantly, open modes are not synchronized. Thus Samba will now
-    nothing of a deny read/write open [AFP
-    mode](http://developer.apple.com/library/mac/#documentation/Networking/Conceptual/AFP/FileSharingModes/FileSharingModes.html%23//apple_ref/doc/uid/TP40000854-CH233-CHBDEIJE)
-    from an AFP client and vice versa.
+-   File locking: partially working as Netatalk is using POSIX locks and SAMBA uses them too. But SAMBA usually also uses oplocks which should be disabled for interoperating with Netatalk. More importantly, open modes are not synchronized. Thus Samba will now nothing of a deny read/write open [AFP mode](http://developer.apple.com/library/mac/#documentation/Networking/Conceptual/AFP/FileSharingModes/FileSharingModes.html%23//apple_ref/doc/uid/TP40000854-CH233-CHBDEIJE) from an AFP client and vice versa.
 
 ## What are the .AppleDouble and .AppleDB? directories and .Parent files which are created in the Netatalk Shares?
 
-These are described at the [Special Files and
-Folders](Special_Files_and_Folders) page.
+These are described at the [[Special Files and Folders]] page.
 
 ## Why can't I mount more than one server?
 
@@ -146,8 +140,10 @@ often due to what the /etc/hosts file looks like.
 
 "Out of the box", /etc/hosts often looks like:
 
-`127.0.0.1 localhost.localdomain localhost`  
-<some ip addr>` hostname.domainname hostname`
+```
+127.0.0.1 localhost.localdomain localhost
+<some ip addr> hostname.domainname hostname
+```
 
 Netatalk will look at the first line to find out what server it's
 running on. If both servers you're trying to mount have identical first
@@ -158,8 +154,10 @@ The solution, in my hands and as suggested by several members of the
 Netatalk mailing list, is to change the order of entries in /etc/hosts.
 In the example given above, this could be done simply by changing it to:
 
-<some ip addr>` hostname.domainname hostname`  
-`127.0.0.1 localhost.localdomain localhost`
+```
+<some ip addr> hostname.domainname hostname
+127.0.0.1 localhost.localdomain localhost
+```
 
 That is, reversing the order.
 
