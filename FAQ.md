@@ -107,7 +107,7 @@ It depends. There are a couple of problems:
 -   "Illegal" names, that make Windows choke, are still a problem. There
     exists an
     [AppleVolumes](http://netatalk.sourceforge.net/2.3/htmldocs/AppleVolumes.default.5.html)
-    option called "mswindows", which will prevent Mac clients from
+    option called `mswindows`, which will prevent Mac clients from
     saving such names (Netatalk v2 only.) But this leads to Netatalk's afpd breaking the
     AFP specifications and is no real solution (like a working Samba VFS
     module, that mangles such names on demand in a sane way, would be).
@@ -137,7 +137,7 @@ might run into a problem where the workstation thinks that the second
 server is the same as the first one that was mounted. This problem is
 often due to what the /etc/hosts file looks like.
 
-"Out of the box", /etc/hosts often looks like:
+"Out of the box" /etc/hosts often looks like:
 
 ```
 127.0.0.1 localhost.localdomain localhost
