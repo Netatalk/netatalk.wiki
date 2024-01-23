@@ -114,7 +114,7 @@ It depends. There are a couple of problems:
     Additionally, this option breaks saving to Netatalk volumes for
     several applications, i.e. OfficeX.
 -   Hiding the metadata stuff from the other platform: You might want to
-    hide all the directories and files described in the [Special Files and Folders](Special_Files_and_Folders) entry by using
+    hide all the directories and files described in the [[Special Files and Folders]] entry by using
     Samba's veto option. You can do the same for Mac clients too using
     Netatalk's veto option. For samba:
 
