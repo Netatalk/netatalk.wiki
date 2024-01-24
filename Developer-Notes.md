@@ -22,9 +22,9 @@ details on this part.
 
 ## Branching model
 
--   the **main** branch is where development on new features is taking
+-   the **main** branch is where development of new features is taking
     place
--   branches named **branch-netatalk-x.y** for stable releases
+-   branches named **branch-netatalk-x-y** for stable releases
 -   currently stable release branch **branch-netatalk-3-1**
 -   commits go to main (after a review, more on that below)
 -   commits can only go into a release branch if an issue report exists
