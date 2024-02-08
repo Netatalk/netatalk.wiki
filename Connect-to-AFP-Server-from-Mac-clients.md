@@ -33,7 +33,7 @@ On Mac OS X 10.8 or earlier, enter the Go menu, Connect to Server, enter
 afp://\[ip address\], Connect, and then the same username and
 password as above.
 
-On Mac OS 9, you can use a [unofficial Apple extension](https://github.com/dgsga/netatalk/blob/macos/extension/Multicast%20DNS%20%26%20DNS-SD.sit) to enable support for Zeroconf service discovery.
+On Mac OS 9, you can use a [unofficial Apple extension](https://github.com/dgsga/netatalk/blob/oldmacos/extension/Multicast%20DNS%20%26%20DNS-SD.sit) to enable support for Zeroconf service discovery.
 
 ### Troubleshooting
 
