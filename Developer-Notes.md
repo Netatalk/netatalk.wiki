@@ -265,6 +265,35 @@ $ make dist-bzip2
 
 -   Commit updates to the html manual to the [netatalk-homepage](https://github.com/Netatalk/netatalk-homepage) repository, generate html release notes, and author other release updates to the homepage.
 
+## Docker
+
+Build and publish netatalk Docker images.
+
+### Environment Preparation
+
+1. [Install Docker Engine](https://docs.docker.com/engine/install/) in your development environment.
+
+2. Create and enable a cross-compilation builder.
+
+```
+docker buildx create --name mybuilder --bootstrap --use
+```
+
+3. Generate an auth token with your Docker Hub account (read/write/delete privileges).
+
+4. Log in with your Docker Hub user, and pass the auth token when prompted.
+
+```
+docker login -u yourusername
+```
+
+5. Cross compile Docker images with docker buildx.
+
+```
+docker buildx build --load --platform=linux/amd64,linux/arm64 . -t netatalk3
+```
+
+6. That's it! Confirm that the new image is published in the right repository: https://hub.docker.com/u/netatalk
 
 # Technical Information
 
