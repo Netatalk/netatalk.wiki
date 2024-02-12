@@ -290,7 +290,7 @@ docker login -u yourusername
 5. Cross compile Docker images with docker buildx, and push to the Docker Hub container registry.
 
 ```
-docker buildx build --push --platform=linux/amd64,linux/arm64 . -t netatalk/netatalk3:latest
+docker buildx build --push --platform=linux/386,linux/amd64,linux/arm64 . -t netatalk/netatalk3:latest
 ```
 
 6. That's it! Confirm that the new image is published in the right repository: https://hub.docker.com/u/netatalk
