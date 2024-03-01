@@ -18,4 +18,4 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 # External Links
 
-See https://netatalk.io/links
+See [Netatalk Links](https://netatalk.io/links)
