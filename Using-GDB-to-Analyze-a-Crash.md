@@ -72,4 +72,4 @@ This should produce something like this:
     at ../sysdeps/generic/libc-start.c:129
 (gdb)
 ```
-Raise a new issue ticket at the [https://github.com/Netatalk/netatalk/issues](issue tracker) and attach this stack trace.
+Raise a new issue ticket at the [issue tracker](https://github.com/Netatalk/netatalk/issues) and attach this stack trace.
