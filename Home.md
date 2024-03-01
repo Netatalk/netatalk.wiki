@@ -20,11 +20,6 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 ## Classic Mac Software
 
--   [PGPuam](http://web.archive.org/web/20130518225412/http://www.vmeng.com/vinnie/papers/pgpuam.html) – the Classic Mac
-    OS UAM for which netatalk's uams_pgp.so was built
 -   [Multicast DNS & DNS-SD
     extension](https://github.com/dgsga/netatalk/blob/oldmacos/extension/Multicast%20DNS%20%26%20DNS-SD.sit)
     for Rendezvous / Bonjour support on Classic Mac OS
--   [Tardis Chooser
-    extension](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html) for
-    use with the *timelord* daemon
