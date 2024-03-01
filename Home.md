@@ -1,16 +1,16 @@
+Welcome to the Netatalk wiki! Here you can find and contribute to collaborative articles covering topics regarding Netatalk features as well as Mac file sharing and networking.
+
 # What is Netatalk?
 
 Netatalk is a cross-platform open source implementation of AFP (Apple Filing
 Protocol), the protocol used for file sharing on Apple II, Classic Mac
-OS, and Mac OS X 10.0 ~ 10.8. With Mac OS X 10.9 onward, Apple made SMB
-the preferred file sharing protocol, but macOS Sonoma still ships with
-an AFP client.
+OS, and Mac OS X. At the time of writing, AFP is one of several file sharing protocols supported by macOS .
 
-Netatalk supports "AFP over TCP", and if you use the legacy Netatalk v2
+Netatalk supports "AFP over TCP", and if you use the old stable Netatalk v2 release series
 also "AFP over AppleTalk". AppleTalk is required for file sharing with
 very old Macs as well as Apple IIe and IIGS computers, that don't
-support AFP over TCP. Additionally, AppleTalk support brings the
-convenience of automatic service discovery, a printer server (*papd*)
+support AFP over TCP natively. Additionally, AppleTalk support brings the
+convenience of automatic service discovery, a print server (*papd*)
 which can act as a two-way bridge for using modern printers on old Macs,
 a time server (*timelord*), and an Apple II netboot server (*a2boot*.)
 
