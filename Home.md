@@ -18,8 +18,4 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 # External Links
 
-## Classic Mac Software
-
--   [Multicast DNS & DNS-SD
-    extension](https://github.com/dgsga/netatalk/blob/oldmacos/extension/Multicast%20DNS%20%26%20DNS-SD.sit)
-    for Rendezvous / Bonjour support on Classic Mac OS
+See https://netatalk.io/links
