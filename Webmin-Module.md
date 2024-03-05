@@ -6,6 +6,28 @@ This page is meant to give an overview of the feature set and usage notes of the
 
 ## v3 Module
 
-
 ## v2 Module
 
+![Webmin Module screenshot](https://netatalk.io/gfx/webmin2_1.png)
+
+The module index is the hub for all of the module's features. You can see the configured shared volumes and virtual servers, as well as start and stop the netatalk daemons from here.
+
+![Webmin Module screenshot](https://netatalk.io/gfx/webmin2_2.png)
+
+Complete support for all volume options are available when creating new or editing shared volumes.
+
+![Webmin Module screenshot](https://netatalk.io/gfx/webmin2_3.png)
+
+The most commonly used virtual AppleShare server options are available through the GUI.
+
+![Webmin Module screenshot](https://netatalk.io/gfx/webmin2_4.png)
+
+Connected users can be observed and disconnected.
+
+![Webmin Module screenshot](https://netatalk.io/gfx/webmin2_5.png)
+
+The response from `asip-status` gives you an overview of the addresses and capabilities of the AFP server.
+
+![Webmin Module screenshot](https://netatalk.io/gfx/webmin2_6.png)
+
+An interactive config file editor is also available for manual fine tuning of settings.
