@@ -5,6 +5,25 @@ At the time of writing, a maintained module for the latest stable Netatalk v3 ex
 This page is meant to give an overview of the feature set and usage notes of the module. Installation instructions can be found in the respective README file, and will not be repeated here.
 
 ## v3 Module
+<img src="https://netatalk.io/gfx/webmin3_1.png" alt="Webmin Module screenshot" width="75%" height="auto">
+
+The module index is the hub for all of the module's features. You can see the configured shared volumes, as well as start and stop the netatalk daemons from here.
+
+<img src="https://netatalk.io/gfx/webmin3_2.png" alt="Webmin Module screenshot" width="75%" height="auto">
+
+Create or edit a shared volume.
+
+<img src="https://netatalk.io/gfx/webmin3_3.png" alt="Webmin Module screenshot" width="75%" height="auto">
+
+Create or edit volume presets, which can be used to streamline configuration of multiple volumes at once.
+
+<img src="https://netatalk.io/gfx/webmin3_4.png" alt="Webmin Module screenshot" width="75%" height="auto">
+
+Create or edit home shares.
+
+<img src="https://netatalk.io/gfx/webmin3_5.png" alt="Webmin Module screenshot" width="75%" height="auto">
+
+Modify global server settings. A subset of commonly used settings are exposed in the GUI.
 
 ## v2 Module
 
