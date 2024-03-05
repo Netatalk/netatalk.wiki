@@ -39,6 +39,10 @@ Complete support for all volume options are available when creating new or editi
 
 The most commonly used virtual AppleShare server options are available through the GUI.
 
+<img src="https://netatalk.io/gfx/webmin2_6.png" alt="Webmin Module screenshot" width="75%" height="auto">
+
+An interactive config file editor is also available for manual fine tuning of settings.
+
 ## Common Functions
 
 <img src="https://netatalk.io/gfx/webmin2_4.png" alt="Webmin Module screenshot" width="75%" height="auto">
@@ -48,7 +52,3 @@ Connected users can be observed and disconnected.
 <img src="https://netatalk.io/gfx/webmin2_5.png" alt="Webmin Module screenshot" width="75%" height="auto">
 
 The response from `asip-status` gives you an overview of the addresses and capabilities of the AFP server.
-
-<img src="https://netatalk.io/gfx/webmin2_6.png" alt="Webmin Module screenshot" width="75%" height="auto">
-
-An interactive config file editor is also available for manual fine tuning of settings.
