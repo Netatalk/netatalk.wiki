@@ -20,6 +20,8 @@ Complete support for all volume options are available when creating new or editi
 
 The most commonly used virtual AppleShare server options are available through the GUI.
 
+## Common Functions
+
 <img src="https://netatalk.io/gfx/webmin2_4.png" alt="Webmin Module screenshot" width="75%" height="auto">
 
 Connected users can be observed and disconnected.
