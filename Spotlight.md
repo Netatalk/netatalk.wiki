@@ -5,7 +5,11 @@ Spotlight technology for searching AFP volumes.
 
 The official documentation for compiling and using Netatalk with
 Spotlight support is available in the online
-[manual](http://netatalk.sourceforge.net/3.1/htmldocs/)
+[manual](http://netatalk.sourceforge.net/stable/htmldocs/)
+
+![Mac OS X content search](https://netatalk.io/gfx/searching_for_content.png)
+
+Spotlight allows you to search both for file names as well as file contents.
 
 ## Troubleshooting
 
