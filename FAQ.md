@@ -164,4 +164,4 @@ That is, reversing the order.
 
 Starting with Netatalk 2.1 there's a dedicated and versatile utility
 exactly for this purpose:
-[dbd](http://netatalk.sourceforge.net/3.1/htmldocs/dbd.1.html).
+[dbd](http://netatalk.io/stable/htmldocs/dbd.1.html).
