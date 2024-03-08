@@ -1,4 +1,4 @@
-# Code Contribution Process
+# How to Contribute
 
 Netatalk source code is hosted in a shared git repository.
 
