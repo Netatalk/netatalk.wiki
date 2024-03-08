@@ -187,17 +187,19 @@ PR, and a link back to the GitHub issue ticket.
 
 ## Updating Documentation
 
-The Netatalk documentation consists of two parts: the man pages and the
-manual on the website. Both are managed in docbook XML format under the
+The Netatalk documentation consists of two parts:
+the *NIX manual pages in [troff](https://troff.org/) format
+and the [html manual](https://netatalk.io/stable/htmldocs/) hosted on the website.
+Both are generated from [docbook](https://docbook.org/) XML sources housed under the
 `doc/` directory in the source tree.
 
 When making code changes that warrant an update to the documentation,
 such as adding, changing or deprecating functionality, please make sure
-the updates to the xml sources for the documentation are included as
+the updates to the XML sources for the documentation are included as
 part of the changeset in your PR.
 
 If the changeset of your PR warrants a bullet point in the changelog,
-please include an update to NEWS as part of your changeset as well.
+please include an update to the NEWS file as part of your changeset as well.
 
 # Technical Information
 
