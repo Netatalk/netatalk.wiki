@@ -35,5 +35,6 @@ Development
 
 * [[Developer Notes]]
 * [[Using GDB to Analyze a Crash]]
+* [[Release Process]]
 
 <a href="https://netatalk.sourceforge.io/docs"><img src="https://netatalk.sourceforge.io/gfx/daemon.gif" alt="Netatalk Logo"/></a>
