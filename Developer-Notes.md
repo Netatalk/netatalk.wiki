@@ -65,12 +65,12 @@ At the end the author adds their signed-off tag.
 ## Basic Netatalk Git
 
 The mother git repository is located at
-*https://github.com/Netatalk/netatalk.git*
+`https://github.com/Netatalk/netatalk.git`
 
 If you are a Netatalk team member, you create and push work branches
 directly in the mother repository.
 
-If you are an external code contributor (thank you for contributing!)
+If you are an non-member code contributor (thank you for volunteering!)
 then work from your own fork of the Netatalk repository. Please follow
 the [GitHub workflow to create your
 fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo),
