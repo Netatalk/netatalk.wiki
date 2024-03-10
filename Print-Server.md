@@ -3,6 +3,8 @@ Netatalk 2 provides an AppleTalk compatible printer server daemon called `papd`.
 # Installation
 Install the CUPS backend on your system before configuring Netatalk.
 
+F.e. on Debian or Ubuntu:
+
 ```
 $ sudo apt install cups
 ```
@@ -71,10 +73,8 @@ If you see your printer here, the only thing left is to configure the printer on
 1. Pick the LaserWriter driver in the Chooser. Your printer should appear in the list of PostScript printers.
     1. If using LaserWriter 7 or earlier, just selecting the printer should be enough.
     2. If using LaserWriter 8, click Setup.
-2. When given the option to pick PPD (printer description file) choose plain LaserWriter from the list.
+2. If given the option to pick PPD (printer description file) choose Generic or plain LaserWriter. (As of v2.3, `papd` doesn’t use the PPD info.)
 3. Print!
 
 # Troubleshooting
-If the LaserWriter driver fails to properly spool the print job to the printer, you may want to try to configure is differently through CUPS. Here it is helpful to have the web interface ready. Go to the Administration page, Add Printer, then pick the printer you want to share from the list of detected ones. Note that one printer may expose several interfaces, so choose the one that seems the most likely to work with LaserWriter spool queues. Afterwards, check with the nbplkup command which printers are available over AppleTalk, and have a look in the Chooser if a different printer has been detected now.
-
-You may also experiment with different PPD files in the Chooser and see it that makes a difference.
+If the LaserWriter driver fails to properly spool the print job to the printer, you may want to try to configure is differently through CUPS. Here it is helpful to have the web interface ready. Go to the Administration page, Add Printer, then pick the printer you want to share from the list of detected ones. Note that one printer may expose several interfaces, so choose the one that seems the most likely to work with LaserWriter spool queues. Afterwards, check with the `nbplkup` command which printers are available over AppleTalk, and have a look in the Chooser if a different printer has been detected now.
