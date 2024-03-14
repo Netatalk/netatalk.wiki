@@ -3,10 +3,27 @@
 Install required packages with the package manager of your choice:
 
 ```
-$ sudo apt install build-essential libssl-dev libdb-dev \
-autotools-dev automake libtool libtool-bin pkg-config libcups2-dev cups \
-libavahi-client-dev libgcrypt20-dev tcpd libcrack2-dev libacl1-dev \
-libldap2-dev quota libtirpc-dev
+$ sudo apt install \
+    autoconf \
+    automake \
+    docbook-xsl \
+    libacl1-dev \
+    libavahi-client-dev \
+    libcrack2-dev \
+    libcups2-dev \
+    libdb-dev \
+    libgcrypt-dev \
+    libkrb5-dev \
+    libldap2-dev \
+    libltdl-dev \
+    libpam0g-dev \
+    libssl-dev \
+    libtirpc-dev \
+    libtool \
+    libtool-bin \
+    libwrap0-dev \
+    quota \
+    tcpd
 ```
 
 -   libcups2-dev is required for CUPS support. If you don't need an
@@ -33,7 +50,8 @@ install the software:
 
 ```
 $ ./configure --enable-systemd --sysconfdir=/etc --with-uams-path=/usr/lib/netatalk
-$ make all $ sudo make install
+$ make all
+$ sudo make install
 ```
 
 If this process finishes without errors, you should now have the
