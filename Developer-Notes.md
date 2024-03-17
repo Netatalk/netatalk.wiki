@@ -203,6 +203,19 @@ please include an update to the NEWS file as part of your changeset as well.
 
 # Technical Information
 
+## Documentation
+
+Netatalk documentation is maintained in DocBook XML format, which can be transformed to human-readable formats for consumption.
+
+For one, use DocBook XSL stylesheets to transform to for instance troff manual pages, or html pages for publishing on the web.
+The Netatalk build system provides this facility through the `--with-docbook` configure option.
+
+Or, use something like `dblatex` to transform to a variety of formats, for instance PDF.
+
+```
+$ dblatex ./doc/manual/manual.xml
+```
+
 ## Creating patches
 
 This describes the traditional method of creating plain text patch
