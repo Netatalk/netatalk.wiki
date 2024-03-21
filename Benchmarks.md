@@ -8,7 +8,7 @@ Upload is a transfer from client to server. Download is a transfer from server t
 - Client: macOS Sonoma
 - Network: Both connected to the same Wi-Fi AP
 
-Three data points per test case, with the median result is marked in bold below.
+Three data points per test case, with the median result is marked in bold below. Lower is better.
 
 | Server App | 1x 2GB file Upload | Download | 1000x 10KB files Upload | Download |
 |----------|----------|----------|----------|----------|
