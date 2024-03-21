@@ -16,4 +16,4 @@ Three data points per test case, with the median result is marked in bold below.
 | Samba 4.17.12 | 45 **47** 52 | 45 **48** 52 | 99 **100** 101 | 53 **53** 54 |
 | NFS 2.6.2 | 204 **205** 208 | 136 **139** 139 | 97 **97** 99 | 24 **24** 25 |
 
-- Unit is seconds, rounded down to the integer
+*Unit is seconds, rounded down to the integer*
