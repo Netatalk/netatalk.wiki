@@ -5,7 +5,7 @@ Here you can find and contribute to collaborative articles covering topics regar
 
 Netatalk is a cross-platform open source implementation of AFP (Apple Filing
 Protocol), the protocol used for file sharing on Apple II, Classic Mac
-OS, and Mac OS X. At the time of writing, AFP is one of several file sharing protocols supported by macOS.
+OS, and Mac OS X. At the time of writing, AFP is one of several file sharing protocols with client support in macOS.
 
 Netatalk supports "AFP over TCP", and if you use the old stable Netatalk v2 release series
 also "AFP over AppleTalk". AppleTalk is required for file sharing with
