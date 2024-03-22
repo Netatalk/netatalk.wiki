@@ -1,5 +1,5 @@
-Welcome to the Netatalk wiki - file sharing for the Apple Macintosh since 1990!
-Here you can find and contribute to collaborative articles covering topics regarding Netatalk features as well as Mac file sharing and networking.
+Welcome to the Netatalk wiki - Open Source file sharing for the Apple Macintosh since 1990!
+Here you can find and contribute to collaborative articles covering topics regarding Netatalk features as well as Mac and Apple II file sharing and networking.
 
 # What is Netatalk?
 
