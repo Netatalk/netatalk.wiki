@@ -86,8 +86,9 @@ docker buildx create --name mybuilder --bootstrap --use
 docker login -u yourusername
 ```
 
-5. Cross compile Docker images with docker buildx, and push to the Docker Hub container registry.
-Tag both "latest" as well as the current release version, e.g. "3.2.0".
+5. Cross compile Docker images with docker buildx, and push to the Docker Hub container registry. We currently cross compile for 32bit/64bit x86, and 32bit/64bit ARM.
+
+6. Tag both "latest" as well as the current release version, e.g. "3.2.0".
 
 ```
 docker buildx build --push --platform=linux/386,linux/amd64,linux/arm/v6,linux/arm64 . -t netatalk/netatalk3:latest -t netatalk/netatalk3:3.2.0
