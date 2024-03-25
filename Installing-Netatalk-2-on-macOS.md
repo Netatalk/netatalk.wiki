@@ -8,11 +8,11 @@ When installing Netatalk 2.2 on Macs running Mojave (10.14) onwards the dependen
 
 `brew install berkeley-db libtool automake autoconf libevent libgcrypt mysql openssl@1.1 libressl pkg-config`
 
-**Then clone the Netatalk repository, checkout the 2.2 branch and cd to that folder:**
+**Then clone the Netatalk repository, checkout the 2.3 branch and cd to that folder:**
 
 `git clone https://github.com/Netatalk/netatalk.git`
 
-`git checkout branch-netatalk-2.2`
+`git checkout branch-netatalk-2.3`
 
 `cd /path/to/netatalk/clone`
 
