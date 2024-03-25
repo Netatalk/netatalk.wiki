@@ -94,4 +94,4 @@ docker login -u yourusername
 docker buildx build --push --platform=linux/386,linux/amd64,linux/arm/v6,linux/arm64 . -t netatalk/netatalk3:latest -t netatalk/netatalk3:3.2.0
 ```
 
-6. That's it! Confirm that the new image is published in the right repository: https://hub.docker.com/u/netatalk
+7. That's it! Confirm that the new image is published in the right repository: https://hub.docker.com/u/netatalk
