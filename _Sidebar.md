@@ -5,6 +5,7 @@ Resources
 * [[Connect to AFP Server from Mac clients]]
 * [[Installation Notes]]
 * [[Webmin Module]]
+* [[Benchmarks]]
 
 Netatalk v3 Installation
 
