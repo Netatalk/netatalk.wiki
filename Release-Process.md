@@ -72,7 +72,7 @@ Given a version number **MAJOR.MINOR.PATCH**, increment the:
 
 1. **MAJOR** version when you make incompatible API changes
 1. **MINOR** version when you add functionality, deprecate unused functionality, or introduce changes that require modification to configuration in existing deployment
-1. **PATCH** version when you make backward compatible bug fixes
+1. **PATCH** version when you make backward compatible bug fixes, or add minor functionality
 
 Historically, this project has used **alpha** and **beta** suffices for early major and minor releases, but this is not a practice at the time of writing.
 
