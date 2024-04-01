@@ -64,6 +64,18 @@ $ make dist-bzip2
 
 -   Commit updates to the html manual to the [netatalk-homepage](https://github.com/Netatalk/netatalk-homepage) repository, generate html release notes, and author other release updates to the homepage.
 
+### Versioning Scheme
+
+This project uses a custom variant of [Semantic Versioning](https://semver.org/).
+
+Given a version number **MAJOR.MINOR.PATCH**, increment the:
+
+1. **MAJOR** version when you make incompatible API changes
+1. **MINOR** version when you add functionality, deprecate unused functionality, or introduce changes that require modification to configuration in existing deployment
+1. **PATCH** version when you make backward compatible bug fixes
+
+Historically, this project has used **alpha** and **beta** suffices for early major and minor releases, but this is not a practice at the time of writing.
+
 ## Docker
 
 Build and publish netatalk Docker images.
