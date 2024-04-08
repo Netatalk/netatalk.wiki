@@ -4,25 +4,27 @@ When installing Netatalk 2.2 on Macs running Mojave (10.14) onwards the dependen
 
 `/bin/bash -c "$(curl -fsS https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
-**Then install the dependencies:**
+## Install the dependencies
 
 `brew install berkeley-db libtool automake autoconf libevent libgcrypt mysql openssl@1.1 libressl pkg-config`
 
-**Then clone the Netatalk repository, checkout the 2.3 branch and cd to that folder:**
+## Clone the Netatalk repository
+
+Checkout the 2.3 branch and cd to that folder:
 
 `git clone https://github.com/Netatalk/netatalk.git`
 
-`git checkout branch-netatalk-2.3`
+`git checkout branch-netatalk-2-3`
 
 `cd /path/to/netatalk/clone`
 
-**The paths for your SSL and BDB installations can be found by typing:**
+### The paths for your SSL and BDB installations can be found by typing
 
 `brew --prefix berkeley-db`
 
 `brew --prefix openssl@1.1` or `brew --prefix libressl`
 
-**To compile run the following commands:**
+## Compile and run
 
 `./bootstrap`
 
@@ -32,6 +34,27 @@ When installing Netatalk 2.2 on Macs running Mojave (10.14) onwards the dependen
 
 Note: The `--disable-ddp` flag is required, since macOS doesn't have an AppleTalk network stack at the time of writing.
 
-**To install:**
+## Install
 
 `sudo make install`
+
+## Enable the launchd daemon
+
+```
+sudo launchctl enable system/io.netatalk.daemon
+launchctl start netatalk
+```
+
+Underneath the hood we use a controller script called `netatalkd` that sets up the required environment.
+
+To start netatalk daemons:
+
+```
+sudo netatalkd start
+```
+
+To stop netatalk daemons:
+
+```
+sudo netatalkd stop
+```
