@@ -234,3 +234,4 @@ Start Netatalk.
     netatalk](http://pkg.openindiana.org/sfe/en/search.shtml?token=netatalk)
 -   [netatalk - Solaris
     package](http://www.opencsw.org/packages/netatalk/)
+-   [Installation Guide for OpenIndiana](https://www.adamretter.org.uk/blog.xql?tag=AFP)
