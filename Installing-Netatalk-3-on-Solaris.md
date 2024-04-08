@@ -85,6 +85,18 @@ svcadm enable svc:/network/netatalk:default
 
 Enjoy!
 
+## Meson build system
+
+This applies only if you are using the Meson build system instead of GNU Autotools:
+
+The base image of Solaris 11.4 comes with Meson v0.59.2 which is too old for Netatalk. Uninstall the stock Meson and install the one distributed by Python pip instead.
+
+```
+# pkg uninstall meson
+# pkg update --accept
+# pip install meson
+```
+
 # Solaris 10
 
 Tested on [Solaris 10 (1/13)](https://www.oracle.com/solaris/solaris10/downloads/solaris10-get-jsp-downloads.html)
