@@ -1,12 +1,10 @@
 NetBSD is one out of a handful of distributions that still actively maintain an AppleTalk kernel module.
 
-Additionally, it has an up-to-date Netatalk 2.x package in its package repository:
-
-https://pkgsrc.se/net/netatalk22
+Additionally, it has an up-to-date [Netatalk 2.x package](https://pkgsrc.se/net/netatalk22) in the pkgsrc repository that works out of the box.
 
 # Required packages
 
-Before starting, make sure you have a working pgksrc environment: http://www.netbsd.org/docs/misc/index.html#package-management
+Before starting, make sure you have a [working pkgsrc environment](http://www.netbsd.org/docs/misc/index.html#package-management). 
 
 Install the packages that netatalk22 depends on:
 
