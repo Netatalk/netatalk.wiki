@@ -10,16 +10,16 @@ Install the latest SRU for Solaris 11 to get as modern packages as possible.
 
 ```
 pkg install \
-              autoconf \
-              automake \
-              bison \
-              flex \
-              gcc \
-              libevent \
-              libgcrypt \
-              libtool \
-              pkg-config \
-              tracker
+  autoconf \
+  automake \
+  bison \
+  flex \
+  gcc \
+  libevent \
+  libgcrypt \
+  libtool \
+  pkg-config \
+  tracker
 ```
 
 ### Build additional packages from source
@@ -56,8 +56,8 @@ cd ..
 ./configure \
   --enable-krbV-uam \
   --enable-pgp-uam \
-  --with-init-style=solaris
-  --with-tracker-pkgconfig-version=2.0
+  --with-init-style=solaris \
+  --with-tracker-pkgconfig-version=2.0 \
   --without-afpstats \
   MAKE=gmake \
   PKG_CONFIG_PATH=/usr/lib/amd64/pkgconfig
