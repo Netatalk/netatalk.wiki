@@ -18,6 +18,7 @@ Netatalk v3 Installation
 
 Netatalk v2 Installation
 
+* [[Installing Netatalk 2 on Alpine Linux]]
 * [[Installing Netatalk 2 on Debian]]
 * [[Installing Netatalk 2 on Fedora]]
 * [[Installing Netatalk 2 on macOS]]
