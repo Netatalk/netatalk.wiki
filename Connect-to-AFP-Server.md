@@ -106,7 +106,7 @@ TCP/IP control panel, configure DHCP and make sure you can ping the host
 system with OTTool or similar utility. At this point, you should be able
 to reach the shared drive through TCP, if not DDP.
 
-# afpfs-ng
+# Cross-Platform Client
 
 It is possible to connect to an AFP server from a non-Mac machine by using a cross-platform open source AFP client called `afpfs-ng`.
 
