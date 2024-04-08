@@ -1,11 +1,11 @@
-# Classic Mac Network Basics
+# Overview
 
 Getting started with Netatalk, or AFP file sharing in general, on
 Classic Mac OS and earlier OSX can be a daunting task. This page aims to
 summarize a handful of tips & tricks for getting started with and
 troubleshooting your vintage Mac network.
 
-## Connect with TCP
+## Connect from a Mac client with TCP
 
 If you have configured Netatalk with support for Zeroconf (for Mac OS X
 10.2 or later) or SLP (for Mac OS X 10.0 and 10.1) service discovery
@@ -105,6 +105,14 @@ Transport software on the emulated system as instructed above. In the
 TCP/IP control panel, configure DHCP and make sure you can ping the host
 system with OTTool or similar utility. At this point, you should be able
 to reach the shared drive through TCP, if not DDP.
+
+# afpfs-ng
+
+It is possible to connect to an AFP server from a non-Mac machine by using a cross-platform open source AFP client called `afpfs-ng`.
+
+The original project has been dormant for many years. However, there are a number of forks available that aim to keep the software up to date.
+
+[One such fork is maintained by a netatalk project member](https://github.com/rdmark/afpfs-ng). It runs well on modern systems via the afpcmd CLI tool. However, the Fuse filesystem integration is unstable at the time of writing and is not recommended 
 
 # See Also
 
