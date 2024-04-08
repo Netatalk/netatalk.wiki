@@ -4,7 +4,7 @@ This page contains notes on configuring and installing Netatalk on [OmniOS Commu
 A git client as well as the autotools, gcc compiler and Berkeley DB are needed.
 
 ```
-pkg install git libtool automake gcc7 bdb
+pkg install git libtool automake gcc7 bdb pkg-config
 ```
 
 # Configure and compile
