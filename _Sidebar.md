@@ -8,22 +8,22 @@ Resources
 
 Netatalk v3 Installation
 
-* [[Installing Netatalk 3 on Fedora]]
-* [[Installing Netatalk 3 on FreeBSD]]
-* [[Installing Netatalk 3 on macOS]]
-* [[Installing Netatalk 3 on Solaris]]
-* [[Installing Netatalk 3 on OpenIndiana]]
-* [[Installing Netatalk 3 on OpenSUSE]]
-* [[Installing Netatalk 3 on Ubuntu]]
+* [[Installing on Fedora Linux|Installing Netatalk 3 on Fedora Linux]]
+* [[Installing on FreeBSD|Installing Netatalk 3 on FreeBSD]]
+* [[Installing on macOS|Installing Netatalk 3 on macOS]]
+* [[Installing on Solaris|Installing Netatalk 3 on Solaris]]
+* [[Installing on OpenIndiana|Installing Netatalk 3 on OpenIndiana]]
+* [[Installing on OpenSUSE|Installing Netatalk 3 on OpenSUSE]]
+* [[Installing on Ubuntu|Installing Netatalk 3 on Ubuntu]]
 
 Netatalk v2 Installation
 
-* [[Installing Netatalk 2 on Alpine Linux]]
-* [[Installing Netatalk 2 on Debian]]
-* [[Installing Netatalk 2 on Fedora]]
-* [[Installing Netatalk 2 on macOS]]
-* [[Installing Netatalk 2 on NetBSD]]
-* [[Installing Netatalk 2 on OmniOS]]
+* [[Installing Alpine Linux|Installing Netatalk 2 on Alpine Linux]]
+* [[Installing Debian GNU/Linux|Installing Netatalk 2 on Debian GNU/Linux]]
+* [[Installing Fedora Linux|Installing Netatalk 2 on Fedora Linux]]
+* [[Installing macOS|Installing Netatalk 2 on macOS]]
+* [[Installing NetBSD|Installing Netatalk 2 on NetBSD]]
+* [[Installing OmniOS|Installing Netatalk 2 on OmniOS]]
 
 Technical Docs
 
