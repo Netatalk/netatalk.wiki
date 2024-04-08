@@ -2,7 +2,7 @@ Resources
 
 * [[FAQ]]
 * [[Troubleshooting]]
-* [[Connect to AFP Server from Mac clients]]
+* [[Connect to AFP Server]]
 * [[Webmin Module]]
 * [[Benchmarks]]
 
@@ -40,4 +40,4 @@ Development
 * [[Using GDB to Analyze a Crash]]
 * [[Release Process]]
 
-<a href="https://netatalk.sourceforge.io/docs"><img src="https://netatalk.sourceforge.io/gfx/daemon.gif" alt="Netatalk Logo"/></a>
+<a href="https://netatalk.io/docs"><img src="https://netatalk.io/gfx/daemon.gif" alt="Netatalk Logo"/></a>
