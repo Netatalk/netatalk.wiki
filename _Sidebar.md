@@ -3,7 +3,6 @@ Resources
 * [[FAQ]]
 * [[Troubleshooting]]
 * [[Connect to AFP Server from Mac clients]]
-* [[Installation Notes]]
 * [[Webmin Module]]
 * [[Benchmarks]]
 
@@ -23,6 +22,7 @@ Netatalk v2 Installation
 * [[Installing Netatalk 2 on Debian]]
 * [[Installing Netatalk 2 on Fedora]]
 * [[Installing Netatalk 2 on macOS]]
+* [[Installing Netatalk 2 on NetBSD]]
 * [[Installing Netatalk 2 on OmniOS]]
 
 Technical Docs
