@@ -17,3 +17,9 @@ Install netatalk22 itself:
 ```
 pkg_add netatalk22
 ```
+
+# Configuration
+
+When building netatalk from source code, make sure to enable the NetBSD init script with `--enable-netbsd` or equivalent.
+
+Once installed, you can control the netatalk service as [any other NetBSD service](https://www.netbsd.org/docs/guide/en/chap-rc.html).
