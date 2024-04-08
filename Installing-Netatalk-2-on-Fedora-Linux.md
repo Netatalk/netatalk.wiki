@@ -1,4 +1,4 @@
-Netatalk 2.2 works well on Fedora (tested on Fedora 38 and 39 for x86-64) with just a few wrinkles.  The steps are the same for Fedora Workstation and Fedora Server.  This guide does not replace [the full documentation](https://netatalk.sourceforge.io/2.2/htmldocs/); instead it supplements it.
+Netatalk 2.2 works well on Fedora (tested on Fedora 38 and 39 for x86-64) with just a few wrinkles.  The steps are the same for Fedora Workstation and Fedora Server.  This guide does not replace [the full documentation](https://netatalk.sourceforge.io/2.3/htmldocs/); instead it supplements it.
 
 # Prepare the environment
 First up, the prerequisites.  Install them with this command:
