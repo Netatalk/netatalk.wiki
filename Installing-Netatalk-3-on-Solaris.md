@@ -108,8 +108,8 @@ Configure
 Build and install
 
 ```
-ninja -C build
-ninja -C build install
+# ninja -C build
+# ninja -C build install
 ```
 
 # Solaris 10
