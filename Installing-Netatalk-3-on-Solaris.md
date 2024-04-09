@@ -97,6 +97,21 @@ The base image of Solaris 11.4 comes with Meson v0.59.2 which is too old for Net
 # pip install meson
 ```
 
+Configure
+
+```
+# PKG_CONFIG_PATH=/usr/lib/amd64/pkgconfig meson setup build \
+  -Dwith-init-style=solaris \
+  -Dwith-tracker-pkgconfig-version=2.0
+```
+
+Build and install
+
+```
+ninja -C build
+ninja -C build install
+```
+
 # Solaris 10
 
 Tested on [Solaris 10 (1/13)](https://www.oracle.com/solaris/solaris10/downloads/solaris10-get-jsp-downloads.html)
