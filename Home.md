@@ -17,6 +17,20 @@ a time server (*timelord*), and an Apple II netboot server (*a2boot*.)
 
 You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
+## Netatalk Logo
+
+The Netatalk logo depicts a stylized [BSD Daemon](https://en.wikipedia.org/wiki/BSD_Daemon) on top of an [AppleShare](https://en.wikipedia.org/wiki/AppleShare) serving tray, hooked up to a daisy-chained [AppleTalk](https://en.wikipedia.org/wiki/AppleTalk) network.
+
+<img src="https://netatalk.io/gfx/logo.png" alt="Netatalk Logo" width="200px" height="auto">
+
+It evolved from an early Netatalk AFP volume icon.
+
+<img src="https://netatalk.io/gfx/afpd-icon.gif" alt="Netatalk Logo" width="64px" height="auto">
+
+By the early 2000s, a colorized version was featured on the [project website](http://web.archive.org/web/20030207075049/http://rsug.itd.umich.edu/software/netatalk.html).
+
+<img src="https://netatalk.io/gfx/daemon.gif" alt="Netatalk Logo">
+
 # External Links
 
 See [Netatalk Links](https://netatalk.io/links)
