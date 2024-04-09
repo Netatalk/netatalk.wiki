@@ -87,7 +87,7 @@ Enjoy!
 
 ## Meson build system
 
-This applies only if you are using the Meson build system instead of GNU Autotools:
+This applies only if you are using the Meson build system instead of GNU Autotools (Netatalk 3.2 or later):
 
 The base image of Solaris 11.4 comes with Meson v0.59.2 which is too old for Netatalk. Uninstall the stock Meson and install the one distributed by Python pip instead.
 
