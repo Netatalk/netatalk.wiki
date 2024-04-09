@@ -19,17 +19,19 @@ You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
 
 ## Netatalk Logo
 
-The Netatalk logo depicts a stylized [BSD Daemon](https://en.wikipedia.org/wiki/BSD_Daemon) on top of an [AppleShare](https://en.wikipedia.org/wiki/AppleShare) serving tray, hooked up to a daisy-chained [AppleTalk](https://en.wikipedia.org/wiki/AppleTalk) network.
-
-<img src="https://netatalk.io/gfx/logo.png" alt="Netatalk Logo" width="200px" height="auto">
-
-It evolved from an early Netatalk AFP volume icon encoded in the project's source code.
+The Netatalk logo depicts a stylized [BSD Daemon](https://en.wikipedia.org/wiki/BSD_Daemon) on top of an [AppleShare](https://en.wikipedia.org/wiki/AppleShare) serving tray, hooked up to a daisy-chained [LocalTalk](https://en.wikipedia.org/wiki/LocalTalk) network.
 
 <img src="https://netatalk.io/gfx/afpd-icon.gif" alt="Netatalk Logo" width="128px" height="auto">
 
-By the early 2000s, a colorized version was featured on the [project website](http://web.archive.org/web/20030207075049/http://rsug.itd.umich.edu/software/netatalk.html).
+It evolved from an early Netatalk AFP volume icon [encoded in the project's source code](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/icon.h).
 
 <img src="https://netatalk.io/gfx/daemon.gif" alt="Netatalk Logo">
+
+By the early 2000s, a colorized version was featured on the [project website](http://web.archive.org/web/20030207075049/http://rsug.itd.umich.edu/software/netatalk.html).
+
+<img src="https://netatalk.io/gfx/logo.png" alt="Netatalk Logo" width="140px" height="auto">
+
+The present design was [introduced in 2005](https://netatalk.io/2.0/Netatalk-Manual.pdf) following the release of Netatalk 2.0.
 
 # External Links
 
