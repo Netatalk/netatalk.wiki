@@ -164,4 +164,10 @@ That is, reversing the order.
 
 Starting with Netatalk 2.1 there's a dedicated and versatile utility
 exactly for this purpose:
-[dbd](http://netatalk.io/stable/htmldocs/dbd.1.html).
+[dbd](https://netatalk.io/stable/htmldocs/dbd.1.html).
+
+## How do I pronouce netatalk?
+
+Ah, good question! The unenlightened often mispronounce this word \'net-'a-to.k\. The correct pronunciation is \'ned-*-to.k\ (the 't' is soft, like d, and the first 'a' is a schwa).
+
+![Netatalk pronunciation guide](https://netatalk.io/gfx/nedetok.gif)
