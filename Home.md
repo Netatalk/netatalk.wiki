@@ -33,8 +33,8 @@ The complete stack looks like this:
 
 *Netatalk 2.x* also supports the **AppleTalk Protocol Suite** for legacy Macs,
 Lisas and Apple IIs via the `atalkd` daemon.
-EtherTalk Phase I and II, 
-DDP, RTMP, NBP, ZIP, AEP, ATP, PAP, and ASP protocols are supported.
+In provides support for EtherTalk Phase I and II, RTMP, NBP, ZIP, AEP, ATP, PAP, and ASP protocols,
+while expecting the operating system's kernel to supply the DDP protocol.
 The complete stack looks like this:
 
 ```
