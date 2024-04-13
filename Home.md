@@ -7,15 +7,58 @@ Netatalk is a cross-platform open source implementation of AFP (Apple Filing
 Protocol), the protocol used for file sharing on Apple II, Classic Mac
 OS, and Mac OS X. At the time of writing, AFP is one of several file sharing protocols with client support in macOS.
 
-Netatalk supports "AFP over TCP", and if you use the old stable Netatalk v2 release series
-also "AFP over AppleTalk". AppleTalk is required for file sharing with
-very old Macs as well as Apple IIe and IIGS computers, that don't
-support AFP over TCP natively. Additionally, AppleTalk support brings the
-convenience of automatic service discovery, a print server (*papd*)
-which can act as a two-way bridge for using modern printers on old Macs,
-a time server (*timelord*), and an Apple II netboot server (*a2boot*.)
+## Architecture
 
-You will see a mix of documentation for Netatalk v3 and v2 on this wiki.
+Netatalk 3.x is an implementation of **AFP over TCP**.
+DSI is a session layer used to carry AFP over TCP.
+The complete stack looks like this:
+
+```
+          AFP
+           |
+          DSI
+           |
+           | (port:548)
+           |
+   -+---------------------------+- (kernel boundary)
+    |         Socket            |
+    +------------+--------------+
+    |     TCP    |    UDP       |
+    +------------+--------------+
+    |       IP v4 or v6         |
+    +---------------------------+
+    |     Network Interface     |
+    +---------------------------+
+```
+
+Netatalk 2.x also supports the **AppleTalk Protocol Suite** for legacy Macs,
+Lisas and Apple IIs via the `atalkd` daemon.
+The current release contains support for EtherTalk Phase I and II, 
+DDP, RTMP, NBP, ZIP, AEP, ATP, PAP, ASP, AFP and DSI protocols.
+The complete stack looks like this:
+
+```
+    AFP                          AFP
+     |                            |
+    ASP    PAP                   DSI
+      \   /                       |
+       ATP RTMP NBP ZIP AEP       | (port:548)
+        |    |   |   |   |        |
+   -+---------------------------------------------------+- (kernel boundary)
+    |                    Socket                         |
+    +-----------------------+------------+--------------+
+    |                       |     TCP    |    UDP       |
+    |          DDP          +------------+--------------+
+    |                       |           IP              |
+    +-----------------------+---------------------------+
+    |                Network Interface                  |
+    +---------------------------------------------------+
+```
+
+Additionally, AppleTalk support brings the convenience
+of automatic service discovery on Classic Mac OS, a print server `papd`
+which can act as a two-way bridge for using modern printers on old Macs,
+a time server `timelord`, and an Apple II netboot server `a2boot`.
 
 ## Netatalk Logo
 
