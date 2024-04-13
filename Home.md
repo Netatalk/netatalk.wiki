@@ -56,8 +56,9 @@ The complete stack looks like this:
 ```
 
 Additionally, AppleTalk support brings the convenience
-of automatic service discovery on Classic Mac OS, a print server `papd`
-which can act as a two-way bridge for using modern printers on old Macs,
+of automatic service discovery on Classic Mac OS,
+a print server `papd` for printing to CUPS or lpd printers,
+a `pap` client for printing to LocalTalk printers,
 a time server `timelord`, and an Apple II netboot server `a2boot`.
 
 ## Netatalk Logo
