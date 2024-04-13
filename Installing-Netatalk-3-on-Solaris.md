@@ -130,13 +130,25 @@ Add paths to development tool dirs to the PATH variable, e.g. by adding this lin
 PATH=$PATH:/usr/ccs/bin:/usr/sfw/bin:/opt/csw/bin
 ```
 
-## Install required packages
+## Install netatalk package
+
+To install the prebuilt binary package for netatalk, do:
+
+```
+pkgutil -y -i netatalk
+```
+
+## Build from source
+
+These instructions are for building netatalk from scratch.
+
+### Install required packages
 
 ```
 pkgutil -y -i git libtool automake autoconf pkgconfig gcc5core berkeleydb48_devel libgcrypt_dev libevent_dev
 ```
 
-## Configure and build
+### Configure and build
 
 ```
 ./bootstrap
