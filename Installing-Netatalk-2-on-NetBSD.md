@@ -23,3 +23,5 @@ pkg_add netatalk22
 When building netatalk from source code, make sure to enable the NetBSD init script with `--enable-netbsd` or equivalent.
 
 Once installed, you can control the netatalk service as [any other NetBSD service](https://www.netbsd.org/docs/guide/en/chap-rc.html).
+
+If needed, copy the installed netatalk initscripts to the `/etc/rc.d` directory.
