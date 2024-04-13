@@ -6,6 +6,8 @@ Tested on [Solaris 11.4.42](https://www.oracle.com/solaris/solaris11/downloads/s
 
 Install the latest SRU for Solaris 11 to get as modern packages as possible.
 
+You may need to [configure mDNS](https://docs.oracle.com/cd/E23824_01/html/821-1455/dnsref-51.html) in order for Zeroconf to work properly.
+
 ## Install required packages
 
 ```
