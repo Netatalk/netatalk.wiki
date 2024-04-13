@@ -9,7 +9,7 @@ OS, and Mac OS X. At the time of writing, AFP is one of several file sharing pro
 
 ## Architecture
 
-Netatalk 3.x is an implementation of **AFP over TCP**.
+*Netatalk 3.x* is an implementation of **AFP over TCP**.
 DSI is a session layer used to carry AFP over TCP.
 The complete stack looks like this:
 
@@ -31,10 +31,10 @@ The complete stack looks like this:
     +---------------------------+
 ```
 
-Netatalk 2.x also supports the **AppleTalk Protocol Suite** for legacy Macs,
+*Netatalk 2.x* also supports the **AppleTalk Protocol Suite** for legacy Macs,
 Lisas and Apple IIs via the `atalkd` daemon.
-The current release contains support for EtherTalk Phase I and II, 
-DDP, RTMP, NBP, ZIP, AEP, ATP, PAP, ASP, AFP and DSI protocols.
+EtherTalk Phase I and II, 
+DDP, RTMP, NBP, ZIP, AEP, ATP, PAP, and ASP protocols are supported.
 The complete stack looks like this:
 
 ```
