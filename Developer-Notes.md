@@ -201,6 +201,22 @@ part of the changeset in your PR.
 If the changeset of your PR warrants a bullet point in the changelog,
 please include an update to the NEWS file as part of your changeset as well.
 
+### Editing Docbook Sources
+
+A free WYSIWYG editor with only one minor drawback is [XMLEditor from XMLmind](http://www.xmlmind.com/xmleditor/).
+
+Drawback: in order to be able to edit any of the  nested xml files, you have to
+"promote" them to valid Docbook files by referencing the Docbook DTD, insert as line 2+3:
+
+```
+<!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+"http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd">
+```
+
+These changes will however prevent XMLeditor from opening the master xml file
+`manual.xml`. Before further processing or committing to git can be done,
+these changes then have to be reverted for any changed file.
+
 # Technical Information
 
 ## Documentation
