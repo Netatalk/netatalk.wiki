@@ -1,0 +1,132 @@
+**Q.** How can I create stand-alone patch files?
+
+**A.**
+This describes the traditional method of creating plain text patch
+files. It can be useful when requesting feedback for your code on the
+mailing lists, or when contributing patches to downstream distros.
+
+**Note:** We do not use this workflow (anymore) for contributing patches to Netatalk.
+Please use the GitHub PR workflow instead.
+
+Assuming your patches are the last three commits on your current local
+git branch, this is the easiest way to create patches from them:
+
+
+```
+$ git format-patch -3
+```
+
+This will create three patch files in your current directory that you
+can then send to the netatalk-devel mailing list.
+
+Note that if you have a number of patches against a specific branch and
+don't feel like counting them, the following works as well (e.g. against
+the main branch):
+
+```
+$ git format-patch origin/main
+```
+
+This will create one patch file for every patch that is in your local
+branch but not in origin/main.
+
+If you have more patches which belong together it's sometimes useful to
+export them into one file:
+
+```
+$ git format-patch --stdout origin/main > develop-featureX-01.patches.txt
+```
+
+**Q.** How can I debug process crashes?
+
+**A.** We need a stack-backtrace (SBT) from a corefile with debugging symbols.
+
+-   Compile Netatalk with debugging symbols and without optimizations,
+    e.g. for gcc
+
+```
+CFLAGS="-g -O0" ./configure ... && make && make install
+```
+
+-   Enable global corefile generation
+    ([Linux](http://www.google.com/search?q=linux+enable+core+dump),
+    [Solaris](http://www.google.com/search?q=man+coreadm))
+-   Enable corefile generation for Netatalk by adding
+
+
+```
+ulimit -c unlimited
+```
+
+... at the beginning of the Netatalk start script and restart
+Netatalk.
+
+-   Reproduce issue
+-   Get SBT (example for a crash of afpd and gdb):
+
+```
+$ gdb path/to/afpd path/to/corefile
+(gdb) bt full
+...
+(gdb) exit
+```
+
+**Q.** How can I run the netatalk integration tests?
+
+In order to run the integration tests located in test/ run make with the
+`check` target:
+
+```
+$ make -j
+$ make check
+```
+
+**Q.** How do I revert a commit?
+
+**A.** The "git reset" command allows you to reset the HEAD of the
+branch to any given point in history. To go back one commit, run
+
+```
+$ git reset HEAD^
+```
+
+This will keep your local changes and you can make any additional
+changes before re-committing the new work. Also see the "git commit
+--amend" command and the "git reset" man page for other examples.
+
+If the branch has already been pushed to remote, you can force-push the
+amended branch. Please be careful with force pushing, since it can be a
+destructive action.
+
+```
+$ git push origin my-work-branch --force
+```
+
+**Q.** How can I maintain a feature branch against the upstream Netatalk
+branches?
+
+**A.** You clone the Netatalk repository as per the instructions above.
+Then you make a new feature branch: 
+```
+$ git checkout -b feature_foo main
+```
+
+Now you do your development in your feature branch. Any time the main
+branch gets too different to the code in your feature branch you should
+rebase your feature branch. The rebase rewinds your feature branch to
+the point there it was branched. Then it updates your feature branch to
+the HEAD of the main branch and re-applies your changes.
+
+```
+$ git rebase main
+First, rewinding head to replay your work on top of it...
+HEAD is now at 357f003... Add WERR_SERVICE_ALREADY_RUNNING.
+...
+Wrote tree 02299ef7c1cfa093248bfd9c6e3812805718845e
+Committed: e20a8c521d7860d9b7bd724ed5ea19c7306530ab
+```
+
+Rebase works best when you use it for local branches that are never
+pushed to a public repository, see [Why won't "git push" work after I
+rebased a
+branch?](https://archive.kernel.org/oldwiki/git.wiki.kernel.org/index.php/GitFaq.html#Why_won.27t_.22git_push.22_work_after_I_rebase_a_branch.3F).
