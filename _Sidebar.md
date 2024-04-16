@@ -37,5 +37,7 @@ Technical Docs
 Development
 
 * [[Developer Notes]]
-* [[Using GDB to Analyze a Crash]]
+* [[Developer FAQ]]
+* [[Work with Documentation]]
 * [[Release Process]]
+* [[Using GDB to Analyze a Crash]]
