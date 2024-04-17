@@ -9,7 +9,19 @@ Before starting, make sure you have a [working pkgsrc environment](http://www.ne
 Install the packages that netatalk22 depends on:
 
 ```
-pkg_add git mozilla-rootcerts-openssl gcc13 autoconf automake libtool pkg-config db5 libgcrypt libressl gmake cups cracklib
+pkg_add \
+  git \
+  mozilla-rootcerts-openssl \
+  gcc13 \
+  autoconf \
+  libtool \
+  pkg-config \
+  db5 \
+  libgcrypt \
+  libressl \
+  gmake \
+  cups \
+  cracklib
 ```
 
 Install netatalk22 itself:
