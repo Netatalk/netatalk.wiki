@@ -5,7 +5,7 @@ apk add libtool autoconf automake pkgconfig
 
 For compilation:
 ```
-apk add build-base gcc cups cups-dev
+apk add avahi-dev build-base gcc cups cups-dev libgcrypt-dev
 ```
 
 Berkeley DB:
