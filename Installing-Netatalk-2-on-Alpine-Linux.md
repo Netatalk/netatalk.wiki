@@ -1,11 +1,13 @@
-For bootstrap:
+= Prerequisites
+
+Packages required for bootstrapping the build system:
 ```
-apk add libtool autoconf automake pkgconfig
+apk add autoconf automake libtool pkgconfig
 ```
 
-For compilation:
+Packages required for building:
 ```
-apk add avahi-dev build-base gcc cups cups-dev libgcrypt-dev
+apk add avahi-dev build-base cups cups-dev gcc libgcrypt-dev openssl-dev
 ```
 
 Berkeley DB:
@@ -17,3 +19,29 @@ As of [Alpine 3.13.0](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine
 4. Run the `../dist/configure` script
 5. Run `make` then `make install`
 6. Configure netatalk with e.g.: `./configure --with-bdb=/usr/local/BerkeleyDB.5.3`
+
+= Build
+
+First, bootstrap the autotools build system:
+
+```
+./bootstrap
+```
+
+Second, configure the build system:
+
+```
+./configure --with-bdb=/usr/local/BerkeleyDB.5.3
+```
+
+Third, compile and link the code:
+
+```
+make
+```
+
+Finally, install the compiled binaries:
+
+```
+make install
+```
