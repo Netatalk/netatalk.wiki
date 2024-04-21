@@ -1,4 +1,4 @@
-= Prerequisites
+# Prerequisites
 
 Packages required for bootstrapping the build system:
 ```
@@ -20,7 +20,7 @@ As of [Alpine 3.13.0](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine
 5. Run `make` then `make install`
 6. Configure netatalk with e.g.: `./configure --with-bdb=/usr/local/BerkeleyDB.5.3`
 
-= Build
+# Build
 
 First, bootstrap the autotools build system:
 
