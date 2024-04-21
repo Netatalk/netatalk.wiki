@@ -10,7 +10,8 @@ Packages required for building:
 apk add avahi-dev build-base cups cups-dev gcc libgcrypt-dev openssl-dev
 ```
 
-Berkeley DB:
+## Berkeley DB
+
 As of [Alpine 3.13.0](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine_3.13.0), BDB is a deprecated package, so building BDB from code is required on Alpine. These are the rough steps:
 
 1. Get the latest v5 tarball of BDB, e.g.: [v5.3.28](https://github.com/berkeleydb/libdb/releases/tag/v5.3.28)
