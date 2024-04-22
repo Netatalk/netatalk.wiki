@@ -1,6 +1,6 @@
 Since 2000, Netatalk has distributed an official [Webmin](https://webmin.com/) module for facilitating the administration of the AFP server via a user friendly Web GUI.
 
-At the time of writing, a maintained module for the latest stable Netatalk v3 exists, as well as a legacy module for Netatalk v2. Find the source code and release tarballs for both in the [netatalk-webmin](https://github.com/Netatalk/netatalk-webmin) Git repository.
+At the time of writing, maintained modules for the latest stable Netatalk v3 as well as the oldstable Netatalk v2 exist. Find the source code and release tarballs for both in the [netatalk-webmin](https://github.com/Netatalk/netatalk-webmin) Git repository. They are confirmed compatible with Debian, Fedora, and Solaris.
 
 This page is meant to give an overview of the feature set and usage notes of the module. Installation instructions can be found in the respective README file, and will not be repeated here.
 
