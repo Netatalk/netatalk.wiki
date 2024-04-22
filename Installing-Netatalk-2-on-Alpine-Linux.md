@@ -1,13 +1,21 @@
 # Prerequisites
 
 Packages required for bootstrapping the build system:
+
 ```
 apk add autoconf automake libtool pkgconfig
 ```
 
 Packages required for building:
+
 ```
 apk add avahi-dev build-base cups cups-dev gcc libgcrypt-dev openssl-dev
+```
+
+Optional packages:
+
+```
+apk add acl-dev cracklib-dev krb5-dev libtirpc-dev openldap-dev
 ```
 
 ## Berkeley DB
@@ -35,6 +43,13 @@ Second, configure the build system:
 ./configure --with-bdb=/usr/local/BerkeleyDB.5.3 --enable-gentoo
 ```
 
+Or, if you installed all the optional packages:
+
+```
+./configure --with-bdb=/usr/local/BerkeleyDB.5.3 --enable-gentoo --enable-krbV-uam --with-cracklib --
+with-libtirpc
+```
+
 Third, compile and link the code:
 
 ```
@@ -49,7 +64,7 @@ make install
 
 # Run
 
-Note: netatalk 2.3.2 has a bug that prevents the openrc init script on more recent Alpine (and Gentoo) systems. Please apply [this patch](https://github.com/Netatalk/netatalk/pull/869) if needed.
+Note: netatalk 2.3.2 and earlier has a bug that prevents the openrc init script on more recent Alpine (and Gentoo) systems. Please apply [this patch](https://github.com/Netatalk/netatalk/pull/869) if needed.
 
 By default, the init script will launch afpd and cnid_metad. If you want the AppleTalk service to start up as well, edit your local `netatalk.conf` file and set `ATALKD_RUN=yes` etc.
 
