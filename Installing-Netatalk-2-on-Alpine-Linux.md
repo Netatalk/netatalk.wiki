@@ -32,7 +32,7 @@ First, bootstrap the autotools build system:
 Second, configure the build system:
 
 ```
-./configure --with-bdb=/usr/local/BerkeleyDB.5.3
+./configure --with-bdb=/usr/local/BerkeleyDB.5.3 --enable-gentoo
 ```
 
 Third, compile and link the code:
@@ -45,4 +45,30 @@ Finally, install the compiled binaries:
 
 ```
 make install
+```
+
+# Run
+
+Note: netatalk 2.3.2 has a bug that prevents the openrc init script on more recent Alpine (and Gentoo) systems. Please apply [this patch](https://github.com/Netatalk/netatalk/pull/869) if needed.
+
+By default, the init script will launch afpd and cnid_metad. If you want the AppleTalk service to start up as well, edit your local `netatalk.conf` file and set `ATALKD_RUN=yes` etc.
+
+One off start/stop of netatalk daemons
+
+```
+rc-service netatalk start
+```
+
+```
+rc-service netatalk stop
+```
+
+Enable and disable startup on system boot
+
+```
+rc-update add netatalk default
+```
+
+```
+rc-update del netatalk default
 ```
