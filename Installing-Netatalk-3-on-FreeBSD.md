@@ -47,7 +47,7 @@ Create an rc init script like the following in /etc/rc.d/netatalk
 ```
 #!/bin/ksh
 
-daemon=":SBINDIR:/netatalk"
+daemon="/usr/local/sbin/netatalk"
 
 . /etc/rc.d/rc.subr
 
