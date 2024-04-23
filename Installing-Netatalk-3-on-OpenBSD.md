@@ -37,11 +37,24 @@ make install
 
 # Run
 
-Install the rc init script and set the right permissions; from the netatalk source tree root:
+Create an init script like the below as `/etc/rc.d/netatalk` and set the right permissions; from the netatalk source tree root:
 
 ```
-cp ./distrib/initscripts/rc.bsd /etc/rc.d/netatalk
-chmod 0555 /etc/rc.d/
+#!/bin/ksh
+
+daemon="/usr/local/sbin/netatalk"
+
+. /etc/rc.d/rc.subr
+
+rc_start() {
+        rc_exec ". ~/.profile; ${daemon}"
+}
+
+rc_cmd $1
+```
+
+```
+chmod 0555 /etc/rc.d/netatalk
 ```
 
 Enable and start the service
