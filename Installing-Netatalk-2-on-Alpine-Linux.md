@@ -1,4 +1,4 @@
-# Prerequisites
+# Prepare
 
 Packages required for bootstrapping the build system:
 
