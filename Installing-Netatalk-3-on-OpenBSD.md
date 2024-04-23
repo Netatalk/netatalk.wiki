@@ -37,7 +37,7 @@ make install
 
 # Run
 
-Create an init script like the below as `/etc/rc.d/netatalk` and set the right permissions; from the netatalk source tree root:
+Create an init script like the below as `/etc/rc.d/netatalk`; from the netatalk source tree root:
 
 ```
 #!/bin/ksh
@@ -52,6 +52,8 @@ rc_start() {
 
 rc_cmd $1
 ```
+
+Set the right permissions
 
 ```
 chmod 0555 /etc/rc.d/netatalk
