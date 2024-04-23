@@ -5,22 +5,37 @@ Due to earlier bugs in Netatalk, please use version 3.1.16 or later for building
 Packages required to bootstrap the code:
 
 ```
-pkg install pkgconf autoconf libtool automake
+pkg install autoconf automake libtool pkgconf
 ```
 
 Packages required to build the code:
 
 ```
-pkg install libgcrypt db5 libevent
+pkg install -y \
+  avahi \
+  bison \
+  db5 \
+  flex \
+  gmake \
+  libevent \
+  libgcrypt \
+  libressl \
+  openldap26-client-2.6.7 \
+  talloc \
+  tracker3
 ```
 
 # Build
 
-Bootstrap, configure, and build the code:
+Bootstrap, configure, build, and install the code:
 
 ```
 ./bootstrap
-./configure
-make
-make install
+./configure \
+  --with-ldap=/usr/local \
+  --with-ssl-dir=/usr/local \
+  --with-tracker-pkgconfig-version=3.0 \
+  MAKE=gmake
+gmake
+gmake install
 ```
