@@ -39,3 +39,35 @@ Bootstrap, configure, build, and install the code:
 gmake
 gmake install
 ```
+
+# Run
+
+Create an rc init script like the following in /etc/rc.d/netatalk
+
+```
+#!/bin/ksh
+
+daemon=":SBINDIR:/netatalk"
+
+. /etc/rc.d/rc.subr
+
+rc_start() {
+        rc_exec ". ~/.profile; ${daemon}"
+}
+
+rc_cmd $1
+```
+
+Set permissions on the script to `chmod 0555`
+
+Activate the script with
+
+```
+/etc/rc.d/netatalk enable
+```
+
+Start or stop the script with
+```
+/etc/rc.d/netatalk start
+/etc/rc.d/netatalk stop
+```
