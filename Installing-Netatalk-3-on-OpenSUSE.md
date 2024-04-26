@@ -191,7 +191,7 @@ further information and details.
 netatalk has been compiled with support for these features:
 
      Zeroconf support: Avahi
-    Spotlight support: Yes`
+    Spotlight support: Yes
 
                  afpd: /usr/local/sbin/afpd
            cnid_metad: /usr/local/sbin/cnid_metad
