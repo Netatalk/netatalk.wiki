@@ -45,6 +45,8 @@ At the time of writing, the Linux kernel module has a known unpatched bug with m
 
 As of FreeBSD 9.3, the kernel comes with an AppleTalk kernel module, confusingly named "netatalk", located under `sys/netatalk` in the kernel source tree.
 
+The AppleTalk kernel module is available in FreeBSD's default configuration, and should work with netatalk out of the box.
+
 ## Solaris
 
 Older versions of Netatalk distributed code for an AppleTalk module for Solaris (SPARC architecture), located under `sys/solaris` in the netatalk source tree. It has not been confirmed working with contemporary Solaris releases.
