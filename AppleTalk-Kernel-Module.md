@@ -7,7 +7,7 @@ Address family not supported by protocol
 
 You can still use Netatalk's DSI transport layer (TCP/IP) without AppleTalk support in the kernel.
 
-At the time of writing, Linux and NetBSD are known to have actively maintained AppleTalk kernel modules. At least Debian Linux (as of Bullseye) comes with the kernel module compiled in by default.
+At the time of writing, Linux and NetBSD are known to have actively maintained AppleTalk kernel modules. At least Debian Linux (as of Bookworm) comes with the kernel module compiled in by default.
 
 ## Linux
 
@@ -39,7 +39,7 @@ This section will not describe the entire process, but rather follow the steps i
 
 ### Broadcast packets handling issue
 
-At the time of writing, the Linux kernel module has a known unpatched bug with multi-interface routing. There is a [proposed patch](https://gist.github.com/VinDuv/4db433b6dce39d51a5b7847ee749b2a4) for this bug available that you can apply if this affects you.
+At the time of writing, the Linux kernel module has a known unpatched bug with multi-interface routing. In short, the bug will cause `atalkd` to send responses on the first socket listening on port 6 that it finds, regardless of which interface packets originated from. There is a [proposed patch](https://gist.github.com/VinDuv/4db433b6dce39d51a5b7847ee749b2a4) for this bug available that you can apply if this affects you.
 
 ## FreeBSD
 
