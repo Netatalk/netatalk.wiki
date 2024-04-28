@@ -24,7 +24,7 @@ As of [Alpine 3.13.0](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine
 
 ## Avahi
 
-At the time of writing, the [avahi-daemon needs to be launched manually](https://wiki.alpinelinux.org/wiki/MDNS) on Alpine. Do this if zeroconf service discovery doesn't work out of the box.
+If you see Avahi initialization errors, the [avahi-daemon may need to be launched manually](https://wiki.alpinelinux.org/wiki/MDNS). Do this if zeroconf service discovery doesn't work out of the box.
 
 # Build
 
