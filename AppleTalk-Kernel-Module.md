@@ -1,5 +1,5 @@
 # AppleTalk Kernel Module
-Netatalk 2 relies on AppleTalk support in the kernel to make use of the DDP transport layer. The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected, and error out if all attempts fail:
+Netatalk 2 relies on AppleTalk support in the kernel to make use of the DDP transport layer. The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected, and errors out if all attempts fail:
 
 ```
 Address family not supported by protocol
