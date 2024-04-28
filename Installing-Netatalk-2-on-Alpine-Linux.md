@@ -22,6 +22,10 @@ apk add acl-dev cracklib-dev krb5-dev libtirpc-dev openldap-dev
 
 As of [Alpine 3.13.0](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine_3.13.0) (Jan 14, 2021), BDB is officially a deprecated package. At the time of writing `db-dev` still lives on in the Alpine repository, however.
 
+## Avahi
+
+At the time of writing, the [avahi-daemon needs to be launched manually](https://wiki.alpinelinux.org/wiki/MDNS) on Alpine. Do this if zeroconf service discovery doesn't work out of the box.
+
 # Build
 
 First, bootstrap the autotools build system:
