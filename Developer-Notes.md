@@ -185,6 +185,33 @@ and will not be repeated here.
 In the PR summary, make sure you add a description of the purpose of the
 PR, and a link back to the GitHub issue ticket.
 
+## Meson
+
+In the stable netatalk release following 3.1.x (and 2.3.x) we are introducing the [Meson build system](https://mesonbuild.com/), initially in addition to the traditional GNU autotools build system, but eventually as a full replacement.
+
+Meson is faster at building the netatalk source code by an order of magnitude. Additionally, it allows us in the development team to work more effectively to fix bugs and add functionality. And finally, it removes the need to "bootstrap" the build system which introduces thousands of lines of boilerplate macros.
+
+See the [INSTALL](https://github.com/Netatalk/netatalk/blob/main/INSTALL) file in the netatalk code tree for more details on how to use the Meson build system.
+
+### Formatting
+
+We use `muon fmt` to format all the meson.build files as it applies the meson syntax recommendations to all files.
+[Muon](https://github.com/annacrombie/muon) is an independent implementation of Meson that comes with a powerful formatter.
+
+Install muon and save the following script as 'muonfmt' in your local bin directory (chmod +x it too):
+
+```
+#!/bin/bash
+
+find . -type f -name "meson.build" -exec muon fmt -i {} \;
+```
+
+Then all you need to do is:
+
+```
+cd netatalk
+muonfmt
+```
 
 ## Links to Developer Resources
 
