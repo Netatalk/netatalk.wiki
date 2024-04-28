@@ -7,7 +7,7 @@ Address family not supported by protocol
 
 You can still use Netatalk's DSI transport layer (TCP/IP) without AppleTalk support in the kernel.
 
-At the time of writing, Linux and NetBSD are known to have officially maintained AppleTalk kernel modules. At least Debian Linux (as of Bullseye) comes with the kernel module compiled in by default. There is code for a Solaris kernel module in the Netatalk source tree.
+At the time of writing, Linux and NetBSD are known to have actively maintained AppleTalk kernel modules. At least Debian Linux (as of Bullseye) comes with the kernel module compiled in by default.
 
 ## Linux
 
