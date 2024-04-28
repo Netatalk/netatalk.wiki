@@ -19,6 +19,8 @@ $ lsmod | grep appletalk
 
 If no ```appletalk``` module is detected, you may have to compile support into the kernel. This section describes the modular approach, but it should also be possible to compile the AppleTalk module directly into the kernel for a slight performance boost.
 
+### Compiling from source
+
 This section will not describe the entire process, but rather follow the steps in the [Raspberry Pi documentation](https://www.raspberrypi.com/documentation/computers/linux_kernel.html). Do the steps in the documentation in this order:
 
 * [Building the Kernel Locally](https://www.raspberrypi.com/documentation/computers/linux_kernel.html#building-the-kernel-locally)
@@ -35,6 +37,14 @@ This section will not describe the entire process, but rather follow the steps i
 * If the module isn't automatically loaded, add a line to /etc/modules
     * appletalk
 
+### Broadcast packets handling issue
+
+At the time of writing, the Linux kernel module has a known unpatched bug with multi-interface routing. There is a [proposed patch](https://gist.github.com/VinDuv/4db433b6dce39d51a5b7847ee749b2a4) for this bug available that you can apply if this affects you.
+
+## FreeBSD
+
+As of FreeBSD 9.3, the kernel comes with an AppleTalk kernel module, confusingly named "netatalk", located under `sys/netatalk` in the kernel source tree.
+
 ## Solaris
 
-Netatalk distributes code for an AppleTalk module for Solaris / Illumos, located under `sys/solaris`. It is presently configured for the SPARC architecture only.
+Older versions of Netatalk distributed code for an AppleTalk module for Solaris (SPARC architecture), located under `sys/solaris` in the netatalk source tree. It has not been confirmed working with contemporary Solaris releases.
