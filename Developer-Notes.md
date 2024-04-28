@@ -213,6 +213,8 @@ cd netatalk
 muonfmt
 ```
 
+*Note:* In Debian, the muon package and binary are called `muon-meson`.
+
 ## Links to Developer Resources
 
 -   [AFP Programming
