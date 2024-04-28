@@ -185,7 +185,7 @@ and will not be repeated here.
 In the PR summary, make sure you add a description of the purpose of the
 PR, and a link back to the GitHub issue ticket.
 
-## Meson
+## Build system
 
 In the stable netatalk release following 3.1.x (and 2.3.x) we are introducing the [Meson build system](https://mesonbuild.com/), initially in addition to the traditional GNU autotools build system, but eventually as a full replacement.
 
