@@ -20,6 +20,7 @@ pkg_add -I \
   libtool \
   meson \
   openldap-client-2.6.7v0 \
+  openpam \
   pkgconf \
   tracker3
 ```
@@ -29,6 +30,8 @@ pkg_add -I \
 ```
 export AUTOCONF_VERSION=2.71
 export AUTOMAKE_VERSION=1.16
+export CFLAGS=-I/usr/local/include
+export LDFLAGS=-L/usr/local/lib
 ./bootstrap
 ./configure --with-tracker-pkgconfig-version=3.0
 make
