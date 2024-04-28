@@ -14,7 +14,7 @@ Netatalk v3 Installation
 * [[Installing Netatalk 3 on Solaris]]
 * [[Installing Netatalk 3 on OpenBSD]]
 * [[Installing Netatalk 3 on OpenIndiana]]
-* [[Installing Netatalk 3 on OpenSUSE]]
+* [[Installing Netatalk 3 on openSUSE]]
 * [[Installing Netatalk 3 on Ubuntu]]
 
 Netatalk v2 Installation
