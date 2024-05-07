@@ -11,10 +11,10 @@ Netatalk v3 Installation
 * [[Installing Netatalk 3 on Fedora Linux]]
 * [[Installing Netatalk 3 on FreeBSD]]
 * [[Installing Netatalk 3 on macOS]]
-* [[Installing Netatalk 3 on Solaris]]
 * [[Installing Netatalk 3 on OpenBSD]]
 * [[Installing Netatalk 3 on OpenIndiana]]
 * [[Installing Netatalk 3 on openSUSE]]
+* [[Installing Netatalk 3 on Solaris]]
 * [[Installing Netatalk 3 on Ubuntu]]
 
 Netatalk v2 Installation
