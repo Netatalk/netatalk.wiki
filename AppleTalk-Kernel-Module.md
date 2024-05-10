@@ -41,7 +41,7 @@ This section will not describe the entire process, but rather follow the steps i
 
 At the time of writing, the Linux kernel module has a known bug with multi-interface routing. In short, the bug will cause `atalkd` to send responses on the first socket listening on port 6 that it finds, regardless of which interface packets originated from. This may lead to devices on the network not consistently showing up in the Chooser on Mac clients on the same network. E.g. appearing and then disappearing. 
 
-There is a [patch](https://gist.github.com/VinDuv/4db433b6dce39d51a5b7847ee749b2a4) for this bug available that you can apply if this affects you. The patch has been accepted into the Linux kernel and is expected to be included in a version after 6.8 or 6.9.
+There is a [patch](https://gist.github.com/VinDuv/4db433b6dce39d51a5b7847ee749b2a4) for this bug available that you can apply if this affects you. The patch has been [accepted into the Linux kernel](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2e82a58d6c0797092eabe7ba66a532c11548047f) and is expected to be included in a version after 6.8.
 
 ## FreeBSD
 
