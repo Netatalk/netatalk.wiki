@@ -43,11 +43,11 @@ The module in Linux kernel v6.8 and earlier has a known bug with multi-interface
 
 There is a [patch](https://gist.github.com/VinDuv/4db433b6dce39d51a5b7847ee749b2a4) for this bug available that you can apply if this affects you. The patch has been [accepted into the Linux kernel](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2e82a58d6c0797092eabe7ba66a532c11548047f) and is included as of v6.9.
 
-## FreeBSD
+## NetBSD
 
-As of FreeBSD 9.3, the kernel comes with an AppleTalk kernel module, confusingly named "netatalk", located under `sys/netatalk` in the kernel source tree.
+As of NetBSD 9.3, the kernel comes with an AppleTalk kernel module, confusingly named "netatalk", located under `sys/netatalk` in the kernel source tree.
 
-The AppleTalk kernel module is available in FreeBSD's default configuration, and should work with netatalk out of the box.
+The AppleTalk kernel module is available in NetBSD's default configuration, and should work with `atalkd` out of the box.
 
 ## Solaris
 
