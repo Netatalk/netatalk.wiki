@@ -107,3 +107,9 @@ docker buildx build --push --platform=linux/386,linux/amd64,linux/arm/v6,linux/a
 ```
 
 7. That's it! Confirm that the new image is published in the right repository: https://hub.docker.com/u/netatalk
+
+## Webmin Module
+
+If there are new or renamed config file options, or if some config file option has a new default, please update the [webmin-module](https://github.com/Netatalk/netatalk-webmin) code, tag a new release, and create a release tarball.
+
+Include a mention of the new webmin module release in the release notes for the new netatalk version.
