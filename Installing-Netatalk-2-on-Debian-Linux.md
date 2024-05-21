@@ -33,18 +33,22 @@ $ sudo apt install \
 - `libdb-dev` (BerkeleyDB) is used for the default CNID backend, which stores a database of the shared volumes.
 - `libgcrypt20-dev` is used for the DHX2 UAM, which is required to authenticate with macOS (Mac OS X) clients.
 
-## Optional packages
+## Optional packages (generally useful)
 
-- `autoconf automake libtool libtool-bin libltdl-dev` are used to bootstrap the source code for building with GNU Autotools. If you are using code from a release tarball, you don't need them.
 - `libssl-dev` is used for the DHX and RandNum UAMs, which provide encrypted authentication with Classic Mac OS clients. **NOTE** OpenSSL 1.1 is the only supported version. OpenSSL 3.0 removed support for DHX cryptography.
 - `libcups2-dev` is required for CUPS printing support (papd).
 - `libavahi-client-dev` is required for zeroconf support, which macOS (Mac OS X) uses for service discovery.
-- `libacl1-dev libkrb5-dev libldap2-dev` are for ACL/Kerberos/LDAP single sign-on support.
-- `libpam0g-dev` may be required to build with PAM authentication support
-- `libtirpc-dev quota` are for file system quota support
-- `libwrap0-dev tcpd` are for TCP wrapper support
-- `libcrack2-dev` enables password checking for the RandNum UAM
-- `docbook-xsl xsltproc` are needed to build the html manual
+- `libpam0g-dev` may be required to build with PAM authentication support.
+
+## Optional packages (specialized use cases)
+
+- `autoconf automake libtool libtool-bin libltdl-dev` are used to bootstrap the source code for building with GNU Autotools. If you are using code from a release tarball, you don't need them.
+- `libacl1-dev libldap2-dev` are for ACL/LDAP single sign-on support.
+- `libkrb5-dev` will enable the Kerberos UAM for enterprise deployments.
+- `libtirpc-dev quota` are for file system quota support.
+- `libwrap0-dev tcpd` are for TCP wrapper support.
+- `libcrack2-dev` enables password checking for the RandNum UAM.
+- `docbook-xsl xsltproc` are needed to build the html manual.
 
 Description of all dependencies can be found in the [Installation chapter of the Netatalk manual](https://netatalk.io/oldstable/htmldocs/installation#idm103)
 
