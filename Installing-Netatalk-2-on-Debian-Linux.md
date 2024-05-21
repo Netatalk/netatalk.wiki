@@ -33,6 +33,8 @@ $ sudo apt install \
 - `libdb-dev` (BerkeleyDB) is used for the default CNID backend, which stores a database of the shared volumes.
 - `libgcrypt20-dev` is used for the DHX2 UAM, which is required to authenticate with macOS (Mac OS X) clients.
 
+Depending on your Debian version, if you don't already have a C compiler and make installed, you may also need `build-essential`.
+
 ## Optional packages (generally useful)
 
 - `libssl-dev` is used for the DHX and RandNum UAMs, which provide encrypted authentication with Classic Mac OS clients. **NOTE** OpenSSL 1.1 is the only supported version. OpenSSL 3.0 removed support for DHX cryptography.
