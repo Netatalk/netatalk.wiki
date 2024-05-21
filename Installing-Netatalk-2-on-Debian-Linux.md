@@ -1,6 +1,7 @@
 # Installation
 
-Install required packages with the package manager of your choice:
+Install dependent packages with the package manager of your choice.
+Some of these are mandatory to build and run netatalk; others are optional and provide additional functionality.
 
 ```
 $ sudo apt install \
@@ -26,19 +27,27 @@ $ sudo apt install \
     tcpd
 ```
 
--   libcups2-dev is required for CUPS support. If you don't need an
-    AppleTalk printer server, you can omit this.
--   libavahi-client-dev is required for zeroconf support, which Mac OS X
+## Mandatory packages
+
+- libdb-dev (BerkeleyDB) is used for the default CNID backend, which stores a database of the shared volumes.
+- libgcrypt20-dev is used for the DHX2 UAM, which is required to authenticate with macOS (Mac OS X) clients.
+
+## Optional packages
+
+- libssl-dev is used for the DHX and RandNum UAMs, which provide encrypted authentication with Classic Mac OS clients. **NOTE** OpenSSL 1.1 is the only supported version. OpenSSL 3.0 removed support for DHX cryptography.
+- libcups2-dev is required for CUPS support. If you don't need an AppleTalk printer server, you can omit this.
+- libavahi-client-dev is required for zeroconf support, which Mac OS X
     / macOS uses for service discovery. (Classic Mac OS uses built-in
     AppleTalk service discovery.)
--   libgcrypt20-dev is needed to compile the dhx2 UAM, which later Mac
-    OS X / macOS versions require.
+
+## Build the code
 
 Get the latest release tarball of Netatalk 2, or clone the netatalk git
 repository and check out the latest bleeding-edge Netatalk 2 branch.
 
 If you chose the latter option, you need to first bootstrap the build
-system with autoconf to generate the configure script:
+system with autoconf to generate the configure script.
+This is when you need the **autoconf / automake / libtool / libtool-bin** packages from the above list.
 
 ```
 $ git clone https://github.com/Netatalk/netatalk.git -b branch-netatalk-2-3 netatalk2
