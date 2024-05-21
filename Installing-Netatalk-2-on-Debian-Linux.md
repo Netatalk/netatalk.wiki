@@ -24,21 +24,26 @@ $ sudo apt install \
     libtool-bin \
     libwrap0-dev \
     quota \
-    tcpd
+    tcpd \
+    xsltproc
 ```
 
 ## Mandatory packages
 
-- libdb-dev (BerkeleyDB) is used for the default CNID backend, which stores a database of the shared volumes.
-- libgcrypt20-dev is used for the DHX2 UAM, which is required to authenticate with macOS (Mac OS X) clients.
+- `libdb-dev` (BerkeleyDB) is used for the default CNID backend, which stores a database of the shared volumes.
+- `libgcrypt20-dev` is used for the DHX2 UAM, which is required to authenticate with macOS (Mac OS X) clients.
 
 ## Optional packages
 
-- libssl-dev is used for the DHX and RandNum UAMs, which provide encrypted authentication with Classic Mac OS clients. **NOTE** OpenSSL 1.1 is the only supported version. OpenSSL 3.0 removed support for DHX cryptography.
-- libcups2-dev is required for CUPS support. If you don't need an AppleTalk printer server, you can omit this.
-- libavahi-client-dev is required for zeroconf support, which Mac OS X
-    / macOS uses for service discovery. (Classic Mac OS uses built-in
-    AppleTalk service discovery.)
+- `libssl-dev` is used for the DHX and RandNum UAMs, which provide encrypted authentication with Classic Mac OS clients. **NOTE** OpenSSL 1.1 is the only supported version. OpenSSL 3.0 removed support for DHX cryptography.
+- `libcups2-dev` is required for CUPS printing support (papd).
+- `libavahi-client-dev` is required for zeroconf support, which macOS (Mac OS X) uses for service discovery.
+- `libacl1-dev libkrb5-dev libldap2-dev` are for ACL/Kerberos/LDAP single sign-on support.
+- `libpam0g-dev` may be required to build with PAM authentication support
+- `libtirpc-dev quota` are for file system quota support
+- `libwrap0-dev tcpd` are for TCP wrapper support
+- `libcrack2-dev` enables password checking for the RandNum UAM
+- `docbook-xsl xsltproc` are needed to build the html manual
 
 Description of all dependencies can be found in the [Installation chapter of the Netatalk manual](https://netatalk.io/oldstable/htmldocs/installation#idm103)
 
@@ -49,7 +54,7 @@ repository and check out the latest bleeding-edge Netatalk 2 branch.
 
 If you chose the latter option, you need to first bootstrap the build
 system with autoconf to generate the configure script.
-This is when you need the **autoconf / automake / libtool / libtool-bin** packages from the above list.
+This is when you need the **autoconf automake libtool libtool-bin libltdl-dev** packages from the above list.
 
 ```
 $ git clone https://github.com/Netatalk/netatalk.git -b branch-netatalk-2-3 netatalk2
