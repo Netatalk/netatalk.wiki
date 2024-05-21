@@ -40,6 +40,8 @@ $ sudo apt install \
     / macOS uses for service discovery. (Classic Mac OS uses built-in
     AppleTalk service discovery.)
 
+Description of all dependencies can be found in the [Installation chapter of the Netatalk manual](https://netatalk.io/oldstable/htmldocs/installation)
+
 ## Build the code
 
 Get the latest release tarball of Netatalk 2, or clone the netatalk git
