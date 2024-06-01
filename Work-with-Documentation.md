@@ -1,15 +1,6 @@
 # Docbook
 
-Netatalk documentation is maintained in DocBook XML format, which can be transformed to human-readable formats for perusal.
-
-For one, use DocBook XSL stylesheets to transform to for instance troff manual pages, or html pages for publishing on the web.
-The Netatalk build system provides this facility through the `--with-docbook` configure option, which uses the `xsltproc` tool on the back end. You can also run `xsltproc` directly, to experiment with various outputs.
-
-Another alternative is `dblatex` which can be used to transform the XML sources to a variety of formats, for instance PDF.
-
-```
-$ dblatex --pdf ./doc/manual/manual.xml
-```
+Netatalk documentation is maintained in DocBook XML format, which can be transformed to human-readable formats for publishing.
 
 ## Updating Documentation
 
@@ -42,3 +33,28 @@ Drawback: in order to be able to edit any of the  nested xml files, you have to
 These changes will however prevent XMLeditor from opening the master xml file
 `manual.xml`. Before further processing or committing to git can be done,
 these changes then have to be reverted for any changed file.
+
+## Generating documentation
+
+We use DocBook XSL stylesheets to transform the Docbook XML to troff manual pages for installation on Unix like systems, or html pages for publishing on the web.
+The Netatalk build system provides this facility through the `-Dbuild-manual` configure option (Meson) or `--with-docbook` (Autotools), which uses the `xsltproc` tool on the back end. You can also run `xsltproc` directly, to experiment with various outputs.
+
+Source a non-namespaced copy of docbook-xsl, f.e. from your OS's package
+repo (on Debian use the `docbook-xsl` package *without* the `-ns` suffix) or from
+[SourceForge](https://sourceforge.net/projects/docbook/files/docbook-xsl/),
+then point the Netatalk build system to the absolute path of
+where you installed the docbook-xsl styles.
+
+At the time of writing, the final non-namespaced docbook-xsl release is
+*docbook-xsl-1.79.1* on SourceForge. The packages published on GitHub
+are namespaced by default. See [this upstream
+bug](https://github.com/docbook/xslt10-stylesheets/issues/65) for more
+info.
+
+### PDF manual
+
+If you want a local PDF manual for reading on the screen or printing, use something like `dblatex` to transform the XML sources to a variety of formats, including PDF.
+
+```
+$ dblatex --pdf ./doc/manual/manual.xml
+```
