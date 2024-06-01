@@ -7,7 +7,7 @@ Process for preparing and publishing Netatalk releases. The intended audience is
 First, use an editor to edit `./meson.build` and update the "version" line near the top. Then:
 
 ```
-$ echo "3.1.18" > VERSION
+$ echo "3.2.0" > VERSION
 $ git commit -a -m "Bump version to 3.2.0"
 ```
 
