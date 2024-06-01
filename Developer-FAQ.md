@@ -37,6 +37,8 @@ export them into one file:
 $ git format-patch --stdout origin/main > develop-featureX-01.patches.txt
 ```
 
+***
+
 **Q.** How can I debug process crashes?
 
 **A.** We need a stack-backtrace (SBT) from a corefile with debugging symbols.
@@ -71,15 +73,19 @@ $ gdb path/to/afpd path/to/corefile
 (gdb) exit
 ```
 
+***
+
 **Q.** How can I run the netatalk integration tests?
 
-In order to run the integration tests located in test/ run make with the
+**A.** In order to run the integration tests located in test/ run make with the
 `check` target:
 
 ```
 $ make -j
 $ make check
 ```
+
+***
 
 **Q.** How do I revert a commit?
 
@@ -101,6 +107,8 @@ destructive action.
 ```
 $ git push origin my-work-branch --force
 ```
+
+***
 
 **Q.** How can I maintain a feature branch against the upstream Netatalk
 branches?
