@@ -3,9 +3,9 @@
 Netatalk documentation is maintained in DocBook XML format, which can be transformed to human-readable formats for perusal.
 
 For one, use DocBook XSL stylesheets to transform to for instance troff manual pages, or html pages for publishing on the web.
-The Netatalk build system provides this facility through the `--with-docbook` configure option.
+The Netatalk build system provides this facility through the `--with-docbook` configure option, which uses the `xsltproc` tool on the back end. You can also run `xsltproc` directly, to experiment with various outputs.
 
-You can also use something like `dblatex` to transform the XML sources to a variety of formats, for instance PDF.
+Another alternative is `dblatex` which can be used to transform the XML sources to a variety of formats, for instance PDF.
 
 ```
 $ dblatex --pdf ./doc/manual/manual.xml
