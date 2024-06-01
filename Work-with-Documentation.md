@@ -53,6 +53,15 @@ are namespaced by default. See [this upstream
 bug](https://github.com/docbook/xslt10-stylesheets/issues/65) for more
 info.
 
+Once all requirements are in place, the manual pages will be generated when building Netatalk.
+
+```
+$ meson setup build -Dbuild-manual=true -Dwith-docbook=/path/to/docbook
+$ ninja -C build
+```
+
+The generated pages are then found under the build/ directory.
+
 ### PDF manual
 
 If you want a local PDF manual for reading on the screen or printing, use something like `dblatex` to transform the XML sources to a variety of formats, including PDF.
