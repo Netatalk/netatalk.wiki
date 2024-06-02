@@ -2,7 +2,7 @@ Process for preparing and publishing Netatalk releases. The intended audience is
 
 ## Making a stable release
 
--   Bump VERSION
+-   Bump version number
 
 First, use an editor to edit `./meson.build` and update the "version" line near the top. Then:
 
@@ -10,6 +10,8 @@ First, use an editor to edit `./meson.build` and update the "version" line near 
 $ echo "3.2.0" > VERSION
 $ git commit -a -m "Bump version to 3.2.0"
 ```
+
+_(We temporarily need to update the version number in two places, because of supporting both Meson and Autotools build systems.)_
 
 -   Update NEWS as necessary:
 
