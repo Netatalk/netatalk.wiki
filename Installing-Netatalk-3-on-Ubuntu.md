@@ -1,4 +1,8 @@
-## Netatalk Package
+# See Also
+
+**[Compile Netatalk from Source: Ubuntu](https://netatalk.io/stable/htmldocs/compile#build-ubuntu)** in the Manual
+
+# Netatalk Package
 
 **Note:** This guide was written for Ubuntu, but is likely to apply for Debian and other Debian-derived distros.
 
