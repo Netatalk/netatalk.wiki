@@ -1,3 +1,7 @@
+# See Also
+
+**[Compile Netatalk from Source: Solaris](https://netatalk.io/stable/htmldocs/compile#build-solaris)** in the Manual
+
 # Solaris 11
 
 Tested on [Solaris 11.4.42](https://www.oracle.com/solaris/solaris11/downloads/solaris-downloads.html)
