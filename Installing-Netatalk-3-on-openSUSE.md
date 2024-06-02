@@ -1,3 +1,7 @@
+# See Also
+
+**[Compile Netatalk from Source: openSUSE](https://netatalk.io/stable/htmldocs/compile#build-opensuse)** in the Manual
+
 # Overview
 
 This installation guide was originally written for Netatalk 3.1.11 on
