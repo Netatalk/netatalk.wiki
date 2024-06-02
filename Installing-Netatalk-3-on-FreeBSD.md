@@ -1,4 +1,6 @@
-Due to earlier bugs in Netatalk, please use version 3.1.16 or later for building on FreeBSD.
+# See Also
+
+**[Compile Netatalk from Source: FreeBSD](https://netatalk.io/stable/htmldocs/compile#build-freebsd)** in the Manual
 
 # Packages
 
@@ -26,6 +28,8 @@ pkg install -y \
 ```
 
 # Build
+
+Due to earlier bugs in Netatalk, please use version 3.1.16 or later for building on FreeBSD.
 
 Bootstrap, configure, build, and install the code:
 
