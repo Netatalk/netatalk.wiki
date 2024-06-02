@@ -1,3 +1,7 @@
+# See Also
+
+**[Compile Netatalk from Source: Fedora Linux](https://netatalk.io/stable/htmldocs/compile#build-fedora)** in the Manual
+
 # Overview
 
 This installation guide was originally written for Netatalk 3.2.0-devel
