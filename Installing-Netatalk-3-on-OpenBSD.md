@@ -1,6 +1,10 @@
-Instructions for installing netatalk 3.x on OpenBSD 7.5
+# See Also
+
+**[Compile Netatalk from Source: OpenBSD](https://netatalk.io/stable/htmldocs/compile#build-openbsd)** in the Manual
 
 # Prepare
+
+Instructions for installing netatalk 3.x on OpenBSD 7.5
 
 Install requisite packages for netatalk:
 
