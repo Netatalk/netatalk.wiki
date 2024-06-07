@@ -19,10 +19,13 @@ Build netatalk (you can change the number 4 to the number of CPU cores you have 
 And install (you must be root here or use `sudo`):
 `make install`
 
-Once installed, you'll need to remove Fedora's default blacklist of the atalk kernel module, by typing the following, either when logged in as root or with `sudo`:
+## AppleTalk
+
+Once installed, you will need to remove Fedora's default blacklist of the atalk kernel module, in case you want to make use of the DDP transport layer in Netatalk.
+This can be achieved by typing the following, either when logged in as root or with `sudo`:
 `rm /etc/modprobe.d/appletalk-blacklist.conf`
 
-This will allow Fedora to load the `atalk` kernel module.
+This will allow Fedora to load the `appletalk` kernel module.
 
 # Some quick configuration examples
 
