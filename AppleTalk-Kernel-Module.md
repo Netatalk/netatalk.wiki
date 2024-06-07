@@ -1,5 +1,5 @@
 # AppleTalk Kernel Module
-Netatalk 2 relies on AppleTalk support in the kernel to make use of the DDP transport layer. The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected, and errors out if all attempts fail:
+Netatalk 2 relies on AppleTalk support in the kernel to make use of the DDP transport layer. The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected, and errors out with the following message if all attempts fail:
 
 ```
 Address family not supported by protocol
@@ -7,7 +7,9 @@ Address family not supported by protocol
 
 You can still use Netatalk's DSI transport layer (TCP/IP) without AppleTalk support in the kernel.
 
-At the time of writing, Linux and NetBSD are known to have actively maintained AppleTalk kernel modules. At least Debian Linux (as of Bookworm) comes with the kernel module compiled in by default.
+At the time of writing, Linux and NetBSD are known to have actively maintained AppleTalk kernel modules. Many distros, notably Alpine, Debian, and Ubuntu, all ship with the AppleTalk module enabled out of the box.
+
+Other distros, such as Fedora, may have an active blacklisting in the default configuration that needs to be disabled first. See the [[Installing Netatalk 2 on Fedora Linux]] guide for more info.
 
 ## Linux
 
