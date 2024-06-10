@@ -235,3 +235,4 @@ muonfmt
     internals](http://users.phg-online.de/tk/netatalk/doc/Apple/v1/)
 -   [AppleSingle/AppleDouble Formats for Foreign Files Developer's Note
     (version2)](https://archive.org/details/AppleSingle_AppleDouble)
+-   [AppleShare: Platforms and Mac OS Releases Supported](https://web.archive.org/web/20160327000117/https://support.apple.com/kb/TA21622?locale=en_US)
