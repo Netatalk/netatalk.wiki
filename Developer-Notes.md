@@ -236,3 +236,4 @@ muonfmt
 -   [AppleSingle/AppleDouble Formats for Foreign Files Developer's Note
     (version2)](https://archive.org/details/AppleSingle_AppleDouble)
 -   [AppleShare: Platforms and Mac OS Releases Supported](https://web.archive.org/web/20160327000117/https://support.apple.com/kb/TA21622?locale=en_US)
+-   [AppleShare and AppleShare IP File Sharing: Chart of All Limitations](https://web.archive.org/web/20150402101950/https://support.apple.com/kb/TA21611?locale=en_US)
