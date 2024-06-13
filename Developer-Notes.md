@@ -223,6 +223,7 @@ muonfmt
     Guide](https://web.archive.org/web/20130906023421/https://developer.apple.com/library/mac/documentation/Networking/Reference/AFP_Reference/Reference/reference.html)
 -   [Inside Macintosh: Macintosh Toolbox Essentials Chapter 7 - Finder
     Interface](http://developer.apple.com/legacy/mac/library/documentation/mac/toolbox/Toolbox-463.html)
+-   [Inside AppleTalk: AppleTalk Filing Protocol v1.1](https://archive.org/details/inside-appletalk/page/n201/mode/2up)
 -   [Finder Interface
     Reference](https://web.archive.org/web/20100317155553/http://developer.apple.com/legacy/mac/library/documentation/Carbon/Reference/Finder_Interface/Reference/reference.html)
 -   [Technical Note TN1150 HFS Plus Volume
