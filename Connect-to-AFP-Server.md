@@ -12,19 +12,16 @@ If you have configured Netatalk with support for Zeroconf (for Mac OS X
 should work, and the file server should automatically be listed in the
 Network drawer.
 
-In Classic Mac OS, you have to enter the IP address to the AFP file
-server manually with the stock AppleShare Client.
+In Classic Mac OS, you may have to enter the IP address to the AFP file
+server manually in the AppleShare Client, unless you also have AppleTalk networking enabled.
 
-AFP over TCP can be used on Mac OS 7.1 and later. Mac OS 8.1 and later
+AFP over TCP can be used on Mac OS 7.5 and later. Mac OS 8.1 and later
 supports AFP over TCP out of the box, but on older versions you need to
 install [AppleShare Client
-3.7.4](https://macintoshgarden.org/apps/appleshare-client-372) (or
-later.) You may also need to install [Open Transport
+3.7.0](https://macintoshgarden.org/apps/appleshare-client-372) (or
+later.) It is also recommended to install [Open Transport
 1.3](https://macintoshgarden.org/apps/open-transport-13-gold-master) if
-a compatible version of OT is not already installed.
-
-Note that the AppleShare Client 3.7.4 will refuse to install on a 7.1
-System, so you will have to copy the AppleShare extension over manually.
+a compatible version of Open Transport is not already installed.
 
 On Classic Mac OS, open the Chooser, click on AppleTalk, and then the
 Server IP Address button.
@@ -32,8 +29,6 @@ Server IP Address button.
 On Mac OS X 10.8 or earlier, enter the Go menu, Connect to Server, enter
 afp://\[ip address\], Connect, and then the same username and
 password as above.
-
-On Mac OS 9, you can use a [unofficial Apple extension](https://github.com/dgsga/netatalk/blob/oldmacos/extension/Multicast%20DNS%20%26%20DNS-SD.sit) to enable support for Zeroconf service discovery.
 
 ### Troubleshooting
 
