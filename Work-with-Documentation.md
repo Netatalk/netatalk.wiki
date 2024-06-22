@@ -56,11 +56,11 @@ info.
 Once all requirements are in place, the manual pages will be generated when building Netatalk.
 
 ```
-$ meson setup build -Dbuild-manual=true -Dwith-docbook=/path/to/docbook
-$ ninja -C build
+$ meson setup build -Dwith-manual=true -Dwith-docbook-path=/path/to/docbook
+$ meson compile -C build
 ```
 
-The generated pages are then found under the build/ directory.
+The generated pages are then found under the build/doc/manual directory.
 
 ### PDF manual
 
