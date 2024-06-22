@@ -23,8 +23,8 @@ $ git commit -a -m "Update NEWS"
 -   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
 
 ```
-$ meson setup build -Dbuild-manual=true -Dbuild-tests=true -Dwith-docbook=/path/to/docbook
-$ ninja -C build
+$ meson setup build -Dwith-manual=true -Dwith-tests=true -Dwith-docbook-path=/path/to/docbook
+$ meson compile -C build
 ```
 
 -   Commit the regenerated troff man pages
