@@ -112,9 +112,15 @@ Include a mention of the new webmin module release in the release notes for the 
 
 ## Debian deb packaging
 
-This section is written from the perspective of a Debian package maintainer, but can be leveraged to build your own deb package for personal use or unofficial distribution.
+This section is written from the perspective of a Debian package maintainer, but can be leveraged to build your own deb package for personal use or unofficial distribution. Please note that this is just *one* of many ways to package software for Debian. When in doubt, refer to official Debian documentation rather than this section. 
 
 The modified Debian source code is managed in git in [Debian Salsa](https://salsa.debian.org/netatalk-team/netatalk). You can also get it with the `apt source netatalk` command (requires your release to have the package.)
+
+### Environment prep
+
+First off, install all [Debian packaging tools](https://www.debian.org/doc/manuals/debmake-doc/ch03.en.html) and configure the environment.
+
+Then, read through the rest of the chapters in the linked manual before proceeding.
 
 Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch07.en.html#chroot) to have a clean system for building and testing. Note that debuild will create deb packages for the specific OS version it is running on, so chroot enables you to control this.
 
@@ -133,7 +139,8 @@ Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch
 1. Run `./debian/copyright-check` and commit any changes to "./debian/copyright_hints"
 1. Manually merge relevant updates from "copyright_hints" to "copyright"
 1. Make appropriate updates to any other files under "debian/"
-1. Create new patches and put them under "debian/patches" (see below)
+1. Remove any obsoleted patches under "debian/patches"
+1. If needed, [create new patches](https://www.debian.org/doc/manuals/debmake-doc/ch04.en.html#dquilt) and put them under "debian/patches"
 1. From the root of the Debian source, run `dch -v x.y.z~ds-n` (with appropriate versioning numbers) to generate the changelog
 1. Write the changelog and commit
 1. From the root of the Debian source, run `debuild`
@@ -143,6 +150,3 @@ Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch
 1. From the root of the Debian source, run `pristine-tar commit ../netatalk_x.y.z_ds.orig.tar.xz upstream/x.y.z_ds` to create a pristine tar commit in the "pristine-tar" branch
 1. Push all tags and branches to remote
 1. Done!
-
-### Creating debdiff patches
-
