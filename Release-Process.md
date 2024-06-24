@@ -126,7 +126,40 @@ Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch
 
 If needed, set up [cross-compilation](https://wiki.debian.org/CrossCompiling) to generate debs for architectures other than your actual machine.
 
-### New netatalk release
+### New netatalk release (automated)
+
+When working off the latest mainline release series (e.g. 3.x) you can use `gdp` to automate the process.
+
+1. If you don't have a remote called "upstream", create it first `git remote add upstream https://github.com/Netatalk/netatalk.git
+`
+1. Fetch the latest references from upstream, `git fetch upstream`
+1. Merge the latest release tag, `gbp import-orig --upstream-vcs-tag=netatalk-x-y-z --uscan`
+1. Respond to the questions appropriately. A successful run should look something like this:
+
+```
+gbp:info: Launching uscan...
+Newest version of netatalk on remote site is 3.2.0, local version is 3.1.18
+       (mangled local version is 3.1.18)
+ => Newer package available from:
+        => https://github.com/Netatalk/netatalk/archive/refs/tags/netatalk-3-2-0.tar.gz
+uscan warn: No files matched excluded pattern as the last matching glob: etc/spotlight/sparql_parser.c
+uscan warn: No files matched excluded pattern as the last matching glob: etc/spotlight/sparql_parser.h
+uscan warn: No files matched excluded pattern as the last matching glob: etc/spotlight/spotlight_rawquery_lexer.c
+uscan warn: No files matched excluded pattern as the last matching glob: include/atalk/tdb.h
+uscan warn: No files matched excluded pattern as the last matching glob: libatalk/talloc/talloc.c
+uscan warn: No files matched excluded pattern as the last matching glob: libatalk/tdb/*
+Successfully repacked ../netatalk--3-2-0.tar.gz as ../netatalk_3.2.0~ds.orig.tar.xz, deleting 1 files from itgbp:info: Using uscan downloaded tarball ../netatalk_3.2.0~ds.orig.tar.xz
+What is the upstream version? [3.2.0~ds] 
+gbp:info: Importing '../netatalk_3.2.0~ds.orig.tar.xz' to branch 'upstream/latest' (filtering out ['*/.git*'])...
+gbp:info: Source package is netatalk
+gbp:info: Upstream version is 3.2.0~ds
+gbp:info: Replacing upstream source on 'debian/latest'
+gbp:info: Successfully imported version 3.2.0~ds of ../netatalk_3.2.0~ds.orig.tar.xz
+```
+
+### New netatalk release (manual)
+
+When working off older branches, the following manual process can be used.
 
 1. Download the latest netatalk release tarball (should be non-bootstrapped)
 1. Rename the tarball to match the debuild naming scheme, typically something like "netatalk_3.1.18~ds.orig.tar.xz"
@@ -138,6 +171,9 @@ If needed, set up [cross-compilation](https://wiki.debian.org/CrossCompiling) to
 1. Check out the `debian/latest` (or `debian/old`) branch
 1. Do a merge commit with `upstream/x.y.z_ds`
 1. Resolve any conflicts
+
+### Local changes to the deb
+
 1. Run `./debian/copyright-check` and commit any changes to "./debian/copyright_hints"
 1. Manually merge relevant updates from "copyright_hints" to "copyright"
 1. Make appropriate updates to any other files under "debian/"
