@@ -140,6 +140,8 @@ Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch
 1. If the build passes, check the lintian log
 1. If there are any lintian warnings or errors, fix them
 1. Test the created deb package in the parent directory by installing it with `dpgk`
+1. From the root of the Debian source, run `pristine-tar commit ../netatalk_x.y.z_ds.orig.tar.xz upstream/x.y.z_ds` to create a pristine tar commit in the "pristine-tar" branch
+1. Push all tags and branches to remote
 1. Done!
 
 ### Creating debdiff patches
