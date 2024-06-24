@@ -109,3 +109,38 @@ docker buildx build --push --platform=linux/386,linux/amd64,linux/arm/v6,linux/a
 If there are new or renamed config file options, or if some config file option has a new default, please update the [webmin-module](https://github.com/Netatalk/netatalk-webmin) code, tag a new release, and create a release tarball.
 
 Include a mention of the new webmin module release in the release notes for the new netatalk version.
+
+## Debian deb packaging
+
+This section is written from the perspective of a Debian package maintainer, but can be leveraged to build your own deb package for personal use or unofficial distribution.
+
+The modified Debian source code is managed in git in [Debian Salsa](https://salsa.debian.org/netatalk-team/netatalk). You can also get it with the `apt source netatalk` command (requires your release to have the package.)
+
+Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch07.en.html#chroot) to have a clean system for building and testing. Note that debuild will create deb packages for the specific OS version it is running on, so chroot enables you to control this.
+
+### New netatalk release
+
+1. Download the latest netatalk release tarball (should be non-bootstrapped)
+1. Rename the tarball to match the debuild naming scheme, typically something like "netatalk_3.1.18~ds.orig.tar.xz"
+1. In the same dir as the tarball, clone the Debian source (see above), then fetch the upstream references (create a new remote for the upstream git repo if needed.)
+1. Check out the `upstream/latest` (or `upstream/old`) branch
+1. Do a merge commit with the upstream release tag
+1. Resolve any conflicts (typically due to the Debian source removing certain files.)
+1. Tag `upstream/x.y.z_ds` (make sure you follow the naming convention)
+1. Check out the `debian/latest` (or `debian/old`) branch
+1. Do a merge commit with `upstream/x.y.z_ds`
+1. Resolve any conflicts
+1. Run `./debian/copyright-check` and commit any changes to "./debian/copyright_hints"
+1. Manually merge relevant updates from "copyright_hints" to "copyright"
+1. Make appropriate updates to any other files under "debian/"
+1. Create new patches and put them under "debian/patches" (see below)
+1. From the root of the Debian source, run `dch -v x.y.z~ds-n` (with appropriate versioning numbers) to generate the changelog
+1. Write the changelog and commit
+1. From the root of the Debian source, run `debuild`
+1. If the build passes, check the lintian log
+1. If there are any lintian warnings or errors, fix them
+1. Test the created deb package in the parent directory by installing it with `dpgk`
+1. Done!
+
+### Creating debdiff patches
+
