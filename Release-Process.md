@@ -128,7 +128,7 @@ If needed, set up [cross-compilation](https://wiki.debian.org/CrossCompiling) to
 
 ### New netatalk release (automated)
 
-When working off the latest mainline release series (e.g. 3.x) you can use `gdp` to automate the process.
+When working off the latest mainline release series (e.g. 3.x) you can use `gbp` to automate the process.
 
 1. If you don't have a remote called "upstream", create it first `git remote add upstream https://github.com/Netatalk/netatalk.git
 `
