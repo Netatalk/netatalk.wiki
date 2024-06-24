@@ -124,6 +124,8 @@ Then, read through the rest of the chapters in the linked manual before proceedi
 
 Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch07.en.html#chroot) to have a clean system for building and testing. Note that debuild will create deb packages for the specific OS version it is running on, so chroot enables you to control this.
 
+If needed, set up [cross-compilation](https://wiki.debian.org/CrossCompiling) to generate debs for architectures other than your actual machine.
+
 ### New netatalk release
 
 1. Download the latest netatalk release tarball (should be non-bootstrapped)
@@ -140,7 +142,7 @@ Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch
 1. Manually merge relevant updates from "copyright_hints" to "copyright"
 1. Make appropriate updates to any other files under "debian/"
 1. Remove any obsoleted patches under "debian/patches"
-1. If needed, [create new patches](https://www.debian.org/doc/manuals/debmake-doc/ch04.en.html#dquilt) and put them under "debian/patches"
+1. If needed, [create new patches](https://www.debian.org/doc/manuals/debmake-doc/ch04.en.html#dquilt) with `dquilt` and put them under "debian/patches"
 1. From the root of the Debian source, run `dch -v x.y.z~ds-n` (with appropriate versioning numbers) to generate the changelog
 1. Write the changelog and commit
 1. From the root of the Debian source, run `debuild`
@@ -149,4 +151,4 @@ Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch
 1. Test the created deb package in the parent directory by installing it with `dpgk`
 1. From the root of the Debian source, run `pristine-tar commit ../netatalk_x.y.z_ds.orig.tar.xz upstream/x.y.z_ds` to create a pristine tar commit in the "pristine-tar" branch
 1. Push all tags and branches to remote
-1. Done!
+1. You did it!
