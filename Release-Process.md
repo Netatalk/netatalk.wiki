@@ -179,6 +179,7 @@ When working off older branches, the following manual process can be used.
 1. Manually merge relevant updates from "copyright_hints" to "copyright"
 1. Make appropriate updates to any other files under "debian/"
 1. Remove any obsoleted patches under "debian/patches"
+1. Unfuzz patches that apply with fuzz, or not at all
 1. If needed, [create new patches](https://www.debian.org/doc/manuals/debmake-doc/ch04.en.html#dquilt) with `dquilt` and put them under "debian/patches"
 1. From the root of the Debian source, run `dch -v x.y.z~ds-n` (with appropriate versioning numbers) to generate the changelog
 1. Write the changelog and commit
