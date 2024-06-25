@@ -45,6 +45,6 @@ If `./configure` fails because it can't find `libevent`, you may need to export 
 **To enable the launchd daemon**
 
 ```
-sudo launchctl enable system/com.netatalk.daemon
+sudo launchctl enable system/io.netatalk.daemon
 launchctl start netatalk
 ```
