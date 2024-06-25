@@ -186,5 +186,6 @@ When working off older branches, the following manual process can be used.
 1. If the build passes, check the lintian log
 1. If there are any lintian warnings or errors, fix them
 1. Test the created deb package in the parent directory by installing it with `dpgk`
-1. Push all tags and branches to remote
+1. Tag the release `git tag x.y.z_ds-n`
+1. Push all branches (upstream/latest debian/latest pristine-tar) tags (upstream/x.y.z debian/x.y.z_ds-n) to remote
 1. You did it!
