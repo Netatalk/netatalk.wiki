@@ -1,3 +1,7 @@
+# See Also
+
+**[Compile Netatalk from Source: Debian](https://netatalk.io/oldstable/htmldocs/compile#build-debian)** in the Manual
+
 # Installation
 
 Install dependent packages with the package manager of your choice.
