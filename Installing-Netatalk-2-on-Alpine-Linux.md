@@ -1,6 +1,6 @@
 # See Also
 
-**[Compile Netatalk from Source: Alpine](hhttps://netatalk.io/oldstable/htmldocs/compile#build-alpine)** in the Manual
+**[Compile Netatalk from Source: Alpine](https://netatalk.io/oldstable/htmldocs/compile#build-alpine)** in the Manual
 
 # Prepare
 
