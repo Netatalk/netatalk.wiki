@@ -1,4 +1,4 @@
-Process for preparing and publishing Netatalk releases. The intended audience is project maintainers.
+Process for preparing and publishing Netatalk releases. The intended audience for this document is Netatalk project maintainers.
 
 ## Making a stable release
 
