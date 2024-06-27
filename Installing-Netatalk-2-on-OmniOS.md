@@ -1,3 +1,9 @@
+# See Also
+
+**[Compile Netatalk from Source: OmniOS](https://netatalk.io/oldstable/htmldocs/compile#build-omnios)** in the Manual
+
+# Introduction
+
 This page contains notes on configuring and installing Netatalk on [OmniOS Community Edition](https://omnios.org); specific version used for this article was r151044. 
 
 # Prepare environment
