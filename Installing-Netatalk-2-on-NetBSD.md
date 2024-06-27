@@ -1,3 +1,9 @@
+# See Also
+
+**[Compile Netatalk from Source: NetBSD](https://netatalk.io/oldstable/htmldocs/compile#build-netbsd)** in the Manual
+
+# Introduction
+
 NetBSD is one out of a handful of distributions that still actively maintain an AppleTalk kernel module.
 
 Additionally, it has an up-to-date [Netatalk 2.x package](https://pkgsrc.se/net/netatalk22) in the pkgsrc repository that works out of the box.
