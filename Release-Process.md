@@ -126,6 +126,13 @@ Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch
 
 If needed, set up [cross-compilation](https://wiki.debian.org/CrossCompiling) to generate debs for architectures other than your actual machine.
 
+### Prepare the Debian Source
+
+1. Download the latest netatalk release tarball (should be non-bootstrapped)
+1. Rename the tarball to match the debuild naming scheme, typically something like "netatalk_3.1.18~ds.orig.tar.xz"
+1. In the same dir as the tarball, clone the Debian Source from Salsa (see above)
+1. Fetch the upstream references (create a new remote for the upstream git repo if needed.)
+
 ### New netatalk release (automated)
 
 When working off the latest mainline release series (e.g. 3.x) you can use `gbp` to automate the process.
@@ -161,10 +168,8 @@ gbp:info: Successfully imported version 3.2.0~ds of ../netatalk_3.2.0~ds.orig.ta
 
 When working off older branches, the following manual process can be used.
 
-1. Download the latest netatalk release tarball (should be non-bootstrapped)
-1. Rename the tarball to match the debuild naming scheme, typically something like "netatalk_3.1.18~ds.orig.tar.xz"
-1. In the same dir as the tarball, clone the Debian source (see above), then fetch the upstream references (create a new remote for the upstream git repo if needed.)
 1. Check out the `upstream/latest` (or `upstream/old`) branch
+1. Fetch references from the upstream remote
 1. Do a merge commit with the upstream release tag
 1. Resolve any conflicts (typically due to the Debian source removing certain files.)
 1. Tag `upstream/x.y.z_ds` (make sure you follow the naming convention)
