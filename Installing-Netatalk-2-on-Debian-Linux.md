@@ -4,6 +4,8 @@
 
 # Installation
 
+This guide was written for Netatalk 2.3.x.
+
 Install dependent packages with the package manager of your choice.
 Some of these are mandatory to build and run netatalk; others are optional and provide additional functionality.
 
