@@ -141,7 +141,7 @@ When working off the latest mainline release series (e.g. 3.x) you can use `gbp`
 `
 1. Fetch the latest references from upstream, `git fetch upstream`
 1. Merge the latest release tag, `gbp import-orig --upstream-vcs-tag=netatalk-x-y-z --uscan`
-1. Add a `~ds` suffix to the version number when prompted, e.g. `3.2.0~ds`
+1. Indicate the latest version number when prompted, e.g. "3.2.0"
 
 A successful run should look something like this:
 
