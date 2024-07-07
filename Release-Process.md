@@ -129,7 +129,7 @@ If needed, set up [cross-compilation](https://wiki.debian.org/CrossCompiling) to
 ### Prepare the Debian Source
 
 1. Download the latest netatalk release tarball (should be non-bootstrapped)
-1. Rename the tarball to match the debuild naming scheme, typically something like "netatalk_3.1.18~ds.orig.tar.xz"
+1. Rename the tarball to match the debuild naming scheme, typically something like "netatalk_3.2.0.orig.tar.xz"
 1. In the same dir as the tarball, clone the Debian Source from Salsa (see above)
 1. Fetch the upstream references (create a new remote for the upstream git repo if needed.)
 
@@ -157,13 +157,13 @@ uscan warn: No files matched excluded pattern as the last matching glob: etc/spo
 uscan warn: No files matched excluded pattern as the last matching glob: include/atalk/tdb.h
 uscan warn: No files matched excluded pattern as the last matching glob: libatalk/talloc/talloc.c
 uscan warn: No files matched excluded pattern as the last matching glob: libatalk/tdb/*
-Successfully repacked ../netatalk--3-2-0.tar.gz as ../netatalk_3.2.0~ds.orig.tar.xz, deleting 1 files from itgbp:info: Using uscan downloaded tarball ../netatalk_3.2.0~ds.orig.tar.xz
-What is the upstream version? [3.2.0~ds] 
-gbp:info: Importing '../netatalk_3.2.0~ds.orig.tar.xz' to branch 'upstream/latest' (filtering out ['*/.git*'])...
+Successfully repacked ../netatalk--3-2-0.tar.gz as ../netatalk_3.2.0.orig.tar.xz, deleting 1 files from itgbp:info: Using uscan downloaded tarball ../netatalk_3.2.0.orig.tar.xz
+What is the upstream version? [3.2.0] 
+gbp:info: Importing '../netatalk_3.2.0.orig.tar.xz' to branch 'upstream/latest' (filtering out ['*/.git*'])...
 gbp:info: Source package is netatalk
-gbp:info: Upstream version is 3.2.0~ds
+gbp:info: Upstream version is 3.2.0
 gbp:info: Replacing upstream source on 'debian/latest'
-gbp:info: Successfully imported version 3.2.0~ds of ../netatalk_3.2.0~ds.orig.tar.xz
+gbp:info: Successfully imported version 3.2.0 of ../netatalk_3.2.0.orig.tar.xz
 ```
 
 ### New netatalk release (manual)
@@ -174,11 +174,11 @@ When working off older branches, the following manual process can be used.
 1. Fetch references from the upstream remote
 1. Do a merge commit with the upstream release tag
 1. Resolve any conflicts (typically due to the Debian source removing certain files.)
-1. Tag `upstream/x.y.z_ds` (make sure you follow the naming convention)
+1. Tag `upstream/x.y.z` (make sure you follow the naming convention)
 1. Check out the `debian/latest` (or `debian/old`) branch
-1. Do a merge commit with `upstream/x.y.z_ds`
+1. Do a merge commit with `upstream/x.y.z`
 1. Resolve any conflicts
-1. From the root of the Debian source, run `pristine-tar commit ../netatalk_x.y.z_ds.orig.tar.xz upstream/x.y.z_ds` to create a pristine tar commit in the "pristine-tar" branch
+1. From the root of the Debian source, run `pristine-tar commit ../netatalk_x.y.z.orig.tar.xz upstream/x.y.z` to create a pristine tar commit in the "pristine-tar" branch
 
 ### Local changes to the deb
 
@@ -188,12 +188,12 @@ When working off older branches, the following manual process can be used.
 1. Remove any obsoleted patches under "debian/patches"
 1. Unfuzz patches that apply with fuzz, or not at all
 1. If needed, [create new patches](https://www.debian.org/doc/manuals/debmake-doc/ch04.en.html#dquilt) with `dquilt` and put them under "debian/patches"
-1. From the root of the Debian source, run `dch -v x.y.z~ds-n` (with appropriate versioning numbers) to generate the changelog
+1. From the root of the Debian source, run `dch -v x.y.z-n` (with appropriate versioning numbers) to generate the changelog
 1. Write the changelog and commit
 1. From the root of the Debian source, run `debuild`
 1. If the build passes, check the lintian log
 1. If there are any lintian warnings or errors, fix them
 1. Test the created deb package in the parent directory by installing it with `dpgk`
-1. Tag the release `git tag x.y.z_ds-n`
-1. Push all branches (upstream/latest debian/latest pristine-tar) and tags (upstream/x.y.z debian/x.y.z_ds-n) to remote
+1. Tag the release `git tag x.y.z-n`
+1. Push all branches (upstream/latest debian/latest pristine-tar) and tags (upstream/x.y.z debian/x.y.z-n) to remote
 1. You did it!
