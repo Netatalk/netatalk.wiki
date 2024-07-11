@@ -15,6 +15,8 @@ Packages required to build the code:
 
 ```
 pkg install -y \
+  autoconf \
+  automake \
   avahi \
   bison \
   db5 \
@@ -23,7 +25,9 @@ pkg install -y \
   libevent \
   libgcrypt \
   libressl \
-  openldap26-client-2.6.7 \
+  libtool \
+  openldap26-client-2.6.8 \
+  pkgconf \
   talloc \
   tracker3
 ```
@@ -37,6 +41,7 @@ Bootstrap, configure, build, and install the code:
 ```
 ./bootstrap
 ./configure \
+  --with-init-style=freebsd \
   --with-ldap=/usr/local \
   --with-ssl-dir=/usr/local \
   --with-tracker-pkgconfig-version=3.0 \
@@ -47,25 +52,9 @@ gmake install
 
 # Run
 
-Create an rc init script like the following in /etc/rc.d/netatalk
+The Netatalk 3.2 release series ships with an init script for FreeBSD.
 
-```
-#!/bin/ksh
-
-daemon="/usr/local/sbin/netatalk"
-
-. /etc/rc.d/rc.subr
-
-rc_start() {
-        rc_exec ". ~/.profile; ${daemon}"
-}
-
-rc_cmd $1
-```
-
-Set permissions on the script to `chmod 0555`
-
-Activate the script with
+If needed, activate the script with
 
 ```
 /etc/rc.d/netatalk enable
