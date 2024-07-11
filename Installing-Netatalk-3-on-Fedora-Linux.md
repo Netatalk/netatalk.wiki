@@ -5,7 +5,7 @@
 
 # Overview
 
-This installation guide was originally written for Netatalk 3.2.0-devel
+This installation guide was originally written for Netatalk 3.2.0
 on Fedora 39
 
 ## Required Packages
@@ -35,12 +35,14 @@ Install the following packages by `dnf`.
 -   `tracker` (used for spotlight indexing)
 -   `tracker-devel` (used for spotlight indexing)
 -   `libtalloc-devel` (spotlight dependency)
+-   `bison` (spotlight dependency)
+-   `flex` (spotlight dependency)
+-   `quota-devel` (quota support)
 
 ## Build
 
-Get the tarball from [Netatalk Web
-Site](http://netatalk.sourceforge.net/) and extract it, or clone the git
-repo from GitHub.
+Get the tarball from [Netatalk Web Site](http://netatalk.io/) and extract it,
+or clone the git repo from GitHub.
 
 If cloned from git repo, run bootstrap to generate the build files.
 
