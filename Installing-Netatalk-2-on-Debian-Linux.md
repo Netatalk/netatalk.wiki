@@ -5,7 +5,7 @@
 
 # Installation
 
-This guide was written for Netatalk 2.3.x.
+This guide was written for Netatalk 2.4.x.
 
 Install dependent packages with the package manager of your choice.
 Some of these are mandatory to build and run netatalk; others are optional and provide additional functionality.
@@ -70,7 +70,7 @@ If you chose the latter option, you need to first bootstrap the build
 system with autoconf to generate the configure script.
 
 ```
-$ git clone https://github.com/Netatalk/netatalk.git -b branch-netatalk-2-3 netatalk2
+$ git clone https://github.com/Netatalk/netatalk.git -b branch-netatalk-2-4 netatalk2
 $ ./bootstrap
 ```
 
