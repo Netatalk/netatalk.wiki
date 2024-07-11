@@ -397,8 +397,6 @@ Ex:
    ea support = Yes
    vfs objects = catia fruit streams_xattr`
 
-fruit:locking = netatalk  
-
    fruit:encoding = native
    streams_xattr:prefix = user.
    streams_xattr:store_stream_type = no`
