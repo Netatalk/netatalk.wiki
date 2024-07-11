@@ -17,11 +17,11 @@ When installing Netatalk 2.3 on Macs running Mojave (10.14) onwards the dependen
 
 ## Clone the Netatalk repository
 
-Checkout the 2.3 branch and cd to that folder:
+Checkout the 2.4 branch and cd to that folder:
 
 `git clone https://github.com/Netatalk/netatalk.git`
 
-`git checkout branch-netatalk-2-3`
+`git checkout branch-netatalk-2-4`
 
 `cd /path/to/netatalk/clone`
 
