@@ -46,8 +46,10 @@ Install the following packages by `sudo apt install`.
 -   `libio-socket-inet6-perl` (used by asip-status.pl command)
 -   `libtalloc-dev` (used for spotlight indexing)
 -   `tracker` (used for spotlight indexing)
--   `libtracker-sparql-3.0-dev` (used for spotlight indexing) (version
-    number may differ)
+-   `tracker-miner-fs` (used for spotlight indexing)
+-   `libtracker-sparql-3.0-dev` (used for spotlight indexing) (version number may differ)
+-   `bison` (required to build spotlight)
+-   `flex` (required to build spotlight)
 -   `quota` (used for quota)
 -   `libtirpc-dev` (used for quota)
 
@@ -56,8 +58,7 @@ If tracker's version is unknown, you can know using command
 
 ## Build
 
-Get the tarball from [Netatalk Web
-Site](http://netatalk.sourceforge.net/).
+Get the tarball from [Netatalk Web Site](http://netatalk.io/).
 
 Extract the tarball
 
@@ -81,8 +82,6 @@ Do configure! The following options are not auto-detected.
 ```
 $ ./configure \
        --with-init-style=debian-systemd \
-       --without-talloc \
-       --without-tdb \
        --with-cracklib \
        --enable-krbV-uam \
        --with-pam-confdir=/etc/pam.d \
