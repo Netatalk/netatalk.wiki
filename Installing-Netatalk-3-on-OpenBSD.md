@@ -38,34 +38,14 @@ export AUTOMAKE_VERSION=1.16
 export CFLAGS=-I/usr/local/include
 export LDFLAGS=-L/usr/local/lib
 ./bootstrap
-./configure --with-tracker-pkgconfig-version=3.0
+./configure --with-init-style=openbsd --with-tracker-pkgconfig-version=3.0
 make
 make install
 ```
 
 # Run
 
-Create an init script like the below as `/etc/rc.d/netatalk`; from the netatalk source tree root:
-
-```
-#!/bin/ksh
-
-daemon="/usr/local/sbin/netatalk"
-
-. /etc/rc.d/rc.subr
-
-rc_start() {
-        rc_exec ". ~/.profile; ${daemon}"
-}
-
-rc_cmd $1
-```
-
-Set the right permissions
-
-```
-chmod 0555 /etc/rc.d/netatalk
-```
+The Netatalk 3.2 release series ships with an OpenBSD init script.
 
 Enable and start the service
 
