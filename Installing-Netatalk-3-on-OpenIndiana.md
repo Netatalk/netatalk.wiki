@@ -50,7 +50,7 @@ $ ./configure \
    --enable-krbV-uam \
    --with-dbus-sysconf-dir=/etc/dbus-1/system.d \
    --with-pam-confdir=/etc/pam.d \
-   --with-tracker-plgconfig-version=1.0 \
+   --with-tracker-pkgconfig-version=1.0 \
    --with-cracklib
 ```
 
