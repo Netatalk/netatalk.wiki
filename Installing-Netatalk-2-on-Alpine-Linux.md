@@ -25,7 +25,9 @@ apk add acl-dev cracklib-dev krb5-dev libtirpc-dev openldap-dev
 
 ## Berkeley DB
 
-As of [Alpine 3.13.0](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine_3.13.0) (Jan 14, 2021), BDB is officially a deprecated package. At the time of writing `db-dev` still lives on in the Alpine repository, however.
+As of [Alpine 3.13.0](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine_3.13.0) (Jan 14, 2021), BDB is officially a deprecated package.
+
+At the time of writing `db-dev` still lives on in the Alpine repository, however. In the worst case, building BDB is always an option.
 
 ## Avahi
 
@@ -48,7 +50,7 @@ Second, configure the build system:
 Or, if you installed all the optional packages:
 
 ```
-./configure --enable-gentoo --enable-krbV-uam --with-cracklib --with-libtirpc
+./configure --enable-openrc --enable-krbV-uam --with-cracklib --with-libtirpc
 ```
 
 Third, compile and link the code:
