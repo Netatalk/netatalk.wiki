@@ -9,7 +9,7 @@
 
 **netatalk** is distributed as a package in Ubuntu.
 
-Ubuntu is currently syncing the Unstable netatalk package with their
+Ubuntu is currently syncing the Debian Unstable netatalk package with their
 production repository, so the package can be installed with apt on
 Ubuntu.
 
