@@ -13,12 +13,12 @@ Ubuntu is currently syncing the Debian Unstable netatalk package with their
 production repository, so the package can be installed with apt on
 Ubuntu.
 
-Netatalk was dropped from Debian Bookworm, so if you use that OS you either
-have to [pin the netatalk package with the Unstable repo](https://github.com/Netatalk/netatalk/discussions/574),
-or build from scratch as described here.
-
 This page describes how to install it from scratch if you want to use a
 different version than the one that is distributed.
+
+**Note:** Netatalk was dropped from Debian Bookworm,
+so if you use that OS you can either install the [deb distributed by the Netatalk project](https://github.com/Netatalk/netatalk/releases),
+or build from scratch as described here.
 
 ## Required Packages
 
