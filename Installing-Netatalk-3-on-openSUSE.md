@@ -1,6 +1,7 @@
 # See Also
 
-**[Compile Netatalk from Source: openSUSE](https://netatalk.io/stable/htmldocs/compile#build-opensuse)** in the Manual
+- **[Compile Netatalk from Source: openSUSE](https://netatalk.io/stable/htmldocs/compile#build-opensuse)** in the Manual
+- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
 
 # Overview
 
