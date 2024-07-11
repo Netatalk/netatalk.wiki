@@ -387,18 +387,12 @@ hidden from Windows. Use `hide files`, not `veto files`.
 Don't use `fruit:locking = netatalk` because it has [a
 bug](https://lists.samba.org/archive/samba/2015-December/196828.html).
 
-`[My Time Machine Volume]` is commented out because Time Machine feature
-can not be used via SMB.
-
 Edit `/etc/samba/smb.conf`.
 
 Ex:
 
 ```
 [global]
-
-   foo = bar
-   baz = qux`
 
    ea support = Yes
    vfs objects = catia fruit streams_xattr`
@@ -409,15 +403,15 @@ fruit:locking = netatalk
    streams_xattr:prefix = user.
    streams_xattr:store_stream_type = no`
 
-   hide files = /.DS_Store/Network Trash Folder/TheFindByContentFolder/TheVolumeSettingsFolder/Temporary Items/.TemporaryItems/.VolumeIcon.icns/Icon?/.FBCIndex/.FBCLockFolder/`
+   hide files = /.DS_Store/Network Trash Folder/TheFindByContentFolder/TheVolumeSettingsFolder/Temporary Items/.TemporaryItems/.VolumeIcon.icns/Icon?/.FBCIndex/.FBCLockFolder/
 
-   read only = No`
+   read only = No
 
 [homes]
 
 [Test Volume]
 
-   path = /export/test1`
+   path = /export/test1
 
 [My Time Machine Volume]  
 path = /export/timemachine  
