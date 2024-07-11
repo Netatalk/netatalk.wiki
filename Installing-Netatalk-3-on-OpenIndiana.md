@@ -1,5 +1,10 @@
-This article describes how to install Netatalk 3.1 on OpenIndiana
-Hipster
+# See Also
+
+- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
+
+# Install on OpenIndiana
+
+This article describes how to install Netatalk 3.1 on OpenIndiana Hipster
 
 ## Update system and install compiler toolchain
 
