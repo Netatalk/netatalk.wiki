@@ -1,6 +1,7 @@
 # See Also
 
-**[Compile Netatalk from Source: Alpine](https://netatalk.io/oldstable/htmldocs/compile#build-alpine)** in the Manual
+- **[Compile Netatalk from Source: Alpine](https://netatalk.io/oldstable/htmldocs/compile#build-alpine)** in the Manual
+- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/branch-netatalk-2-4/INSTALL.md)** in the source tree
 
 # Prepare
 
