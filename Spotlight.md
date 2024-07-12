@@ -3,9 +3,11 @@
 Starting with version 3.1.0, Netatalk includes support for Apple's
 Spotlight technology for searching AFP volumes.
 
+This feature uses a backend that is built on a metadata store, indexing and search engine provided by [Gnome Tracker](https://tracker.gnome.org/).
+
 The official documentation for compiling and using Netatalk with
 Spotlight support is available in the online
-[manual](http://netatalk.sourceforge.net/stable/htmldocs/)
+[manual](https://netatalk.io/stable/htmldocs/configuration#id-1.6.8)
 
 ![Mac OS X content search](https://netatalk.io/gfx/searching_for_content.png)
 
