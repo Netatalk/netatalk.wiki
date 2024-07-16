@@ -71,13 +71,15 @@ processes, have a look at [[Using GDB to Analyze a Crash]].
 
 ## Which CNID scheme should I choose for my volumes?
 
-"dbd". The "last" backend is only suitable for sharing HFS CD-ROMs directly
+In the vast majority of scenarios, use `dbd`.
+
+The `last` backend is only suitable for sharing HFS CD-ROMs directly
 with Netatalk. Avoid if at all possible as this backend can lead to
 duplicate IDs which can cause data loss!
 
-The "mysql" backend is useful for very large deployments with hundreds of
+The `mysql` backend is useful for very large deployments with hundreds of
 thousands or millions of files shared, where performance and reliability
-is at the utmost importance. The drawback is that you have to configure
+is of utmost importance. The drawback is that you have to configure
 and operate a separate MySQL database instance by yourself.
 
 ## I want to create a new volume to share via Netatalk. How should I start?
@@ -99,14 +101,14 @@ Always follow these steps unless you know exactly what you do:
 
 ## How does Netatalk integrate with Samba?
 
-It depends. There are a couple of problems:
+It depends. While Netatalk 3.x integrates almost flawlessly with Samba, there are a couple of problems when using Netatalk 2.x and earlier:
 
--   Filename/foldername encoding: By default both Netatalk 2.0 and Samba
+-   Filename/foldername encoding: By default both Netatalk 2.x and Samba
     3.0 use UTF-8 precomposed on the server side. So at a first look,
     this problem is solved.
 -   "Illegal" names, that make Windows choke, are still a problem. There
     exists an
-    [AppleVolumes](http://netatalk.sourceforge.net/2.3/htmldocs/AppleVolumes.default.5.html)
+    [AppleVolumes](http://netatalk.sourceforge.net/oldstable/htmldocs/AppleVolumes.default.5.html)
     option called `mswindows`, which will prevent Mac clients from
     saving such names (Netatalk v2 only.) But this leads to Netatalk's afpd breaking the
     AFP specifications and is no real solution (like a working Samba VFS
@@ -171,3 +173,19 @@ exactly for this purpose:
 Ah, good question! The unenlightened often mispronounce this word \'net-'a-to.k\. The correct pronunciation is \'ned-*-to.k\ (the 't' is soft, like d, and the first 'a' is a schwa).
 
 ![Netatalk pronunciation guide](https://netatalk.io/gfx/nedetok.gif)
+
+## What is the Netatalk logo?
+
+The Netatalk logo depicts a stylized [BSD Daemon](https://en.wikipedia.org/wiki/BSD_Daemon) on top of an [AppleShare](https://en.wikipedia.org/wiki/AppleShare) serving tray, hooked up to a daisy-chained [LocalTalk](https://en.wikipedia.org/wiki/LocalTalk) network.
+
+<img src="https://netatalk.io/gfx/afpd-icon.gif" alt="Netatalk Logo" width="128px" height="auto">
+
+It evolved from an early Netatalk AFP volume icon [encoded in the project's source code](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/icon.h).
+
+<img src="https://netatalk.io/gfx/daemon.gif" alt="Netatalk Logo">
+
+By the early 2000s, a colorized version was featured on the [project website](http://web.archive.org/web/20030207075049/http://rsug.itd.umich.edu/software/netatalk.html).
+
+<img src="https://netatalk.io/gfx/logo.png" alt="Netatalk Logo" width="140px" height="auto">
+
+The present design was [introduced in 2005](https://netatalk.io/2.0/Netatalk-Manual.pdf) following the release of Netatalk 2.0.
