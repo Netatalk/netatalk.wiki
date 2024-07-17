@@ -12,20 +12,15 @@ mixed environments of classic Mac OS and Mac OS X / macOS clients).
 
 ## What changed between Netatalk 2.x and 3.x?
 
-Netatalk v3 has the best support for Mac OS X / macOS, and seamless
-interoperability with Samba. It is AFP 3.4 (the final version of the
-spec) compliant, and supports Spotlight and macOS style EA metadata.
-However, it is less useful for Classic Mac OS or Apple II clients.
+Netatalk v3 supports Mac OS X / macOS style filesystem metadata, while providing seamless
+interoperability with Samba. It is compliant with AFP 3.4, which was the final revision of the
+protocol, and supports Spotlight in version 3.1 and later.
 
-Netatalk v2 on the other hand speaks AppleTalk, the legacy Apple
-network stack. File sharing works out of the box with older clients,
-while providing capabilities to print to AppleTalk-only printers.
-Netatalk seamlessly interacts with CUPS via the `papd` daemon,
-enabling older Macs or Apple IIGS clients to print to modern
-printers. Via the `atalkd` daemon, it can act as an AppleTalk router,
-providing both segmentation and zone names in Macintosh networks. In
-addition, time server (`timelord` daemon) and Apple II netboot (`a2boot` daemon)
-services are available.
+However, it is less useful for Classic Mac OS or Apple II clients,
+because AppleTalk support was removed, and with it the ability to connect with
+AFP 2.1 clients or earlier.
+
+See also the [release notes for Netatalk 3.0.0](https://netatalk.io/3.0/ReleaseNotes-3.0).
 
 ## What changed between Netatalk 1.x and 2.x?
 
@@ -48,6 +43,8 @@ shares (this violation of AFP specs is not supported any longer) and
 willing to complete the sometimes extensive upgrade process should
 switch to 2.0. But be sure to read carefully the chapter about upgrading
 in the docs first.
+
+See also the [release notes for Netatalk 2.0.0](https://netatalk.io/2.0/ReleaseNotes2.0.0).
 
 ## I think I found a bug in Netatalk. Where should I report it?
 
