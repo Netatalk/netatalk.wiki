@@ -140,7 +140,7 @@ When working off the latest mainline release series (e.g. 3.x) you can use `gbp`
 1. If you don't have a remote called "upstream", create it first `git remote add upstream https://github.com/Netatalk/netatalk.git
 `
 1. Fetch the latest references from upstream, `git fetch upstream`
-1. Check out the relevant debian branch, e.g. `git checkout debian/latest`
+1. Make sure the following branches have local checkouts: `debian/latest` `upstream/latest` `pristine-tar`
 1. Merge the latest release tag, `gbp import-orig --upstream-vcs-tag=netatalk-x-y-z --uscan`
 1. Indicate the latest version number when prompted, e.g. "3.2.0"
 
