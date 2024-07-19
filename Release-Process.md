@@ -171,15 +171,15 @@ gbp:info: Successfully imported version 3.2.0 of ../netatalk_3.2.0.orig.tar.xz
 
 When working off older branches, the following manual process can be used.
 
-1. Check out the `upstream/latest` (or `upstream/old`) branch
+1. Check out the `upstream/old` branch (or equivalent)
 1. Fetch references from the upstream remote
 1. Do a merge commit with the upstream release tag
 1. Resolve any conflicts (typically due to the Debian source removing certain files.)
 1. Tag `upstream/x.y.z` (make sure you follow the naming convention)
-1. Check out the `debian/latest` (or `debian/old`) branch
+1. Check out the `debian/old branch (or equivalent)
 1. Do a merge commit with `upstream/x.y.z`
 1. Resolve any conflicts
-1. From the root of the Debian source, run `pristine-tar commit ../netatalk_x.y.z.orig.tar.xz upstream/x.y.z` to create a pristine tar commit in the "pristine-tar" branch
+1. From the root of the salsa source, run `pristine-tar commit ../netatalk_x.y.z.orig.tar.xz upstream/x.y.z` to create a pristine tar commit in the "pristine-tar" branch
 
 ### Local changes to the deb
 
