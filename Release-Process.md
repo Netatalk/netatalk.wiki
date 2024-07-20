@@ -169,7 +169,7 @@ gbp:info: Successfully imported version 3.2.0 of ../netatalk_3.2.0.orig.tar.xz
 
 ### New netatalk release (manual)
 
-When working off older branches, the following manual process can be used.
+When working off older branches, i.e. 2.x, the following manual process can be used.
 
 1. Check out the `upstream/old` branch (or equivalent)
 1. Fetch references from the upstream remote
@@ -179,7 +179,7 @@ When working off older branches, the following manual process can be used.
 1. Check out the `debian/old branch (or equivalent)
 1. Do a merge commit with `upstream/x.y.z`
 1. Resolve any conflicts
-1. From the root of the salsa source, run `pristine-tar commit ../netatalk_x.y.z.orig.tar.xz upstream/x.y.z` to create a pristine tar commit in the "pristine-tar" branch
+1. From the root of the salsa source, run `pristine-tar commit ../netatalk2_x.y.z.orig.tar.xz upstream/x.y.z` to create a pristine tar commit in the "pristine-tar" branch
 
 ### Local changes to the deb
 
