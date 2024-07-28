@@ -194,7 +194,7 @@ In the PR summary, make sure you add a description of the purpose of the PR,
 with a breakdown of the major changes that it is making.
 
 The PR reviewers will be automatically assigned based on the CODEOWNERS settings,
-so sit back and relax while a project members follows up!
+so sit back and relax while a project member follows up!
 
 ## Build system
 
