@@ -53,7 +53,7 @@ Commit messages should have a short, descriptive first summary line that
 begins with the affected component, and ends with the GitHub issue
 ticket # e.g.
 
-> afpd: new options "force user" and "force group", #1234
+> afpd: new options "force user" and "force group", GitHub #1234
 
 This is helpful when browsing a git log in oneline mode.
 
@@ -182,8 +182,19 @@ The description of the workflow can be read in [GitHub
 documentation](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
 and will not be repeated here.
 
-In the PR summary, make sure you add a description of the purpose of the
-PR, and a link back to the GitHub issue ticket.
+The title of the PR should be descriptive and fit on one line. It should _not_ contain the GitHub ticket number.
+When it is a PR against a _stable branch_, prepend a tag with the major and minor Netatalk version.
+For PRs against the **main** development branch, do not prepend any tags.
+
+A good example:
+
+> [3.2] meson: Allow choosing shared or static libraries to build
+
+In the PR summary, make sure you add a description of the purpose of the PR,
+with a breakdown of the major changes that it is making.
+
+The PR reviewers will be automatically assigned based on the CODEOWNERS settings,
+so sit back and relax while a project members follows up!
 
 ## Build system
 
