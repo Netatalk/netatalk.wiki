@@ -56,11 +56,26 @@ info.
 Once all requirements are in place, the manual pages will be generated when building Netatalk.
 
 ```
-$ meson setup build -Dwith-manual=true -Dwith-docbook-path=/path/to/docbook
+$ meson setup build -Dwith-manual=true
 $ meson compile -C build
 ```
 
 The generated pages are then found under the build/doc/manual directory.
+
+### Generate manual appendix
+
+Run a Python script to refresh the _Compilation_ html manual appendix.
+Refer to `doc/requirements.txt` for a list of required Python libraries.
+Either install system Python libraries, or create a venv with pip.
+
+```
+$ cd doc
+$ python3 generate_compile_docs.py 
+Wrote to ./manual/compile.xml
+Wrote to ./ja/manual/compile.xml
+```
+
+Commit the generated xml files to git in preparation for a new stable netatalk release.
 
 ### PDF manual
 
