@@ -23,7 +23,7 @@ $ git commit -a -m "Update NEWS"
 -   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
 
 ```
-$ meson setup build -Dwith-manual=true -Dwith-tests=true -Dwith-docbook-path=/path/to/docbook
+$ meson setup build -Dwith-manual=true -Dwith-manual-l10n=ja -Dwith-tests=true
 $ meson compile -C build
 ```
 
