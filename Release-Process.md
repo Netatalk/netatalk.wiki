@@ -43,10 +43,11 @@ $ cd build
 $ meson dist
 ```
 
--   Once the distribution builds cleanly, tag the release
+-   Once the distribution builds cleanly, tag the release.
+-   Requires a PGP public key to be registered with GitHub in order to sign the tag.
 
 ```
-$ git tag netatalk-3-2-0
+$ git tag -s netatalk-3-2-0
 $ git push origin netatalk-3-2-0
 ```
 
