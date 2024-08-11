@@ -68,6 +68,8 @@ Run a Python script to refresh the _Compilation_ html manual appendix.
 Refer to `doc/requirements.txt` for a list of required Python libraries.
 Either install system Python libraries, or create a venv with pip.
 
+Once the Python environment is prepared, execute the following script:
+
 ```
 $ cd doc
 $ python3 generate_compile_docs.py 
