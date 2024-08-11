@@ -138,12 +138,21 @@ If needed, set up [cross-compilation](https://wiki.debian.org/CrossCompiling) to
 
 When working off the latest mainline release series (e.g. 3.x) you can use `gbp` to automate the process.
 
-1. If you don't have a remote called "upstream", create it first `git remote add upstream https://github.com/Netatalk/netatalk.git
-`
-1. Fetch the latest references from upstream, `git fetch upstream`
-1. Make sure the following branches have local checkouts: `debian/latest` `upstream/latest` `pristine-tar`
-1. Merge the latest release tag, `gbp import-orig --upstream-vcs-tag=netatalk-x-y-z --uscan`
-1. Indicate the latest version number when prompted, e.g. "3.2.0"
+1. If you don't have a remote called "upstream", create it first
+
+```
+git remote add upstream https://github.com/Netatalk/netatalk.git
+```
+
+2. Fetch the latest references from upstream, `git fetch upstream`
+3. Make sure the following branches have local checkouts: `debian/latest` `upstream/latest` `pristine-tar`
+4. Merge the latest release tag
+
+```
+gbp import-orig --upstream-vcs-tag=netatalk-x-y-z --uscan
+```
+
+5. Indicate the latest version number when prompted, e.g. "3.2.0"
 
 A successful run should look something like this:
 
