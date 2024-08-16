@@ -175,14 +175,8 @@ Ah, good question! The unenlightened often mispronounce this word \'net-'a-to.k\
 
 The Netatalk logo depicts a stylized [BSD Daemon](https://en.wikipedia.org/wiki/BSD_Daemon) on top of an [AppleShare](https://en.wikipedia.org/wiki/AppleShare) serving tray, hooked up to a daisy-chained [LocalTalk](https://en.wikipedia.org/wiki/LocalTalk) network.
 
-<img src="https://netatalk.io/gfx/afpd-icon.gif" alt="Netatalk Logo" width="128px" height="auto">
-
-It evolved from an early Netatalk AFP volume icon [encoded in the project's source code](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/icon.h).
-
-<img src="https://netatalk.io/gfx/daemon.gif" alt="Netatalk Logo">
-
-By the early 2000s, a colorized version was featured on the [project website](http://web.archive.org/web/20030207075049/http://rsug.itd.umich.edu/software/netatalk.html).
-
-<img src="https://netatalk.io/gfx/logo-new.png" alt="Netatalk Logo" width="140px" height="auto">
-
-The present design was [introduced in 2005](https://netatalk.io/2.0/Netatalk-Manual.pdf) following the release of Netatalk 2.0.
+| Logo | Description |
+|---|---|
+| <img src="https://netatalk.io/gfx/afpd-icon.gif" alt="Netatalk Logo" width="128px" height="auto"> | Its first appearance was a custom AppleShare volume icon, [encoded in the project's source code](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/icon.h) since at least 1994. |
+| <img src="https://netatalk.io/gfx/daemon.gif" alt="Netatalk Logo"> | In the early 2000s, a colorized version was featured on the [UMich project website](http://web.archive.org/web/20030207075049/http://rsug.itd.umich.edu/software/netatalk.html). |
+| <img src="https://netatalk.io/gfx/logo-new.png" alt="Netatalk Logo" width="128px" height="auto"> | The present design was [introduced in 2005](https://netatalk.io/2.0/Netatalk-Manual.pdf) in the documentation for Netatalk 2.0, where the Daemon has been reduced to a silhouette, overlaid with twisted network cables. |
