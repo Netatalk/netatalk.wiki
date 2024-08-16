@@ -183,6 +183,6 @@ It evolved from an early Netatalk AFP volume icon [encoded in the project's sour
 
 By the early 2000s, a colorized version was featured on the [project website](http://web.archive.org/web/20030207075049/http://rsug.itd.umich.edu/software/netatalk.html).
 
-<img src="https://netatalk.io/gfx/logo.png" alt="Netatalk Logo" width="140px" height="auto">
+<img src="https://netatalk.io/gfx/logo-new.png" alt="Netatalk Logo" width="140px" height="auto">
 
 The present design was [introduced in 2005](https://netatalk.io/2.0/Netatalk-Manual.pdf) following the release of Netatalk 2.0.
