@@ -22,14 +22,13 @@ details on this part.
 
 ## Branching model
 
--   the **main** branch is where development of new features is taking
-    place
--   branches named **branch-netatalk-x-y** for stable releases
--   currently stable release branch **branch-netatalk-3-1**
--   commits go to main (after a review, more on that below)
--   commits can only go into a release branch if an issue report exists
--   the issue report must be referenced in the commit message
--   rebase merges only; no branch merges
+- The `main` branch is where development of new features is taking place.
+- Branches named `branch-netatalk-x-y` are for stable releases.
+- Make your code changes in a feature branch, and submit a Pull Request against the target branch.
+- Before submitting PRs against stable branches, please make sure an issue report has been filed first.
+- When patching stable branches, prioritize submitting PRs for those stable branches. The patches can be cherry-picked to `main` by a maintainer later.
+- The issue report must be referenced in the commit message.
+- We allow rebase merges only; no branch merges.
 
 ## Review process
 
