@@ -11,15 +11,15 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 -   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
 
 ```
-$ meson setup build -Dwith-manual=true -Dwith-manual-l10n=ja -Dwith-tests=true
-$ meson compile -C build
+meson setup build -Dwith-manual=true -Dwith-manual-l10n=ja -Dwith-tests=true
+meson compile -C build
 ```
 
 -   Commit the regenerated troff man pages (for 3.x and 2.x branches)
 
 ```
-$ git add man
-$ git commit -a -m "Generate manpages from XML"
+git add man
+git commit -a -m "Generate manpages from XML"
 ```
 
 Read more about how to [[work with Documentation]]
@@ -27,16 +27,16 @@ Read more about how to [[work with Documentation]]
 -   Run the distribution script, and fix any errors
 
 ```
-$ cd build
-$ meson dist
+cd build
+meson dist
 ```
 
 -   Once the distribution builds cleanly, tag the release.
 -   Requires a PGP public key to be registered with GitHub in order to sign the tag.
 
 ```
-$ git tag -s netatalk-3-2-0
-$ git push origin netatalk-3-2-0
+git tag -s netatalk-3-2-0
+git push origin netatalk-3-2-0
 ```
 
 -   Reset version to the "dev" version of the next planned release, e.g. `3.1.19dev`
