@@ -31,11 +31,7 @@ The complete stack looks like this:
     +---------------------------+
 ```
 
-*Netatalk 2.x* (the previous stable version) also supports the **AppleTalk Protocol Suite** for legacy Macs,
-Lisas and Apple IIs via the `atalkd` daemon.
-In provides support for EtherTalk Phase I and II, RTMP, NBP, ZIP, AEP, ATP, PAP, and ASP protocols,
-while expecting the operating system's kernel to supply the DDP protocol.
-The complete stack looks like this:
+When Netatalk is built with **AFP over AppleTalk** for very old Macs, the complete network stack looks like this:
 
 ```
     AFP                          AFP
@@ -55,11 +51,7 @@ The complete stack looks like this:
     +---------------------------------------------------+
 ```
 
-Additionally, AppleTalk support brings the convenience
-of automatic service discovery on Classic Mac OS,
-a print server `papd` for printing to CUPS or lpd printers,
-a `pap` client for printing to LocalTalk printers,
-a time server `timelord`, and an Apple II netboot server `a2boot`.
+See the [DEVELOPER](https://github.com/Netatalk/netatalk/blob/main/doc/DEVELOPER) readme for descriptions of the AppleTalk family of protocols.
 
 # External Links
 
