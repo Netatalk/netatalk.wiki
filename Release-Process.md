@@ -2,23 +2,11 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 ## Making a stable release
 
--   Bump version number
+-   Bump version number by editing `./meson.build` and update the "version" line near the top. Commit the changes.
 
-First, use an editor to edit `./meson.build` and update the "version" line near the top. Then:
+-   For 3.2 and 2.x branches, also update the version string in `./VERSION`.
 
-```
-$ echo "3.2.0" > VERSION
-$ git commit -a -m "Bump version to 3.2.0"
-```
-
-_(We temporarily need to update the version number in two places, because of supporting both Meson and Autotools build systems.)_
-
--   Update NEWS as necessary:
-
-```
-$ vi NEWS
-$ git commit -a -m "Update NEWS"
-```
+-   Update NEWS and commit the changes.
 
 -   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
 
@@ -27,7 +15,7 @@ $ meson setup build -Dwith-manual=true -Dwith-manual-l10n=ja -Dwith-tests=true
 $ meson compile -C build
 ```
 
--   Commit the regenerated troff man pages
+-   Commit the regenerated troff man pages (for 3.x and 2.x branches)
 
 ```
 $ git add man
