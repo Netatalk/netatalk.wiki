@@ -77,12 +77,13 @@ $ gdb path/to/afpd path/to/corefile
 
 **Q.** How can I run the netatalk integration tests?
 
-**A.** In order to run the integration tests located in test/ run make with the
-`check` target:
+**A.** In order to run the integration tests located in test/ , build Netatalk with tests enabled, then run the `meson test` target:
 
 ```
-$ make -j
-$ make check
+meson setup build -Dwith-tests=true
+meson compile -C build
+cd build
+meson test
 ```
 
 ***
