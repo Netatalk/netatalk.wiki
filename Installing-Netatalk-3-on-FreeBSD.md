@@ -65,3 +65,9 @@ Start or stop the script with
 /etc/rc.d/netatalk start
 /etc/rc.d/netatalk stop
 ```
+
+If you use D-Bus for, for instance, afpstats, please make sure that the dbus service is started before you launch netatalk.
+
+```
+service dbus onestart
+```
