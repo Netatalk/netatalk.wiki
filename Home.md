@@ -31,7 +31,7 @@ The complete stack looks like this:
     +---------------------------+
 ```
 
-When Netatalk is built with **AFP over AppleTalk** for very old Macs, the complete network stack looks like this:
+When Netatalk is built with **AFP over AppleTalk** for very old Macs, the complete network stack looks like this on a *BSD system:
 
 ```
     AFP                          AFP
