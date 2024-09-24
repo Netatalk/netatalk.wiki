@@ -6,7 +6,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 -   For 3.2 and 2.4 branches, also update the version string in `VERSION`.
 
--   Update NEWS and commit the changes.
+-   Update `NEWS` and commit the changes.
 
 -   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
 
