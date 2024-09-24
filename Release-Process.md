@@ -2,9 +2,9 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 ## Making a stable release
 
--   Bump version number by editing `./meson.build` and update the "version" line near the top. Commit the changes.
+-   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
--   For 3.2 and 2.x branches, also update the version string in `./VERSION`.
+-   For 3.2 and 2.4 branches, also update the version string in `VERSION`.
 
 -   Update NEWS and commit the changes.
 
