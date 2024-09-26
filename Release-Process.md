@@ -140,7 +140,7 @@ git remote add upstream https://github.com/Netatalk/netatalk.git
 gbp import-orig --upstream-vcs-tag=netatalk-x-y-z --uscan
 ```
 
-5. Indicate the latest version number when prompted, e.g. "3.2.0"
+5. Indicate the latest version number when prompted, e.g. "3.2.0-ds"
 
 A successful run should look something like this:
 
@@ -187,12 +187,12 @@ When working off older branches, i.e. 2.x, the following manual process can be u
 1. Remove any obsoleted patches under "debian/patches"
 1. Unfuzz patches that apply with fuzz, or not at all
 1. If needed, [create new patches](https://www.debian.org/doc/manuals/debmake-doc/ch04.en.html#dquilt) with `dquilt` and put them under "debian/patches"
-1. From the root of the Debian source, run `dch -v x.y.z-n` (with appropriate versioning numbers) to generate the changelog
+1. From the root of the Debian source, run `dch -v x.y.z~ds-n` (with appropriate versioning numbers) to generate the changelog
 1. Write the changelog and commit
 1. From the root of the Debian source, run `debuild`
 1. If the build passes, check the lintian log
 1. If there are any lintian warnings or errors, fix them
 1. Test the created deb package in the parent directory by installing it with `dpgk`
-1. Tag the release `git tag x.y.z-n`
-1. Push all branches (upstream/latest debian/latest pristine-tar) and tags (upstream/x.y.z debian/x.y.z-n) to remote
+1. Tag the release `git tag x.y.z~ds-n`
+1. Push all branches (upstream/latest debian/latest pristine-tar) and tags (upstream/x.y.z debian/x.y.z~ds-n) to remote
 1. You did it!
