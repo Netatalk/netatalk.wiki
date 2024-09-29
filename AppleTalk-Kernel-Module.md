@@ -1,5 +1,5 @@
 # AppleTalk Kernel Module
-Netatalk 2 relies on AppleTalk support in the kernel to make use of the DDP transport layer. The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected, and errors out with the following message if all attempts fail:
+Netatalk relies on AppleTalk support in the kernel to make use of the DDP transport layer. The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected, and errors out with the following message if all attempts fail:
 
 ```
 Address family not supported by protocol
@@ -47,10 +47,10 @@ There is a [patch](https://gist.github.com/VinDuv/4db433b6dce39d51a5b7847ee749b2
 
 ## NetBSD
 
-As of NetBSD 9.3, the kernel comes with an AppleTalk kernel module, confusingly named "netatalk", located under `sys/netatalk` in the kernel source tree.
+The NetBSD kernel comes with an AppleTalk kernel module, confusingly named "netatalk", located under `sys/netatalk` in the kernel source tree.
 
 The AppleTalk kernel module is available in NetBSD's default configuration, and should work with `atalkd` out of the box.
 
 ## Solaris
 
-Older versions of Netatalk distributed code for an AppleTalk module for Solaris (SPARC architecture), located under `sys/solaris` in the netatalk source tree. It has not been confirmed working with contemporary Solaris releases.
+Older versions of Netatalk (final: 2.3) distributed code for an AppleTalk module for Solaris (SPARC architecture), located under `sys/solaris` in the netatalk source tree. It has not been confirmed working with contemporary Solaris releases.
