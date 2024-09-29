@@ -39,13 +39,22 @@ git tag -s netatalk-3-2-0
 git push origin netatalk-3-2-0
 ```
 
+-   Create the Webmin Module release tarball
+
+```
+git clean -dfx
+meson setup build -Dwith-webmin
+meson compile -C build --tags webmin
+meson install -C build --tags webmin
+```
+
 -   Reset version to the "dev" version of the next planned release, e.g. `3.1.19dev`
 
 -   In the GitHub web interface, draft a new release. Choose the tag
     that you just pushed to the remote. Name the release and generate
     the release notes. Write a summary of the release, and touch up the changelog if needed.
 
--   Upload the xz compressed tarball and checksum file that were created in `./build/meson-dist`
+-   Upload the xz compressed tarball and checksum file that were created in `./build/meson-dist` plus the Webmin Module tarball in `./build/contrib/webmin_module`
 
 -   Commit updates to the html manual to the [netatalk-homepage](https://github.com/Netatalk/netatalk-homepage) repository, generate html release notes, and author other release updates to the homepage.
 
