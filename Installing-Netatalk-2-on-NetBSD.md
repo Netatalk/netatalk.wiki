@@ -44,3 +44,21 @@ When building netatalk from source code, make sure to enable the NetBSD init scr
 Once installed, you can control the netatalk service as [any other NetBSD service](https://www.netbsd.org/docs/guide/en/chap-rc.html).
 
 If needed, copy the installed netatalk initscripts to the `/etc/rc.d` directory.
+
+# AppleTalk
+
+NetBSD comes with an AppleTalk kernel module (`/sys/netatalk`) which Netatalk can use for DDP transport protocol out of the box.
+
+In order to register with the AppleTalk protocols, the `/etc/services` file must contain proper protocol definitions. These aren't always provided out of the box, so you may have to add these lines manually if atalkd and other AppleTalk apps are throwing unknown protocol errors:
+
+```
+rtmp		1/ddp		# Routing Table Maintenance Protocol
+nbp		2/ddp		# Name Binding Protocol
+echo		4/ddp		# AppleTalk Echo Protocol
+zip		6/ddp		# Zone Information Protocol
+
+afpovertcp	548/tcp		# AFP over TCP
+afpovertcp	548/udp
+```
+
+From: https://github.com/Netatalk/netatalk/blob/main/config/services.atalk
