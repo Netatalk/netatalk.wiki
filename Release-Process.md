@@ -11,7 +11,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 -   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
 
 ```
-meson setup build -Dwith-manual=true -Dwith-manual-l10n=ja -Dwith-tests=true
+meson setup build -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-tests=true
 meson compile -C build
 ```
 
