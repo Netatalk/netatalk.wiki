@@ -1,4 +1,6 @@
-# See Also
+# Install the latest Netatalk
+
+For building and installing from source yourself, find links to the official documentation below.
 
 - **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
 
