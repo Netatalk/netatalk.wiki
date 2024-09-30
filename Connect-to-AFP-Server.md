@@ -37,9 +37,9 @@ server, `asip-status`, regardless of whether it's run by Netatalk or a
 real Mac. Pass the ip (v4/v6) address or "localhost" to the script to
 get a status summary of a running AFP server.
 
-## Connect with AppleTalk (Netatalk 2)
+## Connect with AppleTalk
 
-Note: You need to run Netatalk 2 in order to use AppleTalk networking.
+Note: Netatalk v3 cannot do AppleTalk networking.
 
 AppleTalk is compatible with the oldest version of the Macintosh System
 Software that supported networking, as well as network enabled Apple II
