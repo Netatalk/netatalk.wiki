@@ -6,7 +6,7 @@ Resources
 * [[Webmin Module]]
 * [[Benchmarks]]
 
-Install Netatalk
+OS Specific Guides
 
 * [[Installing Netatalk on Alpine Linux]]
 * [[Installing Netatalk on Debian Linux]]
