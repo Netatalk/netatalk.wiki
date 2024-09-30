@@ -10,9 +10,29 @@ On Linux, this can be done with f.e. iptables or nft. On *BSD you can use pf or 
 
 When launching `macipgw`, choose a subnet address and mask that doesn't conflict with the rest of your network. For the nameserver, you can use your own or a public DNS server such as Google's (`8.8.8.8` and `8.8.4.4`).
 
+If you want to see debug information, launch it with an appropriate debug flag with `-d`, example below that enables all debug logging.
+
+```
+macipgw -d0x111 -n 8.8.8.8 192.168.151.0 255.255.255.0
+```
+
 # Mac client
 
 Make sure your Mac has MacTCP or Open Transport installed. From for instance the TCP/IP control panel, choose the "MacIP" network stack. Let the server assign the IP address. Pick the correct AppleTalk zone if the server is defining one.
+
+Once both the server and client have synchronized with the AppleTalk network, you should see both of them represented in the NBP cache, f.e.:
+
+```
+$ nbplkup 
+                  192.168.151.1:IPGATEWAY                          65280.21:72
+                          alien:TimeLord                           65280.21:129
+                          alien:AFPServer                          65280.21:128
+                          alien:netatalk                           65280.21:4
+                          alien:Workstation                        65280.21:4
+                  192.168.151.2:IPADDRESS                          65280.177:72
+                         rescue:AFPServer                          65280.177:253
+                         rescue:Workstation                        65280.177:4
+```
 
 # See also
 
