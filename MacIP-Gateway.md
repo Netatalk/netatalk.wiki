@@ -34,6 +34,8 @@ $ nbplkup
                          rescue:Workstation                        65280.177:4
 ```
 
+When the gateway and tunnel are up and running, you should be able to browse the web or access an AFP-over-TCP server from the Mac.
+
 # See also
 
 - [macipgw manual page](https://netatalk.io/stable/htmldocs/macipgw.8)
