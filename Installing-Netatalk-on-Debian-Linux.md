@@ -1,11 +1,15 @@
-# See Also
+# Install the latest Netatalk
+
+[Netatalk](https://tracker.debian.org/pkg/netatalk) is distributed as a deb package in all Debian releases except Bookworm.
+
+For building and installing from source yourself, find links to the official documentation below.
 
 - **[Compile Netatalk from Source: Debian](https://netatalk.io/oldstable/htmldocs/compile#build-debian)** in the Manual
 - **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/branch-netatalk-2-4/INSTALL.md)** in the source tree
 
 # Installation
 
-This guide was written for Netatalk 2.4.x.
+This guide was written for Netatalk 2.4.x for the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page instead.
 
 Install dependent packages with the package manager of your choice.
 Some of these are mandatory to build and run netatalk; others are optional and provide additional functionality.
