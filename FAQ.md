@@ -10,6 +10,14 @@ server via Samba/NFS while providing clients with the best user
 experience (full support for Macintosh metadata, flawlessly supporting
 mixed environments of classic Mac OS and Mac OS X / macOS clients).
 
+## What changed between Netatalk 3.x and 4.x?
+
+Netatalk v4 brings back AFP-over-AppleTalk support, as well as essential AppleTalk networking and PAP printing utilities.
+
+It also bundles Stefan Bethke's `macipgw` MacIP Gateway daemon, which enables networking for Macs without direct access to a TCP/IP network.
+
+See the [release notes for Netatalk 4.0.0](https://netatalk.io/4.0/ReleaseNotes-4.0.0).
+
 ## What changed between Netatalk 2.x and 3.x?
 
 Netatalk v3 supports Mac OS X / macOS style filesystem metadata, while providing seamless
@@ -20,7 +28,7 @@ However, it is less useful for Classic Mac OS or Apple II clients,
 because AppleTalk support was removed, and with it the ability to connect with
 AFP 2.1 clients or earlier.
 
-See also the [release notes for Netatalk 3.0.0](https://netatalk.io/3.0/ReleaseNotes-3.0).
+See the [release notes for Netatalk 3.0.0](https://netatalk.io/3.0/ReleaseNotes-3.0).
 
 ## What changed between Netatalk 1.x and 2.x?
 
@@ -44,7 +52,7 @@ willing to complete the sometimes extensive upgrade process should
 switch to 2.0. But be sure to read carefully the chapter about upgrading
 in the docs first.
 
-See also the [release notes for Netatalk 2.0.0](https://netatalk.io/2.0/ReleaseNotes2.0.0).
+See the [release notes for Netatalk 2.0.0](https://netatalk.io/2.0/ReleaseNotes2.0.0).
 
 ## I think I found a bug in Netatalk. Where should I report it?
 
