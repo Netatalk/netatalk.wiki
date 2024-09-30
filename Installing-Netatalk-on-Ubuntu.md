@@ -1,26 +1,15 @@
-# See Also
+# Install the latest Netatalk
+
+**netatalk** is distributed as a package in Ubuntu. You can use `apt` to install it.
+
+For building and installing from source yourself, find links to the official documentation below.
 
 - **[Compile Netatalk from Source: Ubuntu](https://netatalk.io/stable/htmldocs/compile#build-ubuntu)** in the Manual
 - **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
 
-# Netatalk Package
-
-**Note:** This guide was written for Ubuntu, but is likely to apply for Debian and other Debian-derived distros.
-
-**netatalk** is distributed as a package in Ubuntu.
-
-Ubuntu is currently syncing the Debian Unstable netatalk package with their
-production repository, so the package can be installed with apt on
-Ubuntu.
-
-This page describes how to install it from scratch if you want to use a
-different version than the one that is distributed.
-
-**Note:** Netatalk was dropped from Debian Bookworm,
-so if you use that OS you can either install the [deb distributed by the Netatalk project](https://github.com/Netatalk/netatalk/releases),
-or build from scratch as described here.
-
 ## Required Packages
+
+This page describes how to build Netatalk from code, using the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page instead.
 
 Install the following packages by `sudo apt install`.
 
