@@ -29,6 +29,7 @@ Technical Docs
 * [[Spotlight]]
 * [[AppleTalk Kernel Module]]
 * [[Print Server]]
+* [[MacIP Gateway]]
 
 Development
 
