@@ -1,4 +1,3 @@
-# Netatalk 2
 ## AppleTalk Kernel Module
 Netatalk relies on AppleTalk support in the kernel to make use of the DDP layer. The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected, and error out if all attempts fail. You can still use the DSI layer (TCP/IP) without an AppleTalk kernel module.
 
