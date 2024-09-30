@@ -36,6 +36,10 @@ $ nbplkup
 
 When the gateway and tunnel are up and running, you should be able to browse the web or access an AFP-over-TCP server from the Mac.
 
+# Caveats
+
+The Linux kernel has a feature called IPDDP which unfortunately filters out the traffic that the MacIP gateway relies on. This feature was [removed from the Linux kernel](https://github.com/torvalds/linux/commit/85605fb694f084ba017c93c150e668882445ce73) in version 6.7. If you are using an earlier version, you need to recompile your kernel with IPDDP disabled. Later versions of the kernel should work out of the box.
+
 # See also
 
 - [macipgw manual page](https://netatalk.io/stable/htmldocs/macipgw.8)
