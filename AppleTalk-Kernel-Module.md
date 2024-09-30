@@ -9,7 +9,7 @@ You can still use Netatalk's DSI transport layer (TCP/IP) without AppleTalk supp
 
 At the time of writing, Linux and NetBSD are known to have actively maintained AppleTalk kernel modules. Many distros, notably Alpine, Debian, and Ubuntu, all ship with the AppleTalk module enabled out of the box.
 
-Other distros, such as Fedora, may have an active blacklisting in the default configuration that needs to be disabled first. See the [[Installing Netatalk 2 on Fedora Linux]] guide for more info.
+Other distros, such as Fedora, may have an active blacklisting in the default configuration that needs to be disabled first. See the [[Installing Netatalk on Fedora Linux]] guide for more info.
 
 ## Linux
 
