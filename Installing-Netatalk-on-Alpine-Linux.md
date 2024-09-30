@@ -1,9 +1,15 @@
-# See Also
+# Install the latest Netatalk
+
+The easiest way to get Netatalk on Alpine Linux is to install the [netatalk](https://pkgs.alpinelinux.org/package/v3.20/community/x86_64/netatalk) package with `apk`.
+
+For building and installing from source yourself, find links to the official documentation below.
 
 - **[Compile Netatalk from Source: Alpine](https://netatalk.io/oldstable/htmldocs/compile#build-alpine)** in the Manual
 - **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/branch-netatalk-2-4/INSTALL.md)** in the source tree
 
 # Prepare
+
+Below follows the build instructions for the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page instead.
 
 Packages required for bootstrapping the build system:
 
