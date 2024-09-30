@@ -1,4 +1,4 @@
-As of Netatalk 4.0.0, we bundle Stefan Bethke's `macipgw` daemon in our tarball, enabling you to build and launch it as any other Netatalk daemon.
+As of Netatalk 4.0.0, we bundle Stefan Bethke's [macipgw daemon](https://macipgw.sourceforge.io/) in our tarball, enabling you to build and launch it as any other Netatalk daemon.
 
 The `macipgw` daemon provides a [MacIP](https://en.wikipedia.org/wiki/MacIP) gateway that allow old Macs to use the MacIP network stack to access TCP/IP resources from a LocalTalk network.
 
