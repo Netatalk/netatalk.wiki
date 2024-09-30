@@ -37,4 +37,4 @@ $ nbplkup
 # See also
 
 - [macipgw manual page](https://netatalk.io/stable/htmldocs/macipgw.8)
-- [Example of NAT configuration on Linux](https://github.com/NJRoadfan/a2server/blob/currentdev/files/macipgw-start.sh.txt), from A2SERVER
+- [Example of NAT configuration on Debian Linux](https://github.com/NJRoadfan/a2server/blob/currentdev/files/macipgw-start.sh.txt), from A2SERVER
