@@ -7,6 +7,8 @@ For building and installing from source yourself, find links to the official doc
 
 # Prepare
 
+Below follows the build instructions for the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page instead.
+
 Instructions for installing netatalk 3.x on OpenBSD 7.5
 
 Install requisite packages for netatalk:
