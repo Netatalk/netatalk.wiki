@@ -7,6 +7,8 @@
 
 Tested on [Solaris 11.4.42](https://www.oracle.com/solaris/solaris11/downloads/solaris-downloads.html)
 
+Below follows the build instructions for the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page instead.
+
 ## Prep work
 
 The Solaris system will need to get the very latest package updates from Oracle in order to build contemporary Netatalk.
