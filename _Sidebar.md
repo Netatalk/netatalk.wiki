@@ -6,25 +6,20 @@ Resources
 * [[Webmin Module]]
 * [[Benchmarks]]
 
-Netatalk v3 Installation
+Install Netatalk
 
-* [[Installing Netatalk 3 on Fedora Linux]]
-* [[Installing Netatalk 3 on FreeBSD]]
-* [[Installing Netatalk 3 on macOS]]
-* [[Installing Netatalk 3 on OpenBSD]]
-* [[Installing Netatalk 3 on OpenIndiana]]
-* [[Installing Netatalk 3 on openSUSE]]
-* [[Installing Netatalk 3 on Solaris]]
-* [[Installing Netatalk 3 on Ubuntu]]
-
-Netatalk v2 Installation
-
-* [[Installing Netatalk 2 on Alpine Linux]]
-* [[Installing Netatalk 2 on Debian Linux]]
-* [[Installing Netatalk 2 on Fedora Linux]]
-* [[Installing Netatalk 2 on macOS]]
-* [[Installing Netatalk 2 on NetBSD]]
-* [[Installing Netatalk 2 on OmniOS]]
+* [[Installing Netatalk on Alpine Linux]]
+* [[Installing Netatalk on Debian Linux]]
+* [[Installing Netatalk on Fedora Linux]]
+* [[Installing Netatalk on FreeBSD]]
+* [[Installing Netatalk on macOS]]
+* [[Installing Netatalk on NetBSD]]
+* [[Installing Netatalk on OmniOS]]
+* [[Installing Netatalk on OpenBSD]]
+* [[Installing Netatalk on OpenIndiana]]
+* [[Installing Netatalk on openSUSE]]
+* [[Installing Netatalk on Solaris]]
+* [[Installing Netatalk on Ubuntu]]
 
 Technical Docs
 
