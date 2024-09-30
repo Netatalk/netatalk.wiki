@@ -1,4 +1,6 @@
-# See Also
+# Install the latest Netatalk
+
+For building and installing from source yourself, find links to the official documentation below.
 
 - **[Compile Netatalk from Source: openSUSE](https://netatalk.io/stable/htmldocs/compile#build-opensuse)** in the Manual
 - **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
@@ -6,7 +8,9 @@
 # Overview
 
 This installation guide was originally written for Netatalk 3.1.11 on
-openSUSE Leap 42.2
+openSUSE Leap 42.2.
+
+Below follows the build instructions for the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page instead.
 
 ## Required Packages
 
