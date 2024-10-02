@@ -49,7 +49,7 @@ If needed, copy the installed netatalk initscripts to the `/etc/rc.d` directory.
 
 NetBSD comes with an AppleTalk kernel module (`/sys/netatalk`) which Netatalk can use for DDP transport protocol out of the box.
 
-In order to register with the AppleTalk protocols, the `/etc/services` file must contain proper protocol definitions. These aren't always provided out of the box, so you may have to add these lines manually if atalkd and other AppleTalk apps are throwing unknown protocol errors:
+In order to register with the AppleTalk protocols, the `/etc/services` file must contain proper protocol definitions. Make sure the following entries are present on your installation:
 
 ```
 rtmp		1/ddp		# Routing Table Maintenance Protocol
