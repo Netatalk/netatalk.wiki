@@ -1,6 +1,6 @@
 # Install the latest Netatalk
 
-[Netatalk](https://tracker.debian.org/pkg/netatalk) is distributed as a deb package in all Debian releases except Bookworm. You can install it with `apt` and other package managers.
+[Netatalk](https://tracker.debian.org/pkg/netatalk) is distributed as a deb package in all Debian releases except Debian 12 Bookworm. You can install it with `apt` and other package managers.
 
 For building and installing from source yourself, find links to the official documentation below.
 
