@@ -2,8 +2,8 @@
 
 For building and installing from source yourself, find links to the official documentation below.
 
-- **[Compile Netatalk from Source: OmniOS](https://netatalk.io/oldstable/htmldocs/compile#build-omnios)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/branch-netatalk-2-4/INSTALL.md)** in the source tree
+- **[Compile Netatalk from Source: OmniOS](https://netatalk.io/stable/htmldocs/compile#build-omnios)** in the Manual
+- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
 
 # Introduction
 
