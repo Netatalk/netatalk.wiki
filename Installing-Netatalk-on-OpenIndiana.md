@@ -6,7 +6,7 @@ For building and installing from source yourself, find links to the official doc
 
 # Install on OpenIndiana
 
-This article describes how to install Netatalk 3.1 on OpenIndiana Hipster
+This article describes how to install Netatalk 3.1 on OpenIndiana Hipster using the legacy Autotools build system.
 
 ## Update system and install compiler toolchain
 
