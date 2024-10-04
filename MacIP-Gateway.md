@@ -6,7 +6,7 @@ Previously, `macipgw` was a stand-alone daemon that linked against Netatalk's li
 
 In order to use the Mac IP gateway, you need to configure a network tunnel and IPv4 packet forwarding.
 
-On Linux, this can be done with f.e. iptables or nft. On *BSD you can use pf or npf. You may need to set up NAT (Network Address Translation) .
+On Linux, this can be done with f.e. **iptables** or **nft**. On *BSD you can use **pf** or **npf**. You may need to set up NAT (Network Address Translation) .
 
 When launching `macipgw`, choose a subnet address and mask that doesn't conflict with the rest of your network. For the nameserver, you can use your own or a public DNS server such as Google's (`8.8.8.8` and `8.8.4.4`).
 
