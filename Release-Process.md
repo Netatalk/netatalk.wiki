@@ -2,25 +2,20 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 ## Making a stable release
 
--   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
-
--   For 3.2 and 2.4 branches, also update the version string in `VERSION`.
-
 -   Update `NEWS` and commit the changes.
 
--   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
+-   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
+
+***Note*** For 3.2 and 2.4 branches, also update the version string in `VERSION`.
+
+-   Build netatalk with AppleTalk, manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
 
 ```
 meson setup build -Dwith-appletalk=true -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-tests=true
 meson compile -C build
 ```
 
--   Commit the regenerated troff man pages (for 3.x and 2.x branches)
-
-```
-git add man
-git commit -a -m "Generate manpages from XML"
-```
+***Note*** For 3.x and 2.x branches, commit the regenerated troff man pages in the `man/` dir at this point
 
 Read more about how to [[work with Documentation]]
 
