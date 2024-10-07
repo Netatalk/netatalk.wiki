@@ -102,7 +102,7 @@ The modified Debian source code is managed in git in [Debian Salsa](https://sals
 
 ### Environment prep
 
-First off, install all [Debian packaging tools](https://www.debian.org/doc/manuals/debmake-doc/ch03.en.html) and configure the environment.
+First off, install all [Debian packaging tools](https://www.debian.org/doc/manuals/debmake-doc/ch04.en.html) and configure the environment.
 
 Then, read through the rest of the chapters in the linked manual before proceeding.
 
