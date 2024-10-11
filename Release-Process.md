@@ -37,7 +37,7 @@ git push origin netatalk-3-2-0
 -   Create the Webmin Module release tarball
 
 ```
-meson setup build -Dwith-webmin=true -Dwith-install-hooks=false --reconfigure
+meson setup build --prefix=/ -Dwith-webmin=true -Dwith-install-hooks=false --reconfigure
 meson compile -C build
 meson install -C build --tags webmin
 ```
