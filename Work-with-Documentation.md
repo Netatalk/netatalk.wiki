@@ -20,9 +20,9 @@ please include an update to the NEWS file as part of your changeset as well.
 
 ### Docbook editor
 
-A free WYSIWYG editor with only one minor drawback is [XMLEditor from XMLmind](http://www.xmlmind.com/xmleditor/).
+A free WYSIWYG editor with only one minor drawback is [XMLmind XML Editor](http://www.xmlmind.com/xmleditor/).
 
-Drawback: in order to be able to edit any of the  nested xml files, you have to
+Drawback: in order to be able to edit any of the nested xml files, you have to
 "promote" them to valid Docbook files by referencing the Docbook DTD, insert as line 2+3:
 
 ```
@@ -30,9 +30,13 @@ Drawback: in order to be able to edit any of the  nested xml files, you have to
 "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd">
 ```
 
-These changes will however prevent XMLeditor from opening the master xml file
+These changes will however prevent XML tools from opening or parsing the master xml file
 `manual.xml`. Before further processing or committing to git can be done,
 these changes then have to be reverted for any changed file.
+
+After making manual edits to XML documentation, it is recommended to follow these steps
+to open and make trivial edits to the XML files through the XMLmind editor.
+This way, the editor will auto-format the XML code and make it ready to be committed to git.
 
 ## Generating documentation
 
