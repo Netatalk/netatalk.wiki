@@ -15,8 +15,11 @@ such as adding, changing or deprecating functionality, please make sure
 the updates to the XML sources for the documentation are included as
 part of the changeset in your PR.
 
-If the changeset of your PR warrants a bullet point in the changelog,
-please include an update to the NEWS file as part of your changeset as well.
+The localized documentation (manual and man pages) needs to be updated as well.
+Currently, a single localized language is supported: Japanese.
+These days, Google Translate does a good job with technical documentation.
+You can drop snippets of XML with embedded text into the translation service
+and get valid XML back. Just make sure to format the XML afterwards as per the next section.
 
 ### Docbook editor
 
