@@ -4,7 +4,7 @@ As of Netatalk 4.0, the Webmin module is bundled with Netatalk proper. For the o
 
 The module is tested on Debian, Fedora, and Solaris.
 
-This page is meant to give an overview of the feature set and usage notes of the module. Installation instructions can be found in the module's README file, and will not be repeated here.
+This page is meant to give an overview of the feature set and usage notes of the module. Installation instructions can be found in the module's [README](https://github.com/Netatalk/netatalk/blob/main/contrib/webmin_module/README.md) file, and will not be repeated here.
 
 ## v4 Module
 
