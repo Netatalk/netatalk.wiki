@@ -1,5 +1,20 @@
 Process for preparing and publishing Netatalk releases. The intended audience for this document is Netatalk project maintainers.
 
+## Run the spectest test suite
+
+The spectest test suite ensures that there are no breakages in AFP specification conformance.
+
+- Build netatalk with the testsuite Add-on enabled.
+
+```
+meson setup build -Dwith-testsuite=true
+meson compile -C build
+```
+
+- Follow the instructions in [test/testsuite/README](https://github.com/Netatalk/netatalk/blob/main/test/testsuite/README) to configure and run the tests
+
+Fix any failing tests, either the test code itself (if it is malfunctioning) or the non-compliant netatalk code.
+
 ## Making a stable release
 
 -   Update `NEWS` and commit the changes.
