@@ -196,7 +196,7 @@ When working off older branches, i.e. 2.x, the following manual process can be u
 1. Make appropriate updates to any other files under "debian/"
 1. Remove any obsoleted patches under "debian/patches"
 1. Unfuzz patches that apply with fuzz, or not at all. e.g. `dquilt push 202_privacy.patch -f` ... edit then `dquilt refresh`
-1. If needed, [create new patches](https://www.debian.org/doc/manuals/debmake-doc/ch04.en.html#dquilt) with `dquilt` and put them under "debian/patches"
+1. If needed, [create new patches](https://wiki.debian.org/UsingQuilt) with `dquilt` and put them under "debian/patches"
 1. From the root of the Debian source, run `dch -v x.y.z~ds-n` (with appropriate versioning numbers) to generate the changelog
 1. Write the changelog and commit
 1. From the root of the Debian source, run `debuild`
