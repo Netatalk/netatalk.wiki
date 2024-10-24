@@ -1,1 +1,0 @@
-Moved to [[Installing Netatalk on Ubuntu]]
