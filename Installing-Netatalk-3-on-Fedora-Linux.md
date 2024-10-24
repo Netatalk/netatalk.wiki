@@ -1,0 +1,1 @@
+Moved to [[Installing Netatalk on Fedora Linux]]
