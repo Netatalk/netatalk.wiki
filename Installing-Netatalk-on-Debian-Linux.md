@@ -17,7 +17,7 @@ Install dependent packages with the package manager of your choice.
 Some of these are mandatory to build and run netatalk; others are optional and provide additional functionality.
 
 ```
-$ sudo apt install \
+sudo apt install \
     autoconf \
     automake \
     docbook-xsl \
@@ -76,17 +76,17 @@ If you chose the latter option, you need to first bootstrap the build
 system with autoconf to generate the configure script.
 
 ```
-$ git clone https://github.com/Netatalk/netatalk.git -b branch-netatalk-2-4 netatalk2
-$ ./bootstrap
+git clone https://github.com/Netatalk/netatalk.git -b branch-netatalk-2-4 netatalk2
+./bootstrap
 ```
 
 Run the configure script with the following parameters, then compile and
 install the software:
 
 ```
-$ ./configure --enable-systemd --sysconfdir=/etc --with-uams-path=/usr/lib/netatalk
-$ make all
-$ sudo make install
+./configure --enable-systemd --sysconfdir=/etc --with-uams-path=/usr/lib/netatalk
+make all
+sudo make install
 ```
 
 If this process finishes without errors, you should now have the
@@ -103,13 +103,13 @@ The following example uses the a user called "pi", a single shared
 directory, and a single routerless AppleTalk network without Zones.
 
 ```
-$ mkdir ~/afpshare $ chmod 2775 ~/afpshare
+mkdir ~/afpshare $ chmod 2775 ~/afpshare
 ```
 
 Edit the following configuration files:
 
 ```
-$ sudo pico /etc/netatalk/AppleVolumes.default
+sudo pico /etc/netatalk/AppleVolumes.default
 ```
 
 At the bottom of the file, add this line:
@@ -124,7 +124,7 @@ issues with very old versions of Mac OS.
 Next file to edit:
 
 ```
-$ sudo pico /etc/netatalk/afpd.conf
+sudo pico /etc/netatalk/afpd.conf
 ```
 
 Add this to the bottom of the file:
@@ -158,7 +158,7 @@ available.
 edit this file:
 
 ```
-$ sudo pico /etc/netatalk/atalkd.conf
+sudo pico /etc/netatalk/atalkd.conf
 ```
 
 Specify the interface you want Netatalk to use by adding this to the
@@ -187,7 +187,7 @@ To check if your kernel has AppleTalk support, issue this command and
 inspect the output:
 
 ```
-$ lsmod | grep appletalk
+lsmod | grep appletalk
 ```
 
 If the module isn't detected, try launching **atalkd** first and try
@@ -202,12 +202,12 @@ At this point, you should be able to run the Netatalk daemons on your
 system.
 
 ```
-$ sudo systemctl enable atalkd.service afpd.service cnid.service
-$ sudo systemctl start atalkd.service afpd.service cnid.service
+sudo systemctl enable atalkd.service afpd.service cnid.service
+sudo systemctl start atalkd.service afpd.service cnid.service
 ```
 
 Optional services:
 ```
-$ sudo systemctl enable papd.service timelord.service a2boot.service
-$ sudo systemctl start papd.service timelord.service a2boot.service
+sudo systemctl enable papd.service timelord.service a2boot.service
+sudo systemctl start papd.service timelord.service a2boot.service
 ```
