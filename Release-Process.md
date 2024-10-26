@@ -26,7 +26,7 @@ Fix any failing tests, either the test code itself (if it is malfunctioning) or 
 -   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
 
 ```
-meson setup build -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-tests=true -Dwith-testsuite=true
+meson setup build -Dwith-appletalk=true -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-tests=true -Dwith-testsuite=true
 meson compile -C build
 ```
 
