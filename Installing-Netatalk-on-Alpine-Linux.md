@@ -9,6 +9,12 @@ For building and installing from source yourself, find links to the official doc
 
 # Prepare
 
+Many of the packages that Netatalk rely on, are in Alpine's *Community* repository. This repository may be disabled by default, in which case you need to enable it before attempting to install the required packages.
+
+See the [Alpine Linux Wiki](https://wiki.alpinelinux.org/wiki/Repositories) for more information.
+
+## Autotools
+
 Below follows the build instructions for the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page to install a later version instead.
 
 Packages required for bootstrapping the build system:
