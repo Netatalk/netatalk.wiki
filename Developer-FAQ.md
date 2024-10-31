@@ -2,11 +2,8 @@
 
 **A.**
 This describes the traditional method of creating plain text patch
-files. It can be useful when requesting feedback for your code on the
-mailing lists, or when contributing patches to downstream distros.
-
-**Note:** We do not use this workflow (anymore) for contributing patches to Netatalk.
-Please use the GitHub PR workflow instead.
+files. If you prefer to not use GitHub, you can create a patch file
+and submit it to the [netatalk-devel](https://sourceforge.net/p/netatalk/mailman/netatalk-devel/) mailing list.
 
 Assuming your patches are the last three commits on your current local
 git branch, this is the easiest way to create patches from them:
@@ -17,7 +14,7 @@ $ git format-patch -3
 ```
 
 This will create three patch files in your current directory that you
-can then send to the netatalk-devel mailing list.
+can then send to the mailing list.
 
 Note that if you have a number of patches against a specific branch and
 don't feel like counting them, the following works as well (e.g. against
