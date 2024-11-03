@@ -17,6 +17,8 @@ Fix any failing tests, either the test code itself (if it is malfunctioning) or 
 
 ## Making a stable release
 
+-   Update `CONTRIBUTORS` if any new code contributors have emerged
+
 -   Update `NEWS` and commit the changes.
 
 -   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
