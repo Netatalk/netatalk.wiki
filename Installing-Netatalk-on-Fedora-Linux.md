@@ -42,7 +42,7 @@ Install the following packages by `dnf`.
 -   `krb5-devel` (Kerberos V auth)
 -   `pam-devel` (PAM)
 -   `avahi-devel` (Bonjour support)
--   `cracklib-devel` (password ckeck)
+-   `cracklib-devel` (password check)
 -   `libacl-devel` (ACL support)
 -   `openldap-devel` (enhanced ACL support)
 -   `dbus-devel` (used by afpstats command)
