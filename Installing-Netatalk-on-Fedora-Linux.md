@@ -18,10 +18,14 @@ This can be achieved by editing the following file and commenting out the line t
 
 This will allow Fedora to load the `appletalk` kernel module.
 
+Note: Do *not* delete this file. The system will simply recreate it at a later point.
+
 # Netatalk v3
 
-This installation guide was originally written for Netatalk 3.2.0
-on Fedora 39.
+This installation guide was originally written for Netatalk 3.2.0 on Fedora 39.
+
+It describes the steps for using the Autotools build system, which was removed in Netatalk 4.0.0.
+For building Netatalk v4, please see the links above.
 
 ## Required Packages
 
