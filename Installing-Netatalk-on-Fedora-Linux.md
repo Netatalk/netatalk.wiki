@@ -9,9 +9,12 @@ For building and installing from source yourself, find the official documentatio
 
 ## AppleTalk
 
-If you want to use Netatalk as an AppleTalk server, you will need to remove Fedora's default blacklist of the `atalk` kernel module.
-This can be achieved by typing the following, either when logged in as root or with `sudo`:
-`rm /etc/modprobe.d/appletalk-blacklist.conf`
+If you want to use Netatalk as an AppleTalk server, you may need to insetall the `kernel-modules-extra` subpackage if not already present on your system.
+
+Then you need to remove Fedora's default blacklist of the `appletalk` kernel module.
+This can be achieved by editing the following file and commenting out the line that says "blacklist appletalk".
+
+`/etc/modprobe.d/appletalk-blacklist.conf`
 
 This will allow Fedora to load the `appletalk` kernel module.
 
