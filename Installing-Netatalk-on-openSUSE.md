@@ -28,7 +28,7 @@ Install the following packages by `zypper in`.
 -   `krb5-devel` (Kerberos V auth)
 -   `pam-devel` (PAM)
 -   `libavahi-devel` (Bonjour support)
--   `cracklib-devel` (password ckeck)
+-   `cracklib-devel` (password check)
 -   `tcpd-devel` (TCP Wrapper)
 -   `libacl-devel` (ACL support)
 -   `openldap2-devel` (enhanced ACL support)
