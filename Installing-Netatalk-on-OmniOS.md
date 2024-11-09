@@ -5,6 +5,8 @@ For building and installing from source yourself, find links to the official doc
 - **[Compile Netatalk from Source: OmniOS](https://netatalk.io/stable/htmldocs/compile#build-omnios)** in the Manual
 - **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
 
+Note that Netatalk 3.x and 4.x cannot be built on a vanilla OmniOS setup due to the lack of libevent v2. Therefore applying the SmartOS bootstrap layer is recommended to get modern libraries, including Meson, Tracker, Libgcrypt etc. This process is described in the Compile chapter linked above.
+
 # Introduction
 
 This page contains notes on configuring and installing Netatalk 2.x on [OmniOS Community Edition](https://omnios.org); specific version used for this article was r151044.
@@ -15,7 +17,7 @@ It covers the legacy Autotools build system. In most cases, you want to follow t
 A git client as well as the autotools, gcc compiler and Berkeley DB are needed.
 
 ```
-pkg install git libtool automake gcc7 bdb pkg-config
+pkg install git libtool automake build-essential bdb pkg-config
 ```
 
 # Configure and compile
