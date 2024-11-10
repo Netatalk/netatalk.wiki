@@ -76,6 +76,8 @@ meson install -C build --tags webmin
 
 -   Commit updates to the html manual to the [netatalk-homepage](https://github.com/Netatalk/netatalk-homepage) repository, generate html release notes, and author other release updates to the homepage.
 
+-   Synchronize branches and tags with the [netatalk GitLab mirror](https://gitlab.com/netatalk-team/netatalk)
+
 ### Versioning Scheme
 
 This project uses a custom variant of [Semantic Versioning](https://semver.org/).
