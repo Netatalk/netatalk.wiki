@@ -23,7 +23,7 @@ Fix any failing tests, either the test code itself (if it is malfunctioning) or 
 
 -   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
-***Note*** For 3.2 and 2.4 branches, also update the version string in `VERSION`.
+***Note*** For 3.x and 2.x branches, also update the version string in `VERSION`.
 
 -   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
 
@@ -33,6 +33,13 @@ meson compile -C build
 ```
 
 ***Note*** For 3.x and 2.x branches, commit the regenerated troff man pages in the `man/` dir at this point
+
+-   Copy the generated manual pages to the netatalk-homepage repository and commit the changes
+
+```
+cp build/doc/manual/*.html /path/to/netatalk-homepage/public/4.0/htmldocs
+cp build/doc/ja/manual/*.html /path/to/netatalk-homepage/public/4.0/htmldocs/ja
+```
 
 Read more about how to [[work with Documentation]]
 
