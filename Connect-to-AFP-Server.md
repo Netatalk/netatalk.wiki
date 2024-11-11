@@ -8,7 +8,7 @@ troubleshooting your vintage Mac network.
 ## Connect from a Mac client with TCP
 
 If you have configured Netatalk with support for Zeroconf (for Mac OS X
-10.2 or later) or SLP (for Mac OS X 10.0 and 10.1) service discovery
+10.2 or later) or SLP (if running Netatalk 2.x; for Mac OS X 10.0 and 10.1) service discovery
 should work, and the file server should automatically be listed in the
 Network drawer.
 
@@ -23,14 +23,14 @@ later.) It is also recommended to install [Open Transport
 1.3](https://macintoshgarden.org/apps/open-transport-13-gold-master) if
 a compatible version of Open Transport is not already installed.
 
-On Classic Mac OS, open the Chooser, click on AppleTalk, and then the
-Server IP Address button.
+On Classic Mac OS, open the Chooser, click on AppleShare, and then the
+**Server IP Address...** button.
 
-On Mac OS X 10.8 or earlier, enter the Go menu, Connect to Server, enter
+On Mac OS X 10.8 or earlier, enter the **Go** menu, **Connect to Server**, enter
 afp://\[ip address\], Connect, and then the same username and
 password as above.
 
-### Troubleshooting
+### TCP Troubleshooting
 
 Netatalk comes with a handy tool for inquiring the status of an AFP
 server, `asip-status`, regardless of whether it's run by Netatalk or a
@@ -39,7 +39,7 @@ get a status summary of a running AFP server.
 
 ## Connect with AppleTalk
 
-Note: Netatalk v3 cannot do AppleTalk networking.
+Note: Netatalk 4.x or 2.x is required for AppleTalk networking.
 
 AppleTalk is compatible with the oldest version of the Macintosh System
 Software that supported networking, as well as network enabled Apple II
@@ -60,7 +60,7 @@ file server should be detected automatically.
 On Mac OS X 10.8 or earlier, open the Finder and select Network from the
 left drawer. The file server should be detected automatically.
 
-### Troubleshooting
+### AppleTalk Troubleshooting
 
 Bootstrapping an AppleTalk network can be fiddly on a modern network.
 
@@ -74,7 +74,7 @@ update its own atalkd.conf config file with address ranges and phase
 settings. If the default configuration fails, edit the config file
 manually to f.e. change to a different network interface. If atalkd
 insists in rewriting its own config file in undesired ways, make the
-file global read-only with file system privileges (chmod).
+file global read-only with file system privileges (with `chmod`).
 
 Inspect the AppleTalk network with the `nbplkup` (uses the NBP protocol
 to look up registered servers.) For instance, turn on personal file
@@ -87,7 +87,7 @@ server. If you can see only the latter, the routing between the Netatalk
 Sometimes the `atalkd` daemon fails to register the other services with
 NBP. This can happen when the other daemons start before `atalkd`. In
 this case, wait until `atalkd` is fully started, and then restart
-`afpd`, `a2boot`, `papd`, and `timelord`.
+`netatalk` and any AppleTalk services you were running.
 
 ## Mac Emulators
 
@@ -107,7 +107,7 @@ It is possible to connect to an AFP server from a non-Mac machine by using a cro
 
 The original project has been dormant for many years. However, there are a number of forks available that aim to keep the software up to date.
 
-[One such fork is maintained by a netatalk project member](https://github.com/rdmark/afpfs-ng). It runs well on modern systems via the afpcmd CLI tool. However, the Fuse filesystem integration is unstable at the time of writing and is not recommended 
+[One such fork is maintained by a netatalk project member](https://github.com/rdmark/afpfs-ng). It runs well on modern systems via the afpcmd CLI tool. However, the Fuse filesystem integration is unstable at the time of writing and is not recommended.
 
 # See Also
 
