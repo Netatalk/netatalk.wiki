@@ -179,9 +179,16 @@ make
 make install
 ```
 
-## Starting
+## Starting and stopping
 
 Start Netatalk.
+
 ```
 svcadm enable svc:/network/netatalk:default
+```
+
+Stop Netatalk.
+
+```
+svcadm disable svc:/network/netatalk:default
 ```
