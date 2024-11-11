@@ -31,6 +31,20 @@ meson compile -C build
 meson install -C build
 ```
 
+## Starting and stopping
+
+Start Netatalk.
+
+```
+svcadm enable svc:/network/netatalk:default
+```
+
+Stop Netatalk.
+
+```
+svcadm disable svc:/network/netatalk:default
+```
+
 # Netatalk 2.x
 
 This page contains notes on configuring and installing Netatalk 2.x on [OmniOS Community Edition](https://omnios.org); specific version used for this article was r151044.
