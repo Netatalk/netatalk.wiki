@@ -1,4 +1,6 @@
-# Install the latest Netatalk
+# Install Netatalk
+
+The unofficial OpenCSW package repository for Solaris and Solaris-likes distributes a [netatalk](https://www.opencsw.org/packages/CSWnetatalk/) binary package that can be installed through their package manager.
 
 For building and installing from source yourself, find links to the official documentation below.
 
