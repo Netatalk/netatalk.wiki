@@ -1,4 +1,4 @@
-# Install the latest Netatalk
+# Install Netatalk
 
 openSUSE distributes a [netatalk](https://software.opensuse.org/package/netatalk) package that can be installed with `zypper`.
 
