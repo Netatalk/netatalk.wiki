@@ -1,4 +1,6 @@
-# Install the latest Netatalk
+# Install Netatalk
+
+A binary [netatalk3](https://openports.pl/path/net/netatalk3) port exists for OpenBSD (despite the name, it packages netatalk 4.0 at the time of writing.)
 
 For building and installing from source yourself, find links to the official documentation below.
 
