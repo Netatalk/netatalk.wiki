@@ -10,6 +10,8 @@ This page is meant to give an overview of the feature set and usage notes of the
 
 Netatalk v4 combines the best aspects of v3 and v2, so the Webmin module does the same. While building on the solid foundations of the v3 module, it adds the ability to manage AppleTalk services.
 
+<img src="https://netatalk.io/gfx/webmin4_1.png" alt="Webmin Module screenshot" width="75%" height="auto">
+
 ## v3 Module
 
 Netatalk v3 got an entirely rewritten ini-style configuration file format, replacing the legacy format in v2 and earlier. Therefore, the backend of the Webmin module was entirely rewritten from scratch.
