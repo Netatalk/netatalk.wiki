@@ -9,6 +9,10 @@ OS, and Mac OS X. At the time of writing, AFP is one of several file sharing pro
 
 The Netatalk software runs on a *NIX host machine (Linux distro, *BSD distro, Solaris, or macOS) while a Mac client would connect to the file server via the Network drawer / Locations (on macOS) or the Chooser (on Classic Mac OS.)
 
+<img src="https://netatalk.io/gfx/network-drawer-macos15.png" alt="macOS Network Drawer screenshot" width="75%" height="auto">
+
+_macOS 15.1 Network Drawer Example_
+
 Examples of clients where Netatalk has been tested:
 
 * AppleShare Workstation 1.1 (AFP1.1)
