@@ -30,6 +30,7 @@ SourceForge era Netatalk timeline of features.
 | IPv6 support | $${\color{green} 2.1}$$ |
 | `ad` toolsuite | $${\color{green} 2.1}$$ |
 | `dbd` CNID backend as default | $${\color{green} 2.1}$$ |
+| Time Machine-compatible backup | $${\color{green} 2.0}$$ |
 | AFP 3.0/3.1 compliance | $${\color{green} 2.0}$$ |
 | `dbd` CNID backend controller daemons | $${\color{green} 2.0}$$ |
 | CUPS backend for `papd` | $${\color{green} 2.0}$$ |
