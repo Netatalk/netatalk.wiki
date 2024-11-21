@@ -11,3 +11,28 @@ Green version number indicates delivered feature, while yellow means planned fea
 | [Integrate macipgw](https://github.com/Netatalk/netatalk/issues/1204) | The macipgw MacIP gateway daemon depends on Netatalk's libatalk shared library. The project has been long-unmaintained. Bundling with Netatalk makes a lot of sense. | $${\color{green} 4.0}$$ |
 | [New cryptographic library for DHCAST128](https://github.com/Netatalk/netatalk/issues/358) | OpenSSL 3.x dropped support for 128 modulo size DHCAST keys. We need to find a new library for the DHX UAM (important for pre-OSX clients). | $${\color{green} 3.2}$$ |
 | [Move to a modern build system](https://github.com/Netatalk/netatalk/issues/707) | The Autotools build system is slow, rigid and has proven detrimental to rapid iteration, in particular for trying out new dependent libraries. | $${\color{green} 3.2}$$ |
+
+# Earlier release history
+
+SourceForge era Netatalk timeline of features.
+
+| Feature | Release Version |
+| -------- | ------- |
+| Spotlight-compatible search | $${\color{green} 3.1}$$ |
+| MySQL CNID backend | $${\color{green} 3.1}$$ |
+| AFP 3.4 compliance | $${\color{green} 3.1}$$ |
+| Extended Attributes AppleDouble backend | $${\color{green} 3.0}$$ |
+| Unified afp.conf configuration file | $${\color{green} 3.0}$$ |
+| `netatalk` service controller daemon | $${\color{green} 3.0}$$ |
+| AFP 3.3 compliance | $${\color{green} 2.2}$$ |
+| FCE events | $${\color{green} 2.2}$$ |
+| AFP 3.2 compliance | $${\color{green} 2.1}$$ |
+| IPv6 support | $${\color{green} 2.1}$$ |
+| `ad` toolsuite | $${\color{green} 2.1}$$ |
+| AFP 3.0/3.1 compliance | $${\color{green} 2.0}$$ |
+| `dbd` CNID backend controller daemons | $${\color{green} 2.0}$$ |
+| CUPS backend for `papd` | $${\color{green} 2.0}$$ |
+| Long filename mangling | $${\color{green} 1.6}$$ |
+| CatalogSearch support | $${\color{green} 1.6}$$ |
+| `cdb` CNID backend default | $${\color{green} 1.6}$$ |
+| AppleShare IP (DSI) transport layer | $${\color{green} 1.5}$$ |
