@@ -1,6 +1,6 @@
 Netatalk roadmap, and past version history.
 
-Green version number indicates delivered feature, while yellow means planned feature.
+$${\color{green} Green}$$ version number indicates delivered feature, while $${\color{yellow} yellow}$$ means planned feature.
 
 | Feature | Discussion | Release Version |
 | -------- | ------- | ------- |
