@@ -1,0 +1,13 @@
+Netatalk roadmap, and past version history.
+
+Green version number indicates delivered feature, while yellow means planned feature.
+
+| Feature | Discussion | Release Version |
+| -------- | ------- | ------- |
+| [Future-proof search backend](https://github.com/Netatalk/netatalk/issues/1224) | For the Spotlight-compatible search backend, we currently use GNOME Tracker (TinySPARQL) which is designed for a desktop environment, and has weak support outside of the Linux ecosystem. | $${\color{yellow} 4.2}$$ |
+| [Future-proof CNID backend](https://github.com/Netatalk/netatalk/issues/1177) | Current default CNID backend is built on Berkeley DB. The open source version is long-unmaintained, and the commercial version is long-unsupported. | $${\color{yellow} 4.1}$$ |
+| [Remove dbus-glib dependency](https://github.com/Netatalk/netatalk/issues/666) | We use the dbus-glib library for sending messages from netatalk to D-Bus. This library is long-deprecated, so we need to move to a supported solution. | $${\color{green} 4.0}$$ |
+| [Bring back AppleTalk](https://github.com/Netatalk/netatalk/issues/220) | The AppleTalk transport layer and suite of daemons and tools were removed in 3.0, which caused Netatalk 2.x to effectively fork. This is consolidate Netatalk 3.x and 2.x. | $${\color{green} 4.0}$$ |
+| [Integrate macipgw](https://github.com/Netatalk/netatalk/issues/1204) | The macipgw MacIP gateway daemon depends on Netatalk's libatalk shared library. The project has been long-unmaintained. Bundling with Netatalk makes a lot of sense. | $${\color{green} 4.0}$$ |
+| [New cryptographic library for DHCAST128](https://github.com/Netatalk/netatalk/issues/358) | OpenSSL 3.x dropped support for 128 modulo size DHCAST keys. We need to find a new library for the DHX UAM (important for pre-OSX clients). | $${\color{green} 3.2}$$ |
+| [Move to a modern build system](https://github.com/Netatalk/netatalk/issues/707) | The Autotools build system is slow, rigid and has proven detrimental to rapid iteration, in particular for trying out new dependent libraries. | $${\color{green} 3.2}$$ |
