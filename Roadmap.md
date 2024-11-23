@@ -3,7 +3,7 @@ Netatalk roadmap, and past version history.
 | Feature | Discussion | Release Version |
 | -------- | ------- | ------- |
 | [Future-proof search backend](https://github.com/Netatalk/netatalk/issues/1224) | For the Spotlight-compatible search backend, we currently use GNOME Tracker (TinySPARQL) which is designed for a desktop environment, and has weak support outside of the Linux ecosystem. | *TBD* |
-| [Future-proof CNID backend](https://github.com/Netatalk/netatalk/issues/1177) | Current default CNID backend is built on Berkeley DB. The open source version is long-unmaintained, and the commercial version is long-unsupported. | *TBD* |
+| [Future-proof CNID backend](https://github.com/Netatalk/netatalk/issues/1177) | Current default CNID backend is built on Berkeley DB. The open source version is long-unmaintained, and the commercial version is long-unsupported. It is effectively obsoleted technology. | *TBD* |
 | [Future-proof D-Bus backend](https://github.com/Netatalk/netatalk/issues/666) | We use the dbus-glib library for sending messages from netatalk to D-Bus. This library is long-deprecated, so we need to move to a supported solution. | 4.0 |
 | [Bring back AppleTalk](https://github.com/Netatalk/netatalk/issues/220) | The AppleTalk transport layer and suite of daemons and tools were removed in 3.0, which caused Netatalk 2.2 to effectively fork off. This is to consolidate Netatalk 3.x and 2.x again. | 4.0 |
 | [Integrate macipgw](https://github.com/Netatalk/netatalk/issues/1204) | The macipgw MacIP gateway daemon depends on Netatalk's libatalk shared library. The project has been long-unmaintained. Bundling with Netatalk makes a lot of sense. | 4.0 |
