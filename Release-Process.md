@@ -13,6 +13,8 @@ meson compile -C build
 
 - Follow the instructions in [test/testsuite/README](https://github.com/Netatalk/netatalk/blob/main/test/testsuite/README) to configure and run the tests
 
+The majority of the tests are also running in the GitHub CI workflow.
+
 Fix any failing tests, either the test code itself (if it is malfunctioning) or the non-compliant netatalk code.
 
 ## Making a stable release
@@ -25,21 +27,19 @@ Fix any failing tests, either the test code itself (if it is malfunctioning) or 
 
 ***Note*** For 3.x and 2.x branches, also update the version string in `VERSION`.
 
--   Build netatalk with manual and tests (requires `docbook-xsl` and `xsltproc` on your dev machine)
+-   Build netatalk with manual and tests (requires `docbook-xsl`, `xsltproc`, and `python3` on your dev machine; see [doc/requirements.txt](https://github.com/Netatalk/netatalk/blob/main/doc/requirements.txt) for required Python libraries)
 
 ```
-meson setup build -Dwith-appletalk=true -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-tests=true -Dwith-testsuite=true
+meson setup build -Dwith-appletalk=true -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-manual-install-path=/path/to/netatalk-homepage/public/4.0/htmldocs -Dwith-tests=true -Dwith-testsuite=true
 meson compile -C build
+meson install -C build
 ```
+
+-   Commit the refreshed compile.xml files in doc/
 
 ***Note*** For 3.x and 2.x branches, commit the regenerated troff man pages in the `man/` dir at this point
 
--   Copy the generated manual pages to the netatalk-homepage repository and commit the changes
-
-```
-cp build/doc/manual/*.html /path/to/netatalk-homepage/public/4.0/htmldocs
-cp build/doc/ja/manual/*.html /path/to/netatalk-homepage/public/4.0/htmldocs/ja
-```
+-   The latest manual html files should have been copied to the local netatalk-homepage repository, so commit the changes over there too
 
 Read more about how to [[work with Documentation]]
 
@@ -74,7 +74,7 @@ meson install -C build --tags webmin
 
 -   Upload the xz compressed tarball and checksum file that were created in `./build/meson-dist` plus the Webmin Module tarball in `./build/contrib/webmin_module`
 
--   Commit updates to the html manual to the [netatalk-homepage](https://github.com/Netatalk/netatalk-homepage) repository, generate html release notes, and author other release updates to the homepage.
+-   In the [netatalk-homepage](https://github.com/Netatalk/netatalk-homepage) repository, author the news story and other version bumps, commit and push.
 
 -   Synchronize branches and tags with the [netatalk GitLab mirror](https://gitlab.com/netatalk-team/netatalk)
 
