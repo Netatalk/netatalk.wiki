@@ -12,7 +12,7 @@ Netatalk roadmap, and past version history.
 
 # Earlier release history
 
-SourceForge era Netatalk timeline of features.
+SourceForge era Netatalk timeline of features. (2000 - 2022)
 
 | Feature | Release Version |
 | -------- | ------- |
