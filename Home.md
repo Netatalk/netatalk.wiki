@@ -74,4 +74,10 @@ See the [DEVELOPER](https://github.com/Netatalk/netatalk/blob/main/doc/DEVELOPER
 
 # External Links
 
-See [Netatalk Links](https://netatalk.io/links)
+- [netatalk.org](https://www.netatalk.org/) (original UMich homepage, still online as of Nov 2024)
+- [Netatalk 1.3.3 era FAQ](https://websites.umich.edu/~rsug/netatalk/faq.html)
+- [sunsite.org.uk mirror with netatalk-admins ML 1992-2001 archive](http://web.archive.org/web/20010702130020/http://sunsite.org.uk/packages/netatalk/)
+- [Linux Netatalk-HOWTO ca. 1999](https://web.archive.org/web/19990203173815/http://www.thehamptons.com/anders/netatalk/)
+- [Exploiting an 18 Year Old Bug](https://medium.com/tenable-techblog/exploiting-an-18-year-old-bug-b47afe54172)
+
+See also [Netatalk Links](https://netatalk.io/links)
