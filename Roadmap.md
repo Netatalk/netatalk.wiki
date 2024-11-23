@@ -19,6 +19,7 @@ SourceForge era Netatalk timeline of features.
 | Spotlight-compatible search | 3.1 |
 | MySQL CNID backend | 3.1 |
 | AFP 3.4 compliance | 3.1 |
+| Samba interoperability | 3.1 |
 | Extended Attributes AppleDouble backend | 3.0 |
 | Unified afp.conf configuration file | 3.0 |
 | `netatalk` service controller daemon | 3.0 |
