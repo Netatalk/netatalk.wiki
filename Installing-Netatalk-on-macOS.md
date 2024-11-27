@@ -43,8 +43,9 @@ Below follows the build instructions for the legacy Autotools build system. In m
 
 If `./configure` fails because it can't find `libevent`, you may need to export the path to `libevent`'s `pkgconfig`:
 
-`export PKG_CONFIG_PATH="/opt/homebrew/opt/libevent/lib/pkgconfig"` 
-(2024-11-09: recently homebrew shifted from "/opt/homebrew/...." to  "/usr/local/Homebrew/....." and moved "opt" to "usr/local/" so you might want to use "/usr/local/opt/....")
+`export PKG_CONFIG_PATH="/opt/homebrew/opt/libevent/lib/pkgconfig"`
+
+Note: The [homebrew path](https://docs.brew.sh/Installation) begins with `/opt/homebrew` on Apple Silicon and `/usr/local` on Intel Macs.
 
 `make`
 
