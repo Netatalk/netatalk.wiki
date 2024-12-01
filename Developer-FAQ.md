@@ -36,7 +36,8 @@ $ git format-patch --stdout origin/main > develop-featureX-01.patches.txt
 ```
 
 ## How can I debug process crashes?
- We need a stack-backtrace (SBT) from a corefile with debugging symbols.
+
+We need a stack-backtrace (SBT) from a corefile with debugging symbols.
 
 -   Compile Netatalk with debugging symbols and without optimizations,
     e.g. for gcc
@@ -68,18 +69,25 @@ $ gdb path/to/afpd path/to/corefile
 (gdb) exit
 ```
 
-## How can I run the netatalk integration tests?
- In order to run the integration tests located in test/ , build Netatalk with tests enabled, then run the `meson test` target:
+## How can I run the netatalk tests?
+
+Netatalk has two test suites: the component integration tests in `test/afpd`, and the end-to-end tests in `test/testsuite` (a.k.a. *afptest*).
+
+In order to run the tests, build Netatalk with tests enabled, then run the `meson test` target from within the *build* directory:
 
 ```
-meson setup build -Dwith-tests=true
+meson setup build -Dwith-tests=true -Dwith-testsuite=true
 meson compile -C build
 cd build
 meson test
 ```
 
+The *afptest* testsuite will require additional configuration to run fully.
+See the testsuite [README](https://github.com/Netatalk/netatalk/blob/main/test/testsuite/README) for more information.
+
 ## How do I revert a commit?
- The "git reset" command allows you to reset the HEAD of the
+
+The "git reset" command allows you to reset the HEAD of the
 branch to any given point in history. To go back one commit, run
 
 ```
@@ -98,9 +106,9 @@ destructive action.
 $ git push origin my-work-branch --force
 ```
 
-## How can I maintain a feature branch against the upstream Netatalk
-branches?
- You clone the Netatalk repository as per the instructions above.
+## How can I maintain a feature branch against the upstream Netatalk branches?
+
+You clone the Netatalk repository as per the instructions above.
 Then you make a new feature branch:
 
 ```
@@ -128,7 +136,8 @@ rebased a
 branch?](https://archive.kernel.org/oldwiki/git.wiki.kernel.org/index.php/GitFaq.html#Why_won.27t_.22git_push.22_work_after_I_rebase_a_branch.3F).
 
 ## How can I develop and test on other architectures?
- You can use [QEMU](https://www.qemu.org/) to emulate machines
+
+You can use [QEMU](https://www.qemu.org/) to emulate machines
 of other architectures than that of your physical machine.
 On macOS, you can use the [UTM](https://mac.getutm.app/) frontend
 for QEMU.
