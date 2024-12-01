@@ -112,7 +112,8 @@ $ git push origin my-work-branch --force
 branches?
 
 **A.** You clone the Netatalk repository as per the instructions above.
-Then you make a new feature branch: 
+Then you make a new feature branch:
+
 ```
 $ git checkout -b feature_foo main
 ```
@@ -136,3 +137,33 @@ Rebase works best when you use it for local branches that are never
 pushed to a public repository, see [Why won't "git push" work after I
 rebased a
 branch?](https://archive.kernel.org/oldwiki/git.wiki.kernel.org/index.php/GitFaq.html#Why_won.27t_.22git_push.22_work_after_I_rebase_a_branch.3F).
+
+***
+
+**Q.** How can I develop and test on other architectures?
+
+**A.** You can use [QEMU](https://www.qemu.org/) to emulate machines
+of other architectures than that of your physical machine.
+On macOS, you can use the [UTM](https://mac.getutm.app/) frontend
+for QEMU.
+
+It is also possible to run QEMU in Docker, which allows for instantly
+spinning up a fully functional environment.
+
+The following examples use Docker images by the **multiarch** project.
+Note that this only works on amd64 hosts at the time of writing.
+
+Spin up an ephemeral container with emulated IBM s390x architecture,
+pre-configured Debian Testing environment.
+
+```
+docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+docker run --rm -ti --platform linux/s390x s390x/debian:testing /bin/bash
+```
+
+Spin up a persistent container with the same configuration.
+
+```
+docker run -ti --platform linux/s390x --volume s390xhome:/home --name s390x_deb s390x/debian:testing
+docker exec -ti s390x_deb /bin/bash
+```
