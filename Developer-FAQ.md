@@ -40,10 +40,12 @@ $ git format-patch --stdout origin/main > develop-featureX-01.patches.txt
 We need a stack-backtrace (SBT) from a corefile with debugging symbols.
 
 -   Compile Netatalk with debugging symbols and without optimizations,
-    e.g. for gcc
+    e.g. for Meson and gcc
 
 ```
-CFLAGS="-g -O0" ./configure ... && make && make install
+meson setup build -Dbuildtype=debug
+meson compile -vC build
+meson install -vC build
 ```
 
 -   Enable global corefile generation
