@@ -150,20 +150,16 @@ for QEMU.
 It is also possible to run QEMU in Docker, which allows for instantly
 spinning up a fully functional environment.
 
-The following examples use Docker images by the **multiarch** project.
+The following example uses Docker images by the
+[multiarch](https://hub.docker.com/r/multiarch/qemu-user-static/) project.
 Note that this only works on amd64 hosts at the time of writing.
 
-Spin up an ephemeral container with emulated IBM s390x architecture,
-pre-configured Debian Testing environment.
+These steps will create the QEMU mulitarch container,
+and then use it for emulating the IBM s390x architecture with
+a pre-configured Debian Testing container.
 
 ```
 docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-docker run --rm -ti --platform linux/s390x s390x/debian:testing /bin/bash
-```
-
-Spin up a persistent container with the same configuration.
-
-```
 docker run -ti --platform linux/s390x --volume s390xhome:/home --name s390x_deb s390x/debian:testing
 docker exec -ti s390x_deb /bin/bash
 ```
