@@ -75,13 +75,15 @@ the [GitHub workflow to create your
 fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo),
 and then clone that fork in the steps below.
 
-Step Zero is to set your name and email address for commits: 
+Step Zero is to set your name and email address for commits:
+
 ```
 $ git config --global user.email Your.Email@domain.com
 $ git config --global user.name "Your Real Name"
 ```
 
-Next, clone the repository: 
+Next, clone the repository:
+
 ```
 $ git clone https://github.com/Netatalk/netatalk.git 
 Initialized empty Git repository in /home/frank/test/.git/
@@ -93,7 +95,8 @@ Resolving deltas: 100% (24830/24830), done.
 $ cd netatalk
 ```
 
-List local and remote branches: 
+List local and remote branches:
+
 ```
 $ git branch
   * main
@@ -117,12 +120,14 @@ Switched to a new branch "my_branch"
 ```
 
 Do your own local work:
+
 ```
 $ mkdir git-test
 $ echo "hello" > git-test/README
 ```
 
 View status of changes
+
 ```
 $ git status
 # On branch my_branch
@@ -134,6 +139,7 @@ nothing added to commit but untracked files present (use "git add" to
 ```
 
 Add our new file to the local branch index:
+
 ```
 $ git add git-test
 $ git status
@@ -145,7 +151,8 @@ $ git status
 #
 ```
 
-Commit changes 
+Commit changes:
+
 ```
 $ git commit -m "Example file for HOWTO"
 Created commit ad9a1eb: Example file for HOWTO
@@ -153,9 +160,10 @@ Created commit ad9a1eb: Example file for HOWTO
  create mode 100644 git-test/README
 ```
 
-Do some more work and commit local changes....
+Do some more work and commit local changes...
 
 Now fetch the remote branch history: 
+
 ```
 $ git fetch
 ```
