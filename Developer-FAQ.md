@@ -1,6 +1,7 @@
-**Q.** How can I create stand-alone patch files?
+# FAQ for Netatalk Developers
 
-**A.**
+## How can I create stand-alone patch files?
+
 This describes the traditional method of creating plain text patch
 files. If you prefer to not use GitHub, you can create a patch file
 and submit it to the [netatalk-devel](https://sourceforge.net/p/netatalk/mailman/netatalk-devel/) mailing list.
@@ -34,11 +35,8 @@ export them into one file:
 $ git format-patch --stdout origin/main > develop-featureX-01.patches.txt
 ```
 
-***
-
-**Q.** How can I debug process crashes?
-
-**A.** We need a stack-backtrace (SBT) from a corefile with debugging symbols.
+## How can I debug process crashes?
+ We need a stack-backtrace (SBT) from a corefile with debugging symbols.
 
 -   Compile Netatalk with debugging symbols and without optimizations,
     e.g. for gcc
@@ -70,11 +68,8 @@ $ gdb path/to/afpd path/to/corefile
 (gdb) exit
 ```
 
-***
-
-**Q.** How can I run the netatalk integration tests?
-
-**A.** In order to run the integration tests located in test/ , build Netatalk with tests enabled, then run the `meson test` target:
+## How can I run the netatalk integration tests?
+ In order to run the integration tests located in test/ , build Netatalk with tests enabled, then run the `meson test` target:
 
 ```
 meson setup build -Dwith-tests=true
@@ -83,11 +78,8 @@ cd build
 meson test
 ```
 
-***
-
-**Q.** How do I revert a commit?
-
-**A.** The "git reset" command allows you to reset the HEAD of the
+## How do I revert a commit?
+ The "git reset" command allows you to reset the HEAD of the
 branch to any given point in history. To go back one commit, run
 
 ```
@@ -106,12 +98,9 @@ destructive action.
 $ git push origin my-work-branch --force
 ```
 
-***
-
-**Q.** How can I maintain a feature branch against the upstream Netatalk
+## How can I maintain a feature branch against the upstream Netatalk
 branches?
-
-**A.** You clone the Netatalk repository as per the instructions above.
+ You clone the Netatalk repository as per the instructions above.
 Then you make a new feature branch:
 
 ```
@@ -138,11 +127,8 @@ pushed to a public repository, see [Why won't "git push" work after I
 rebased a
 branch?](https://archive.kernel.org/oldwiki/git.wiki.kernel.org/index.php/GitFaq.html#Why_won.27t_.22git_push.22_work_after_I_rebase_a_branch.3F).
 
-***
-
-**Q.** How can I develop and test on other architectures?
-
-**A.** You can use [QEMU](https://www.qemu.org/) to emulate machines
+## How can I develop and test on other architectures?
+ You can use [QEMU](https://www.qemu.org/) to emulate machines
 of other architectures than that of your physical machine.
 On macOS, you can use the [UTM](https://mac.getutm.app/) frontend
 for QEMU.
