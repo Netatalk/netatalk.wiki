@@ -7,13 +7,32 @@ For building and installing from source yourself, find links to the official doc
 
 # Introduction
 
-Apple started to switch from AFP to SMB file sharing from Mavericks (10.9) onwards. The built-in afp server was finally removed in Big Sur (11.0) so Netatalk comes in useful if you have a modern Intel or Apple Silicon Mac and wish to share files with a vintage Mac such as a PowerMac G3 or G4 running classic Mac OS 9.
+Apple started to switch from AFP to SMB file sharing from Mavericks (10.9) onwards. The built-in afp server was finally removed in Big Sur (11.0) so Netatalk comes in useful if you have a modern Intel or Apple Silicon Mac and wish to share files with a vintage Mac such as a PowerMac G3 or G4 running classic Mac OS 9 to 7.5.
 
 ## Homebrew
 
-When installing Netatalk on Macs running Mojave (10.14) onwards the dependencies are easily installed using Homebrew. To install [Homebrew](https://brew.sh),  open Terminal and paste the following:
+When installing Netatalk on Macs running Mojave (10.14) onwards the dependencies are easily installed using Homebrew. Refer to the [Homebrew](https://brew.sh) homepage for instructions how to install the package manager.
 
-`/bin/bash -c "$(curl -fsS https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
+## Xcode
+
+Git and other CLI tools are required to build Netatalk from source. Homebrew will typically install this for you automatically, but if needed you can install the full Xcode package from the App Store.
+
+# Netatalk v4
+
+Clone the Netatalk repository to your home directory and cd to that folder:
+
+```
+cd ~
+git clone https://github.com/Netatalk/netatalk.git netatalk-code
+cd netatalk-code
+git checkout branch-netatalk-4-0
+```
+
+From this point onward, go to the [Compile chapter for macOS](https://netatalk.io/stable/htmldocs/compile#build-macos) and follow the sequence of commands, until the "Start netatalk" step.
+
+If all goes well, you should have `netatalk` running on your macOS system, sharing the `/Users` directories of each user on the system.
+
+In case you want to share other directories on your system, please see the [afp.conf](https://netatalk.io/stable/htmldocs/afp.conf.5) manual page.
 
 # Netatalk v3
 
@@ -23,19 +42,24 @@ Below follows the build instructions for the legacy Autotools build system. In m
 
 `brew install berkeley-db libtool automake autoconf libevent libgcrypt mysql openssl@1.1 libressl pkg-config`
 
-**Then clone the Netatalk repository and cd to that folder:**
-
-`git clone https://github.com/Netatalk/netatalk.git`
-
-`cd /path/to/netatalk/clone`
-
 **The paths for your SSL and BDB installations can be found by typing:**
 
 `brew --prefix berkeley-db`
 
 `brew --prefix openssl@1.1` or `brew --prefix libressl`
 
-**To compile run the following commands:**
+## Clone the source code
+
+Clone the Netatalk repository in your home directory, and cd to that folder:
+
+```
+cd ~
+git clone https://github.com/Netatalk/netatalk.git netatalk-code
+cd netatalk-code
+git checkout branch-netatalk-3-2
+```
+
+## To compile run the following commands
 
 `./bootstrap`
 
@@ -49,7 +73,7 @@ Note: The [homebrew path](https://docs.brew.sh/Installation) begins with `/opt/h
 
 `make`
 
-**To install:**
+## To install
 
 `sudo make install`
 
