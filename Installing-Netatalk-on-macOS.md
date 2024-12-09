@@ -36,7 +36,7 @@ In case you want to share other directories on your system, please see the [afp.
 
 # Netatalk v3
 
-Below follows the build instructions for the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page instead.
+Below follows the build instructions for an older Netatalk version and the legacy Autotools build system. In most cases, you want to build the latest version instead.
 
 ## Install the dependencies
 
