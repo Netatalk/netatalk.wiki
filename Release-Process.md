@@ -48,6 +48,7 @@ Read more about how to [[work with Documentation]]
 ```
 cd build
 meson dist
+cd ..
 ```
 
 -   Once the distribution builds cleanly, tag the release.
