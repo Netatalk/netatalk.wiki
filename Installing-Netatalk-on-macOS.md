@@ -99,3 +99,9 @@ To stop netatalk daemons:
 ```
 sudo netatalkd stop
 ```
+
+# Binary packages
+
+At the time of writing, MacPorts is distributing a pre-built binary package of [netatalk](https://ports.macports.org/port/netatalk/).
+
+However, it is from the older 2.2 release series, which is missing recent improvements and security patches.
