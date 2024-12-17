@@ -2,7 +2,7 @@
 
 [Netatalk](https://tracker.debian.org/pkg/netatalk) is distributed as a deb package in all Debian releases except Debian 12 Bookworm. You can install it with `apt` and other package managers.
 
-The recent release series at the time of writing, we distribute Debian deb packages built for Bookworm amd64 together with Debian releases. See the assets attached with releases on GitHub.
+If you are running Bookworm, you can build your own debs from the [downstream Salsa repo](https://salsa.debian.org/netatalk-team/netatalk). See the [Debian deb packaging](https://github.com/Netatalk/netatalk/wiki/Release-Process#debian-deb-packaging) chapter for instructions on how to get started.
 
 For building and installing from source yourself, find links to the official documentation below.
 
