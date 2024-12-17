@@ -38,4 +38,5 @@ Development
 * [[Developer FAQ]]
 * [[Work with Documentation]]
 * [[Release Process]]
+* [[Testing]]
 * [[Using GDB to Analyze a Crash]]
