@@ -72,19 +72,7 @@ $ gdb path/to/afpd path/to/corefile
 
 ## How can I run the netatalk tests?
 
-Netatalk has two test suites: the component integration tests in `test/afpd`, and the end-to-end tests in `test/testsuite` (a.k.a. *afptest*).
-
-In order to run the tests, build Netatalk with tests enabled, then run the `meson test` target from within the *build* directory:
-
-```
-meson setup build -Dwith-tests=true -Dwith-testsuite=true
-meson compile -C build
-cd build
-meson test
-```
-
-The *afptest* testsuite will require additional configuration to run fully.
-See the testsuite [README](https://github.com/Netatalk/netatalk/blob/main/test/testsuite/README) for more information.
+See [[Testing]]
 
 ## How do I revert a commit?
 
