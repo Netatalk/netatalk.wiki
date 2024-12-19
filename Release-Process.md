@@ -194,7 +194,7 @@ When working off older branches, i.e. 2.x, the following manual process can be u
 1. If needed, [create new patches](https://wiki.debian.org/UsingQuilt) with `dquilt` and put them under "debian/patches"
 1. From the root of the Debian source, run `dch -v x.y.z~ds-n` (with appropriate versioning numbers) to generate the changelog
 1. Write the changelog and commit
-1. From the root of the Debian source, run `debuild`
+1. From the root of the Debian source, run f.e. `debuild -i -us -b` (adapt parameters to your needs)
 1. If the build passes, check the lintian log
 1. If there are any lintian warnings or errors, fix them
 1. Test the created deb package in the parent directory by installing it with `dpgk`
