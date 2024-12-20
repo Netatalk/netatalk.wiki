@@ -58,6 +58,7 @@ meson install -C build
 Stop netatalk if running, and then configure the environment.
 Here follows a concrete example, applicable to Debian Linux (and many other Linux flavors).
 This is a modified script from what's running with autopkgtest in debci.
+We only set up the requirements for the *tier 1* spectests, namely those that can run remotely, without test suite access to the host file system.
 Root privileges required too execute these commands.
 
 ```
