@@ -47,13 +47,65 @@ Note that the suite contains multiple tests. See [test.c](https://github.com/Net
 The spectest test suite ensures that there are no breakages in AFP specification conformance.
 The test runner binary is called `afp_spectest`.
 
-- Build netatalk with the testsuite Add-on enabled.
+First, build netatalk with the testsuite enabled. Installation may need root privileges.
 
 ```
 meson setup build -Dwith-testsuite=true
 meson compile -C build
+meson install -C build
 ```
 
-- Follow the instructions in [test/testsuite/README](https://github.com/Netatalk/netatalk/blob/main/test/testsuite/README) to configure and run the tests
+Stop netatalk if running, and then configure the environment.
+Here follows a concrete example, applicable to Debian Linux (and many other Linux flavors).
+This is a modified script from what's running with autopkgtest in debci.
+Root privileges required too execute these commands.
+
+```
+systemctl stop netatalk
+groupadd -f afpusers
+useradd -G afpusers atalk1
+useradd -G afpusers atalk2
+echo "atalk1:afpafp" | chpasswd
+echo "atalk2:afpafp" | chpasswd
+mkdir -p /tmp/afptest1
+mkdir -p /tmp/afptest2
+chown atalk1:afpusers /tmp/afptest1
+chown atalk1:afpusers /tmp/afptest2
+chmod 2775 /tmp/afptest1
+chmod 2775 /tmp/afptest2
+```
+
+Modify the netatalk config files.
+
+```
+cat <<AFP > /usr/local/etc/afp.conf
+[Global]
+uam list = uams_clrtxt.so uams_guest.so
+
+[test1]
+appledouble = ea
+path = /tmp/afptest1
+valid users = @afpusers
+
+[test2]
+appledouble = ea
+path = /tmp/afptest2
+valid users = @afpusers
+AFP
+cat <<EXT > /usr/local/etc/extmap.conf
+.         "????"  "????"      Unix Binary                    Unix                      application/octet-stream
+.doc      "WDBN"  "MSWD"      Word Document                  Microsoft Word            application/msword
+.pdf      "PDF "  "CARO"      Portable Document Format       Acrobat Reader            application/pdf
+EXT
+```
+
+Start netatalk again and run the tests.
+
+```
+systemctl start netatalk
+afp_spectest -7 -h 127.0.0.1 -p 548 -u atalk1 -d atalk2 -w afpafp -s test1 -S test2
+```
+
+For additional instructions, see the test suite [test/testsuite/README](https://github.com/Netatalk/netatalk/blob/main/test/testsuite/README) and the [afptest man page](https://netatalk.io/stable/htmldocs/afptest.1).
 
 The majority of the spec tests are also running in the GitHub CI workflow, the only exceptions being a handful that require special setup that is cumbersome to replicate.
