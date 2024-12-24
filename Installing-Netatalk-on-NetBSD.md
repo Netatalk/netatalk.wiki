@@ -2,7 +2,7 @@
 
 NetBSD is one out of a handful of distributions that still actively maintain an AppleTalk kernel module.
 
-The pkgsrc package repository distributes a [Netatalk 4.x](https://pkgsrc.se/net/netatalk4), a [Netatalk 3.x](https://cdn.netbsd.org/pub/pkgsrc/current/pkgsrc/net/netatalk3/index.html) as well as a [Netatalk 2.x](https://pkgsrc.se/net/netatalk22) package, which can be installed with `pkg_add`.
+The pkgsrc package repository distributes a [Netatalk 4.x](https://pkgsrc.se/net/netatalk4), a [Netatalk 3.x](https://pkgsrc.se/net/netatalk3) as well as a [Netatalk 2.x](https://pkgsrc.se/net/netatalk22) package, which can be installed with `pkg_add`.
 
 For building and installing from source yourself, find links to the official documentation below.
 
