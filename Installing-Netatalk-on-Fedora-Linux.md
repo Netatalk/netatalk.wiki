@@ -24,6 +24,10 @@ Note: Do *not* delete this file. The system will simply recreate it at a later p
 
 Since Fedora 41, Netatatalk 4.0 is available as an rpm package, and can be installed with dnf or your favorite package manager.
 
+```
+sudo dnf install --assumeyes netatalk
+```
+
 Note that if you upgraded from Fedora 40 to 41, you may have to update your PAM configuration to avoid an authentication error. See [issue#1807](https://github.com/Netatalk/netatalk/issues/1807) for further details.
 
 # Netatalk v3
