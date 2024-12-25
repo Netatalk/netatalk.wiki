@@ -9,7 +9,7 @@ For building and installing from source yourself, find the official documentatio
 
 ## AppleTalk
 
-If you want to use Netatalk as an AppleTalk server, you may need to insetall the `kernel-modules-extra` subpackage if not already present on your system.
+If you want to use Netatalk as an AppleTalk server, you may need to install the `kernel-modules-extra` subpackage if not already present on your system.
 
 Then you need to remove Fedora's default blacklist of the `appletalk` kernel module.
 This can be achieved by editing the following file and commenting out the line that says "blacklist appletalk".
