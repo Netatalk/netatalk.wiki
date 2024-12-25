@@ -100,11 +100,19 @@ cat <<EXT > /usr/local/etc/extmap.conf
 EXT
 ```
 
-Start netatalk again and run the tests.
+Start netatalk again and run the tests. The IP address or domain name you pass to `-h` is the netatalk host to test against. It can be a remote machine, or the localhost.
+
+When run against a remote host, the so-called *tier 1* tests are executed.
 
 ```
 systemctl start netatalk
-afp_spectest -7 -h 127.0.0.1 -p 548 -u atalk1 -d atalk2 -w afpafp -s test1 -S test2
+afp_spectest -h 192.168.0.2 -u atalk1 -d atalk2 -w afpafp -s test1 -S test2
+```
+
+When run against localhost, and you pass the local file system path to the primary shared volume with the `-c` parameter, the so-called *tier 2* tests are executed as well. These are tests are involve making local file system modifications to set up certain test preconditions.
+
+```
+afp_spectest -h localhost -u atalk1 -d atalk2 -w afpafp -s test1 -S test2 -c /tmp/afptest1
 ```
 
 For additional instructions, see the test suite [test/testsuite/README](https://github.com/Netatalk/netatalk/blob/main/test/testsuite/README) and the [afptest man page](https://netatalk.io/stable/htmldocs/afptest.1).
