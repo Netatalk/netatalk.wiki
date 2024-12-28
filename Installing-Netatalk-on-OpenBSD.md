@@ -2,6 +2,12 @@
 
 A binary [netatalk3](https://openports.pl/path/net/netatalk3) port exists for OpenBSD (despite the name, it packages netatalk 4.0 at the time of writing.)
 
+Ex. (with root privileges)
+
+```
+pkg_add -I netatalk3
+```
+
 For building and installing from source yourself, find links to the official documentation below.
 
 - **[Compile Netatalk from Source: OpenBSD](https://netatalk.io/stable/htmldocs/compile#build-openbsd)** in the Manual
@@ -51,7 +57,7 @@ make install
 
 # Run
 
-The Netatalk 3.2 release series ships with an OpenBSD init script.
+Netatalk 3.2 and later ships with an OpenBSD init script.
 
 Enable and start the service
 
