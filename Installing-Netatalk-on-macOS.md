@@ -28,7 +28,7 @@ cd netatalk-code
 git checkout branch-netatalk-4-0
 ```
 
-From this point onward, go to the [Compile chapter for macOS](https://netatalk.io/stable/htmldocs/compile#build-macos) and follow the sequence of commands, until the "Start netatalk" step.
+From this point onward, go to the [Compile chapter for macOS](https://netatalk.io/stable/htmldocs/compile#build-macos) and follow the sequence of commands, up to and including the "Start netatalk" step.
 
 If all goes well, you should have `netatalk` running on your macOS system, sharing the `/Users` directories of each user on the system.
 
