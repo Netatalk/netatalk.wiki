@@ -7,6 +7,14 @@ For building and installing from source yourself, find the official documentatio
 - **[Compile Netatalk from Source: FreeBSD](https://netatalk.io/stable/htmldocs/compile#build-freebsd)** in the Manual
 - **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
 
+# Netatalk v3
+
+With root privileges, install the netatalk3 package:
+
+```
+pkg install netatalk3
+```
+
 ## Run
 
 Netatalk ships with an init script for FreeBSD.
@@ -29,9 +37,10 @@ If you use D-Bus for, for instance, `afpstats`, please make sure that the `dbus`
 service dbus onestart
 ```
 
-# Netatalk v3
+# Autotools
 
-Here follows build instructions for the legacy Autotools build system in Netatalk v3.
+Here follows build instructions for the legacy Autotools build system in Netatalk v3.1 and earlier.
+As of v3.2, the project has moved to the Meson build system.
 
 ## Packages
 
