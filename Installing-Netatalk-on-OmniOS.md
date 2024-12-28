@@ -49,7 +49,7 @@ svcadm disable svc:/network/netatalk:default
 
 # Netatalk 2.x
 
-This page contains notes on configuring and installing Netatalk 2.x on [OmniOS Community Edition](https://omnios.org); specific version used for this article was r151044.
+This section contains notes on configuring and installing Netatalk 2.x on [OmniOS Community Edition](https://omnios.org); specific version used for this article was r151044.
 
 It covers the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page to install later versions instead.
 
