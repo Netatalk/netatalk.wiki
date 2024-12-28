@@ -2,6 +2,12 @@
 
 [netatalk](https://launchpad.net/ubuntu/+source/netatalk) is distributed as a package in Ubuntu. You can use `apt` to install it.
 
+Ex. (with root privileges)
+
+```
+apt install netatalk
+```
+
 For building and installing from source yourself, find links to the official documentation below.
 
 - **[Compile Netatalk from Source: Ubuntu](https://netatalk.io/stable/htmldocs/compile#build-ubuntu)** in the Manual
