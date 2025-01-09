@@ -1,5 +1,13 @@
 # Install the latest Netatalk
 
+Pre-packaged binary packages are available via [Homebrew](https://brew.sh), the unofficial macOS package manager. First install brew, then run:
+
+```
+brew update
+brew install netatalk
+sudo brew services start netatalk
+```
+
 For building and installing from source yourself, find links to the official documentation below.
 
 - **[Compile Netatalk from Source: macOS](https://netatalk.io/stable/htmldocs/compile#build-macos)** in the Manual
@@ -99,9 +107,3 @@ To stop netatalk daemons:
 ```
 sudo netatalkd stop
 ```
-
-# Binary packages
-
-At the time of writing, MacPorts is distributing a pre-built binary package of [netatalk](https://ports.macports.org/port/netatalk/).
-
-However, it is from the older 2.2 release series, which is missing recent improvements and security patches.
