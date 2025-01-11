@@ -15,7 +15,9 @@ For building and installing from source yourself, find links to the official doc
 
 ## Required Packages
 
-This page describes how to build Netatalk from code, using the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page instead.
+This page describes how to build Netatalk from code, using the legacy Autotools build system. The final netatalk version that you can build with these steps is **3.2**.
+
+For more recent versions, you want to follow the instructions in the links at the top of this page instead.
 
 Install the following packages by `sudo apt install`.
 
