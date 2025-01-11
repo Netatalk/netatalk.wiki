@@ -13,7 +13,7 @@ The Netatalk software runs on a *NIX host machine (Linux distro, *BSD distro, So
 
 _macOS 15.1 Network Drawer Example_
 
-Examples of clients where Netatalk has been tested:
+Examples of clients that Netatalk has been tested with:
 
 * AppleShare Workstation 1.1 (AFP1.1)
 * Apple IIgs GS/OS System 6.0.1 (AFP2.0)
