@@ -24,7 +24,7 @@ Examples of clients that Netatalk has been tested with:
 * Mac OS 9.0.4 with the stock AppleShare Client 3.8.6 via TCP/IP (AFP2.2)
 * Mac OS X 10.1 via TCP/IP (AFP3.0)
 * Mac OS X 10.4 via TCP/IP (AFP3.2)
-* macOS 10.15 via TCP/IP (AFP3.4)
+* macOS 15.1 via TCP/IP (AFP3.4)
 
 ## Architecture
 
