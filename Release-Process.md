@@ -78,8 +78,11 @@ Historically, this project has used **alpha** and **beta** suffices for early ma
 
 Update [netatalk wikidata](https://www.wikidata.org/wiki/Q1235942):
 
-- *software version identifier*
-- *publication date*
+1. Create a new *software version identifier* value
+2. Define properties *publication date* and *version type*
+3. Set rank of the latest version to *preferred rank*
+4. Reduce the rank of the previous version to *normal rank*
+5. Add two *references*, type *reference URL*, and point to the release notes as well as netatalk.io index page
 
 This metadata will propagate to Wikipedia articles and elsewhere.
 
