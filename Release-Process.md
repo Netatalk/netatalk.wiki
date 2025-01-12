@@ -74,6 +74,15 @@ Given a version number **MAJOR.MINOR.PATCH**, increment the:
 
 Historically, this project has used **alpha** and **beta** suffices for early major and minor releases, but this is not a practice at the time of writing.
 
+## wikidata
+
+Update [netatalk wikidata](https://www.wikidata.org/wiki/Q1235942):
+
+- *software version identifier*
+- *publication date*
+
+This metadata will propagate to Wikipedia articles and elsewhere.
+
 ## Docker
 
 Build and publish netatalk Docker images.
