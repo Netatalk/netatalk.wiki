@@ -1,4 +1,4 @@
-The official [Webmin](https://webmin.com/) module for Netatalk was introduced around 2000. It facilitates the administration of the AFP server via a user friendly Web GUI.
+The initial version of the Netatalk [Webmin](https://webmin.com/) module was developed around 2000. It facilitates the administration of the AFP server via a user friendly Web GUI.
 
 As of Netatalk 4.0, the Webmin module is bundled with Netatalk proper. For the old stable versions Netatalk v3 and Netatalk v2 exist, find the source code and release tarballs in the [netatalk-webmin](https://github.com/Netatalk/netatalk-webmin) Git repository.
 
