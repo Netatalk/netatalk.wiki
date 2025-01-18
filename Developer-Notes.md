@@ -42,6 +42,7 @@ documentation.
 This means every commit in main should have been reviewed by two team
 members (if the author is a team member, only one review by another team
 member needed).
+This rule is suspended when the project has only one active team member.
 
 This is inspired by the process used in the
 [Samba](https://wiki.samba.org/index.php/CodeReview) project.
