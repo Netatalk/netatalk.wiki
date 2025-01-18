@@ -16,7 +16,7 @@ Before starting, make sure you have a [working pkgsrc environment](http://www.ne
 At this point, you should be able to install the latest netatalk package with `pkg_add` (root privileges required.)
 
 ```
-pkg_add netatalk4
+pkg_add netatalk
 ```
 
 # Configuration
