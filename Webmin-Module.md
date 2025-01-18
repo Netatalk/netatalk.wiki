@@ -12,6 +12,8 @@ Netatalk v4 combines the best aspects of Netatalk v3 and v2, so the Netatalk Web
 
 <img src="https://netatalk.io/gfx/webmin4-1.png" alt="Webmin Module screenshot" width="75%" height="auto">
 
+_(Screenshot from 4.0 module)_
+
 ### Create or edit a shared volume
 
 <img src="https://netatalk.io/gfx/webmin3_2.png" alt="Webmin Module screenshot" width="75%" height="auto">
