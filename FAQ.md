@@ -16,7 +16,7 @@ Netatalk v4 brings back AFP-over-AppleTalk support, as well as essential AppleTa
 
 It also bundles Stefan Bethke's `macipgw` MacIP Gateway daemon, which enables networking for Macs without direct access to a TCP/IP network.
 
-See the [release notes for Netatalk 4.0.0](https://netatalk.io/4.0/ReleaseNotes-4.0.0).
+See the [release notes for Netatalk 4.0.0](https://netatalk.io/4.0/ReleaseNotes4.0.0).
 
 ## What changed between Netatalk 2.x and 3.x?
 
