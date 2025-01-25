@@ -1,4 +1,4 @@
-Netatalk roadmap, and past version history.
+# Netatalk Roadmap
 
 | Feature | Discussion | Release Version |
 | -------- | ------- | ------- |
@@ -13,7 +13,7 @@ Netatalk roadmap, and past version history.
 | [New cryptographic library for DHCAST128](https://github.com/Netatalk/netatalk/issues/358) | OpenSSL 3.x dropped support for 128 modulo size DHCAST keys. We need to find a new library for the DHX UAM (important for pre-OSX clients). | 3.2 |
 | [Move to a modern build system](https://github.com/Netatalk/netatalk/issues/707) | The Autotools build system is slow, rigid and has proven detrimental to rapid iteration, in particular for trying out new dependent libraries. We have chosen to adopt the Meson build system to address these constraints. | 3.2 |
 
-# Earlier release history
+# Earlier Release History
 
 SourceForge era Netatalk timeline of features. (2000 - 2022)
 
