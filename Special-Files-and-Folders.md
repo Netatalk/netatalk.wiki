@@ -1,3 +1,5 @@
+# Special Files and Folders
+
 Inside netatalk share points you will find several files and directories
 which are created automatically by the afpd process either for its own
 internal use or for the internal use of the MacOS. None of them should
