@@ -1,6 +1,8 @@
+# Crash Analysis
+
 You can use gdb to detect where and possibly why an afpd process crashes. The following assumes, that you can login and get the volume list displayed successfully. If afpd crahes before that, things are a little more complicated.
 
-# Steps to trace problem:
+## Steps to trace problem
 
 1. Connect to the server, login and wait for the volume list to show up, but do not select a volume yet.
 1. Open a console on the server as root and get the process list with ps. Look for an afpd process, where the uid matches the user you just logged in with (test1 in this example).
@@ -26,6 +28,7 @@ Copyright 2002 Free Software Foundation, Inc.
 ```
 
 simply type
+
 ```
 (gdb) c
 ```
@@ -34,6 +37,7 @@ simply type
 
 Now go back to your Mac client and open a volume
 When the afpd process crashes, you should get something similar to this from gdb
+
 ```
 Program received signal SIGSEGV, Segmentation fault.
 0x400c56b2 in memmove (dest=0x4016e2e5, src=0x4016e24c, len=515187639)
@@ -41,13 +45,17 @@ Program received signal SIGSEGV, Segmentation fault.
 98      ../sysdeps/generic/memmove.c: No such file or directory.
         in ../sysdeps/generic/memmove.c
 ```
+
 Please copy this message and the type
+
 ```
 (gdb) bt
 ```
+
 and press enter.
 
 This should produce something like this:
+
 ```
 (gdb) bt
 #0  0x400c56b2 in memmove (dest=0x4016e2e5, src=0x4016e24c, len=515187639)
@@ -72,4 +80,5 @@ This should produce something like this:
     at ../sysdeps/generic/libc-start.c:129
 (gdb)
 ```
+
 Raise a new issue ticket at the [issue tracker](https://github.com/Netatalk/netatalk/issues) and attach this stack trace.
