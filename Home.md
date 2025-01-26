@@ -1,7 +1,10 @@
-Welcome to the Netatalk wiki - Open Source file sharing for the Apple Macintosh since 1990!
-Here you can find and contribute to collaborative articles covering topics regarding Netatalk features as well as Mac and Apple II file sharing and networking.
+# Netatalk Wiki
 
-# What is Netatalk?
+Here in the Netatalk Wiki, you can find and contribute to collaborative articles covering topics regarding Netatalk features as well as Mac and Apple II file sharing and networking.
+
+Editing is open to all GitHub account holders. We're looking forward to your contributions!
+
+## What is Netatalk?
 
 Netatalk is a cross-platform open source implementation of AFP (Apple Filing
 Protocol), the protocol used for file sharing on Apple II, Classic Mac
@@ -70,7 +73,7 @@ When Netatalk is built with **AFP over AppleTalk** for very old Macs, the comple
     +---------------------------------------------------+
 ```
 
-See the [DEVELOPER](https://github.com/Netatalk/netatalk/blob/main/doc/DEVELOPER) readme for descriptions of the AppleTalk family of protocols.
+See the [developer readme](https://netatalk.io/developer) for descriptions of the AppleTalk family of protocols.
 
 # External Links
 
