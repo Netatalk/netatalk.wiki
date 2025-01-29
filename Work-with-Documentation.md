@@ -93,3 +93,35 @@ If you want a local PDF manual for reading on the screen or printing, use someth
 ```
 $ dblatex --pdf ./doc/manual/manual.xml
 ```
+
+# Markdown
+
+In the feature release following 4.1 (most likely 4.2) the documentation will have been transcoded to Markdown format. Namely, CommonMark for man pages, and GFM for the html manual (for the support for tables.)
+
+All documentation is built by default, but can be controlled with the `-Dwith-docs` Meson option. To get the localized manual, enable the `-Dwith-docs-l10n` option. This requires the `po4a` library.
+
+## Localizations
+
+The manual translations live under `doc/po`. The localized manual pages will be put under `doc/translated` by the build system.
+
+### Translate to new languages
+
+In order to translate the Netatalk documentation into a new language, follow these steps.
+
+- Make sure `cmark-gfm` and `po4a` are installed.
+
+- Edit `doc/po4a.cfg` and add the language's two letter code to the first line, e.g. `[po4a_langs] ja sv` for Japanese and Swedish.
+
+- Edit `doc/manual/_Sidebar.md` and add the intra-lingual hyperlink to the top of the sidebar.
+
+- Edit [scripts/common.py](https://github.com/Netatalk/netatalk-homepage/blob/main/scripts/common.py) and add the two letter code to the `LOCALES` list.
+
+- Run the Meson build system with the `-Dwith-docs-l10n=true` flag. (Or run the po4a tool directly.)
+
+- The blank po files for your language should have been created under `docs/po`. Edit these files with your favorite gettext compatible po editor. Note that you should only translate prose. Ignore paragraphs that consist only of code, commands, or terminal output. (We currently have no way to flag these as out of scope for localization, unfortunately.)
+
+- Re-run the po4a tool (directly, or through the build system). Now the merged Markdown files should appear under `docs/translated/{lang}`. Validate the translations for completeness and accuracy.
+
+- Create a branch and commit your work! We are looking forward to your PR!
+
+If you find an untranslatable string, please file an issue ticket. Cheers!
