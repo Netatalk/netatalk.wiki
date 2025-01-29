@@ -118,7 +118,7 @@ In order to translate the Netatalk documentation into a new language, follow the
 
 - Run the Meson build system with the `-Dwith-docs-l10n=true` flag. (Or run the po4a tool directly.)
 
-- The blank po files for your language should have been created under `docs/po`. Edit these files with your favorite gettext compatible po editor. Note that you should only translate prose. Ignore paragraphs that consist only of code, commands, or terminal output. (We currently have no way to flag these as out of scope for localization, unfortunately.)
+- The blank po files for your language should have been created under `docs/po`. Edit these files with your favorite gettext compatible po editor. Note that you should only translate prose. Ignore paragraphs that consist only of code, commands, or terminal output. (We currently have no way to flag these as out of scope for localization, unfortunately.) Also, make sure that inline Markdown formatting is represented in your translation as well, for instance `**foo**` for bold text.
 
 - Re-run the po4a tool (directly, or through the build system). Now the merged Markdown files should appear under `docs/translated/{lang}`. Validate the translations for completeness and accuracy.
 
