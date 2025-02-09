@@ -15,7 +15,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 -   Build netatalk with manual and tests (requires `docbook-xsl`, `xsltproc`, and `python3` on your dev machine; see [doc/requirements.txt](https://github.com/Netatalk/netatalk/blob/main/doc/requirements.txt) for required Python libraries)
 
 ```
-meson setup build -Dwith-appletalk=true -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-manual-install-path=/path/to/netatalk-homepage/public/4.1/htmldocs -Dwith-tests=true -Dwith-testsuite=true
+meson setup build -Dwith-appletalk=true -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-manual-install-path=/path/to/netatalk.io/public/4.1/htmldocs -Dwith-tests=true -Dwith-testsuite=true
 meson compile -C build
 meson install -C build
 ```
@@ -24,7 +24,7 @@ meson install -C build
 
 ***Note*** For 3.x and 2.x branches, commit the regenerated troff man pages in the `man/` dir at this point
 
--   The latest manual html files should have been copied to the local netatalk-homepage repository, so commit the changes over there too
+-   The latest manual html files should have been copied to the local netatalk.io homepage repository, so commit the changes over there too
 
 Read more about how to [[work with Documentation]]
 
@@ -60,7 +60,7 @@ meson install -C build --tags webmin
 
 -   Upload the xz compressed tarball and checksum file that were created in `./build/meson-dist` plus the Webmin Module tarball in `./build/contrib/webmin_module`
 
--   In the [netatalk-homepage](https://github.com/Netatalk/netatalk-homepage) repository, author the news story and other version bumps, commit and push.
+-   In the [netatalk.io](https://github.com/Netatalk/netatalk.io) repository, author the news story and other version bumps, commit and push.
 
 -   Synchronize branches and tags with the [netatalk GitLab mirror](https://gitlab.com/netatalk-team/netatalk)
 
