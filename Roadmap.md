@@ -27,7 +27,7 @@ SourceForge era Netatalk timeline of features. (2000 - 2022)
 | Unified afp.conf configuration file | 3.0 |
 | `netatalk` service controller daemon | 3.0 |
 | AFP 3.3 compliance | 2.2 |
-| FCE events | 2.2 |
+| Filesystem Change Events (FCE) API | 2.2 |
 | AFP 3.2 compliance | 2.1 |
 | IPv6 support | 2.1 |
 | `ad` toolsuite | 2.1 |
