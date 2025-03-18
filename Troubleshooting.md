@@ -1,21 +1,43 @@
+# AppleTalk Troubleshooting
+
+Getting the AppleTalk (DDP) transport layer working in modern environments can often be a steep hill to climb.
+This guide provides a few pointers for resolving common pitfalls.
+
 ## AppleTalk Kernel Module
-Netatalk relies on AppleTalk support in the kernel to make use of the DDP layer. The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected, and error out if all attempts fail. You can still use the DSI layer (TCP/IP) without an AppleTalk kernel module.
 
-At the time of writing, Linux and NetBSD are known to have officially maintained AppleTalk kernel modules. At least Debian Linux (as of Bullseye) comes with the kernel module compiled in by default. There is code for a Solaris kernel module in the Netatalk source tree.
+Netatalk relies on AppleTalk support in the kernel to make use of the DDP layer. The ```atalkd``` daemon, which is part of the Netatalk package when built with AppleTalk support, will attempt to dynamically load the kernel module if not detected, and error out if all attempts fail. You can still use the DSI layer (TCP/IP) without an AppleTalk kernel module.
 
-### Linux
+At the time of writing, Linux and NetBSD are known to have officially maintained AppleTalk kernel modules.
+Most major Linux distributions provide the AppleTalk kernel module by default, but others may need user intervention to enable.
 
-To check if your kernel has AppleTalk support, first start the ```atalkd``` daemon, then issue this command and inspect the output:
+For further discussion on how to work with the kernel module, see [[AppleTalk Kernel Module]].
 
-```
-$ lsmod | grep appletalk
-```
+## AppleTalk networking
 
-If no ```appletalk``` module is detected, you will have to compile support into the kernel.
+Once you've confirmed that the OS kernel can speak AppleTalk, the next step is to get AppleTalk routing up and running.
 
-### Solaris
+The most simple scenario is when no other AppleTalk router exists on the local network, and a host computer with only one network interface.
+See the [atalkd.conf](https://netatalk.io/manual/en/atalkd.conf) manual page for an overview to how `atalkd` behaves when starting up.
 
-Netatalk distributes code for an AppleTalk module for Solaris / Illumos, located under `sys/solaris`. It is presently configured for the SPARC architecture only.
+If AppleTalk networking doesn't work out of the box (not visible in the Chooser), try the following steps.
+
+First off, you want to make sure that `atalkd` starts up fully before the other Netatalk daemons.
+The `atalkd` daemon can take a minute or longer to be fully available to register AppleTalk services.
+
+When in doubt, run the `nbplkup` command and validate that the default workstation services are registered.
+
+Next up, you want to make sure that routing is working between the two machines you're trying to network.
+Obviously, you first need an Ethernet to LocalTalk bridge of some sort for the Netatalk host and classic Mac to communicate.
+This is out of scope for this guide.
+A Classic Mac OS machine will also register a default workstation name (usually the model name for that Mac) that will be visible on the AppleTalk network.
+
+Therefore, if you run `nbplkup` on the Netatalk host machine, you should see both the Netatalk workstation and the classic Mac workstation.
+This is proof that routing is functioning correctly.
+
+If this doesn't work, you want to make sure that the configuration in `atalkd.conf` matches the correct network interface (especially when you have many interfaces and/or bridges available.)
+And if you have other AppleTalk routers on the network, you may have to disable routing on your local atalkd instance.
+
+You want to make sure that AppleTalk traffic is **not** routed over WiFi, unless you know for a fact that your WiFi router explicitly handles AppleTalk packages (e.g. Apple AirPort or other early 2000s routers marketed as AppleTalk compatible.)
 
 ## Sharing a modern printer over AppleTalk
 
