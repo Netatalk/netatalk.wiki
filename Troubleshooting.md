@@ -3,6 +3,45 @@
 Getting the AppleTalk (DDP) transport layer working in modern environments can often be a steep hill to climb.
 This guide provides a few pointers for resolving common pitfalls.
 
+Before reading this guide, please read through the AppleTalk chapters in the manual for basic usage and setup.
+
+* [AppleTalk manual chapter](https://netatalk.io/manual/en/AppleTalk)
+* [atalkd man page](https://netatalk.io/manual/en/atalkd)
+* [atalkd.conf man page](https://netatalk.io/manual/en/atalkd.conf)
+
+The basic troubleshooting steps are:
+
+1. Launch `atalkd` and make sure it starts without error. If it errors out, kernel support for AppleTalk networking may be missing.
+2. Run `nbplkup` and validate that the workstation names have been registered, e.g. for a host with hostname `pretrix`:
+
+```
+                        pretrix:netatalk                           65280.230:4
+                        pretrix:Workstation                        65280.230:4
+```
+
+3. If step 2 fails, wait a minute and try again. It takes a while for atalkd to stabilize.
+4. Make sure `appletalk = yes` is set in Global settings in afp.conf, then launch `netatalk`.
+5. Wait a few seconds for the AFP server to fully start, then re-run `nbplkup` and validate that the AFPServer has been registered.
+
+```
+                        pretrix:AFPServer                          65280.230:130
+                        pretrix:netatalk                           65280.230:4
+                        pretrix:Workstation                        65280.230:4
+```
+
+6. Now boot your vintage Mac that can speak AppleTalk and connect it to the network. When you run `nbplkup`, you should see both the old Mac and the Netatalk host.
+
+```
+                     PowerMacG4:AFPServer                          2601.2:251
+                     PowerMacG4:  Power Macintosh                  2601.2:252
+                     PowerMacG4:Workstation                        2601.2:4
+                        pretrix:AFPServer                          65280.230:130
+                        pretrix:netatalk                           65280.230:4
+                        pretrix:Workstation                        65280.230:4
+```
+
+7. When your network is in this state, open up Chooser on the old Mac, pick the AppleShare plugin, and you should see the Netatalk AFP server listed.
+
 ## AppleTalk Kernel Module
 
 Netatalk relies on AppleTalk support in the kernel to make use of the DDP layer. The ```atalkd``` daemon, which is part of the Netatalk package when built with AppleTalk support, will attempt to dynamically load the kernel module if not detected, and error out if all attempts fail. You can still use the DSI layer (TCP/IP) without an AppleTalk kernel module.
@@ -16,7 +55,7 @@ For further discussion on how to work with the kernel module, see [[AppleTalk Ke
 
 Once you've confirmed that the OS kernel can speak AppleTalk, the next step is to get AppleTalk routing up and running.
 
-The most simple scenario is when no other AppleTalk router exists on the local network, and a host computer with only one network interface.
+The simplest scenario is when no other AppleTalk router exists on the local network, and a host computer with only one network interface.
 See the [atalkd.conf](https://netatalk.io/manual/en/atalkd.conf) manual page for an overview to how `atalkd` behaves when starting up.
 
 If AppleTalk networking doesn't work out of the box (not visible in the Chooser), try the following steps.
@@ -24,14 +63,14 @@ If AppleTalk networking doesn't work out of the box (not visible in the Chooser)
 First off, you want to make sure that `atalkd` starts up fully before the other Netatalk daemons.
 The `atalkd` daemon can take a minute or longer to be fully available to register AppleTalk services.
 
-When in doubt, run the `nbplkup` command and validate that the default workstation services are registered.
+Whenever you need to validate the current state, run the `nbplkup` command and validate that the default workstation services are registered.
 
 Next up, you want to make sure that routing is working between the two machines you're trying to network.
 Obviously, you first need an Ethernet to LocalTalk bridge of some sort for the Netatalk host and classic Mac to communicate.
 This is out of scope for this guide.
 A Classic Mac OS machine will also register a default workstation name (usually the model name for that Mac) that will be visible on the AppleTalk network.
 
-Therefore, if you run `nbplkup` on the Netatalk host machine, you should see both the Netatalk workstation and the classic Mac workstation.
+If you run `nbplkup` on the Netatalk host machine, you should see both the Netatalk workstation and the classic Mac workstation.
 This is proof that routing is functioning correctly.
 
 If this doesn't work, you want to make sure that the configuration in `atalkd.conf` matches the correct network interface (especially when you have many interfaces and/or bridges available.)
