@@ -11,7 +11,7 @@ Before reading this guide, please read through the AppleTalk chapters in the man
 
 The basic troubleshooting steps are:
 
-1. Launch `atalkd` and make sure it starts without error. If it errors out, kernel support for AppleTalk networking may be missing.
+1. Launch `atalkd` and make sure it starts without error. If it errors out, kernel support for AppleTalk networking may be missing. (See the next section.)
 2. Run `nbplkup` and validate that the workstation names have been registered, e.g. for a host with hostname `pretrix`:
 
 ```
@@ -20,7 +20,7 @@ The basic troubleshooting steps are:
 ```
 
 3. If step 2 fails, wait a minute and try again. It takes a while for atalkd to stabilize.
-4. Make sure `appletalk = yes` is set in Global settings in afp.conf, then launch `netatalk`.
+4. Make sure `appletalk = yes` is set in Global settings in afp.conf, then launch `netatalk`. If Netatalk is already running, shut it down first at this point.
 5. Wait a few seconds for the AFP server to fully start, then re-run `nbplkup` and validate that the AFPServer has been registered.
 
 ```
