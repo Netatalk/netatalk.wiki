@@ -12,6 +12,7 @@
 | [Integrate the AFP test suite](https://github.com/Netatalk/netatalk/issues/1633) | The AFP test suite has been maintained as a separate project by Netatalk developers since 2002. This is to integrate it with the Netatalk codebase, and get it running in the CI system. | 4.0 |
 | [New cryptographic library for DHCAST128](https://github.com/Netatalk/netatalk/issues/358) | OpenSSL 3.x dropped support for 128 modulo size DHCAST keys. We need to find a new library for the DHX UAM (important for pre-OSX clients). | 3.2 |
 | [Move to a modern build system](https://github.com/Netatalk/netatalk/issues/707) | The Autotools build system is slow, rigid and has proven detrimental to rapid iteration, in particular for trying out new dependent libraries. We have chosen to adopt the Meson build system to address these constraints. | 3.2 |
+| [Support for macOS hosts](https://github.com/Netatalk/netatalk/issues/281) | The ability to run an Netatalk AFP server on macOS 11 Big Sur and later, Intel and Apple Silicon. | 3.1.15 |
 
 # Earlier Release History
 
@@ -43,4 +44,14 @@ SourceForge era Netatalk timeline of features. (2000 - 2022)
 | Long filename mangling | 1.6 |
 | CatalogSearch support | 1.6 |
 | `cdb` CNID backend as default | 1.6 |
+| NetBSD host support | 1.5 |
 | AppleShare IP (DSI) transport layer | 1.5 |
+
+University of Michigan era timeline of features. (1990-1999)
+
+| Feature | Release Version |
+| -------- | ------- |
+| FreeBSD host support | 1.3 |
+| Solaris host support | 1.3 |
+| Linux host support | 1.3 |
+| AppleTalk phase 2 support | 1.2 |
