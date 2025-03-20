@@ -47,15 +47,17 @@ Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 | `cdb` CNID backend as default | 1.6 |
 | Printer authentication in `papd` | 1.5 |
 | NetBSD host support | 1.5 |
-| AFP 2.2 compliance | 1.4 |
-| TCP/IP (AppleShare IP) transport layer | 1.4 |
-| Large volume support | 1.4 |
-| TCP Wrapper support | 1.4 |
-| PAM authentication backend | 1.4 |
-| DHX (DHCAST128) UAM | 1.4 |
-| RandNum UAM | 1.4 |
-| Apple II ProDOS support | 1.4 |
-| FreeBSD host support | 1.3 |
-| Solaris host support | 1.3 |
+| AFP 2.2 compliance | 1.4* |
+| TCP/IP (AppleShare IP) transport layer | 1.4* |
+| Large volume support | 1.4* |
+| TCP Wrapper support | 1.4* |
+| PAM authentication backend | 1.4* |
+| DHX (DHCAST128) UAM | 1.4* |
+| RandNum UAM | 1.4* |
+| Apple II ProDOS support | 1.4* |
+| FreeBSD host support | 1.4 |
+| Solaris host support | 1.4 |
 | Linux host support | 1.3 |
-| AppleTalk phase 2 support | 1.2 |
+| AppleTalk phase 2 support | 1.3 |
+
+\* Constitutes Adrian Sun's ASUN fork which was merged into mainline Netatalk with v1.5
