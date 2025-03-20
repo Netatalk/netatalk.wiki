@@ -16,11 +16,11 @@
 
 # Earlier Release History
 
-SourceForge era Netatalk timeline of features. (2000 - 2022)
+Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 
 | Feature | Release Version |
 | -------- | ------- |
-| Spotlight-compatible search | 3.1 |
+| Spotlight-compatible indexed search | 3.1 |
 | MySQL CNID backend | 3.1 |
 | AFP 3.4 compliance | 3.1 |
 | Samba interoperability | 3.1 |
@@ -40,17 +40,19 @@ SourceForge era Netatalk timeline of features. (2000 - 2022)
 | AppleDouble v2 metadata support | 2.0 |
 | UTF-8 filename support | 2.0 |
 | Large file support | 2.0 |
+| DHX2 UAM | 2.0 |
 | Kerberos V UAM | 2.0 |
 | Long filename mangling | 1.6 |
 | CatalogSearch support | 1.6 |
 | `cdb` CNID backend as default | 1.6 |
 | NetBSD host support | 1.5 |
-| AppleShare IP (DSI) transport layer | 1.5 |
-
-University of Michigan era timeline of features. (1990-1999)
-
-| Feature | Release Version |
-| -------- | ------- |
+| AFP 2.2 compliance | 1.4 |
+| TCP/IP (AppleShare IP) transport layer | 1.4 |
+| Large volume support | 1.4 |
+| TCP Wrapper support | 1.4 |
+| PAM authentication | 1.4 |
+| RandNum UAM | 1.4 |
+| Apple II ProDOS support | 1.4 |
 | FreeBSD host support | 1.3 |
 | Solaris host support | 1.3 |
 | Linux host support | 1.3 |
