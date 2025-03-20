@@ -53,7 +53,7 @@ Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 | TCP Wrapper support | 1.4* |
 | PAM authentication backend | 1.4* |
 | DHX (DHCAST128) UAM | 1.4* |
-| RandNum UAM | 1.4* |
+| RandNum UAMs | 1.4* |
 | Apple II ProDOS support | 1.4* |
 | FreeBSD host support | 1.4 |
 | Solaris host support | 1.4 |
