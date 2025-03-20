@@ -50,7 +50,7 @@ Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 | TCP/IP (AppleShare IP) transport layer | 1.4 |
 | Large volume support | 1.4 |
 | TCP Wrapper support | 1.4 |
-| PAM authentication | 1.4 |
+| PAM authentication backend | 1.4 |
 | RandNum UAM | 1.4 |
 | Apple II ProDOS support | 1.4 |
 | FreeBSD host support | 1.3 |
