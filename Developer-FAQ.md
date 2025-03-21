@@ -147,3 +147,13 @@ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 docker run -ti --platform linux/s390x --volume s390xhome:/home --name s390x_deb s390x/debian:testing
 docker exec -ti s390x_deb /bin/bash
 ```
+
+## How can I get extra debug logging from Netatalk?
+
+There are multiple ways to coax netatalk (afpd, as well as the appletalk daemons) to give you extra syslog and stdout debug logging.
+
+The primary way for netatalk/afpd/cnid_dbd is to enable debug or maxdebug logging in afp.conf. See the [Logging Options](https://netatalk.io/manual/en/afp.conf#logging-options) section in the afp.conf manual page for more details.
+
+Additional debug logging in libatalk gets enabled when you build the debug build type with Meson, i.e. `-Dbuildtype=debug`. This affects primarily low level ASP/ATP (AppleTalk) transport layers.
+
+Finally, you can coax several of the deamons to spill even more debug logs to the /tmp dir if you send certain POSIX signals, e.g. `SIGINT` to afpd or `SIGUSR1` to atalkd.
