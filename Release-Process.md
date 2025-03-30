@@ -14,8 +14,19 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 -   Build netatalk with manual and tests (requires `docbook-xsl`, `xsltproc`, and `python3` on your dev machine; see [doc/requirements.txt](https://github.com/Netatalk/netatalk/blob/main/doc/requirements.txt) for required Python libraries)
 
+**4.2 onwards**
+
+```
+meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=true -Dwith-manual-install-path=/Users/dmark/dev/netatalk.io/manual
+```
+
+**4.1 and earlier**
+
 ```
 meson setup build -Dwith-appletalk=true -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-manual-install-path=/path/to/netatalk.io/public/4.1/htmldocs -Dwith-tests=true -Dwith-testsuite=true
+```
+
+```
 meson compile -C build
 meson install -C build
 ```
