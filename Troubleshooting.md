@@ -1,3 +1,9 @@
+# Netatalk Troubleshooting
+
+Problem: I edit afp.conf but the new options aren't taking effect.
+
+Potential solution: Netatalk might be reading afp.conf from a different location. Run `netatalk -V` and compare the path that Netatalk expects.
+
 # AppleTalk Troubleshooting
 
 Getting the AppleTalk (DDP) transport layer working in modern environments can often be a steep hill to climb.
