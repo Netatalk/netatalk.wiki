@@ -141,7 +141,7 @@ First off, install all [Debian packaging tools](https://www.debian.org/doc/manua
 
 Then, read through the rest of the chapters in the linked manual before proceeding.
 
-Leverage [chroot environments](https://www.debian.org/doc/manuals/debmake-doc/ch07.en.html#chroot) to have a clean system for building and testing. Note that debuild will create deb packages for the specific OS version it is running on, so chroot enables you to control this.
+Leverage [chroot environments](https://wiki.debian.org/chroot) to have a clean system for building and testing. Note that debuild will create deb packages for the specific OS version it is running on, so chroot enables you to control this.
 
 If needed, set up [cross-compilation](https://wiki.debian.org/CrossCompiling) to generate debs for architectures other than your actual machine.
 
