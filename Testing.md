@@ -59,7 +59,7 @@ Stop netatalk if running, and then configure the environment.
 Here follows a concrete example, applicable to Debian Linux (and many other Linux flavors).
 This is a modified script from what's running with autopkgtest in debci.
 We only set up the requirements for the *tier 1* spectests, namely those that can run remotely, without test suite access to the host file system.
-Root privileges required too execute these commands.
+Root privileges required to execute these commands.
 
 ```
 systemctl stop netatalk
@@ -115,6 +115,19 @@ When run against localhost, and you pass the local file system path to the prima
 afp_spectest -h localhost -u atalk1 -d atalk2 -w afpafp -s test1 -S test2 -c /tmp/afptest1
 ```
 
-For additional instructions, see the test suite [test/testsuite/README](https://github.com/Netatalk/netatalk/blob/main/test/testsuite/README) and the [afptest man page](https://netatalk.io/stable/htmldocs/afptest.1).
+For additional instructions, see the [afptest man page](https://netatalk.io/manual/en/afptest.1).
 
-The majority of the spec tests are also running in the GitHub CI workflow, the only exceptions being a handful that require special setup that is cumbersome to replicate.
+The majority of the spec tests are also running in the GitHub CI workflow, the only exceptions being a handful that require special setup that is cumbersome to replicate or take too long time to run.
+
+## Inspect implemented test functions
+
+To get an authoritative list of test methods that are actually implemented, e.g. not commented out, you can inspect the compiled test binaries.
+
+Build the netatalk source code with testsuite enabled, then run the following commands.
+
+```
+cd build/test/testsuite
+nm afp_logintest afp_spectest | cut -d " " -f 3 | egrep "^test[[:digit:]]+" | sort -n -k 1.5
+```
+
+This should give you an exhaustive list of tests.
