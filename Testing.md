@@ -56,13 +56,15 @@ meson install -C build
 ```
 
 Stop netatalk if running, and then configure the environment.
-Here follows a concrete example, applicable to Debian Linux (and many other Linux flavors).
-This is a modified script from what's running with autopkgtest in debci.
+
+### Debian env prep
+
+The following steps were run on Debian Linux, but may work on other Linux flavors.
+This is a modified script from what's running with autopkgtest in Debian CI.
 We only set up the requirements for the *tier 1* spectests, namely those that can run remotely, without test suite access to the host file system.
-Root privileges required to execute these commands.
+Root privileges are required to execute these commands.
 
 ```
-systemctl stop netatalk
 groupadd -f afpusers
 useradd -G afpusers atalk1
 useradd -G afpusers atalk2
@@ -76,7 +78,27 @@ chmod 2775 /tmp/afptest1
 chmod 2775 /tmp/afptest2
 ```
 
-Modify the netatalk config files.
+### OpenBSD env prep
+
+The following steps were run on OpenBSD, and may work on other BSD flavors.
+
+```
+groupadd afpusers
+useradd -m -G afpusers atalk1
+useradd -m -G afpusers atalk2
+passwd atalk1
+passwd atalk2
+mkdir -p /tmp/afptest1
+mkdir -p /tmp/afptest2
+chown atalk1:afpusers /tmp/afptest1
+chown atalk1:afpusers /tmp/afptest2
+chmod 2775 /tmp/afptest1
+chmod 2775 /tmp/afptest2
+```
+
+### Run tests
+
+Modify the netatalk config files with test users, volumes, and UAMs.
 
 ```
 cat <<AFP > /usr/local/etc/afp.conf
@@ -100,12 +122,11 @@ cat <<EXT > /usr/local/etc/extmap.conf
 EXT
 ```
 
-Start netatalk again and run the tests. The IP address or domain name you pass to `-h` is the netatalk host to test against. It can be a remote machine, or the localhost.
+Restart netatalk and run the tests. The IP address or domain name you pass to `-h` is the netatalk host to test against. It can be a remote machine, or the localhost.
 
-When run against a remote host, the so-called *tier 1* tests are executed.
+When run against a remote host, only the so-called *tier 1* tests are executed.
 
 ```
-systemctl start netatalk
 afp_spectest -h 192.168.0.2 -u atalk1 -d atalk2 -w afpafp -s test1 -S test2
 ```
 
