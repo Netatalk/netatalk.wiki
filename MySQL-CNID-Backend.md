@@ -32,9 +32,9 @@ I personally recommend not changing the default MySQL data dir, as changing the 
 # Configure Netatalk to use MySQL
 Arguably the hardest part about this is the afp.conf config;
 
-https://netatalk.io/3.2/htmldocs/configuration - says very little, and does not mention anything about how Netatalk does the hard work for you of creating the DB Schema etc.
+[Configuration](https://netatalk.io/manual/en/Configuration) - says very little, and does not mention anything about how Netatalk does the hard work for you of creating the DB Schema etc.
 
-https://netatalk.io/3.2/htmldocs/afp.conf.5 - lists the 4 Global options under Miscellaneous Options, but does not give you any hints that you also need an associated setting for each of the volumes.. (this caught me out for ages). Ie, to search for `cnid scheme` in a different part of the docs. Having a complete example config (like below) in one place in the docs would help.
+[afp.conf](https://netatalk.io/manual/en/afp.conf.5) - lists the 4 Global options under Miscellaneous Options, but does not give you any hints that you also need an associated setting for each of the volumes.. (this caught me out for ages). Ie, to search for `cnid scheme` in a different part of the docs. Having a complete example config (like below) in one place in the docs would help.
 
 /usr/local/etc/afp.conf
 ```
@@ -56,7 +56,7 @@ Netatalk will create the required MySQL tables and schema automatically :)
 # Rebuild/populate the CNID DB on MySQL
 `dbd -f -F /usr/local/etc/afpd.conf`
 
-https://netatalk.io/3.0/htmldocs/dbd.1
+Ref. [dbd](https://netatalk.io/manual/en/dbd.1) manual page
 
 With the default CNID backend, this takes several hours for a share with a few million objects.
 With MySQL CNID backend, this takes 10-20 minutes for me (around 10x faster in this setup).
