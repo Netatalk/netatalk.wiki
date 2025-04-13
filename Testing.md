@@ -78,6 +78,22 @@ chmod 2775 /tmp/afptest1
 chmod 2775 /tmp/afptest2
 ```
 
+### FreeBSD env prep
+
+```
+pw groupadd afpusers
+pw useradd atalk1 -m -G afpusers
+pw useradd atalk2 -m -G afpusers
+passwd atalk1
+passwd atalk2
+mkdir -p /tmp/afptest1
+mkdir -p /tmp/afptest2
+chown atalk1:afpusers /tmp/afptest1
+chown atalk1:afpusers /tmp/afptest2
+chmod 2775 /tmp/afptest1
+chmod 2775 /tmp/afptest2
+```
+
 ### OpenBSD env prep
 
 The following steps were run on OpenBSD, and may work on other BSD flavors.
