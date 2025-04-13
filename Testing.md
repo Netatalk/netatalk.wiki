@@ -7,7 +7,7 @@ At present, Netatalk has two test automation suites, both written in pure C:
 
 The former can be run stateless through the Meson test runner.
 
-The latter requires a test environment with a correctly configured and running netatalk instance. It can be run stand-alone, or through the Meson test runner (but only *spectest*; see below.)
+The latter requires a test environment with a correctly configured and running netatalk instance.
 
 The component integration test code is located in `test/afpd`, and the system integration tests in `test/testsuite`.
 
@@ -146,7 +146,7 @@ When run against a remote host, only the so-called *tier 1* tests are executed.
 afp_spectest -h 192.168.0.2 -u atalk1 -d atalk2 -w afpafp -s test1 -S test2
 ```
 
-When run against localhost, and you pass the local file system path to the primary shared volume with the `-c` parameter, the so-called *tier 2* tests are executed as well. These are tests are involve making local file system modifications to set up certain test preconditions.
+When run on localhost, and you pass the local file system path to the primary shared volume with the `-c` parameter, the so-called *tier 2* tests are executed as well. These are tests are involve making local file system modifications to set up certain test preconditions.
 
 ```
 afp_spectest -h localhost -u atalk1 -d atalk2 -w afpafp -s test1 -S test2 -c /tmp/afptest1
