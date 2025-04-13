@@ -17,7 +17,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 **4.2 onwards**
 
 ```
-meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=true -Dwith-manual-install-path=/Users/dmark/dev/netatalk.io/manual
+meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=true -Dwith-manual-install-path=/path/to/netatalk.io/manual
 ```
 
 **4.1 and earlier**
