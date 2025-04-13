@@ -31,7 +31,7 @@ meson compile -C build
 meson install -C build
 ```
 
--   Commit the refreshed compile.xml files in doc/
+-   Commit the refreshed COMPILATION.md file in the root
 
 ***Note*** For 3.x and 2.x branches, commit the regenerated troff man pages in the `man/` dir at this point
 
