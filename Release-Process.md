@@ -12,7 +12,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 ***Note*** For 3.x and 2.x branches, also update the version string in `VERSION`.
 
--   Build netatalk with manual and tests (requires `docbook-xsl`, `xsltproc`, and `python3` on your dev machine; see [doc/requirements.txt](https://github.com/Netatalk/netatalk/blob/main/doc/requirements.txt) for required Python libraries)
+-   Build netatalk with manual and tests (requires `cmark-gfm`, and `python3` on your dev machine; see [doc/requirements.txt](https://github.com/Netatalk/netatalk/blob/main/doc/requirements.txt) for required Python libraries)
 
 **4.2 onwards**
 
