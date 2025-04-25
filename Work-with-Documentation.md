@@ -21,6 +21,17 @@ such as adding, changing or deprecating functionality, please make sure
 the updates to the Markdown sources for the documentation are included as
 part of the changeset in your PR.
 
+### Local html manual
+
+The html manual can be built for the local file system, in which case only the core pages are transformed.
+They then can get installed to the `/usr/local/share/doc` or equivalent location, or included with binary packages.
+
+The GitHub CI system will also publish this version of the manual to GitHub Pages.
+This can be handy for validating the look and feel of the generated html pages.
+
+- English version: https://netatalk.github.io/netatalk
+- Japanese version: https://netatalk.github.io/netatalk/ja
+
 ## Localizations
 
 The translations live under `doc/po`. The localized manual pages will be put under `doc/translated` by the build system.
