@@ -51,6 +51,8 @@ This can be handy for validating the look and feel of the generated html pages.
 
 ## Localizations
 
+**Warning:** The localization of gfm pipe tables may fail with older po4a versions. v0.73 is a known good version.
+
 The man pages and html manual are localized with the po4a framework.
 The translations live under `doc/po`. The localized manual pages will be put under `doc/translated` by the build system.
 
