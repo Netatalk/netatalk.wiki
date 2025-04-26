@@ -21,23 +21,6 @@ such as adding, changing or deprecating functionality, please make sure
 the updates to the Markdown sources for the documentation are included as
 part of the changeset in your PR.
 
-### Compilation readme
-
-The `COMPILATION.md` readme file is a special case, since it's programmatically generated from the GitHub CI yaml configuration.
-
-You run a Python script to refresh this readme.
-Refer to `doc/requirements.txt` for a list of required Python libraries.
-Either install system Python libraries, or create a venv with pip.
-
-Once the Python environment is prepared, execute the following script:
-
-```
-$ cd doc
-$ python3 generate_compile_docs.py 
-```
-
-Commit the refreshed readme file to git in preparation for a new stable netatalk release.
-
 ### Local html manual
 
 The html manual can be built for the local file system, in which case only the core pages are transformed.
