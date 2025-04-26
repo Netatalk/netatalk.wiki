@@ -12,19 +12,13 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 ***Note*** For 3.x and 2.x branches, also update the version string in `VERSION`.
 
--   Build netatalk with manual and tests (requires `cmark-gfm`, and `python3` on your dev machine; see [doc/requirements.txt](https://github.com/Netatalk/netatalk/blob/main/doc/requirements.txt) for required Python libraries)
-
-**4.2 onwards**
+-   Configure netatalk with manual and tests (requires `cmark-gfm` or `pandoc`, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian)
 
 ```
-meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=true -Dwith-manual-install-path=/path/to/netatalk.io/manual
+meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-testsuite=true -Dwith-docs-l10n=true -Dwith-manual-install-path=/path/to/netatalk.io/manual
 ```
 
-**4.1 and earlier**
-
-```
-meson setup build -Dwith-appletalk=true -Dwith-manual=www -Dwith-manual-l10n=ja -Dwith-manual-install-path=/path/to/netatalk.io/public/4.1/htmldocs -Dwith-tests=true -Dwith-testsuite=true
-```
+- Compile and install netatalk (the latter will put the updated documentation in the specified netatalk.io code repo)
 
 ```
 meson compile -C build
@@ -33,9 +27,7 @@ meson install -C build
 
 -   Commit the refreshed COMPILATION.md file in the root
 
-***Note*** For 3.x and 2.x branches, commit the regenerated troff man pages in the `man/` dir at this point
-
--   The latest manual html files should have been copied to the local netatalk.io homepage repository, so commit the changes over there too
+-   Go to the netatalk.io code repo and commit the updated documentation
 
 Read more about how to [[work with Documentation]]
 
