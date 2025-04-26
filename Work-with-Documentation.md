@@ -1,25 +1,42 @@
 # Documentation
 
-Netatalk documentation is maintained in Markdown format, which is then transformed to other formats for publishing.
+Netatalk documentation is maintained in Markdown format, which is then transformed by the build system to other formats for publishing and packaging.
 
 Before version 4.2, the documentation was authored in DocBook XSL format, which is worth noting for historical reasons.
 
 ## Updating Documentation
 
-The Netatalk documentation consists of two parts:
-the *NIX manual pages in [roff](https://troff.org/) format
+The Netatalk documentation consists of three parts:
+the READMEs, the UNIX manual pages in [roff](https://troff.org/) format
 and the [html manual](https://netatalk.io/manual/en/) hosted on the website.
 
 The sources that are to be transformed to roff man pages must be in standards compliant [CommonMark](https://spec.commonmark.org/) syntax.
 Additionally, we exclusively use *four space indentation* to represent code blocks in man pages, and never *fenced code blocks*.
 This is to avoid a compatibility issue where cmark-gfm produces roff code not compatible with groff (namely the `C` font.)
 
-With the manual meant for html publishing, we freely use GitHub Flavored Markdown (gfm), notably *pipe tables*.
+With the manual meant for html publishing, we freely use GitHub Flavored Markdown (gfm), notably for the *pipe tables*.
 
 When making code changes that warrant an update to the documentation,
 such as adding, changing or deprecating functionality, please make sure
 the updates to the Markdown sources for the documentation are included as
 part of the changeset in your PR.
+
+### Compilation readme
+
+The `COMPILATION.md` readme file is a special case, since it's programmatically generated from the GitHub CI yaml configuration.
+
+You run a Python script to refresh this readme.
+Refer to `doc/requirements.txt` for a list of required Python libraries.
+Either install system Python libraries, or create a venv with pip.
+
+Once the Python environment is prepared, execute the following script:
+
+```
+$ cd doc
+$ python3 generate_compile_docs.py 
+```
+
+Commit the refreshed readme file to git in preparation for a new stable netatalk release.
 
 ### Local html manual
 
@@ -34,6 +51,7 @@ This can be handy for validating the look and feel of the generated html pages.
 
 ## Localizations
 
+The man pages and html manual are localized with the po4a framework.
 The translations live under `doc/po`. The localized manual pages will be put under `doc/translated` by the build system.
 
 Existing translations can be found in `doc/po`.
