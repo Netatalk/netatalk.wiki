@@ -206,11 +206,11 @@ so sit back and relax while a project member follows up!
 
 ## Build system
 
-In the stable netatalk release 3.2.0 (and 2.4.0) we introduced the [Meson build system](https://mesonbuild.com/), initially in addition to the traditional GNU autotools build system, but eventually as a full replacement.
+In the stable netatalk release 3.2.0 (and 2.4.0) we introduced the [Meson build system](https://mesonbuild.com/), initially in addition to the traditional GNU autotools build system. As of version 4.0.0, autotools macros were completely removed, and Meson is now the only build system option.
 
 Meson is faster at building the netatalk source code by an order of magnitude. Additionally, it allows us in the development team to work more effectively to fix bugs and add functionality. And finally, it removes the need to "bootstrap" the build system which introduces thousands of lines of boilerplate macros.
 
-See the [INSTALL](https://github.com/Netatalk/netatalk/blob/main/INSTALL) file in the netatalk code tree for more details on how to use the Meson build system.
+See the [INSTALL](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md) file in the netatalk code tree for more details on how to use the Meson build system.
 
 ### Formatting
 
