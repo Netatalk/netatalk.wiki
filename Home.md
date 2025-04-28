@@ -29,52 +29,6 @@ Examples of clients that Netatalk has been tested with:
 * Mac OS X 10.4 via TCP/IP (AFP3.2)
 * macOS 15.1 via TCP/IP (AFP3.4)
 
-## Architecture
-
-*Netatalk* implements **AFP over TCP**.
-The session layer used to carry AFP over TCP is called **DSI**.
-The complete stack looks like this:
-
-```
-          AFP
-           |
-          DSI
-           |
-           | (port:548)
-           |
-   -+---------------------------+- (kernel boundary)
-    |         Socket            |
-    +------------+--------------+
-    |     TCP    |    UDP       |
-    +------------+--------------+
-    |       IP v4 or v6         |
-    +---------------------------+
-    |     Network Interface     |
-    +---------------------------+
-```
-
-When Netatalk is built with **AFP over AppleTalk** for very old Macs, the complete network stack looks like this on a *BSD system:
-
-```
-    AFP                          AFP
-     |                            |
-    ASP    PAP                   DSI
-      \   /                       |
-       ATP RTMP NBP ZIP AEP       | (port:548)
-        |    |   |   |   |        |
-   -+---------------------------------------------------+- (kernel boundary)
-    |                    Socket                         |
-    +-----------------------+------------+--------------+
-    |                       |     TCP    |    UDP       |
-    |          DDP          +------------+--------------+
-    |                       |       IP v4 or v6         |
-    +-----------------------+---------------------------+
-    |                Network Interface                  |
-    +---------------------------------------------------+
-```
-
-See the [developer readme](https://netatalk.io/developer) for descriptions of the AppleTalk family of protocols.
-
 # External Links
 
 - [netatalk.org](https://www.netatalk.org/) (original UMich homepage, still online as of Nov 2024)
