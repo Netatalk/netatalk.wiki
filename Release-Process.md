@@ -95,7 +95,7 @@ This metadata will propagate to Wikipedia articles and elsewhere.
 
 Build and publish netatalk Docker images.
 
-### Environment Preparation
+### Build and publish netatalk image
 
 1. [Install Docker Engine](https://docs.docker.com/engine/install/) in your development environment.
 
@@ -120,6 +120,14 @@ docker buildx build --push --platform=linux/386,linux/amd64,linux/arm/v6,linux/a
 ```
 
 7. That's it! Confirm that the new image is published in the right repository: https://hub.docker.com/u/netatalk
+
+### Build and publish the webmin module container
+
+With the same environment as above, run this command to build the container for amd64 and arm64.
+
+```
+docker buildx build --push --platform=linux/amd64,linux/arm64 . -t netatalk/webmin:latest -t netatalk/webmin:4.2.2 -f webmin_module.Dockerfile
+```
 
 ## Debian deb packaging
 
