@@ -1,4 +1,4 @@
-# Install the latest Netatalk
+# Install Netatalk
 
 [netatalk](https://launchpad.net/ubuntu/+source/netatalk) is distributed as a package in Ubuntu. You can use `apt` to install it.
 
