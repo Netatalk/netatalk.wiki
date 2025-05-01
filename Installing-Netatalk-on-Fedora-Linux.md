@@ -2,10 +2,10 @@
 
 The easiest way to get Netatalk on Fedora is to install the [netatalk](https://src.fedoraproject.org/rpms/netatalk) RPM package with `dnf`.
 
-For building and installing from source yourself, find the official documentation below.
+For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
 
-- **[Compile Netatalk from Source: Fedora Linux](https://netatalk.io/stable/htmldocs/compile#build-fedora)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
+- **[Installation Quick Start](https://netatalk.io/install)**
+- **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
 ## AppleTalk
 
@@ -22,7 +22,7 @@ Note: Do *not* delete this file. The system will simply recreate it at a later p
 
 # Netatalk v4
 
-Since Fedora 41, Netatatalk 4.0 is available as an rpm package, and can be installed with dnf or your favorite package manager.
+Since Fedora 41, Netatatalk 4 is available as an rpm package, and can be installed with dnf or your favorite package manager.
 
 ```
 sudo dnf install --assumeyes netatalk
