@@ -2,10 +2,10 @@
 
 The easiest way to get Netatalk on Alpine Linux is to install the [netatalk](https://pkgs.alpinelinux.org/package/v3.20/community/x86_64/netatalk) package with `apk`.
 
-For building and installing from source yourself, find links to the official documentation below.
+For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
 
-- **[Compile Netatalk from Source: Alpine](https://netatalk.io/stable/htmldocs/compile#build-alpine)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
+- **[Installation Quick Start](https://netatalk.io/install)**
+- **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
 # Prepare
 
@@ -78,10 +78,6 @@ make install
 ```
 
 # Run
-
-Note: netatalk 2.3.2 and earlier has a bug that prevents the openrc init script on more recent Alpine (and Gentoo) systems. Please apply [this patch](https://github.com/Netatalk/netatalk/pull/869) if needed.
-
-By default, the init script will launch afpd and cnid_metad. If you want the AppleTalk service to start up as well, edit your local `netatalk.conf` file and set `ATALKD_RUN=yes` etc.
 
 One off start/stop of netatalk daemons
 
