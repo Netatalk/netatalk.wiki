@@ -1,6 +1,8 @@
-# Install the latest Netatalk
+# Install Netatalk
 
-Pre-packaged binary packages are available via [Homebrew](https://brew.sh), the unofficial macOS package manager. First install brew, then run:
+Pre-packaged binary packages for macOS are available via the 3rd party package managers [Homebrew](https://brew.sh) or [MacPorts](https://www.macports.org/).
+
+In the case of Homebrew, issue these commands:
 
 ```
 brew update
@@ -8,10 +10,10 @@ brew install netatalk
 sudo brew services start netatalk
 ```
 
-For building and installing from source yourself, find links to the official documentation below.
+For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
 
-- **[Compile Netatalk from Source: macOS](https://netatalk.io/stable/htmldocs/compile#build-macos)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
+- **[Installation Quick Start](https://netatalk.io/install)**
+- **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
 # Introduction
 
@@ -24,23 +26,6 @@ When installing Netatalk on Macs running Mojave (10.14) onwards the dependencies
 ## Xcode
 
 Git and other CLI tools are required to build Netatalk from source. Homebrew will typically install this for you automatically, but if needed you can install the full Xcode package from the App Store.
-
-# Netatalk v4
-
-Clone the Netatalk repository to your home directory and cd to that folder:
-
-```
-cd ~
-git clone https://github.com/Netatalk/netatalk.git netatalk-code
-cd netatalk-code
-git checkout branch-netatalk-4-0
-```
-
-From this point onward, go to the [Compile chapter for macOS](https://netatalk.io/stable/htmldocs/compile#build-macos) and follow the sequence of commands, up to and including the "Start netatalk" step.
-
-If all goes well, you should have `netatalk` running on your macOS system, sharing the `/Users` directories of each user on the system.
-
-In case you want to share other directories on your system, please see the [afp.conf](https://netatalk.io/stable/htmldocs/afp.conf.5) manual page.
 
 # Netatalk v3
 
