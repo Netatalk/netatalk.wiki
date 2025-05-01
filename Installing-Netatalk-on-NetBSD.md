@@ -4,10 +4,10 @@ NetBSD is one out of a handful of distributions that still actively maintain an 
 
 The pkgsrc package repository distributes a [netatalk4](https://pkgsrc.se/net/netatalk4), a [netatalk3](https://pkgsrc.se/net/netatalk3) as well as a [netatalk22](https://pkgsrc.se/net/netatalk22) package, which can be installed with `pkg_add`.
 
-For building and installing from source yourself, find links to the official documentation below.
+For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
 
-- **[Compile Netatalk from Source: NetBSD](https://netatalk.io/oldstable/htmldocs/compile#build-netbsd)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/branch-netatalk-2-4/INSTALL.md)** in the source tree
+- **[Installation Quick Start](https://netatalk.io/install)**
+- **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
 # Required packages
 
@@ -16,7 +16,7 @@ Before starting, make sure you have a [working pkgsrc environment](http://www.ne
 At this point, you should be able to install the latest netatalk package with `pkg_add` (root privileges required.)
 
 ```
-pkg_add netatalk
+pkg_add netatalk4
 ```
 
 # Configuration
