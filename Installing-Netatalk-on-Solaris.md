@@ -2,10 +2,10 @@
 
 The unofficial OpenCSW package repository for Solaris distributes a [netatalk](https://www.opencsw.org/packages/CSWnetatalk/) binary package that can be installed through their package manager.
 
-For building and installing from source yourself, find links to the official documentation below.
+For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
 
-- **[Compile Netatalk from Source: Solaris](https://netatalk.io/stable/htmldocs/compile#build-solaris)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
+- **[Installation Quick Start](https://netatalk.io/install)**
+- **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
 # Solaris 11
 
