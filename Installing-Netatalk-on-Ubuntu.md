@@ -8,10 +8,10 @@ Ex. (with root privileges)
 apt install netatalk
 ```
 
-For building and installing from source yourself, find links to the official documentation below.
+For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
 
-- **[Compile Netatalk from Source: Ubuntu](https://netatalk.io/stable/htmldocs/compile#build-ubuntu)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
+- **[Installation Quick Start](https://netatalk.io/install)**
+- **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
 ## Required Packages
 
