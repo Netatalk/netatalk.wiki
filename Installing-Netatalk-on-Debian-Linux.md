@@ -10,14 +10,14 @@ apt install netatalk
 
 If you are running Bookworm, you can build your own debs from the [downstream Salsa repo](https://salsa.debian.org/netatalk-team/netatalk). See the [Debian deb packaging](https://github.com/Netatalk/netatalk/wiki/Release-Process#debian-deb-packaging) chapter for instructions on how to get started.
 
-For building and installing from source yourself, find links to the official documentation below.
+For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
 
-- **[Compile Netatalk from Source: Debian](https://netatalk.io/stable/htmldocs/compile#build-debian)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
+- **[Installation Quick Start](https://netatalk.io/install)**
+- **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
 # Installation
 
-This guide was written for Netatalk 2.4.x for the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page to install a later version instead.
+The following guide was written for Netatalk 2.4.x for the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page to install a later version instead.
 
 Install dependent packages with the package manager of your choice.
 Some of these are mandatory to build and run netatalk; others are optional and provide additional functionality.
