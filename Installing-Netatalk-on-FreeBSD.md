@@ -1,19 +1,17 @@
 # Install Netatalk
 
-The easiest way to get Netatalk on FreeBSD is to install the [netatalk3](https://www.freshports.org/net/netatalk3/) port with `pkg`.
+The easiest way to get Netatalk on FreeBSD is to install the [netatalk4](https://www.freshports.org/net/netatalk4/) port with `pkg`.
 
-For building and installing from source yourself, find the official documentation below.
-
-- **[Compile Netatalk from Source: FreeBSD](https://netatalk.io/stable/htmldocs/compile#build-freebsd)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
-
-# Netatalk v3
-
-With root privileges, install the netatalk3 package:
+With root privileges, install the netatalk4 package:
 
 ```
-pkg install netatalk3
+pkg install netatalk4
 ```
+
+For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
+
+- **[Installation Quick Start](https://netatalk.io/install)**
+- **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
 ## Run
 
