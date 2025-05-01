@@ -1,6 +1,6 @@
 # Install Netatalk
 
-A binary [netatalk3](https://openports.pl/path/net/netatalk3) port exists for OpenBSD (despite the name, it packages netatalk 4.0 at the time of writing.)
+A binary [netatalk3](https://openports.pl/path/net/netatalk3) port exists for OpenBSD (despite the name, it packages netatalk 4 at the time of writing.)
 
 Ex. (with root privileges)
 
@@ -8,10 +8,10 @@ Ex. (with root privileges)
 pkg_add -I netatalk3
 ```
 
-For building and installing from source yourself, find links to the official documentation below.
+For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
 
-- **[Compile Netatalk from Source: OpenBSD](https://netatalk.io/stable/htmldocs/compile#build-openbsd)** in the Manual
-- **[INSTALL.md](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md)** in the source tree
+- **[Installation Quick Start](https://netatalk.io/install)**
+- **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
 # Prepare
 
