@@ -10,13 +10,21 @@ The module is tested on Debian, Fedora, and Solaris.
 
 This page is meant to give an overview of the feature set and usage notes of the module. Installation instructions can be found in the module's [README](https://github.com/Netatalk/netatalk/blob/main/contrib/webmin_module/README.md) file, and will not be repeated here.
 
+## Run in container
+
+If you have netatalk running a container, you can deploy another container with the webmin module in the same constellation for a nice user-friendly way to manage your setup.
+
+Either build the container yourself from the Dockerfile in the root of the netatalk code repo, or pull a pre-built image from [Docker Hub](https://hub.docker.com/r/netatalk/webmin) or the GitHub repo.
+
+See the [container docs](https://netatalk.io/docker) for usage notes.
+
 ## Capabilities
 
 Netatalk v4 combines the best aspects of Netatalk v3 and v2, so the Netatalk Webmin module does the same. While building on the solid foundations of the v3 module, it adds the ability to manage AppleTalk services.
 
 <img src="https://netatalk.io/gfx/webmin4-1.png" alt="Webmin Module screenshot" width="600">
 
-_(Screenshot from 4.0 module)_
+_(Screenshot from 4.x module)_
 
 ### Create or edit a shared volume
 
