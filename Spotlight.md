@@ -125,38 +125,3 @@ org.freedesktop.Tracker.Miner.Files crawling-interval -1
 maximum is 365, default is -1. -2 = crawling is disabled entirely, -1 =
 crawling *may* occur on startup (if not cleanly shutdown), 0 =
 crawling is forced
-
-### Supported metadata attributes
-
-The following table lists the supported Spotlight metadata attributes
-
-| Description | Spotlight Key |
-|-------------|---------------|
-| Name | kMDItemDisplayName, kMDItemFSName |
-| Document content (full text search) | kMDItemTextContent |
-| File type | \_kMDItemGroupId, kMDItemContentTypeTree |
-| File modification date | kMDItemFSContentChangeDate, kMDItemContentModificationDate, kMDItemAttributeChangeDate |
-| Content Creation date | kMDItemContentCreationDate |
-| The author, or authors, of the contents of the file | kMDItemAuthors, kMDItemCreator |
-| The name of the country where the item was created | kMDItemCountry |
-| Duration | kMDItemDurationSeconds |
-| Number of pages | kMDItemNumberOfPages |
-| Document title | kMDItemTitle |
-| The width, in pixels, of the contents. For example, the image width or the video frame width | kMDItemPixelWidth |
-| The height, in pixels, of the contents. For example, the image height or the video frame height | kMDItemPixelHeight |
-| The color space model used by the document contents | kMDItemColorSpace |
-| The number of bits per sample | kMDItemBitsPerSample |
-| Focal length of the lens, in millimeters | kMDItemFocalLength |
-| ISO speed | kMDItemISOSpeed |
-| Orientation of the document. Possible values are 0 (landscape) and 1 (portrait) | kMDItemOrientation |
-| Resolution width, in DPI | kMDItemResolutionWidthDPI |
-| Resolution height, in DPI | kMDItemResolutionHeightDPI |
-| Exposure time, in seconds | kMDItemExposureTimeSeconds |
-| The composer of the music contained in the audio file | kMDItemComposer |
-| The musical genre of the song or composition | kMDItemMusicalGenre |
-
-## References
-
-1.  [MDItem](https://developer.apple.com/documentation/coreservices/mditemref/)
-
-2.  [Tracker](https://gnome.pages.gitlab.gnome.org/tracker/docs/developer/)
