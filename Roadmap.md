@@ -4,7 +4,7 @@
 | -------- | ------- | ------- |
 | [Future-proof search backend](https://github.com/Netatalk/netatalk/issues/1224) | For the Spotlight-compatible search backend, we currently use GNOME Tracker (TinySPARQL) which is designed for a desktop environment, and has weak support outside of the Linux ecosystem. | *TBD* |
 | [Future-proof CNID backend](https://github.com/Netatalk/netatalk/issues/1177) | Current default CNID backend is built on Berkeley DB. The open source version is long-unmaintained, and the commercial version is long-unsupported. It is effectively obsoleted technology. | *TBD* |
-| [Future-proof documentation format](https://github.com/Netatalk/netatalk/issues/1588) | Documentation (manual, man pages) is kept in and older DocBook XSL format, which is practically deprecated, as well as rigid and labor intensive to maintain. | 4.2 |
+| [Future-proof documentation format](https://github.com/Netatalk/netatalk/issues/1588) | Documentation (manual, man pages) is kept in and older DocBook XSL format, which is practically deprecated, as well as rigid and labor intensive to maintain. | 4.2.0 |
 | [Native metadata storage for macOS hosts](https://github.com/Netatalk/netatalk/pull/1813) | Store resource forks natively in the macOS file system as opposed to using "._" AppleDouble files. | 4.1.0 |
 | [Integrate the AFP test suite](https://github.com/Netatalk/netatalk/issues/1633) | The AFP test suite has been maintained as a separate project by Netatalk developers since 2002. This is to integrate it with the Netatalk codebase, and get it running in the CI system. | 4.0.2 |
 | [Future-proof D-Bus backend](https://github.com/Netatalk/netatalk/issues/666) | We use the dbus-glib library for sending messages from netatalk to D-Bus. This library is long-deprecated, so we need to move to a supported solution. | 4.0.0 |
@@ -47,17 +47,17 @@ Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 | `cdb` CNID backend as default | 1.6 |
 | Printer authentication in `papd` | 1.5 |
 | NetBSD host support | 1.5 |
-| AFP 2.2 compliance | 1.4* |
-| TCP/IP (AppleShare IP) transport layer | 1.4* |
-| Large volume support | 1.4* |
-| TCP Wrapper support | 1.4* |
-| PAM authentication backend | 1.4* |
-| DHX (DHCAST128) UAM | 1.4* |
-| RandNum UAMs | 1.4* |
-| Apple II ProDOS support | 1.4* |
+| AFP 2.2 compliance | ASUN* |
+| TCP/IP (AppleShare IP) transport layer | ASUN* |
+| Large volume support | ASUN* |
+| TCP Wrapper support | ASUN* |
+| PAM authentication backend | ASUN* |
+| DHX (DHCAST128) UAM | ASUN* |
+| RandNum UAMs | ASUN* |
+| Apple II ProDOS support | ASUN* |
 | FreeBSD host support | 1.4 |
 | Solaris host support | 1.4 |
 | Linux host support | 1.3 |
 | AppleTalk phase 2 support | 1.3 |
 
-\* Constitutes Adrian Sun's ASUN fork which was merged into mainline Netatalk with v1.5
+\* Constitutes Adrian Sun's fork of Netatalk 1.4 which was merged into mainline Netatalk with v1.5
