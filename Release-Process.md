@@ -34,9 +34,7 @@ Read more about how to [[work with Documentation]]
 -   Run the distribution script, and fix any errors
 
 ```
-cd build
-meson dist
-cd ..
+meson dist -C build
 ```
 
 -   Once the distribution builds cleanly, tag the release.
