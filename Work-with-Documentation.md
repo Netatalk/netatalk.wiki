@@ -10,9 +10,7 @@ The Netatalk documentation consists of three parts:
 the READMEs, the UNIX manual pages in [roff](https://troff.org/) format
 and the [html manual](https://netatalk.io/manual/en/) hosted on the website.
 
-The sources that are to be transformed to roff man pages must be in standards compliant [CommonMark](https://spec.commonmark.org/) syntax.
-Additionally, we exclusively use *four space indentation* to represent code blocks in man pages, and never *fenced code blocks*.
-This is to avoid a compatibility issue where cmark-gfm produces roff code not compatible with groff (namely the `C` font.)
+The sources that are to be transformed to roff man pages (located under doc/manpages) must be in standards compliant [CommonMark](https://spec.commonmark.org/) syntax.
 
 With the manual meant for html publishing, we freely use GitHub Flavored Markdown (gfm), notably for the *pipe tables*.
 
