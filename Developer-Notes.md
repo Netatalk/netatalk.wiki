@@ -212,10 +212,57 @@ Meson is faster at building the netatalk source code by an order of magnitude. A
 
 See the [INSTALL](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md) file in the netatalk code tree for more details on how to use the Meson build system.
 
-### Formatting
+# Coding Style
 
-We use `muon fmt` to format all the meson.build files as it applies the meson syntax recommendations to all files.
-[Muon](https://github.com/annacrombie/muon) is an independent implementation of Meson that comes with a powerful formatter.
+## C
+
+This project has adopted the following C coding style guide.
+
+- Code comments
+  - Comments should come on the line before the code it describes; avoid trailing comments on the same line
+  - Single line: `/* Your comment goes here */`
+  - Multi line:
+
+```
+/*
+ * Your comment goes here
+ */
+```
+
+- Indentation and line length
+  - Four spaces
+  - Max 80 char line lengths
+
+- Padding and alignment
+  - Pointer and reference operators (*, &, or ^) should be aligned to the variable name
+  - One space padding after comma
+  - One space padding after paren headers ('if', 'for', etc.)
+  - One space padding before and after operators ('+', '-', etc.)
+  - No padding for unary operators ('i++')
+  - No padding inside parentheses or brackets ('if (1 == 0)')
+
+- Empty lines and trailing spaces
+  - No trailing spaces
+  - Max one empty line in sequence
+  - Empty line padding before and after unrelated blocks, labels, etc.
+
+- Braces
+  - One space padding before starting brace
+  - Starting brace on same line as conditional or function declaration
+  - Always use braces on single-line blocks
+
+Ex.
+
+```
+if (i == 0) {
+    return 0;
+}
+```
+
+## Meson
+
+We use [Muon](https://github.com/annacrombie/muon)'s opinionated formatter - `muon fmt` -
+to format all the meson.build files as it applies the meson syntax recommendations to all files.
 
 Install muon and save the following script as 'muonfmt' in your local bin directory (chmod +x it too):
 
@@ -234,7 +281,7 @@ muonfmt
 
 *Note:* In Debian, the muon package and binary are called `muon-meson`.
 
-## Links to Developer Resources
+# Links to Developer Resources
 
 -   [AFP Programming
     Guide](https://developer.apple.com/library/mac/#documentation/Networking/Conceptual/AFP/Introduction/Introduction.html)
