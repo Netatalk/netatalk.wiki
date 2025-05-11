@@ -226,6 +226,12 @@ In fact, `include/atalkd/compat.h` contains wrappers for these three functions f
 
 This project has adopted the following C coding style guide.
 
+- General rules
+  - Four space indentation
+  - Max 80 char line lengths
+  - Variable and function names should be in snake_case
+  - One variable declaration and definition per line
+
 - Code comments
   - C style comments, not C++ style
   - Comments should come on the line before the code it describes; avoid trailing comments on the same line
@@ -237,10 +243,6 @@ This project has adopted the following C coding style guide.
  * Your comment goes here
  */
 ```
-
-- Indentation and line length
-  - Four spaces
-  - Max 80 char line lengths
 
 - Padding and alignment
   - Pointer and reference operators (*, &, or ^) should be aligned to the variable name
@@ -267,10 +269,6 @@ if (i == 0) {
     return 0;
 }
 ```
-
-- Variables and functions
-  - One variable declaration and definition per line
-  - Variable and function names should be in snake_case
 
 ## Meson code style
 
