@@ -212,14 +212,22 @@ Meson is faster at building the netatalk source code by an order of magnitude. A
 
 See the [INSTALL](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md) file in the netatalk code tree for more details on how to use the Meson build system.
 
-# Coding Style
+# Coding Standards
 
-## C
+The baseline C language standard revision for the netatalk codebase is C11.
+
+Note that since the code originates in the late 80s and early 90s, there are still parts of the codebase that is archaic.
+Contributors are encouraged and welcome to modernize the code and use recent C language conveniences compliant with C11.
+
+The use of memory safe standard library BSD-isms such as `strnlen()`, `strlcpy()`, and `strlcat()` is also encouraged.
+In fact, `include/atalkd/compat.h` contains wrappers for these three functions for platforms that don't support them natively.
+
+## C code style
 
 This project has adopted the following C coding style guide.
 
 - Code comments
-  - Consistently use C style comments, not C++ style
+  - C style comments, not C++ style
   - Comments should come on the line before the code it describes; avoid trailing comments on the same line
   - Single line: `/* Your comment goes here */`
   - Multi line:
@@ -264,7 +272,7 @@ if (i == 0) {
   - One variable declaration and definition per line
   - Variable and function names should be in snake_case
 
-## Meson
+## Meson code style
 
 We use [Muon](https://github.com/annacrombie/muon)'s opinionated formatter - `muon fmt` -
 to format all the meson.build files as it applies the meson syntax recommendations to all files.
