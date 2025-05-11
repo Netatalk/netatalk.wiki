@@ -260,6 +260,10 @@ if (i == 0) {
 }
 ```
 
+- Variables and functions
+  - One variable declaration and definition per line
+  - Variable and function names should be in snake_case
+
 ## Meson
 
 We use [Muon](https://github.com/annacrombie/muon)'s opinionated formatter - `muon fmt` -
