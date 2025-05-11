@@ -231,6 +231,17 @@ This project has adopted the following C coding style guide.
   - Max 80 char line lengths
   - Variable and function names should be in snake_case
   - One variable declaration and definition per line
+  - Code documentation comments should be in kernel-doc format
+
+- Ordering
+  - Sort header include directives in alphabetical order, unless a particular sequence is required
+  - Alphanumeric symbols in optarg should be in alphabetical order, with unary options first and parameter options second
+
+Ex.
+
+```
+getopt(ac, av, "flsA:D:m:r:")
+```
 
 - Code comments
   - C style comments, not C++ style
