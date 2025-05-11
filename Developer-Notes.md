@@ -219,6 +219,7 @@ See the [INSTALL](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md) fil
 This project has adopted the following C coding style guide.
 
 - Code comments
+  - Consistently use C style comments, not C++ style
   - Comments should come on the line before the code it describes; avoid trailing comments on the same line
   - Single line: `/* Your comment goes here */`
   - Multi line:
