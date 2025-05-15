@@ -247,7 +247,9 @@ getopt(ac, av, "flsA:D:m:r:")
   - C style comments, not C++ style
   - Comments should come on the line before the code it describes; avoid trailing comments on the same line
   - Single line: `/* Your comment goes here */`
-  - Multi line:
+  - Multi line comments use a `*` prefix
+
+Ex.
 
 ```
 /*
