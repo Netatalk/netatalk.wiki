@@ -270,14 +270,17 @@ getopt(ac, av, "flsA:D:m:r:")
 
 - Braces
   - One space padding before starting brace
-  - Starting brace on same line as conditional or function declaration
+  - Starting braces are broken from function definitions, but attached for all other block types
   - Always use braces on single-line blocks
 
 Ex.
 
 ```
-if (i == 0) {
-    return 0;
+int return_zero(int i)
+{
+    if (i == 0) {
+        return 0;
+    }
 }
 ```
 
