@@ -243,6 +243,22 @@ Ex.
 getopt(ac, av, "flsA:D:m:r:")
 ```
 
+- Braces
+  - Starting braces are broken from function definitions, but attached for all other block types
+  - When on the same line, one space padding between condition and starting brace
+  - Always use braces on single-line blocks
+
+Ex.
+
+```
+int return_zero(int i)
+{
+    if (i == 0) {
+        return 0;
+    }
+}
+```
+
 - Code comments
   - C style comments, not C++ style
   - Comments should come on the line before the code it describes; avoid trailing comments on the same line
@@ -269,22 +285,6 @@ Ex.
   - No trailing spaces
   - Max one empty line in sequence
   - Empty line padding before and after unrelated blocks, labels, etc.
-
-- Braces
-  - One space padding before starting brace
-  - Starting braces are broken from function definitions, but attached for all other block types
-  - Always use braces on single-line blocks
-
-Ex.
-
-```
-int return_zero(int i)
-{
-    if (i == 0) {
-        return 0;
-    }
-}
-```
 
 ## Meson code style
 
