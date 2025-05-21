@@ -225,6 +225,14 @@ In fact, `include/atalkd/compat.h` contains wrappers for these three functions f
 ## C code style
 
 This project has adopted the following C coding style guide.
+These rules are automatically enforced with astyle v3.6.x and an `.astylerc` options file.
+Before submitting new code, run `astyle --project --recursive '*.h' '*.c'` in the root of the netatalk source tree.
+You can also use the `./contrib/shell_utils/codefmt.sh` convenience script to the same effect.
+
+**NOTE:** There are at least two known bugs in the astyle 3.6 release series that cause a marginal amount of unwanted formatting.
+
+- [#26](https://gitlab.com/saalen/astyle/-/issues/26): incorrect switch statement indentation when function return a struct
+- [#77](https://gitlab.com/saalen/astyle/-/issues/77): pointer operator treated as multiply operator after type cast
 
 - General rules
   - Four space indentation
