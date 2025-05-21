@@ -225,7 +225,10 @@ In fact, `include/atalkd/compat.h` contains wrappers for these three functions f
 ## C code style
 
 This project has adopted the following C coding style guide.
-These rules are automatically enforced with astyle v3.6.x and an `.astylerc` options file.
+
+### Automatic formatting
+
+These rules are automatically enforced with [astyle](https://gitlab.com/saalen/astyle) v3.6.x and an `.astylerc` options file.
 Before submitting new code, run `astyle --project --recursive '*.h' '*.c'` in the root of the netatalk source tree.
 You can also use the `./contrib/shell_utils/codefmt.sh` convenience script to the same effect.
 
@@ -233,6 +236,8 @@ You can also use the `./contrib/shell_utils/codefmt.sh` convenience script to th
 
 - [#26](https://gitlab.com/saalen/astyle/-/issues/26): incorrect switch statement indentation when function return a struct
 - [#77](https://gitlab.com/saalen/astyle/-/issues/77): pointer operator treated as multiply operator after type cast
+
+### Rules
 
 - General rules
   - Four space indentation
@@ -314,7 +319,9 @@ cd netatalk
 muonfmt
 ```
 
-*Note:* In Debian, the muon package and binary are called `muon-meson`.
+You can also use the `./contrib/shell_utils/codefmt.sh` convenience script to the same effect.
+
+*Note:* In Debian and derived distros, the muon package and binary are called `muon-meson`.
 
 # Links to Developer Resources
 
