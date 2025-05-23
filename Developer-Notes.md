@@ -227,7 +227,7 @@ In fact, `include/atalkd/compat.h` contains wrappers for these three functions f
 Certain coding conventions and best practices are enforced through static analysis provided by SonarQube, running in GitHub CI.
 
 This project uses a [custom Quality Profile](https://sonarcloud.io/organizations/netatalk/quality_profiles/show?name=Netatalk+way&language=c),
-so you can refer to this for a list of static analysis rules.
+so you can refer to this for the current list of active static analysis rules.
 
 ## C code style
 
