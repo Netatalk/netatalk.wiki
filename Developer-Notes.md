@@ -222,6 +222,13 @@ Contributors are encouraged and welcome to modernize the code and use recent C l
 The use of memory safe standard library BSD-isms such as `strnlen()`, `strlcpy()`, and `strlcat()` is also encouraged.
 In fact, `include/atalkd/compat.h` contains wrappers for these three functions for platforms that don't support them natively.
 
+## C static analysis
+
+Certain coding conventions and best practices are enforced through static analysis provided by SonarQube, running in GitHub CI.
+
+This project uses a [custom Quality Profile](https://sonarcloud.io/organizations/netatalk/quality_profiles/show?name=Netatalk+way&language=c),
+so you can refer to this for a list of static analysis rules.
+
 ## C code style
 
 This project has adopted the following C coding style guide.
