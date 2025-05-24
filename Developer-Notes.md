@@ -212,6 +212,28 @@ Meson is faster at building the netatalk source code by an order of magnitude. A
 
 See the [INSTALL](https://github.com/Netatalk/netatalk/blob/main/INSTALL.md) file in the netatalk code tree for more details on how to use the Meson build system.
 
+# Copyright and license
+
+The Netatalk project as a whole is distributed under the GNU GPL v2.
+Code covered by other, compatible, FLOSS licenses are also included in the package.
+
+It is strongly recommended that new code contributed to this project is also licensed under the GNU GPL v2 license.
+This is an example copyright header that you can put in the top of new source files, formatted as a C code comment.
+
+```
+/*
+ * Copyright (C) Firstname Lastname 2013
+ * All Rights Reserved.  See COPYING.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ */
+```
+
+For other languages, use the appropriate code comment syntax.
+
 # Coding Standards
 
 The baseline C language standard revision for the netatalk codebase is C11.
