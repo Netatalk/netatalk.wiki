@@ -222,7 +222,7 @@ This is an example copyright header that you can put in the top of new source fi
 
 ```
 /*
- * Copyright (C) Firstname Lastname 2013
+ * Copyright (C) Firstname Lastname 20XX
  * All Rights Reserved.  See COPYING.
  *
  * This program is free software; you can redistribute it and/or modify
