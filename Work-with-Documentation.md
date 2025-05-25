@@ -52,6 +52,9 @@ the po4a tool to pick up the new file for translation.
 
 Once you run po4a again, the po files for the new documentation file will be generated under **doc/po** as usual.
 
+Additionally, the file needs to be listed in the index for the html manual.
+This is accomplished by editing **doc/manual/_Sidebar.md** and adding a hyperlink to the appropriate section.
+
 ### Translate to new languages
 
 In order to translate the Netatalk documentation into a new language, follow these steps.
