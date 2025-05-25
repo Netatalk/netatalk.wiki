@@ -45,6 +45,13 @@ This will trigger the msgmerge of translations and the output of localized docum
 
 For instance, a good workflow `meson setup build -Dwith-docs-l10n=true --reconfigure` after each time you edit the translations and commit the result.
 
+### Flagging new documentation files for localization
+
+When adding new manual chapters or man pages, the file needs to be listed in **doc/po4a.cfg** in order for
+the po4a tool to pick up the new file for translation.
+
+Once you run po4a again, the po files for the new documentation file will be generated under **doc/po** as usual.
+
 ### Translate to new languages
 
 In order to translate the Netatalk documentation into a new language, follow these steps.
