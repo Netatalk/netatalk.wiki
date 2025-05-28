@@ -238,11 +238,11 @@ For other languages, use the appropriate code comment syntax.
 
 The baseline C language standard revision for the netatalk codebase is C11.
 
-Note that since the code originates in the late 80s and early 90s, there are still parts of the codebase that is archaic.
-Contributors are encouraged and welcome to modernize the code and use recent C language conveniences compliant with C11.
+Note that since the netatalk project originates in the late 80s and early 90s, there are still parts of the codebase that is archaic.
+Contributors are welcome and encouraged to modernize the code and use recent C language conveniences compliant with C11.
 
 The use of memory safe standard library BSD-isms such as `strnlen()`, `strlcpy()`, and `strlcat()` is also encouraged.
-In fact, `include/atalkd/compat.h` contains wrappers for these three functions for platforms that don't support them natively.
+In fact, `include/atalkd/compat.h` contains wrappers for these three functions for standard C libraries that don't support them natively.
 
 ## C static analysis
 
