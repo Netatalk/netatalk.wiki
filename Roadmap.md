@@ -18,46 +18,54 @@
 
 Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 
-| Feature | Release Version |
-| -------- | ------- |
-| Spotlight-compatible indexed search | 3.1 |
-| MySQL CNID backend | 3.1 |
-| AFP 3.4 compliance | 3.1 |
-| Samba interoperability | 3.1 |
-| Extended Attributes AppleDouble backend | 3.0 |
-| Unified afp.conf configuration file | 3.0 |
-| `netatalk` service controller daemon | 3.0 |
-| AFP 3.3 compliance | 2.2 |
-| Filesystem Change Events (FCE) API | 2.2 |
-| AFP 3.2 compliance | 2.1 |
-| IPv6 support | 2.1 |
-| `ad` toolsuite | 2.1 |
-| `dbd` CNID backend as default | 2.1 |
-| Time Machine-compatible backups | 2.0 |
-| AFP 3.0/3.1 compliance | 2.0 |
-| `dbd` CNID backend controller daemons | 2.0 |
-| CUPS backend for `papd` | 2.0 |
-| AppleDouble v2 metadata support | 2.0 |
-| UTF-8 filename support | 2.0 |
-| Large file support | 2.0 |
-| DHX2 UAM | 2.0 |
-| Kerberos V UAM | 2.0 |
-| Long filename mangling | 1.6 |
-| CatalogSearch support | 1.6 |
-| `cdb` CNID backend as default | 1.6 |
-| Printer authentication in `papd` | 1.5 |
-| NetBSD host support | 1.5 |
-| AFP 2.2 compliance | ASUN* |
-| TCP/IP (AppleShare IP) transport layer | ASUN* |
-| Large volume support | ASUN* |
-| TCP Wrapper support | ASUN* |
-| PAM authentication backend | ASUN* |
-| DHX (DHCAST128) UAM | ASUN* |
-| RandNum UAMs | ASUN* |
-| Apple II ProDOS support | ASUN* |
-| FreeBSD host support | 1.4 |
-| Solaris host support | 1.4 |
-| Linux host support | 1.3 |
-| AppleTalk phase 2 support | 1.3 |
+* 3.1
+  * Spotlight-compatible indexed search
+  * MySQL CNID backend
+  * AFP 3.4 compliance
+  * Samba interoperability
+* 3.0
+  * Filesystem Extended Attributes metadata backend
+  * Unified afp.conf configuration file
+  * `netatalk` service controller daemon
+* 2.2
+  * AFP 3.3 compliance
+  * Filesystem Change Events (FCE) API
+* 2.1
+  * AFP 3.2 compliance
+  * IPv6 support
+  * `ad` toolsuite
+  * `dbd` CNID backend as default
+* 2.0
+  * Time Machine-compatible backups
+  * AFP 3.0/3.1 compliance
+  * `dbd` CNID backend controller daemons
+  * CUPS backend for `papd`
+  * AppleDouble v2 metadata support
+  * UTF-8 filename support
+  * Large file support
+  * DHX2 UAM
+  * Kerberos V UAM
+* 1.6
+  * Long filename mangling
+  * CatalogSearch support
+  * `cdb` CNID backend as default
+* 1.5
+  * Printer authentication in `papd`
+  * NetBSD host support
+* 1.4b2+asun*
+  * AFP 2.2 compliance
+  * TCP/IP (AppleShare IP) transport layer
+  * Large volume support
+  * TCP Wrapper support
+  * PAM authentication backend
+  * DHX (DHCAST128) UAM
+  * RandNum UAMs
+  * Apple II ProDOS support
+* 1.4
+  * FreeBSD host support
+  * Solaris host support
+* 1.3
+  * Linux host support
+  * AppleTalk phase 2 support
 
 \* Constitutes Adrian Sun's fork of Netatalk 1.4 which was merged into mainline Netatalk with v1.5
