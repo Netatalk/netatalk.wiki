@@ -25,7 +25,7 @@ pkg update --accept
 
 If needed, manually install the latest SRU for Solaris 11.
 
-You may need to [configure mDNS](https://docs.oracle.com/cd/E23824_01/html/821-1455/dnsref-51.html) in order for Zeroconf to work properly.
+If you're running something earlier than 11.4.81 CBE, you may need to [configure mDNS](https://docs.oracle.com/cd/E23824_01/html/821-1455/dnsref-51.html) in order for Zeroconf to work properly. As of 11.4.81 CBE, Solaris has discarded mDNS in favor of Avahi.
 
 ## Install required packages
 
