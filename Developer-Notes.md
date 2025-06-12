@@ -261,10 +261,11 @@ These rules are automatically enforced with [astyle](https://gitlab.com/saalen/a
 Before submitting new code, run `astyle --project --recursive '*.h' '*.c'` in the root of the netatalk source tree.
 You can also use the `./contrib/shell_utils/codefmt.sh` convenience script to the same effect.
 
-**NOTE:** There are at least two known bugs in the astyle 3.6 release series that cause a marginal amount of unwanted formatting.
+**NOTE:** There are two known bugs in the astyle 3.6 release series that cause a marginal amount of unwanted formatting.
+To work around this, we exclude a handful of files from formatting in `.astylerc`.
 
 - [#26](https://gitlab.com/saalen/astyle/-/issues/26): incorrect switch statement indentation when function return a struct
-- [#77](https://gitlab.com/saalen/astyle/-/issues/77): pointer operator treated as multiply operator after type cast
+- [#77](https://gitlab.com/saalen/astyle/-/issues/77): pointer operator treated as multiply operator after type casting
 
 ### Rules
 
@@ -351,6 +352,26 @@ muonfmt
 You can also use the `./contrib/shell_utils/codefmt.sh` convenience script to the same effect.
 
 *Note:* In Debian and derived distros, the muon package and binary are called `muon-meson`.
+
+## Perl code style
+
+Perl code distributed with netatalk should follow the common style guide, enforced by `perltidy` and the `.perltidyrc` config file.
+
+For example, it should use four space indentation with a max 120 char line length.
+
+Brace, square bracket, and parentheses tightness should be max, meaning no inner space padding. The exception is block braces, which should have a one space padding.
+
+Opening braces should always be trailing at the right of the condition or method definition, with a cuddled else statement.
+
+## Shell script code style
+
+First off, we expect all shell scripts distributed with netatalk to be POSIX compliant and run in the `sh` interpreter.
+
+As with the other code styles, we expect four space indentation, including for switch statements.
+
+We also like to see a one space padding between all operators.
+
+The coding style is enforced through an `.editorconfig` file in the repo root, together with the `shfmt` beautifier.
 
 # Links to Developer Resources
 
