@@ -251,6 +251,9 @@ Certain coding conventions and best practices are enforced through static analys
 This project uses a [custom Quality Profile](https://sonarcloud.io/organizations/netatalk/quality_profiles/show?name=Netatalk+way&language=c),
 so you can refer to this for the current list of active static analysis rules.
 
+New code is expected to introduce no new Security or Reliability bugs, while keeping new Maintainability bugs to a minimum.
+Project members will get immediate feedback by the CI workflow, while external contributors' code will only get scanned after being merged.
+
 ## C code style
 
 This project has adopted the following C coding style guide.
@@ -259,9 +262,9 @@ This project has adopted the following C coding style guide.
 
 These rules are automatically enforced with [astyle](https://gitlab.com/saalen/astyle) v3.6.x and an `.astylerc` options file.
 Before submitting new code, run `astyle --project --recursive '*.h' '*.c'` in the root of the netatalk source tree.
-You can also use the `./contrib/shell_utils/codefmt.sh` convenience script to the same effect.
+You can also use the `./contrib/scripts/codefmt.sh` convenience script to the same effect.
 
-**NOTE:** There are two known bugs in the astyle 3.6 release series that cause a marginal amount of unwanted formatting.
+**NOTE:** There are two known bugs in the astyle 3.6 release series that cause a marginal amount of unwanted formatting in our codebase.
 To work around this, we exclude a handful of files from formatting in `.astylerc`.
 
 - [#26](https://gitlab.com/saalen/astyle/-/issues/26): incorrect switch statement indentation when function return a struct
