@@ -354,7 +354,7 @@ cd netatalk
 muonfmt
 ```
 
-You can also use the `./contrib/shell_utils/codefmt.sh` convenience script to the same effect.
+You can also use the `./contrib/scripts/codefmt.sh` convenience script to the same effect.
 
 *Note:* In Debian and derived distros, the muon package and binary are called `muon-meson`.
 
