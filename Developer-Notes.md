@@ -238,7 +238,7 @@ For other languages, use the appropriate code comment syntax.
 
 The baseline C language standard revision for the netatalk codebase is C11.
 
-Note that since the netatalk project originates in the late 80s and early 90s, there are still parts of the codebase that is archaic.
+Note that since the netatalk code was originally written in the late 80s and early 90s, there are still parts of the codebase that is archaic.
 Contributors are welcome and encouraged to modernize the code and use recent C language conveniences compliant with C11.
 
 The use of memory safe standard library BSD-isms such as `strnlen()`, `strlcpy()`, and `strlcat()` is also encouraged.
@@ -256,15 +256,17 @@ Project members will get immediate feedback by the CI workflow, while external c
 
 ## C code style
 
-This project has adopted the following C coding style guide.
+This project has adopted a C coding style guide applied across the entire codebase.
+The intended outcome is to make the code more readable, and to make collaboration and maintenance easier.
+With automated enforcement of the style guide, the manual overhead of fiddling with layout is eliminated.
 
 ### Automatic formatting
 
-These rules are automatically enforced with [astyle](https://gitlab.com/saalen/astyle) v3.6.x and an `.astylerc` options file.
+The style guide is automatically enforced with [astyle](https://gitlab.com/saalen/astyle) v3.6.x and an `.astylerc` options file.
 Before submitting new code, run `astyle --project --recursive '*.h' '*.c'` in the root of the netatalk source tree.
 You can also use the `./contrib/scripts/codefmt.sh` convenience script to the same effect.
 
-**NOTE:** There are two known bugs in the astyle 3.6 release series that cause a marginal amount of unwanted formatting in our codebase.
+**NOTE:** There are known bugs in the astyle 3.6 release series that cause a marginal amount of unwanted formatting in our codebase.
 To work around this, we exclude a handful of files from formatting in `.astylerc`.
 
 - [#26](https://gitlab.com/saalen/astyle/-/issues/26): incorrect switch statement indentation when function return a struct
