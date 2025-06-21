@@ -67,5 +67,6 @@ Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 * 1.3
   * Linux host support
   * AppleTalk phase 2 support
+  * ClearTxt UAM
 
-\* Constitutes Adrian Sun's fork of Netatalk 1.4 which was merged into mainline Netatalk with v1.5
+\* Adrian Sun's fork of Netatalk which was merged into mainline Netatalk with v1.5
