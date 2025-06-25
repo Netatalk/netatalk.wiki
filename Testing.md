@@ -3,13 +3,20 @@
 At present, Netatalk has two test automation suites, both written in pure C:
 
 - *afpd* component integration tests
-- *afptest* system integration test suite
+- *afptest* (*testsuite*) system integration test suite
 
 The former can be run stateless through the Meson test runner.
 
 The latter requires a test environment with a correctly configured and running netatalk instance.
 
 The component integration test code is located in `test/afpd`, and the system integration tests in `test/testsuite`.
+
+## Testing policy
+
+Any changeset to the Netatalk AFP server components should include updates to the test suites, when needed.
+Any novel test failures should be fixed, and new AFP functionality should be covered by new tests.
+
+It is strongly recommended to run the tests locally before submitting a PR.
 
 ## Run the afpd tests
 
