@@ -29,7 +29,32 @@ Examples of clients that Netatalk has been tested with:
 * Mac OS X 10.4 via TCP/IP (AFP3.2)
 * macOS 15.1 via TCP/IP (AFP3.4)
 
-# External Links
+## Features
+
+Below is an overview of the capabilities and bundled utilities that the
+latest version of Netatalk provides.
+
+| Feature | Details |
+|----|----|
+| Host OS Support | Linux (glibc & musl), DragonFlyBSD, FreeBSD, NetBSD, OpenBSD, macOS, OmniOS, Solaris 11 |
+| Client OS Support | macOS, Mac OS X, Mac OS 8/9, Macintosh System Software 6.0.x/7.x, GS/OS, ProDOS |
+| AFP Protocol Versions | 1.1, 2.0, 2.1, 2.2, 3.0, 3.1, 3.2, 3.3. 3.4 |
+| AFP over TCP | Yes |
+| AFP over [AppleTalk](https://en.wikipedia.org/wiki/AppleTalk) | Yes (supported on Linux, NetBSD) |
+| Macintosh File System Metadata | macOS / OSX extended attributes, Classic Mac OS resource forks |
+| Service Discovery | *[Bonjour](https://en.wikipedia.org/wiki/Bonjour_(software))*-compatible on macOS / OSX, *AppleTalk* on Classic Mac OS |
+| Remote Backups | *[Time Machine](https://en.wikipedia.org/wiki/Time_Machine_(macOS))*-compatible |
+| Indexed Search | *[Spotlight](https://en.wikipedia.org/wiki/Spotlight_(Apple))*-compatible on macOS / OSX, *CatalogSearch* on Classic Mac OS |
+| Macintosh Network Booting | *[NetBoot](https://en.wikipedia.org/wiki/NetBoot)* 1.0-compatible (usage example: [kea-mboot](https://github.com/saybur/kea-mboot)) |
+| Apple II Network Booting | Yes: //e and IIGS (via `a2boot`) |
+| AppleTalk Printing to modern printers | Yes (via `papd`) |
+| Printing to [LocalTalk](https://en.wikipedia.org/wiki/LocalTalk) printers | Yes (via `pap`) |
+| AppleTalk Time Server | *[Timelord](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html)*-compatible (via `timelord`) |
+| AppleTalk Router | Yes (via `atalkd`) |
+| [MacIP](https://en.wikipedia.org/wiki/MacIP) Gateway | Yes (via `macipgw`) |
+| Administrative GUI | *[Webmin](https://webmin.com/)* module |
+
+## External Links
 
 - [netatalk.org](https://www.netatalk.org/) (original UMich homepage, still online as of Nov 2024)
 - [Netatalk 1.3.3 era FAQ](https://websites.umich.edu/~rsug/netatalk/faq.html)
