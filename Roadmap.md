@@ -3,7 +3,7 @@
 | Feature | Discussion | Release Version |
 | -------- | ------- | ------- |
 | [Future-proof search backend](https://github.com/Netatalk/netatalk/issues/1224) | For the Spotlight-compatible search backend, we currently use GNOME Tracker (TinySPARQL) which is designed for a desktop environment, and has weak support outside of the Linux ecosystem. | *TBD* |
-| [Future-proof CNID backend](https://github.com/Netatalk/netatalk/issues/1177) | Current default CNID backend is built on Berkeley DB. The open source version is long-unmaintained, and the commercial version is long-unsupported. It is effectively obsoleted technology. | *TBD* |
+| [Future-proof CNID backend](https://github.com/Netatalk/netatalk/issues/1177) | Current default CNID backend is built on Berkeley DB. The open source version is long-unmaintained, and the commercial version is long-unsupported. It is effectively obsoleted technology. | 4.3.0 |
 | [Future-proof documentation format](https://github.com/Netatalk/netatalk/issues/1588) | Documentation (manual, man pages) is kept in and older DocBook XSL format, which is practically deprecated, as well as rigid and labor intensive to maintain. | 4.2.0 |
 | [Native metadata storage for macOS hosts](https://github.com/Netatalk/netatalk/pull/1813) | Store resource forks natively in the macOS file system as opposed to using "._" AppleDouble files. | 4.1.0 |
 | [Integrate the AFP test suite](https://github.com/Netatalk/netatalk/issues/1633) | The AFP test suite has been maintained as a separate project by Netatalk developers since 2002. This is to integrate it with the Netatalk codebase, and get it running in the CI system. | 4.0.2 |
