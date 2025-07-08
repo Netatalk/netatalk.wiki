@@ -2,7 +2,7 @@
 
 _Problem:_ I edit afp.conf and restart netatalk, but the new options aren't taking effect.
 
-_What to try:_ Netatalk might be reading afp.conf from a different location than what you expect. Run `netatalk -V` and compare the path that Netatalk expects.
+_What to try:_ Netatalk might be reading afp.conf from a different location than what you expect. Run `netatalk -V` and compare the path that Netatalk expects with the path that you edited. If needed, you can start netatalk with the `-F` parameter.
 
 _Problem:_ The netatalk AFP server doesn't show up in the macOS (Mac OS X) network drawer.
 
