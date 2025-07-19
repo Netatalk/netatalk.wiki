@@ -278,11 +278,9 @@ To work around this, we exclude a handful of files from formatting in `.astylerc
   - Four space indentation
   - Max 80 char line lengths
   - Variable and function names should be in snake_case
+  - Lists of symbols, files etc. should be sorted in alphabetic order, unless a constraint dictates otherwise
   - One variable declaration and definition per line
   - Code documentation comments should be in kernel-doc format
-
-- Ordering
-  - Sort header include directives in alphabetical order, unless a particular sequence is required
   - Alphanumeric symbols in optarg should be in alphabetical order, with unary options first and parameter options second
 
 Ex.
@@ -290,6 +288,10 @@ Ex.
 ```
 getopt(ac, av, "flsA:D:m:r:")
 ```
+
+- Headers
+  - Cluster headers in this order: First system libraries, second 3rd party libraries, third libatalk headers, fourth local headers
+  - Within each cluster: Sort header include directives in alphabetical order, unless a particular sequence is required
 
 - Braces
   - Starting braces are broken from function definitions, but attached for all other block types
