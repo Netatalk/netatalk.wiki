@@ -2,7 +2,7 @@
 
 Benchmarks of file sharing server transfer speeds.
 
-## File Transfers
+## Comparative File Transfers
 
 Upload is a transfer from client to server. Download is a transfer from server to client.
 
