@@ -4,6 +4,8 @@ Benchmarks of file sharing server transfer speeds.
 
 ## Comparative File Transfers
 
+March 2024
+
 The following benchmarks illustrate differences in file transfer speeds between Netatalk, Samba, and NFS.
 
 Upload is a transfer from client to server. Download is a transfer from server to client.
@@ -23,6 +25,8 @@ Three data points per test case, with the median result is marked in bold below.
 *Unit is seconds, rounded down to the integer*
 
 ## Results lantest version 0.x
+
+January 2011
 
 | Test | Test details | Read 200 files | Write 30 MB | Read 30 MB | Lock/Unlock 4000x | Enumerate 320 files | Create ditree w. 10³ dirs |
 |------|--------------|-----------------|-------------|------------|-------------------|-------------------|--------------------------|
