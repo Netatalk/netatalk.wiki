@@ -28,6 +28,12 @@ Three data points per test case, with the median result is marked in bold below.
 
 January 2011
 
+AFP Loadbalancing or Failover with multipe nodes each running Netatalk ontop of a cluster filesystem like GFS or OCFS.
+
+The basic trick is to configure all Netatalk nodes to use one specific CNID server.
+
+Some benchmark results follow below.
+
 | Test | Test details | Read 200 files | Write 30 MB | Read 30 MB | Lock/Unlock 4000x | Enumerate 320 files | Create ditree w. 10³ dirs |
 |------|--------------|-----------------|-------------|------------|-------------------|-------------------|--------------------------|
 | 1 | Linux x86_64, Xeon E5520@2.27GHz, FC RAID, ext3, localhost | 0.235 s | 0.116 s | 0.053 s | 0.472 s | 0.426 s | 0.548 s |
