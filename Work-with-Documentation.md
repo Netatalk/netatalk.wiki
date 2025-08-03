@@ -54,6 +54,7 @@ Once you run po4a again, the po files for the new documentation file will be gen
 
 Then, make sure that the build system scripts are updated to not just build the new documentation page,
 but also install the localized version.
+Notably, the **doc/translated/**/meson.build** files.
 
 Finally, the file needs to be listed in the index for the html manual.
 This is accomplished by editing **doc/manual/_Sidebar.md** and adding a hyperlink to the appropriate section.
