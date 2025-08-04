@@ -52,6 +52,10 @@ the po4a tool to pick up the new file for translation.
 
 Once you run po4a again, the po files for the new documentation file will be generated under **doc/po** as usual.
 
+**NOTE:** Be careful *not* to commit refreshed doc/po/*.po files to the changeset.
+This may introduce a huge diff for the changeset which makes it hard to read and sensitive to merge conflicts.
+In this project, we handle refreshes and translation updates in po files in separate PRs / changesets.
+
 Then, make sure that the build system scripts are updated to not just build the new documentation page,
 but also install the localized version.
 Notably, the **doc/translated/\*\*/meson.build** files.
