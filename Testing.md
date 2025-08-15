@@ -74,6 +74,7 @@ The container should now be up with Netatalk running inside.
 Read Container Logs: `docker logs netatalk-test`
 
 Attach to Container and run afp_lantest Test:
+
 `docker exec -it netatalk-test /usr/local/bin/afp_lantest -h localhost -p 548 -u test -w test -s "File Sharing" -n 2`
 
 Stop Container: `docker stop netatalk-test`
