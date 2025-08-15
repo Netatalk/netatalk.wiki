@@ -51,7 +51,7 @@ Full log written to /home/atalk/devel/netatalk/build/meson-logs/testlog.txt
 Note that the suite contains multiple tests. See [test.c](https://github.com/Netatalk/netatalk/blob/main/test/afpd/test.c) for the full list of assertions.
 
 
-# Docker - Running testsuite tests in Container for software changes
+# Docker - Run testsuite in Container for software changes
 
 The prefered method to test Netatalk software changes is using Docker.
 The Netatalk codebase includes two Dockerfiles for testing; `testsuite_alp.Dockerfile` and `testsuite_deb.Dockerfile`
@@ -98,7 +98,9 @@ docker run --rm -it --network host --cap-add=NET_ADMIN \
 The above example runs the afp_lantest (`TESTSUITE=lan`), and passes additional arguments (`-n 2`).
 Other tests can be run with; `TESTSUITE=login` for afp_logintest, `TESTSUITE=spectest` for afp_spectest, or `TESTSUITE=speed` for afp_speedtest.
 
-# Run the Container in developer mode for afp_lantest with IO monitoring enabled, requires elevated privileges (`--privileged`) and permissive proc mount inside the container (`IO_MONITORING=1`);
+## Run the Container in developer mode
+
+Running afp_lantest with IO performance monitoring enabled, requires elevated privileges (`--privileged`) and permissive proc mount inside the container (`IO_MONITORING=1`);
 ```
 docker run --rm -it --privileged --network host --cap-add=NET_ADMIN \
 --volume "<path to local folder>:/mnt/afpshare" \
@@ -112,7 +114,7 @@ docker run --rm -it --privileged --network host --cap-add=NET_ADMIN \
 ```
 
 
-# Local - Running testsuite tests on host for distribution specific validation
+# Local - Run testsuite on host for distribution specific validation
 
 This can be used to test between different client and server hosts.
 
