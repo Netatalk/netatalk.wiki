@@ -72,19 +72,23 @@ docker run -d --network host --cap-add=NET_ADMIN \
 The container should now be up with Netatalk running inside.
 
 Read Container Logs: `docker logs netatalk-test`
+
 Attach to Container and run afp_lantest Test:
 `docker exec -it netatalk-test /usr/local/bin/afp_lantest -h localhost -p 548 -u test -w test -s "File Sharing" -n 2`
-NB; See the manpages for other tests (afp_lantest, afp_logintest, afp_spectest, afp_speedtest).
 
 Stop Container: `docker stop netatalk-test`
+
 Start Container: `docker start netatalk-test netatalk-test`
+
 List Containers: `docker ps -a`
+
 Delete Container `Instance: docker rm netatalk-test`
+
 Purge Container Image: `docker image rm netatalk-test`
+
 Purge *ALL* Images (including any non-netatalk images): `docker rmi $(docker images -q)`
 
-Alternatively, rather than attaching to the Container;
-Initilise, start Netatalk, run test interactively and shutdown:
+Alternatively, rather than attaching to the Container - Initilise, start Netatalk, run test interactively and shutdown:
 ```
 docker run --rm -it --network host --cap-add=NET_ADMIN \
 --volume "<path to local folder>:/mnt/afpshare" \
@@ -96,11 +100,12 @@ docker run --rm -it --network host --cap-add=NET_ADMIN \
 --name netatalk-test netatalk-test:latest
 ```
 The above example runs the [afp_lantest](https://netatalk.io/manual/en/afp_lantest.1) (`TESTSUITE=lan`), and passes additional arguments (`-n 2`).
+
 Other tests can be run with; `TESTSUITE=login` for [afp_logintest](https://netatalk.io/manual/en/afp_logintest.1), `TESTSUITE=spectest` for [afp_spectest](https://netatalk.io/manual/en/afp_spectest.1), or `TESTSUITE=speed` for [afp_speedtest](https://netatalk.io/manual/en/afp_speedtest.1).
 
 ## Run the Container in developer mode
 
-Running afp_lantest with IO performance monitoring enabled, requires elevated privileges (`--privileged`) and permissive proc mount inside the container (`IO_MONITORING=1`);
+Running afp_lantest with IO performance monitoring enabled (Linux only), requires elevated privileges (`--privileged`) and permissive proc mount inside the container (`IO_MONITORING=1`);
 ```
 docker run --rm -it --privileged --network host --cap-add=NET_ADMIN \
 --volume "<path to local folder>:/mnt/afpshare" \
