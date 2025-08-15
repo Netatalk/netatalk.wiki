@@ -56,7 +56,7 @@ Note that the suite contains multiple tests. See [test.c](https://github.com/Net
 The prefered method to test Netatalk software changes is using Docker.
 The Netatalk codebase includes two Dockerfiles for testing; `testsuite_alp.Dockerfile` and `testsuite_deb.Dockerfile`
 
-After installing Docker, or Docker Desktop Desktop;
+After installing Docker, or Docker Desktop;
 
 Build Container Image: `docker build --no-cache -f testsuite_alp.Dockerfile -t netatalk-test:latest .`
 
@@ -95,8 +95,8 @@ docker run --rm -it --network host --cap-add=NET_ADMIN \
 --env TEST_FLAGS="-n 2" \
 --name netatalk-test netatalk-test:latest
 ```
-The above example runs the afp_lantest (`TESTSUITE=lan`), and passes additional arguments (`-n 2`).
-Other tests can be run with; `TESTSUITE=login` for afp_logintest, `TESTSUITE=spectest` for afp_spectest, or `TESTSUITE=speed` for afp_speedtest.
+The above example runs the [afp_lantest](https://netatalk.io/manual/en/afp_lantest.1) (`TESTSUITE=lan`), and passes additional arguments (`-n 2`).
+Other tests can be run with; `TESTSUITE=login` for [afp_logintest](https://netatalk.io/manual/en/afp_logintest.1), `TESTSUITE=spectest` for [afp_spectest](https://netatalk.io/manual/en/afp_spectest.1), or `TESTSUITE=speed` for [afp_speedtest](https://netatalk.io/manual/en/afp_speedtest.1).
 
 ## Run the Container in developer mode
 
