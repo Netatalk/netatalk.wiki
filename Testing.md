@@ -56,6 +56,9 @@ Note that the suite contains multiple tests. See [test.c](https://github.com/Net
 The prefered method to test Netatalk software changes is using Docker.
 The Netatalk codebase includes two Dockerfiles for testing; `testsuite_alp.Dockerfile` and `testsuite_deb.Dockerfile`
 
+The two Dockerfiles use different base images: Alpine Linux and Debian Linux, respectively.
+There are otherwise no notable differences bewteen the two.
+
 After installing Docker, or Docker Desktop;
 
 Build Container Image: `docker build --no-cache -f testsuite_alp.Dockerfile -t netatalk-test:latest .`
