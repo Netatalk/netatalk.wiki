@@ -268,6 +268,16 @@ Average AFPD Reads per AFP OP: 0.711
 Average AFPD Writes per AFP OP: 1.144
 ```
 
+### Result Columns
+
+    Time(ms) = Test runtime in milliseconds
+    Time±    = Test runtime standard deviation
+    AFPD_R   = afpd process IO Read operations
+    AFPD_R±  = afpd process IO Read operation standard deviation
+    AFPD_W   = afpd process IO Write operations
+    AFPD_W±  = afpd process IO Write operation standard deviation
+    CNID_*   = IO measurements for the cnid_dbd process (optional)
+
 ## IO Monitoring
 
 The afp_lantest IO Monitoring capability is an analysis mechanism to enable Netatalk developers to validate
