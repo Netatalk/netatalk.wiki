@@ -23,7 +23,7 @@ It is strongly recommended to run the tests locally before submitting a PR.
 
 In order to run the tests, build Netatalk with tests enabled, then run the `meson test` target from within the *build* directory:
 
-```
+```shell
 meson setup build -Dwith-tests=true
 meson compile -C build
 cd build
@@ -32,7 +32,7 @@ meson test
 
 Passing results should look something like this:
 
-```
+```shell
 ninja: Entering directory `/home/atalk/devel/netatalk/build'
 ninja: no work to do.
 1/2 afpd integration tests - setup        OK              0.42s
@@ -60,8 +60,9 @@ After installing Docker, or Docker Desktop;
 
 Build Container Image: `docker build --no-cache -f testsuite_alp.Dockerfile -t netatalk-test:latest .`
 
-Initilise Container and run Netatalk: 
-```
+Initialize Container and run Netatalk: 
+
+```shell
 docker run -d --network host --cap-add=NET_ADMIN \
 --volume "<path to local folder>:/mnt/afpshare" \
 --volume "<path to local folder>:/mnt/afpbackup" \
@@ -69,6 +70,7 @@ docker run -d --network host --cap-add=NET_ADMIN \
 --env SHARE_NAME='File Sharing' \
 --name netatalk-test netatalk-test:latest
 ```
+
 The container should now be up with Netatalk running inside.
 
 Read Container Logs: `docker logs netatalk-test`
@@ -90,7 +92,8 @@ Purge Container Image: `docker image rm netatalk-test`
 Purge *ALL* Images (including any non-netatalk images): `docker rmi $(docker images -q)`
 
 Alternatively, rather than attaching to the Container - Initilise, start Netatalk, run test interactively and shutdown:
-```
+
+```shell
 docker run --rm -it --network host --cap-add=NET_ADMIN \
 --volume "<path to local folder>:/mnt/afpshare" \
 --volume "<path to local folder>:/mnt/afpbackup" \
@@ -100,6 +103,7 @@ docker run --rm -it --network host --cap-add=NET_ADMIN \
 --env TEST_FLAGS="-n 2" \
 --name netatalk-test netatalk-test:latest
 ```
+
 The above example runs the [afp_lantest](https://netatalk.io/manual/en/afp_lantest.1) (`TESTSUITE=lan`), and passes additional arguments (`-n 2`).
 
 Other tests can be run with; `TESTSUITE=login` for [afp_logintest](https://netatalk.io/manual/en/afp_logintest.1), `TESTSUITE=spectest` for [afp_spectest](https://netatalk.io/manual/en/afp_spectest.1), or `TESTSUITE=speed` for [afp_speedtest](https://netatalk.io/manual/en/afp_speedtest.1).
@@ -107,7 +111,8 @@ Other tests can be run with; `TESTSUITE=login` for [afp_logintest](https://netat
 ## Run the Container in developer mode
 
 Running afp_lantest with IO performance monitoring enabled (Linux only), requires elevated privileges (`--privileged`) and permissive proc mount inside the container (`IO_MONITORING=1`);
-```
+
+```shell
 docker run --rm -it --privileged --network host --cap-add=NET_ADMIN \
 --volume "<path to local folder>:/mnt/afpshare" \
 --volume "<path to local folder>:/mnt/afpbackup" \
@@ -124,63 +129,61 @@ docker run --rm -it --privileged --network host --cap-add=NET_ADMIN \
 
 This can be used to test distribution specific issues, or for testing network performance between different client and server hosts.
 
-## Build netatalk with the testsuite enabled. Installation may need root privileges.
+## Build netatalk with the testsuite enabled
 
-```
+```shell
 meson setup build -Dwith-testsuite=true
 meson compile -C build
 meson install -C build
 ```
 
+*Note:* Installation may need root privileges.
+
 Stop netatalk if running, and then configure the environment.
 
-### Debian env prep
+### Create users and groups
 
-The following steps were run on Debian Linux, but may work on other Linux flavors.
-This is a modified script from what's running with autopkgtest in Debian CI.
 We only set up the requirements for the *tier 1* spectests, namely those that can run remotely, without test suite access to the host file system.
+
 Root privileges are required to execute these commands.
 
-```
+#### Debian Linux
+
+The following steps were run on Debian Linux, but may work on other Linux flavors.
+
+```shell
 groupadd -f afpusers
 useradd -G afpusers atalk1
 useradd -G afpusers atalk2
 echo "atalk1:afpafp" | chpasswd
 echo "atalk2:afpafp" | chpasswd
-mkdir -p /tmp/afptest1
-mkdir -p /tmp/afptest2
-chown atalk1:afpusers /tmp/afptest1
-chown atalk1:afpusers /tmp/afptest2
-chmod 2775 /tmp/afptest1
-chmod 2775 /tmp/afptest2
 ```
 
-### FreeBSD env prep
+#### FreeBSD
 
-```
+```shell
 pw groupadd afpusers
 pw useradd atalk1 -m -G afpusers
 pw useradd atalk2 -m -G afpusers
 passwd atalk1
 passwd atalk2
-mkdir -p /tmp/afptest1
-mkdir -p /tmp/afptest2
-chown atalk1:afpusers /tmp/afptest1
-chown atalk1:afpusers /tmp/afptest2
-chmod 2775 /tmp/afptest1
-chmod 2775 /tmp/afptest2
 ```
 
-### OpenBSD env prep
+#### OpenBSD
 
-The following steps were run on OpenBSD, and may work on other BSD flavors.
-
-```
+```shell
 groupadd afpusers
 useradd -m -G afpusers atalk1
 useradd -m -G afpusers atalk2
 passwd atalk1
 passwd atalk2
+```
+
+### Create test volume dirs
+
+The paths are arbitrary, but need to match up with afp.conf below.
+
+```shell
 mkdir -p /tmp/afptest1
 mkdir -p /tmp/afptest2
 chown atalk1:afpusers /tmp/afptest1
@@ -193,7 +196,7 @@ chmod 2775 /tmp/afptest2
 
 Modify the netatalk config files with test users, volumes, and UAMs.
 
-```
+```shell
 cat <<AFP > /usr/local/etc/afp.conf
 [Global]
 uam list = uams_clrtxt.so uams_guest.so
@@ -214,8 +217,10 @@ cat <<EXT > /usr/local/etc/extmap.conf
 .pdf      "PDF "  "CARO"      Portable Document Format       Acrobat Reader            application/pdf
 EXT
 ```
-Restart netatalk
 
+### Restart netatalk
+
+Once all configurations are done, start the netatalk daemon and get ready to run the tests.
 
 ## `spectest` (AFP Specification Conformance)
 
@@ -226,13 +231,13 @@ The IP address or domain name you pass to the `-h` argument is the netatalk host
 
 When run against a remote host, only the so-called *tier 1* tests are executed.
 
-```
+```shell
 afp_spectest -h 192.168.0.2 -u atalk1 -d atalk2 -w afpafp -s test1 -S test2
 ```
 
 When run on localhost, and you pass the local file system path to the primary shared volume with the `-c` parameter, the so-called *tier 2* tests are executed as well. These are tests are involve making local file system modifications to set up certain test preconditions.
 
-```
+```shell
 afp_spectest -h localhost -u atalk1 -d atalk2 -w afpafp -s test1 -S test2 -c /tmp/afptest1
 ```
 
@@ -246,7 +251,7 @@ To get an authoritative list of test methods that are actually implemented, e.g.
 
 Build the netatalk source code with testsuite enabled, then run the following commands.
 
-```
+```shell
 cd build/test/testsuite
 nm afp_logintest afp_spectest | cut -d " " -f 3 | egrep "^test[[:digit:]]+" | sort -n -k 1.5
 ```
@@ -262,8 +267,8 @@ afp_lantest is a comprehensive AFP (Apple Filing Protocol) protocol performance 
 
 It includes both traditional file system benchmarks and specialized cache-focused tests that highlight directory cache validation and probabilistic validation features.
 
-```
-afp_lantest -n 2 -7 -h 127.0.0.1 -p 548 -u test -w test -s 'File Sharing'
+```shell
+$ afp_lantest -n 2 -7 -h 127.0.0.1 -p 548 -u test -w test -s 'File Sharing'
 Connecting to host 127.0.0.1:548
 IO monitoring: /proc_io is available
 Looking for cnid_dbd processes with -u test in command line
