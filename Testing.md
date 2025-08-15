@@ -120,9 +120,9 @@ docker run --rm -it --privileged --network host --cap-add=NET_ADMIN \
 ```
 
 
-# Local - Run testsuite on host for distribution specific validation
+# Local - Run testsuite natively
 
-This can be used to test between different client and server hosts.
+This can be used to test distribution specific issues, or for testing network performance between different client and server hosts.
 
 ## Build netatalk with the testsuite enabled. Installation may need root privileges.
 
