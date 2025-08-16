@@ -4,6 +4,12 @@
 
 **Do NOT apply the items in this guide to production systems without testing them and understanding them fully first**
 
+**Do NOT copy-paste all these settings, test one setting at a time, and verify. TCP and Kernel tuning is HARD! If it were easy the defaults would be perfect for everyone and every environment already. Please know tuning is about customising for your particular environment. If you have no special need or problems, then the defaults are fine for you.**
+
+**Always, always, always have backups. These guides are offered with no support or guarantee by volunteers**
+
+Good luck, and happy tuning..
+
 # High-Performance Networking Configuration Guide
 
 This guide provides comprehensive DSI tunable optimization for high-speed networks (1-10 Gbps) with detailed parameter analysis, memory considerations, and practical configuration examples.
