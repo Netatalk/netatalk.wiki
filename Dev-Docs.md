@@ -14,7 +14,6 @@ Netatalk is a robust, lightweight and fast AFP 3.4 server implementation that en
 
 ## Developer Docs Structure
 
-```
 Dev-Docs                        # This Page
 [Dev-Docs-Index](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Index)                  # Navigation index and table of contents
 
@@ -38,7 +37,6 @@ Dev-Docs-Dev-Guidelines         # Coding standards and development practices
 Dev-Docs-Performance-Network    # High-performance network tuning
 
 Dev-Docs-Troubleshooting        # Frequently encountered problems and solutions
-```
 
 ### Source Code Organization
 
