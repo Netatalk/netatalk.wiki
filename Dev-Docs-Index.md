@@ -1,3 +1,5 @@
+**WIP - ALL LINKS IN THIS WIKI STRUCTURE ARE CURRENTLY BROKEN DURING WIKI MIGRATION**
+
 # Netatalk Developer Documentation Index
 
 Welcome to the Netatalk developer documentation. This index provides comprehensive navigation across all developer resources to help you understand, build, and contribute to Netatalk.
@@ -6,15 +8,14 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 
 | Section | Description | Key Topics |
 |---------|-------------|------------|
-| [**Getting Started**](#getting-started) | Essential reading for new developers | Overview, build process, contribution guidelines |
-| [**API Reference**](#api-reference) | Library interfaces and programming APIs | libatalk API, function references |
-| [**Architecture**](#architecture) | System design and structure | Protocol stack, data flow, component interactions |
-| [**Components**](#components) | Individual system components | AFP daemon, AppleTalk, authentication, CNID |
-| [**Configuration**](#configuration) | Setup and volume management | Server setup, volume configuration |
-| [**Performance**](#performance) | Optimization and tuning | High-speed networking, DSI tunables |
-| [**Deployment**](#deployment) | Platform-specific deployment | Linux, FreeBSD, macOS considerations |
-| [**Development**](#development) | Contributing to Netatalk | Coding guidelines, testing, patches |
-| [**Troubleshooting**](#troubleshooting) | Problem diagnosis and resolution | Common issues, debugging techniques |
+| [**Getting Started**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Index) | Essential reading for new developers | Overview, build process, contribution guidelines |
+| [**API Reference**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-API-Libatalk) | Library interfaces and programming APIs | libatalk API, function references |
+| [**Architecture**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Overview) | System design and structure | Protocol stack, data flow, component interactions |
+| [**Components**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Netatalk) | Individual system components | AFP daemon, AppleTalk, authentication, CNID |
+| [**Configuration**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Config-Setup) | Setup and volume management | Server setup, volume configuration |
+| [**Performance**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Performance-Network) | Optimization and tuning | High-speed networking, DSI tunables |
+| [**Development**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Dev-Guidelines) | Contributing to Netatalk | Coding guidelines, testing, patches |
+| [**Troubleshooting**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Troubleshooting) | Problem diagnosis and resolution | Common issues, debugging techniques |
 
 ---
 
