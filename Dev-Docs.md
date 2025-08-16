@@ -1,4 +1,4 @@
-**(WIP - Links are currently broken during migration into wiki)**
+** WIP - ALL LINKS IN THIS WIKI STRUCTURE ARE CURRENTLY BROKEN DURING WIKI MIGRATION **
 
 # Netatalk Project Developer Docs
 
@@ -15,32 +15,29 @@ Netatalk is a robust, lightweight and fast AFP 3.4 server implementation that en
 ## Developer Docs Structure
 
 ```
-Developer-Docs
-├── index.md                    # Navigation index and table of contents
-├── README.md                   # This overview document  
-├── api/                        # API documentation
-│   └── libatalk.md             # Core library functions and interfaces
-├── architecture/               # System architecture documentation
-│   ├── overview.md             # High-level system architecture
-│   ├── protocol-stack.md       # Network protocol implementation
-│   └── data-flow.md            # Component interactions and data flow
-├── components/                 # Individual component documentation
-│   ├── afpd.md                 # AFP daemon implementation
-│   ├── netatalk.md             # Master daemon and service coordination
-│   ├── cnid-system.md          # CNID database system
-│   ├── authentication.md       # User Authentication Modules (UAM)
-│   └── appletalk.md            # AppleTalk protocol support
-├── configuration/              # Configuration reference guides
-│   ├── setup.md                # Initial setup and configuration
-│   └── volumes.md              # Volume configuration reference
-├── deployment/                 # Deployment and platform guides
-│   └── platforms.md            # Platform-specific deployment
-├── development/                # Developer resources and guidelines
-│   └── guidelines.md           # Coding standards and development practices
-├── performance/                # Performance optimization guides
-│   └── high-speed-networking.md # High-performance network tuning
-└── troubleshooting/            # Diagnostic and debugging guides
-    └── common-issues.md        # Frequently encountered problems and solutions
+Dev-Docs                        # This Page
+[Dev-Docs-Index](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Index)                  # Navigation index and table of contents
+
+Dev-Docs-API-Libatalk           # Core library functions and interfaces
+
+Dev-Docs-Arch-Overview          # High-level system architecture
+Dev-Docs-Arch-DataFlow          # Component interactions and data flow
+Dev-Docs-Arch-Protocols         # Network protocol implementation
+
+Dev-Docs-Components-AFPD        # AFP daemon implementation
+Dev-Docs-Components-Appletalk   # AppleTalk protocol support
+Dev-Docs-Components-Auth        # User Authentication Modules (UAM)
+Dev-Docs-Components-CNID        # CNID database system
+Dev-Docs-Components-Netatalk    # Master daemon and service coordination
+
+Dev-Docs-Config-Setup           # Initial setup and configuration
+Dev-Docs-Config-Volumes         # Volume configuration reference
+
+Dev-Docs-Dev-Guidelines         # Coding standards and development practices
+
+Dev-Docs-Performance-Network    # High-performance network tuning
+
+Dev-Docs-Troubleshooting        # Frequently encountered problems and solutions
 ```
 
 ### Source Code Organization
