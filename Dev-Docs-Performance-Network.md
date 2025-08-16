@@ -8,6 +8,8 @@
 
 **Always, always, always have backups. These guides are offered with no support or guarantee by volunteers**
 
+**These suggestions are not from the Netatalk developers. Only community contributions. The official documents should always be prioritised**
+
 Good luck, and happy tuning..
 
 # High-Performance Networking Configuration Guide
@@ -1776,10 +1778,9 @@ test_filename_compat "файл_тест.txt"      # Cyrillic
 **Performance Optimization Checklist:**
 1. **Use UTF-8 everywhere**: Client, protocol, and server storage
 2. **Match file system encoding**: Align with native file system character support
-3. **REMOVED - vol dbnametag does not exist**: Invalid configuration option
-4. **Avoid legacy encodings**: Migrate from MacRoman, ISO-8859-*, etc.
-5. **Test international content**: Validate with actual international filenames
-6. **Monitor conversion overhead**: Profile character translation performance
+3. **Avoid legacy encodings**: Migrate from MacRoman, ISO-8859-*, etc.
+4. **Test international content**: Validate with actual international filenames
+5. **Monitor conversion overhead**: Profile character translation performance
 
 **Compatibility Optimization Checklist:**
 1. **Normalization awareness**: Handle NFD (macOS) ↔ NFC (Linux) differences
