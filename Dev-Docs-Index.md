@@ -8,7 +8,7 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 
 | Section | Description | Key Topics |
 |---------|-------------|------------|
-| [**Getting Started**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Index) | Essential reading for new developers | Overview, build process, contribution guidelines |
+| [**Getting Started**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs) | Essential reading for new developers | Overview, build process, contribution guidelines |
 | [**API Reference**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-API-Libatalk) | Library interfaces and programming APIs | libatalk API, function references |
 | [**Architecture**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Overview) | System design and structure | Protocol stack, data flow, component interactions |
 | [**Components**](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Netatalk) | Individual system components | AFP daemon, AppleTalk, authentication, CNID |
