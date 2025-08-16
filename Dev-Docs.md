@@ -20,24 +20,31 @@ Dev-Docs                        # This Page
 
 [Dev-Docs-API-Libatalk](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-API-Libatalk)           # Core library functions and interfaces
 
-Dev-Docs-Arch-Overview          # High-level system architecture
-Dev-Docs-Arch-DataFlow          # Component interactions and data flow
-Dev-Docs-Arch-Protocols         # Network protocol implementation
+[Dev-Docs-Arch-Overview](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Overview)          # High-level system architecture
 
-Dev-Docs-Components-AFPD        # AFP daemon implementation
-Dev-Docs-Components-Appletalk   # AppleTalk protocol support
-Dev-Docs-Components-Auth        # User Authentication Modules (UAM)
-Dev-Docs-Components-CNID        # CNID database system
-Dev-Docs-Components-Netatalk    # Master daemon and service coordination
+[Dev-Docs-Arch-DataFlow](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-DataFlow)          # Component interactions and data flow
 
-Dev-Docs-Config-Setup           # Initial setup and configuration
-Dev-Docs-Config-Volumes         # Volume configuration reference
+[Dev-Docs-Arch-Protocols](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Protocols)         # Network protocol implementation
 
-Dev-Docs-Dev-Guidelines         # Coding standards and development practices
+[Dev-Docs-Components-AFPD](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-AFPD)        # AFP daemon implementation
 
-Dev-Docs-Performance-Network    # High-performance network tuning
+[Dev-Docs-Components-Appletalk](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Appletalk)   # AppleTalk protocol support
 
-Dev-Docs-Troubleshooting        # Frequently encountered problems and solutions
+[Dev-Docs-Components-Auth](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Auth)        # User Authentication Modules (UAM)
+
+[Dev-Docs-Components-CNID](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-CNID)        # CNID database system
+
+[Dev-Docs-Components-Netatalk](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Netatalk)    # Master daemon and service coordination
+
+[Dev-Docs-Config-Setup](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Config-Setup)           # Initial setup and configuration
+
+[Dev-Docs-Config-Volumes](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Config-Volumes)         # Volume configuration reference
+
+[Dev-Docs-Dev-Guidelines](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Dev-Guidelines)         # Coding standards and development practices
+
+[Dev-Docs-Performance-Network](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Performance-Network)    # High-performance network tuning
+
+[Dev-Docs-Troubleshooting](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Troubleshooting)        # Frequently encountered problems and solutions
 
 ### Source Code Organization
 
