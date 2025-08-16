@@ -1,8 +1,9 @@
-Netatalk Development Guidelines
+# Netatalk Development Guidelines
 Overview
 This document outlines the coding standards, best practices, and development procedures for contributing to the Netatalk project. Following these guidelines ensures code consistency, maintainability, and compatibility across the project.
 
-Code Standards
+## Code Standards
+```
 Language and Compiler Requirements
 C Standard: C11 with GNU extensions
 Compiler: GCC 4.9+ or Clang 3.5+
@@ -13,11 +14,13 @@ configure.ac - Autotools configuration with compiler and platform detection
 meson.build - Main Meson build configuration with compiler requirements
 include/atalk/compat.h - Cross-platform compatibility definitions
 libatalk/compat/ - Platform-specific compatibility implementations
-Coding Style
+```
 
+## Coding Style
+```
 Naming Conventions
 // Function names: lowercase with underscores
-`int afp_login_user(struct AFPObj *obj, char *username);`
+int afp_login_user(struct AFPObj *obj, char *username);
 
 // Variable names: lowercase with underscores
 struct vol *current_volume;
@@ -40,7 +43,10 @@ enum afp_result {
     AFP_ERROR = -1,
     AFP_ACCESS_DENIED = -5000
 };
-Code Formatting
+```
+
+## Code Formatting
+```
 // Function definitions
 static int process_afp_command(struct AFPObj *obj, 
                               char *ibuf, size_t ibuflen,
@@ -104,7 +110,10 @@ while (condition) {
     }
     process_data();
 }
-Header File Organization
+```
+
+## Header File Organization
+```
 #ifndef _ATALK_EXAMPLE_H
 #define _ATALK_EXAMPLE_H 1
 
@@ -145,8 +154,10 @@ extern void example_cleanup(void);
 #endif /* _ATALK_EXAMPLE_H */
 Error Handling
 Netatalk uses a standardized error handling system based on macros defined in <atalk/errchk.h>.
+```
 
-Implementation Files
+## Implementation Files
+```
 include/atalk/errchk.h - Core error checking macro definitions
 libatalk/util/fault.c - Error handling utilities and stack trace generation
 libatalk/util/logger.c - Error logging integration with error checking
@@ -184,7 +195,10 @@ EC_CLEANUP:
     
     EC_EXIT;
 }
-Available Error Checking Macros
+```
+
+## Available Error Checking Macros
+```
 EC_INIT: Initialize error handling (must be first)
 EC_NULL(expr): Check for NULL pointer
 EC_NULL_LOG(expr): Check for NULL with logging
@@ -195,7 +209,10 @@ EC_FALSE(expr): Check for false return value
 EC_STATUS(val): Set return status value
 EC_FAIL: Jump to cleanup with error
 EC_EXIT: Return with current status (must be last)
-Logging
+```
+
+## Logging
+```
 Use the centralized logging system for all debug and error output.
 
 Implementation Files
@@ -236,7 +253,10 @@ LOG(log_debug, "Processing AFP command %d, length %zu", cmd, len);
 // Debug with detailed information
 LOG(log_debug6, "CNID lookup: did=%u name='%s' -> cnid=%u", 
     did, filename, cnid);
-Memory Management
+```
+
+## Memory Management
+```
 Dynamic Memory Allocation
 Implementation Files
 libatalk/util/talloc.c - Memory allocation wrapper with debugging support
@@ -278,7 +298,10 @@ if (strnlen(input, MAX_INPUT_LEN) >= MAX_INPUT_LEN) {
     LOG(log_error, "Input string too long");
     return -1;
 }
-Build System (Meson)
+```
+
+## Build System (Meson)
+```
 Project Structure
 Implementation Files
 meson.build - Root build configuration with project structure
@@ -313,7 +336,10 @@ component_lib = static_library(
         '-DCOMPONENT_VERSION="@0@"'.format(meson.project_version())
     ]
 )
-Configuration Options
+```
+
+## Configuration Options
+```
 # Adding new configuration option
 option('with-component',
     type: 'boolean',
@@ -338,7 +364,10 @@ test_component = executable(
 )
 
 test('component_tests', test_component)
-Testing Guidelines
+```
+
+## Testing Guidelines
+```
 Unit Testing
 Implementation Files
 test/ - Main test suite directory with unit and integration tests
@@ -403,7 +432,10 @@ static int test_afp_login_flow(void) {
     afp_options_free(&obj);
     return 0;
 }
-Documentation
+```
+
+## Documentation
+```
 Code Documentation
 Implementation Files
 doc/ - Documentation root directory with all user and developer docs
@@ -440,7 +472,10 @@ int afp_enumerate(AFPObj *obj, char *ibuf, size_t ibuflen,
 {
     // Implementation...
 }
-Function Documentation Standards
+```
+
+## Function Documentation Standards
+```
 Purpose: Brief description of what the function does
 Parameters: Description of each parameter and its constraints
 Return Value: Possible return values and their meanings
@@ -501,7 +536,10 @@ Portability Guidelines
 #else
     typedef off_t file_offset_t;
 #endif
-Endianness Handling
+```
+
+## Endianness Handling
+```
 // Use standard byte order functions
 #include <sys/types.h>
 #include <netinet/in.h>
@@ -521,6 +559,7 @@ include/atalk/security.h - Security-related function prototypes
 etc/afpd/auth.c - Authentication input validation
 libatalk/unicode/utf8.c - UTF-8 validation and normalization
 libatalk/util/fault.c - Security-focused error handling
+
 // Always validate input parameters
 static int validate_path_component(const char *name, size_t len) {
     if (name == NULL || len == 0) {
@@ -541,7 +580,10 @@ static int validate_path_component(const char *name, size_t len) {
     
     return 0;
 }
-Buffer Management
+```
+
+## Buffer Management
+```
 // Use bounded string operations
 char buffer[MAXPATHLEN];
 int ret = snprintf(buffer, sizeof(buffer), "%s/%s", basedir, filename);
@@ -555,7 +597,10 @@ if (input_len > sizeof(internal_buffer) - 1) {
     LOG(log_error, "Input buffer too large: %zu", input_len);
     return AFPERR_PARAM;
 }
-Privilege Management
+```
+
+## Privilege Management
+```
 Implementation Files
 etc/netatalk/netatalk.c - Master daemon privilege dropping implementation
 libatalk/util/server_child.c - Child process privilege management
@@ -583,7 +628,10 @@ static int drop_privileges(uid_t uid, gid_t gid) {
     
     return 0;
 }
-Performance Guidelines
+```
+
+## Performance Guidelines
+```
 Optimization Strategies
 Minimize System Calls: Batch operations where possible
 Use Efficient Data Structures: Choose appropriate algorithms
@@ -598,3 +646,4 @@ char temp_buffer[256];  // Stack allocated
 size_t buffer_size = calculate_needed_size();
 char *large_buffer = malloc(buffer_size);
 Following these guidelines helps maintain code quality, ensures compatibility across platforms, and facilitates collaboration among developers working on the Netatalk project.
+```
