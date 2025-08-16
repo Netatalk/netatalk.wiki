@@ -1508,7 +1508,7 @@ Client (UTF-8 NFD) → AFP Protocol → Server Storage Encoding
 
 ### Optimal Character Set Configuration
 
-**Recommended Server Configuration:**
+**Recommended Server Configuration: (I run this myself, it is fast and stable - new Mac only clients)**
 ```ini
 # /etc/netatalk/afp.conf - Optimal character settings (Mac only clients)
 [Global]
