@@ -2,6 +2,8 @@
 
 **Only the FreeBSD items are in active lab testing (Andy Lemin)**
 
+**Do NOT apply the items in this guide to production systems without testing them and understanding them fully first**
+
 # High-Performance Networking Configuration Guide
 
 This guide provides comprehensive DSI tunable optimization for high-speed networks (1-10 Gbps) with detailed parameter analysis, memory considerations, and practical configuration examples.
