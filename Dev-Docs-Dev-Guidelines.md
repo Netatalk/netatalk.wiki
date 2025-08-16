@@ -1,3 +1,7 @@
+**WIP - ALL LINKS IN THIS WIKI STRUCTURE ARE CURRENTLY BROKEN DURING WIKI MIGRATION**
+
+**THESE ARE COMMUNITY DOCS**
+
 # Netatalk Development Guidelines
 Overview
 This document outlines the coding standards, best practices, and development procedures for contributing to the Netatalk project. Following these guidelines ensures code consistency, maintainability, and compatibility across the project.
