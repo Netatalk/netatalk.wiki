@@ -1,3 +1,7 @@
+**WIP - ALL LINKS IN THIS WIKI STRUCTURE ARE CURRENTLY BROKEN DURING WIKI MIGRATION**
+
+**THESE ARE COMMUNITY DOCS**
+
 **NB; The Linux suggestions in this page have not been tested. The settings may be out of date for modern Linux distos**
 
 **Only the FreeBSD items are in active lab testing (Andy Lemin)**
