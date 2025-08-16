@@ -15,9 +15,10 @@ Netatalk is a robust, lightweight and fast AFP 3.4 server implementation that en
 ## Developer Docs Structure
 
 Dev-Docs                        # This Page
+
 [Dev-Docs-Index](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Index)                  # Navigation index and table of contents
 
-Dev-Docs-API-Libatalk           # Core library functions and interfaces
+[Dev-Docs-API-Libatalk](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-API-Libatalk)           # Core library functions and interfaces
 
 Dev-Docs-Arch-Overview          # High-level system architecture
 Dev-Docs-Arch-DataFlow          # Component interactions and data flow
