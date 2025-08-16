@@ -1,5 +1,6 @@
-** NB; The Linux suggestions in this page have not been tested. The settings may be out of date for modern Liunux distos. **
-** Only the FreeBSD items are in active lab testing (Andy Lemin) **
+**NB; The Linux suggestions in this page have not been tested. The settings may be out of date for modern Liunux distos**
+
+**Only the FreeBSD items are in active lab testing (Andy Lemin)**
 
 # High-Performance Networking Configuration Guide
 
