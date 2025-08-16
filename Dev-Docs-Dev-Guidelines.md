@@ -14,9 +14,10 @@ meson.build - Main Meson build configuration with compiler requirements
 include/atalk/compat.h - Cross-platform compatibility definitions
 libatalk/compat/ - Platform-specific compatibility implementations
 Coding Style
+
 Naming Conventions
 // Function names: lowercase with underscores
-int afp_login_user(struct AFPObj *obj, char *username);
+`int afp_login_user(struct AFPObj *obj, char *username);`
 
 // Variable names: lowercase with underscores
 struct vol *current_volume;
