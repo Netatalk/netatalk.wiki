@@ -8,7 +8,7 @@
 
 **Always, always, always have backups. These guides are offered with no support or guarantee by volunteers**
 
-**These suggestions are not from the Netatalk developers. Only community contributions. The official documents should always be prioritised**
+**These suggestions are not from the Netatalk developers. Only community contributions. The official documents should always be prioritized**
 
 Good luck, and happy tuning..
 
