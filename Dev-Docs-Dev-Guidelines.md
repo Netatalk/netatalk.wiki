@@ -2,6 +2,8 @@
 
 **THESE ARE COMMUNITY DOCS**
 
+**Information on this page currently either duplicates or conflicts with the official [Developer-Notes](https://github.com/Netatalk/netatalk/wiki/Developer-Notes). This page needs to be cleaned up to accurately supplement the main Dev Notes page**
+
 # Netatalk Development Guidelines
 Overview
 This document outlines the coding standards, best practices, and development procedures for contributing to the Netatalk project. Following these guidelines ensures code consistency, maintainability, and compatibility across the project.
