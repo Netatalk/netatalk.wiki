@@ -4,9 +4,27 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 ## Making a stable release
 
--   Update `CONTRIBUTORS` if any new code contributors have emerged
+-   Update `CONTRIBUTORS.md` if any new code contributors have emerged
 
--   Update `NEWS` and commit the changes.
+-   Update `NEWS.md` and commit the changes.
+
+-   Refresh the localization po file (see also [[Work with Documentation]])
+
+```
+meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=true -Dwith-manual-install-path=/path/to/netatalk.io/manual
+```
+
+-   Update the localization(s) to resolve fuzzy strings and translate new ones
+
+-   Merge and install the localization(s)
+
+```
+sudo meson install -C build
+```
+
+-   Go to the netatalk.io code repo and commit the updated documentation
+
+-   Commit the refreshed `COMPILATION.md` file in the root
 
 -   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
@@ -24,12 +42,6 @@ meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-testsuite=tru
 meson compile -C build
 meson install -C build
 ```
-
--   Commit the refreshed COMPILATION.md file in the root
-
--   Go to the netatalk.io code repo and commit the updated documentation
-
-Read more about how to [[work with Documentation]]
 
 -   Run the distribution script, and fix any errors
 
@@ -53,13 +65,14 @@ meson compile -C build
 meson install -C build --tags webmin
 ```
 
--   Reset version to the "dev" version of the next planned release, e.g. `3.1.19dev`
+-   Reset version to the "dev" version of the next planned release, e.g. `3.1.19dev`, and commit the changes
 
 -   In the GitHub web interface, draft a new release. Choose the tag
     that you just pushed to the remote. Name the release and generate
     the release notes. Write a summary of the release, and touch up the changelog if needed.
+    **(This step is automated in the Release workflow)**
 
--   Upload the xz compressed tarball and checksum file that were created in `./build/meson-dist` plus the Webmin Module tarball in `./build/contrib/webmin_module`
+-   Upload the xz compressed tarball and checksum file that were created in `./build/meson-dist` plus the Webmin Module tarball in `./build/contrib/webmin_module` **(This step is automated in the Release workflow)**
 
 -   In the [netatalk.io](https://github.com/Netatalk/netatalk.io) repository, author the news story and other version bumps, commit and push.
 
@@ -91,7 +104,7 @@ This metadata will propagate to Wikipedia articles and elsewhere.
 
 ## Docker
 
-Build and publish netatalk Docker images.
+Build and publish netatalk Docker images. **(This step is automated in the Release workflow)**
 
 ### Build and publish netatalk image
 
