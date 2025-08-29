@@ -78,6 +78,8 @@ meson install -C build --tags webmin
 
 -   Synchronize branches and tags with the [netatalk GitLab mirror](https://gitlab.com/netatalk-team/netatalk)
 
+-   Go to [SourceForge Files](https://sourceforge.net/projects/netatalk/files/) and flag the new release tarball as the latest version
+
 ### Versioning Scheme
 
 This project uses a custom variant of [Semantic Versioning](https://semver.org/).
