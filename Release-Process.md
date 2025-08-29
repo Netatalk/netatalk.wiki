@@ -50,11 +50,17 @@ meson dist -C build
 ```
 
 -   Once the distribution builds cleanly, tag the release.
--   Requires a PGP public key to be registered with GitHub in order to sign the tag.
+-   Requires a PGP public key to be registered with GitHub in order to sign the tag and tarball.
 
 ```
 git tag -s netatalk-3-2-0
 git push origin netatalk-3-2-0
+```
+
+-   Sign the release tarball
+
+```
+gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.3.1.tar.xz
 ```
 
 -   Create the Webmin Module release tarball
@@ -72,7 +78,7 @@ meson install -C build --tags webmin
     the release notes. Write a summary of the release, and touch up the changelog if needed.
     **(This step is automated in the Release workflow)**
 
--   Upload the xz compressed tarball and checksum file that were created in `./build/meson-dist` plus the Webmin Module tarball in `./build/contrib/webmin_module` **(This step is automated in the Release workflow)**
+-   Upload the xz compressed tarball, checksum file(s), asc signature, and the Webmin Module tarball
 
 -   In the [netatalk.io](https://github.com/Netatalk/netatalk.io) repository, author the news story and other version bumps, commit and push.
 
