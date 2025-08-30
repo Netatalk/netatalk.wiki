@@ -4,7 +4,7 @@ Throughout the years the have been numerous reports of problems with
 Netatalk where the AFP read performance is very, very bad.
 
 Our investigations have shown that this is caused by subtle TCP/IP stack
-incompatibilites: OS X clients from 10.4 upwards use a TCP feature
+incompatibilities: OS X clients from 10.4 upwards use a TCP feature
 called delayed ACKing, which in some cases causes the server TCP stack
 stop sending because it is (wrongly) assuming the client is not yet
 ready to receive data.
@@ -23,7 +23,7 @@ Password: …enter password…
 ```
 
 Now check if the read performance goes up to a normal level. If it does:
-this way of adjusting the sysctl tunable does not survice a system
+this way of adjusting the sysctl tunable does not survive a system
 reboot. In order to have it applied automatically upon system start use
 the following commands:
 
