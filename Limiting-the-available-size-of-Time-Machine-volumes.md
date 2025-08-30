@@ -1,11 +1,11 @@
 # Limiting the available size of Time Machine volumes
 
-With the help of a Netatalk configuration option (*volsizelimit*) it is
+With the help of a Netatalk configuration option ***vol size limit*** it is
 possible to limit the available space of AFP shares.
 
 The implementation of this feature received an important change in the
 release of **Netatalk 2.2.1-p7**, such that it is now **not supported**
-to store any other data besides the Time Machine backupdata on these AFP
+to store any other data besides the Time Machine backup data on these AFP
 shares.
 
 ## Details
@@ -14,7 +14,7 @@ In prior versions the space usage of the AFP volumes was calculated by
 recursively walking the whole filesystem and stating every filesystem
 object for size information. Although the resulting value was cached for
 some time, for large volumes and low power hosts the process might take
-up to 60 s seconds which results in a tremedous slow down of TimeMachine
+up to 60 s seconds which results in a tremendous slow down of Time Machine
 operation.
 
 Starting with **Netatalk 2.2.1-p7** the calculation works as follows:
