@@ -21,7 +21,7 @@ OS Specific Guides
 * [[Installing Netatalk on Solaris]]
 * [[Installing Netatalk on Ubuntu]]
 
-Technical Docs
+Tech Notes
 
 * [[CatalogSearch]]
 * [[Kerberos]]
@@ -31,6 +31,9 @@ Technical Docs
 * [[Print Server]]
 * [[MacIP Gateway]]
 * [[MySQL CNID Backend]]
+* [[Slow AFP read performance]]
+* [[Limiting Time Machine volumes]]
+* [[Netatalk and ZFS nbmand property]]
 
 Development
 
@@ -41,3 +44,5 @@ Development
 * [[Release Process]]
 * [[Testing]]
 * [[Using GDB to Analyze a Crash]]
+* [[Using libatalk from third party apps]]
+* [[Capturing AFP network traffic]]
