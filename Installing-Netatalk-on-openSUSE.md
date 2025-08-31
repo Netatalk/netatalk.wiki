@@ -36,7 +36,7 @@ meson test -C build
 meson install -C build
 ```
 
-## Check netatalk capabilities
+### Check netatalk capabilities
 
 ```shell
 netatalk -V
