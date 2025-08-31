@@ -51,12 +51,3 @@ svcadm disable svc:/network/netatalk:default
 OmniOS uses an old-school PAM configuration, so manual modification of `/etc/pam.conf` is required
 
 See one example in this blog post titled [OmniOS: Netatalk with PAM Authentication](https://www.marzocchi.net/Olafsen/Software/NetatalkWithPAMIntegration?setview=en)
-
-## Controlling the Netatalk service
-Use the init script in `/etc/rc2.d/S90netatalk` to control the Netatalk service.
-
-Ex.
-```
-sudo /etc/rc2.d/S90netatalk start
-sudo /etc/rc2.d/S90netatalk stop
-```
