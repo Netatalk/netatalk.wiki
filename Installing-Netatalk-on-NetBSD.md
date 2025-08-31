@@ -21,7 +21,7 @@ pkg_add netatalk4
 
 # Configuration
 
-In older versions of Netatalk, you had to enable the NetBSD init script with the `--enable-netbsd` or equivalent compile time flag.
+Netatalk comes with an init script for NetBSD.
 
 Once installed, you can control the netatalk service as [any other NetBSD service](https://www.netbsd.org/docs/guide/en/chap-rc.html).
 
