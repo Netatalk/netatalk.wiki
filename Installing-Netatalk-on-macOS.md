@@ -27,49 +27,6 @@ When installing Netatalk on Macs running Mojave (10.14) onwards the dependencies
 
 Git and other CLI tools are required to build Netatalk from source. Homebrew will typically install this for you automatically, but if needed you can install the full Xcode package from the App Store.
 
-# Netatalk v3
-
-Below follows the build instructions for an older Netatalk version and the legacy Autotools build system. In most cases, you want to build the latest version instead.
-
-## Install the dependencies
-
-`brew install berkeley-db libtool automake autoconf libevent libgcrypt mysql openssl@1.1 libressl pkg-config`
-
-**The paths for your SSL and BDB installations can be found by typing:**
-
-`brew --prefix berkeley-db`
-
-`brew --prefix openssl@1.1` or `brew --prefix libressl`
-
-## Clone the source code
-
-Clone the Netatalk repository in your home directory, and cd to that folder:
-
-```
-cd ~
-git clone https://github.com/Netatalk/netatalk.git netatalk-code
-cd netatalk-code
-git checkout branch-netatalk-3-2
-```
-
-## To compile run the following commands
-
-`./bootstrap`
-
-`./configure --with-ssl-dir=/path/to/openssl/installation --with-bdb=/path/to/bdb/installation`
-
-If `./configure` fails because it can't find `libevent`, you may need to export the path to `libevent`'s `pkgconfig`:
-
-`export PKG_CONFIG_PATH="/opt/homebrew/opt/libevent/lib/pkgconfig"`
-
-Note: The [homebrew path](https://docs.brew.sh/Installation) begins with `/opt/homebrew` on Apple Silicon and `/usr/local` on Intel Macs.
-
-`make`
-
-## To install
-
-`sudo make install`
-
 # Enable the launchd daemon
 
 In case the build script didn't activate it for you, do this to make launchd to register the netatalk daemon.
