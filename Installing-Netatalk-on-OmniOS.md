@@ -7,7 +7,7 @@ For building and installing from source yourself, for instance to get a newer ve
 - **[Installation Quick Start](https://netatalk.io/install)**
 - **[Compile Netatalk from Source](https://netatalk.io/compilation)**
 
-# Netatalk 4.x
+## Dependencies
 
 Note that Netatalk 3.x and 4.x require libevent v2 which is not distributed with vanilla OmniOS. Therefore applying the SmartOS bootstrap layer is recommended to get modern libraries, including Meson, Tracker, Libgcrypt etc. This process is described in the Compile chapter linked above.
 
