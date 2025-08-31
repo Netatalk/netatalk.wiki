@@ -47,28 +47,6 @@ Stop Netatalk.
 svcadm disable svc:/network/netatalk:default
 ```
 
-# Netatalk 2.x
-
-This section contains notes on configuring and installing Netatalk 2.x on [OmniOS Community Edition](https://omnios.org); specific version used for this article was r151044.
-
-It covers the legacy Autotools build system. In most cases, you want to follow the instructions in the links at the top of this page to install later versions instead.
-
-## Prepare environment
-A git client as well as the autotools, gcc compiler and Berkeley DB are needed.
-
-```
-pkg install git libtool automake build-essential bdb pkg-config
-```
-
-## Configure and compile
-Here we assume a bootstrapped tarball release is used, so we skip the bootstrap step
-
-```
-./configure --with-bdb=/opt/ooce
-make all
-make install
-```
-
 ## PAM support
 OmniOS uses an old-school PAM configuration, so manual modification of `/etc/pam.conf` is required
 
