@@ -6,6 +6,9 @@ property nbmand set to on causes nearly all tests to fail. The reason is
 POSIX semantics up to a point that POSIX compliant applications fail
 left and right.
 
+The same applies to the sharenfs and sharesmb properties.
+Do not use these together with Netatalk.
+
 We’ve written and attached a small C program which demonstrates the
 effect. It opens a file in read/write mode, then forks a child process
 and in the child process tries to rename the file.
@@ -28,7 +31,7 @@ $ /path/to/nbmand-demo file
 … failure …
 ```
 
-Therefore it is necessary to turn nbmand to off on any ZFS dataset you
+Therefore it is necessary to disable nbmand, sharenfs and sharesmb on any ZFS dataset you
 use for Netatalk AFP volumes.
 
 *nbmand-demo.c*
