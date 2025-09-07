@@ -32,7 +32,7 @@ Tech Notes
 * [[Limiting Time Machine volumes]]
 * [[Netatalk and ZFS nbmand property]]
 
-Vintage AFP
+Retro AFP
 
 * [[AppleTalk Kernel Module]]
 * [[CatalogSearch]]
