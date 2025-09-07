@@ -132,11 +132,9 @@ could be related to a bug that got fixed in 2.2.2.
 
 ### Name matching works only at beginning of item names
 
-This can happen if the searchdb option is enabled. It happens due to a
-little bug in the searchdb optimization code, and has been fixed on 24
-Feb 2012 with
-<https://github.com/Netatalk/netatalk/commit/b3f8a44b104a8a1a493fac65e9b4415459e0b8bd>
-.
+This can happen if the searchdb option is enabled.
+It happens due to a little bug in the searchdb optimization code,
+which has been [fixed on 24 Feb 2012](https://github.com/Netatalk/netatalk/commit/b3f8a44b104a8a1a493fac65e9b4415459e0b8bd).
 
 The only work-around is to disable searchdb support until the fix is
 applied.
