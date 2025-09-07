@@ -5,6 +5,7 @@ Resources
 * [[Connect to AFP Server]]
 * [[Webmin Module]]
 * [[Benchmarks]]
+* [[Interoperability with Samba]]
 
 OS Specific Guides
 
