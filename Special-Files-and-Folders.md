@@ -31,6 +31,8 @@ its parent directory, i.e. anyone who has write access to the parent
 directory must have write access to the corresponding .AppleDouble
 directory.
 
+_Note:_ Only created when using the AppleDouble v2 (`ea = ad`) metadata scheme
+
 ## .AppleDouble/.Parent
 
 This file specifically contains meta information about the directory. If
@@ -38,6 +40,8 @@ the directory is the volume root then it contains the volume specific
 metadata, especially the "volume creation time" (important since
 AppleShare clients differentiate bitween different volumes on the same
 server by this timestamp)
+
+_Note:_ Only created when using the AppleDouble v2 (`ea = ad`) metadata scheme
 
 ## .AppleDesktop/
 
