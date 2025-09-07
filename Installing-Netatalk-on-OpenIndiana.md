@@ -12,14 +12,14 @@ This article describes how to install Netatalk 3.1 on OpenIndiana Hipster using 
 
 ## Update system and install compiler toolchain
 
-```
+```shell
 $ sudo pfexec pkg image-update
 $ sudo pkg install build-essential crackle
 ```
 
 ## Build and install libtalloc
 
-```
+```shell
 $ wget https://www.samba.org/ftp/talloc/talloc-2.4.1.tar.gz
 $ tar xvzf talloc-2.4.1.tar.gz
 $ cd talloc-2.4.1
@@ -31,7 +31,8 @@ $ sudo make install
 ## Build
 
 Extract a tarball.
-```
+
+```shell
 $ tar xvf netatalk-3.1.8.tar.bz2
 $ cd netatalk-3.1.8
 ```
@@ -41,12 +42,13 @@ You should read the help message, in order to know configure options.
 If the applicable libraries are installed, many options will be detected
 automatically.
 
-```
+```shell
 $ ./configure --help
 ```
 
 Do configure! The following options are not auto-detected.
-```
+
+```shell
 $ ./configure \
    PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
    CFLAGS=-I/usr/include/gssapi \
@@ -60,7 +62,8 @@ $ ./configure \
 
 On successful completion, you will see a report similar to the
 following:
-```
+
+```shell
 Compilation summary:
 
    CPPFLAGS       = -I$(top_srcdir)/include -I$(top_builddir)/include -I$(top_srcdir)
@@ -154,7 +157,8 @@ The mysql CNID backend cannot be used. See [Netatalk-admins
 ML](http://marc.info/?l=netatalk&m=139496475903793&w=2).
 
 Make and install.
-```
+
+```shell
 $ make
 $ sudo make install
 ```
@@ -162,7 +166,8 @@ $ sudo make install
 ## Check
 
 Check features and paths, using `afpd -V`.
-```
+
+```shell
 $ /usr/local/sbin/afpd -V
 afpd 3.1.6 - Apple Filing Protocol (AFP) daemon of Netatalk
 
@@ -203,7 +208,8 @@ afpd has been compiled with support for these features:
 Edit `/usr/local/etc/afp.conf`.
 
 Ex:
-```
+
+```ini
 [Global]
 
 [Homes]
@@ -227,12 +233,14 @@ number is `5353`.
 ## Starting
 
 Start mDNSResponder.
-```
+
+```shell
 # svcadm enable svc:/network/dns/multicast:default
 ```
 
 Start Netatalk.
-```
+
+```shell
 # svcadm enable svc:/network/netatalk:default
 ```
 
