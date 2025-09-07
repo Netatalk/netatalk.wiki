@@ -31,12 +31,12 @@ Tech Notes
 * [[Limiting Time Machine volumes]]
 * [[Netatalk and ZFS nbmand property]]
 
-Vintage Computing
+Vintage AFP
 
-* [[CatalogSearch]]
 * [[AppleTalk Kernel Module]]
-* [[Print Server]]
+* [[CatalogSearch]]
 * [[MacIP Gateway]]
+* [[Print Server]]
 
 Development
 
