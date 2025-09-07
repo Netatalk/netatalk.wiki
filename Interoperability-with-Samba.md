@@ -24,7 +24,7 @@ Edit `/usr/local/etc/afp.conf`.
 
 Ex:
 
-```
+```ini
 [Global]
 
    vol preset = my default values
@@ -66,7 +66,7 @@ Edit `/etc/samba/smb.conf`.
 
 Ex:
 
-```
+```ini
 [global]
 
    ea support = Yes
