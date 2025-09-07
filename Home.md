@@ -14,7 +14,7 @@ The Netatalk software runs on a *NIX host machine (Linux distro, *BSD distro, So
 while a Mac client would connect to the file server via the Network drawer / Locations (on macOS)
 or the Chooser (on Classic Mac OS.)
 
-<img src="https://netatalk.io/gfx/network-drawer-macos15.png" alt="macOS Network Drawer screenshot" width="400">
+<img src="https://netatalk.io/gfx/network-drawer-macos15.png" alt="macOS Network Drawer screenshot" width="600">
 
 _macOS 15.1 Network Drawer Example_
 
