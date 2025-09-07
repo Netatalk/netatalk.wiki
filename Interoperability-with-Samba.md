@@ -8,6 +8,11 @@ Using this way, the following access becomes possible.
 -   from Mac to Samba
 -   from Windows to Samba
 
+**WARNING:** The *ea = samba* format and *ea = sys* (default) metadata formats
+are **NOT** mutually compatible, and there currently isn't a way to convert between the two.
+
+You have to pick one when setting up a new volume and stick with it.
+
 ## Netatalk
 
 Using `vol preset` option, the same configuration is set for all
