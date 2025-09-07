@@ -6,11 +6,13 @@ Editing is open to all GitHub account holders. We're looking forward to your con
 
 ## What is Netatalk?
 
-Netatalk is a cross-platform open source implementation of AFP (Apple Filing
-Protocol), the protocol used for file sharing on Apple II, Classic Mac
-OS, and Mac OS X. At the time of writing, AFP is one of several file sharing protocols with client support in macOS.
+Netatalk is a cross-platform [Free and Open Source](https://www.gnu.org/philosophy/floss-and-foss.en.html)
+implementation of AFP (Apple Filing Protocol), the protocol used for file sharing on Apple II, Classic Mac OS, and Mac OS X.
+At the time of writing, AFP is one of several file sharing protocols with client support in macOS.
 
-The Netatalk software runs on a *NIX host machine (Linux distro, *BSD distro, Solaris, or macOS) while a Mac client would connect to the file server via the Network drawer / Locations (on macOS) or the Chooser (on Classic Mac OS.)
+The Netatalk software runs on a *NIX host machine (Linux distro, *BSD distro, Solaris, or macOS)
+while a Mac client would connect to the file server via the Network drawer / Locations (on macOS)
+or the Chooser (on Classic Mac OS.)
 
 <img src="https://netatalk.io/gfx/network-drawer-macos15.png" alt="macOS Network Drawer screenshot" width="400">
 
