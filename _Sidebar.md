@@ -23,17 +23,20 @@ OS Specific Guides
 
 Tech Notes
 
-* [[CatalogSearch]]
 * [[Kerberos]]
 * [[Special Files and Folders]]
 * [[Spotlight]]
-* [[AppleTalk Kernel Module]]
-* [[Print Server]]
-* [[MacIP Gateway]]
 * [[MySQL CNID Backend]]
 * [[Slow AFP read performance]]
 * [[Limiting Time Machine volumes]]
 * [[Netatalk and ZFS nbmand property]]
+
+Vintage Computing
+
+* [[CatalogSearch]]
+* [[AppleTalk Kernel Module]]
+* [[Print Server]]
+* [[MacIP Gateway]]
 
 Development
 
