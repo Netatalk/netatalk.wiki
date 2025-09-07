@@ -8,6 +8,8 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 -   Update `NEWS.md` and commit the changes.
 
+-   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
+
 -   Refresh the localization po file (see also [[Work with Documentation]])
 
 ```
@@ -25,8 +27,6 @@ sudo meson install -C build
 -   Go to the netatalk.io code repo and commit the updated documentation
 
 -   Commit the refreshed `COMPILATION.md` file in the root
-
--   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
 ***Note*** For 3.x and 2.x branches, also update the version string in `VERSION`.
 
