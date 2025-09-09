@@ -51,27 +51,6 @@ ninja -C build uninstall
 
 ## Setting
 
-Edit `/usr/local/etc/afp.conf`.
-
-Ex:
-
-```
-[Global]
-
-[Homes]
-
-   basedir regex = /home
-
-[Test Volume]
-
-   path = /export/test1
-
-[My Time Machine Volume]
-
-   path = /export/timemachine
-   time machine = yes
-```
-
 It's recommended to enable extended attributes of filesystem. It's no
 problem in case of btrfs.
 
@@ -82,49 +61,17 @@ or edit `/etc/fstab` file.
 
 Ex:
 
-```
+```shell
  /dev/sdc2    /mountpoint    ext4    defaults,user_xattr,acl    0 2
 ```
-
-You should check firewall. AFP's port number is `548`. Zeroconf's port
-number is `5353`.
 
 ## Enabling and Starting
 
 You must run Avahi ahead of Netatalk.
 
-```
+```shell
 # systemctl enable avahi-daemon
 # systemctl enable netatalk
 # systemctl start avahi-daemon
 # systemctl start netatalk
-```
-
-## Spotlight Feature
-
-If you want to use Spotlight feature, set `spotlight = yes`.
-
-Set `spotlight = no` for Time Machine's volume. The mining for
-sparsebundle is wasteful.
-
-Ex:
-
-```
-[Global]
-
-   spotlight = yes
-
-[Homes]
-
-   basedir regex = /home
-
-[Test Volume]
-
-   path = /export/test1
-
-[My Time Machine Volume]
-
-   path = /export/timemachine
-   time machine = yes
-   spotlight = no
 ```
