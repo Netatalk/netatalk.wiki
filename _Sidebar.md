@@ -1,5 +1,6 @@
 Resources
 
+* [[Getting Started]]
 * [[FAQ]]
 * [[Troubleshooting]]
 * [[Connect to AFP Server]]
