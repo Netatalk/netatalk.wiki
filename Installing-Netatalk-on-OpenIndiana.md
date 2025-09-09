@@ -163,72 +163,10 @@ $ make
 $ sudo make install
 ```
 
-## Check
-
-Check features and paths, using `afpd -V`.
-
-```shell
-$ /usr/local/sbin/afpd -V
-afpd 3.1.6 - Apple Filing Protocol (AFP) daemon of Netatalk
-
-This program is free software; you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the
-Free Software Foundation; either version 2 of the License, or (at your
-option) any later version. Please see the file COPYING for further
-information and details.
-
-afpd has been compiled with support for these features:
-
-         AFP versions: 2.2 3.0 3.1 3.2 3.3 3.4
-        CNID backends: dbd last tdb
-     Zeroconf support: mDNSResponder
- TCP wrappers support: Yes
-        Quota support: Yes
-  Admin group support: Yes
-   Valid shell checks: Yes
-     cracklib support: Yes
-           EA support: ad | sys
-          ACL support: Yes
-         LDAP support: Yes
-        D-Bus support: Yes
-    Spotlight support: Yes
-        DTrace probes: Yes`
-
-             afp.conf: /usr/local/etc/afp.conf
-          extmap.conf: /usr/local/etc/extmap.conf
-      state directory: /usr/local/var/netatalk/
-   afp_signature.conf: /usr/local/var/netatalk/afp_signature.conf
-     afp_voluuid.conf: /usr/local/var/netatalk/afp_voluuid.conf
-      UAM search path: /usr/local/lib/netatalk//
- Server messages path: /usr/local/var/netatalk/msg/
-```
-
 ## Setting Up
 
-Edit `/usr/local/etc/afp.conf`.
-
-Ex:
-
-```ini
-[Global]
-
-[Homes]
-
-   basedir regex = /home
-
-[Test Volume]
-
-   path = /export/test1
-
-[My Time Machine Volume]
-
-   path = /export/timemachine
-   time machine = yes
-   vol size limit = 512000
-```
-
-You should check firewall. AFP's port number is `548`. Zeroconf's port
-number is `5353`.
+You should check that your firewall allows TCP traffic.
+AFP's port number is `548`. Zeroconf's port number is `5353`.
 
 ## Starting
 
