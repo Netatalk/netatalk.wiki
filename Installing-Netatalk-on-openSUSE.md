@@ -49,22 +49,6 @@ afpd -V
 ninja -C build uninstall
 ```
 
-## Setting
-
-It's recommended to enable extended attributes of filesystem. It's no
-problem in case of btrfs.
-
-If you use ext2,3 or 4, you should check it by `getfattr` and
-`setfattr` commands. If you use ACL, you shoud check it by `getfacl`
-and `setfacl` commands. If these are disabled, use `tune2fs` command
-or edit `/etc/fstab` file.
-
-Ex:
-
-```shell
- /dev/sdc2    /mountpoint    ext4    defaults,user_xattr,acl    0 2
-```
-
 ## Enabling and Starting
 
 You must run Avahi ahead of Netatalk.
