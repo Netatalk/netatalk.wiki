@@ -163,11 +163,6 @@ $ make
 $ sudo make install
 ```
 
-## Setting Up
-
-You should check that your firewall allows TCP traffic.
-AFP's port number is `548`. Zeroconf's port number is `5353`.
-
 ## Starting
 
 Start mDNSResponder.
