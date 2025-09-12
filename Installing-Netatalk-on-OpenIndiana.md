@@ -1,40 +1,54 @@
-# Install Netatalk
+# Install on OpenIndiana
 
-The unofficial OpenCSW package repository for Solaris and Solaris-likes distributes a [netatalk](https://www.opencsw.org/packages/CSWnetatalk/) binary package that can be installed through their package manager.
-
-For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
+In the absence of a binary netatalk package for OpenIndiana, we need to build it from source.
 
 - **[Installation Quick Start](https://netatalk.io/install)**
 
-# Install on OpenIndiana
+Below follow concrete steps how to install Netatalk on OpenIndiana Hipster 2025.06.
 
-This article describes how to install Netatalk 3.1 on OpenIndiana Hipster using the legacy Autotools build system.
+## Prepare build environment
 
-## Update system and install compiler toolchain
+As root, update the OpenIndiana system and then reboot
 
 ```shell
-$ sudo pfexec pkg image-update
-$ sudo pkg install build-essential crackle
+# pfexec pkg image-update
+# reboot
 ```
 
-## Build and install libtalloc
+Install the build toolchain and C compiler
 
 ```shell
-$ wget https://www.samba.org/ftp/talloc/talloc-2.4.1.tar.gz
-$ tar xvzf talloc-2.4.1.tar.gz
-$ cd talloc-2.4.1
-$ ./configure CC=gcc
-$ make
-$ sudo make install
+# pkg install build-essential build/meson ninja
+```
+
+Install mandatory netatalk dependencies
+
+The iniparser library isn't packaged in OpenIndiana, so let's build it from source.
+
+```shell
+# wget https://gitlab.com/iniparser/iniparser/-/archive/v4.2.6/iniparser-v4.2.6.tar.gz
+# tar xzf iniparser-v4.2.6.tar.gz
+# cd iniparser-v4.2.6
+# mkdir build
+# cd build
+# cmake ..
+# make all
+# make install
+```
+
+Install optional netatalk dependencies
+
+```shell
+# pkg install cmark cracklib database/mariadb-114/client database/mariadb-114/library talloc
 ```
 
 ## Build
 
-Extract a tarball.
+Extract a netatalk release tarball.
 
 ```shell
-$ tar xvf netatalk-3.1.8.tar.bz2
-$ cd netatalk-3.1.8
+# tar xzvf netatalk-4.3.2.tar.xz 
+# cd netatalk-4.3.2
 ```
 
 You should read the help message, in order to know configure options.
@@ -43,124 +57,26 @@ If the applicable libraries are installed, many options will be detected
 automatically.
 
 ```shell
-$ ./configure --help
+# meson configure
 ```
 
 Do configure! The following options are not auto-detected.
 
 ```shell
-$ ./configure \
-   PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
-   CFLAGS=-I/usr/include/gssapi \
-   --with-init-style=solaris \
-   --enable-krbV-uam \
-   --with-dbus-sysconf-dir=/etc/dbus-1/system.d \
-   --with-pam-confdir=/etc/pam.d \
-   --with-tracker-pkgconfig-version=1.0 \
-   --with-cracklib
+# meson setup build \
+    -Dbuildtype=release \
+    -Dpkg_config_path=/usr/mariadb/11.4/lib/pkgconfig \
+    -Dwith-dbus-sysconf-path=/usr/share/dbus-1/system.d \
+    -Dwith-iniparser-path=/usr\
+    -Dwith-tests=true
 ```
 
-On successful completion, you will see a report similar to the
-following:
+Build, test and install.
 
 ```shell
-Compilation summary:
-
-   CPPFLAGS       = -I$(top_srcdir)/include -I$(top_builddir)/include -I$(top_srcdir)
-   CFLAGS         = -D_U_="__attribute__((unused))" -g -O2
-   LIBS           = -lsendfile -lsocket -lnsl
-   PTHREADS:
-       LIBS   =
-       CFLAGS = -D_REENTRANT -pthreads
-   TRACKER:
-       LIBS   =  -ltracker-sparql-1.0 -lgio-2.0 -lgobject-2.0 -lgmodule-2.0 -lglib-2.0
-       CFLAGS =  -DFFI_NO_RAW_API -pthread -I/usr/include/tracker-1.0
-                 -I/usr/include/tracker-1.0/libtracker-sparql
-                 -I/usr/lib/amd64/libffi-3.2.1/include -I/usr/include/glib-2.0
-                 -I/usr/lib/amd64/glib-2.0/include -I/usr/include/pcre
-   SSL:
-       LIBS   =  -lcrypto -R/usr/lib -R/usr
-       CFLAGS =  -I/usr/include/openssl
-   LIBGCRYPT:
-       LIBS   = -lgcrypt -lgpg-error
-       CFLAGS =
-   PAM:
-       LIBS   =  -lpam
-       CFLAGS =
-   WRAP:
-       LIBS   = -lwrap
-       CFLAGS =
-   BDB:
-       LIBS   =  -ldb-5.1 -R/usr/lib
-       CFLAGS =
-   GSSAPI:
-       LIBS   =  -L/usr/lib -lgss -lkrb5
-       CFLAGS =  -I/usr/include/kerberosv5
-   ZEROCONF:
-       LIBS   =  -lavahi-common -lavahi-client
-       CFLAGS =  -D_REENTRANT
-   LDAP:
-       LIBS   =  -lldap
-       CFLAGS =
-   LIBEVENT:
-       LIBS.  =  -levent-2.1
-       CFLAGS =  -I/usr/include/libevent2
-   TALLOC:
-       LIBS   =  -L/usr/local/lib -Wl, -rpath,/usr/local/lib -ltalloc
-       CFLAGS =  -I/usr/local/include`
-
-Configure summary:
-
-   INIT STYLE:
-        solaris
-   AFP:
-        Extended Attributes: ad | sys
-        ACL support: yes
-        Spotlight: yes
-   CNID:
-        backends:  dbd last tdb
-   UAMS:
-        DHX     (PAM SHADOW)
-        DHX2    (PAM SHADOW)
-        RANDNUM (afppasswd)
-        Kerberos V
-        clrtxt  (PAM SHADOW)
-        guest
-   Options:
-        Zeroconf support:        yes
-        tcp wrapper support:     yes
-        quota support:           yes
-        admin group support:     yes
-        valid shell check:       yes
-        cracklib support:        yes
-        ACL support:             auto
-        Kerberos support:        yes
-        LDAP support:            yes
-        AFP stats via dbus:      yes
-        dtrace probes:           yes
-   Paths:
-        Netatalk lockfile:       /var/spool/locks/netatalk
-        init directory:          /lib/svc/manifest/network/
-        dbus system directory:   /etc/dbus-1/system.d
-        dubs daemon path:        /bin/dbus-daemon
-        tracker prefix:          /usr
-        tracker install prefix:  /usr
-        tracker manager:         /usr/bin/tracker daemon
-        pam config directory:    /etc/pam.d
-   Documentation:
-        Docbook:                 no
-```
-
-Docbook is only needed if you want to regenerate the manual from XML sources.
-
-The mysql CNID backend cannot be used. See [Netatalk-admins
-ML](http://marc.info/?l=netatalk&m=139496475903793&w=2).
-
-Make and install.
-
-```shell
-$ make
-$ sudo make install
+# meson compile -C build
+# meson test -C build
+# meson install -C build
 ```
 
 ## Starting
