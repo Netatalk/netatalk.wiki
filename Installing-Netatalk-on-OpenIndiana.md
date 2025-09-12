@@ -1,4 +1,4 @@
-# Install on OpenIndiana
+# Build on OpenIndiana
 
 In the absence of a binary netatalk package for OpenIndiana, we need to build it from source.
 
@@ -39,7 +39,7 @@ The iniparser library isn't packaged in OpenIndiana, so let's build it from sour
 Install optional netatalk dependencies
 
 ```shell
-# pkg install cmark cracklib database/mariadb-114/client database/mariadb-114/library talloc
+# pkg install cmark cracklib database/mariadb-114/client database/mariadb-114/library
 ```
 
 ## Build
@@ -65,9 +65,8 @@ Do configure! The following options are not auto-detected.
 ```shell
 # meson setup build \
     -Dbuildtype=release \
-    -Dpkg_config_path=/usr/mariadb/11.4/lib/pkgconfig \
+    -Dpkg_config_path=/usr/lib/pkgconfig \
     -Dwith-dbus-sysconf-path=/usr/share/dbus-1/system.d \
-    -Dwith-iniparser-path=/usr\
     -Dwith-tests=true
 ```
 
