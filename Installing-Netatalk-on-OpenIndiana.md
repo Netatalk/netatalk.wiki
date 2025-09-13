@@ -67,6 +67,7 @@ Do configure! The following options are not auto-detected.
     -Dbuildtype=release \
     -Dpkg_config_path=/usr/lib/pkgconfig \
     -Dwith-dbus-sysconf-path=/usr/share/dbus-1/system.d \
+    -Dwith-iniparser-path=/usr/local \
     -Dwith-tests=true
 ```
 
