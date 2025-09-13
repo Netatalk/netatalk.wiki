@@ -31,7 +31,7 @@ The iniparser library isn't packaged in OpenIndiana, so let's build it from sour
 # cd iniparser-v4.2.6
 # mkdir build
 # cd build
-# cmake ..
+# cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr/local ..
 # make all
 # make install
 ```
