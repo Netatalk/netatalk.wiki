@@ -107,7 +107,7 @@ When a new directory is accessed/added, dirlookup() recursively calls itself unt
 Every recursive lookup also results in many more stat calls. So even opening a small folder directly, still requires stat'ing every level of the whole path to be pushed into the page cache.
 
 If the dircache is small, or there are lots of path enumerations causing the dircache LRU to suffer from scan evictions, the parent cache entries get purged.
-This cuases a cascade effect of recursive lookups and stats calls to restore the broken cache path.
+This can cause a cascade effect of recursive lookups and stats calls to restore the broken cached path.
 
 Future changes will increase the maximum size of the dircache once performance issues are addressed.
 
