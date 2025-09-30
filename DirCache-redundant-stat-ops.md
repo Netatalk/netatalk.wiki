@@ -328,7 +328,7 @@ expunged: 10, invalid_on_use: 2,
 
 ---
 
-## Conclusion: The Compound Effect
+## Conclusion:
 
 The real benefit of this optimization isn't just the eliminated stat() calls—it's the compound effect across the entire storage stack:
 
@@ -341,6 +341,13 @@ By understanding how cache layers interact and compete, we can make intelligent 
 3. **Probabilistic validation maintains correctness while improving performance**
 4. **Reducing I/O helps every layer of the storage stack**
 5. **Small changes can have compound effects**
+
+**By default nothing changes, as the default value for `dircache validation freq = 1`. To try this speed up, configure it;
+```
+dircache validation freq = 1-100
+dircache metadata window = 60-3600
+dircache metadata threshold = 10-1800
+```
 
 ---
 
