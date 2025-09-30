@@ -2,7 +2,7 @@
 
 ## Introduction: The Invisible Performance Tax
 
-When you access a file on a network share, you're triggering a cascade of operations through multiple cache layers. Each layer tries to optimize performance, but they can work against each other in surprising ways. This article explores how Netatalk's new probabilistic directory cache validation reduces I/O by understanding and working with the storage page cache.
+When you access a file on a network share, you're triggering a cascade of operations through multiple cache layers. Each layer tries to optimize performance, but they can work against each other in surprising ways. This article explores how Netatalk's new probabilistic directory cache validation [2447](https://github.com/Netatalk/netatalk/pull/2447) reduces I/O by working with the storage page cache.
 
 ---
 
