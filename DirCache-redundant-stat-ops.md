@@ -342,7 +342,8 @@ By understanding how cache layers interact and compete, we can make intelligent 
 4. **Reducing I/O helps every layer of the storage stack**
 5. **Small changes can have compound effects**
 
-**By default nothing changes, as the default value for `dircache validation freq = 1`. To try this speed up, configure it;
+**By default nothing changes, as the default value for `dircache validation freq = 1`.**
+To try this speed up, configure it;
 ```
 dircache validation freq = 1-100
 dircache metadata window = 60-3600
