@@ -1,7 +1,7 @@
 ## Overview
 
-Starting with version 3.1.0, Netatalk includes a compatibility layer for Apple's
-Spotlight technology for searching AFP volumes.
+Starting with version 3.1.0, Netatalk supports file indexing on AFP shared volumes that can be searched by
+[macOS Spotlight](https://support.apple.com/guide/mac-help/search-with-spotlight-mchlp1008/mac).
 
 This feature uses a backend that is built on a metadata store, indexing
 and search engine provided by [Gnome LocalSearch](https://gnome.pages.gitlab.gnome.org/localsearch/index.html)
