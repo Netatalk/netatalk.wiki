@@ -32,6 +32,7 @@ Tech Notes
 * [[Slow AFP read performance]]
 * [[Limiting Time Machine volumes]]
 * [[Netatalk and ZFS nbmand property]]
+* [[DirCache redundant stat ops]]
 
 Retro AFP
 
