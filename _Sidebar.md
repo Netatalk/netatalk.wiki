@@ -39,7 +39,7 @@ Retro AFP
 * [[AppleTalk Kernel Module]]
 * [[CatalogSearch]]
 * [[MacIP Gateway]]
-* [[Print Server]]
+* [[PAP Print Server]]
 
 Development
 
