@@ -33,18 +33,19 @@ In case the build script didn't activate it for you, do this to make launchd to 
 
 ```
 sudo launchctl enable system/io.netatalk.daemon
-launchctl start netatalk
 ```
+
+After a reboot, netatalk should be running.
 
 Underneath the hood we use a controller script called `netatalkd` that sets up the required environment.
 
-To start netatalk daemons:
+To start netatalk daemons one-off:
 
 ```
 sudo netatalkd start
 ```
 
-To stop netatalk daemons:
+To stop netatalk daemons one-off:
 
 ```
 sudo netatalkd stop
