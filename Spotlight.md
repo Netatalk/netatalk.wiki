@@ -13,20 +13,7 @@ See the [Developers Readme](https://netatalk.io/developer) for technical documen
 
 Spotlight allows you to search both for file names as well as file contents.
 
-## Changelog
-
--   STP1: initial release
--   STP2: basic build fixes
--   STP3: full support for complex Spotlight queries and many metadata
-    attributes
--   STP4: add support for the older Tracker 0.6 RDF API, eg on Solaris
-    and derived platforms
--   3.1.0-alpha1: add support for Tracker from OpenCSW on Solaris
--   3.1.0-beta1: moved documentation to the main manual
-
-## Technical usage notes
-
-### Using Tracker commandline tools on the server
+## Using Tracker commandline tools on the server
 
 Netatalk must be running, commands must be executed as root and some
 environment variables must be set up.
@@ -50,7 +37,7 @@ When using Tracker from OpenCSW you must also update your PATH:
 
     # export PATH=/opt/csw/bin:$PATH
 
-#### Troubleshooting
+### Troubleshooting
 
 If you are seeing an error like this when you try to interact with
 tracker:
@@ -60,7 +47,7 @@ tracker:
 Please make sure you have the environment variables set up as
 described above.
 
-#### Common Tracker commands
+### Common Tracker commands
 
 Querying Tracker status:
 
@@ -86,7 +73,7 @@ Search Tracker:
 
 >     # tracker search QUERY
 
-#### Advanced Tracker command line configuration
+### Advanced Tracker command line configuration
 
 Tracker stores its configuration via Gnome dconf backend which can be
 modified with the command **gsettings**.
