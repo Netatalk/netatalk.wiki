@@ -1,8 +1,9 @@
 # AppleTalk Print Server
 
-Netatalk (all versions except v3) provides an AppleTalk compatible printer server daemon called [papd](https://netatalk.io/manual/en/papd.8). It can leverage the CUPS backend to share modern printers with vintage Macs.
+Netatalk (all versions except v3) provides an AppleTalk compatible printer server daemon called [papd](https://netatalk.io/manual/en/papd.8).
+Built on PAP (Printer Access Protocol), it can leverage the CUPS backend to share modern printers with vintage Macs.
 
-Shared printers can be accessed through the Apple LaserWriter Chooser extension.
+Shared printers can be accessed through the Apple LaserWriter Chooser extension on Classic Mac OS clients.
 
 ![Chooser LaserWriter screenshot](https://netatalk.io/gfx/print_server_1.png)
 
