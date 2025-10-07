@@ -1,4 +1,4 @@
-# AFÅ SSH tunneling
+# AFP SSH tunneling
 
 Until circa Mac OS X 10.6, Apple provided an option called "Allow Secure
 Connections Using SSH" when mounting an AFP volume.
