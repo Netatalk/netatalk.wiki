@@ -1,6 +1,6 @@
 # Configure Netatalk and Samba
 
-Recent Netatalk (v3 and later) and Samba can store metadata in a compatible format.
+Netatalk v3 and later and Samba can store EA metadata in a mutually compatible format.
 
 Using this way, the following access becomes possible.
 
@@ -8,10 +8,11 @@ Using this way, the following access becomes possible.
 -   from Mac to Samba
 -   from Windows to Samba
 
-**WARNING:** The *ea = samba* format and *ea = sys* (default) metadata formats
-are **NOT** mutually compatible, and there currently isn't a way to convert between the two.
+**WARNING:** The *ea = samba* format and *ea = sys* (Netatalk default) metadata formats
+are **NOT** compatible, and there currently isn't an automated way to convert between the two.
 
-You have to pick one when setting up a new volume and stick with it.
+If you have a Netatalk volume using the default settings and want to share it over Samba,
+the recommended migration path is to copy files from one volume to another using an AFP client.
 
 ## Netatalk
 
