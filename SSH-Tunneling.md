@@ -3,8 +3,8 @@
 Until circa Mac OS X 10.6, Apple provided an option called "Allow Secure
 Connections Using SSH" when mounting an AFP volume.
 
-It might be challenging to configure a modern SSH server to accept the ancient
-cryptography of 90s and 00s Mac clients, this feature might be relevant only
+As it might be challenging to configure a modern SSH server to accept the ancient
+cryptography of 90s and 00s Mac clients, this feature is likely relevant only
 when combining retro AFP hosts and clients.
 
 ## Manually tunneling an AFP session
