@@ -119,11 +119,11 @@ The page cache operates at memory speed when it hits, making overhead hard to me
 
 The real cost isn't the individual `stat()` calls—it's the **cascade effect**:
 - Your working set gets evicted from page cache
-- Database queries slow down
+- Filesystem queries slow down
 - Application data must be re-read from disk
 - Overall system responsiveness degrades
 
-However, there is only a single Page Cache per kernel. So this new dircache change in Netatalk to trust the cache, means less interference with other services on the same instance.
+However, there is only a single Page Cache per kernel. So this new dircache change in Netatalk to validate dircache periodically means less interference with other services on the same instance.
 
 ---
 
@@ -139,7 +139,7 @@ flowchart TD
     
     Request --> DC_Check{In Directory<br/>Cache?}
     
-    DC_Check -->|Cache Hit| DC_Valid{Validate?}
+    DC_Check -->|Cache Hit| DC_Valid{Validate (STAT)?}
     DC_Check -->|Cache Miss| CNID_Query[Query CNID Database]
     
     DC_Valid -->|Every Nth request| Validate[stat filesystem]
