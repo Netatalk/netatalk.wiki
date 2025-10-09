@@ -139,7 +139,7 @@ flowchart TD
     
     Request --> DC_Check{In Directory<br/>Cache?}
     
-    DC_Check -->|Cache Hit| DC_Valid{STAT Validate?}
+    DC_Check -->|Cache Hit| DC_Valid{Validate?}
     DC_Check -->|Cache Miss| CNID_Query[Query CNID Database]
     
     DC_Valid -->|Every Nth request| Validate[stat filesystem]
