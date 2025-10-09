@@ -106,10 +106,10 @@ Each directory entry, stores its parent ID, and each parent ID has its own direc
 When a new directory is accessed/added, dirlookup() recursively calls itself until it finds a cached ancestor or reaches volume root.
 Every recursive lookup also results in many more stat calls. So even opening a small folder directly, still requires stat'ing every level of the whole path to be pushed into the page cache.
 
-If the dircache is small, or there are lots of path enumerations causing the dircache LRU to suffer from scan evictions, the parent cache entries get purged.
-This can cause a cascade effect of recursive lookups and stats calls to restore the broken cached path.
+If the dircache max size is small (by default just 8192 entries), as you move around your file share, old entries are pushed off (evicted) as new ones are added. This high entry rotation is known as "scan eviction" and means by the time you want to go back to a previous directory and read a cached entry, it has likely already been evicted which can cause a cascade effect of recursive lookups and stats calls to restore the broken cached paths if parent entries are evicted. So unless your whole file server has less than 8192 file and directories, it is recommended to increase the `dircachesize` value in afp.conf (https://netatalk.io/manual/en/afp.conf.5).
 
-Future changes will increase the maximum size of the dircache once performance issues are addressed.
+Future releases will increase the maximum size of the dircache once existing performance issues are addressed.
+We are also considering retaining directories over files during eviction to reduce recursive path discoveries after parent folders are evicted.
 
 ---
 
@@ -123,7 +123,7 @@ The real cost isn't the individual `stat()` calls—it's the **cascade effect**:
 - Application data must be re-read from disk
 - Overall system responsiveness degrades
 
-However, there is only a single Page Cache per kernel. So this change means less interference with other services on the same instance.
+However, there is only a single Page Cache per kernel. So this new dircache change in Netatalk to trust the cache, means less interference with other services on the same instance.
 
 ---
 
