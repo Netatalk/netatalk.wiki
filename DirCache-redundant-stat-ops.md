@@ -267,14 +267,20 @@ graph TB
         DC2 --> DC3[Validated 1/N times]
         DC3 --> DC4[Evicted when full]
     end
-    
+```
+
+```mermaid
+graph TB
     subgraph "Page Cache"
         PC1[Page Loaded]
         PC1 --> PC2[Active List]
         PC2 --> PC3[Inactive List]
         PC3 --> PC4[Reclaimed under pressure]
     end
-    
+```
+
+```mermaid
+graph TB
     subgraph "ZFS ARC"
         ARC1[Block Cached]
         ARC1 --> ARC2[MRU List]
