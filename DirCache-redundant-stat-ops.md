@@ -83,7 +83,7 @@ sequenceDiagram
             Disk->>PageCache: Load metadata
             Note over PageCache: Page-Cache Evicts something else!
         end
-        PageCache->>Netatalk: Return metadata
+        PageCache->>Netatalk: Store and Return metadata
     end
     
     Netatalk->>Client: Return validated list
