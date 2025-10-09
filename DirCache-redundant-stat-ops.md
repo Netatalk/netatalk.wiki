@@ -265,7 +265,7 @@ graph TB
         DC1[Entry Added]
         DC1 --> DC2[LRU Queue]
         DC2 --> DC3[Validated 1/N times]
-        DC3 --> DC4[Evicted when full]
+        DC3 --> DC4[LRU Evicted when full]
     end
 ```
 
@@ -275,7 +275,7 @@ graph TB
         PC1[Page Loaded]
         PC1 --> PC2[Active List]
         PC2 --> PC3[Inactive List]
-        PC3 --> PC4[Reclaimed under pressure]
+        PC3 --> PC4[LRU Reclaimed under pressure]
     end
 ```
 
@@ -286,7 +286,7 @@ graph TB
         ARC1 --> ARC2[MRU List]
         ARC2 --> ARC3[MFU List]
         ARC3 --> ARC4[Ghost Lists]
-        ARC4 --> ARC5[Evicted by ARC sizing]
+        ARC4 --> ARC5[ARC Evicted by ARC sizing]
     end
 ```
 
