@@ -359,3 +359,5 @@ dircache metadata threshold = 10-1800
 ---
 
 *This optimization is available in Netatalk 4.4+ with configurable validation frequency via the `dircache validation freq` parameter.*
+
+Developed and Authored by Andy Lemin, with Contributions from the Netatalk team.
