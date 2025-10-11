@@ -13,7 +13,7 @@ but no complete implementation is known to the netatalk project at the time of w
 # AppleTalk Kernel Module
 
 Netatalk relies on AppleTalk support in the kernel to make use of the DDP transport layer.
-The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected,
+The *atalkd* daemon will attempt to dynamically load the kernel module if not detected,
 and errors out with the following message if all attempts fail:
 
 ```
@@ -35,7 +35,16 @@ To check if your kernel has AppleTalk support, first start the *atalkd* daemon, 
 $ lsmod | grep appletalk
 ```
 
-If no ```appletalk``` module is detected, you have the option of compiling a new kernel with AppleTalk networking enabled.
+Some default distribution kernels have already compiled Appletalk DDP
+as a module, you may have to edit your */etc/modules.conf* to include this line:
+
+```
+alias net-pf-5 appletalk
+```
+
+Before making any changes, check your distribution documentation about editing */etc/modules.conf*.
+
+If no *appletalk* module is detected, you have the option of compiling a new kernel with AppleTalk networking enabled.
 
 In the *menuconfig* structure, you can find the module under:
 
@@ -43,18 +52,8 @@ In the *menuconfig* structure, you can find the module under:
 Networking support ---> Networking options ---> Appletalk protocol support
 ```
 
-Some default distribution kernels have already compiled Appletalk DDP
-as a module, you may have to edit your /etc/modules.conf to include:
-"alias net-pf-5 appletalk ".
-
-Note: check your distribution documentation about editing
-/etc/modules.conf.
-
 For more complete information about the Linux kernel see the
 [Kernel-HOWTO](http://www.linuxdoc.org/HOWTO/Kernel-HOWTO.html).
-
-A note for Red Hat users: You may need to install the glibc-devel
-package to be able to compile Netatalk correctly.
 
 ### Broadcast packets handling issue
 
