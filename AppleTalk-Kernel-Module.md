@@ -83,7 +83,7 @@ BSD-derived operating system.
 ## Solaris
 
 Older versions of Netatalk (until v2.3) distributed code for a Solaris STREAMS module that implemented AppleTalk,
-located under `sys/solaris` in the netatalk source tree.
+located under *sys/solaris* in the netatalk source tree.
 It was written for the SPARC architecture only.
 
 ## Generic
