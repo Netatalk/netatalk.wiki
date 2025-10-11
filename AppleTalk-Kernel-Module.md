@@ -1,14 +1,6 @@
 # AppleTalk Networking
 
-This document describes using Netatalk with [AppleTalk](https://en.wikipedia.org/wiki/AppleTalk) networking.
-
-Netatalk supplies two different types of AFP servers and both can run at the same time.
-Classic AFP requires running both **afpd** and **atalkd**, while AFP over TCP only requires running **afpd**.
-
-Classic AFP (or AFP over DDP) depends on an AppleTalk network stack, typically provided by the host OS kernel.
-
-A userland AppleTalk network stack is considered feasible and is known to have been prototyped,
-but no complete implementation is known to the netatalk project at the time of writing.
+This document describes how to get started with [AppleTalk](https://en.wikipedia.org/wiki/AppleTalk) networking.
 
 # AppleTalk Kernel Module
 
@@ -26,6 +18,9 @@ Many major Linux distros, such as Alpine, Debian, and Ubuntu, ship with the Appl
 Other distros, notably Fedora and other Red Hat derivatives, ship it as an optional kernel module,
 and may have an active blacklisting in the default configuration that needs to be disabled first.
 See the [[Installing Netatalk on Fedora Linux]] guide for more info.
+
+*Note:* A userland AppleTalk network stack is considered feasible and is known to have been prototyped,
+but no complete implementation is known to the netatalk project at the time of writing.
 
 ## Linux
 
