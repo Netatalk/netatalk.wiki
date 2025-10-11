@@ -29,7 +29,7 @@ See the [[Installing Netatalk on Fedora Linux]] guide for more info.
 
 ## Linux
 
-To check if your kernel has AppleTalk support, first start the ```atalkd``` daemon, then issue this command and inspect the output:
+To check if your kernel has AppleTalk support, first start the *atalkd* daemon, then issue this command and inspect the output:
 
 ```
 $ lsmod | grep appletalk
