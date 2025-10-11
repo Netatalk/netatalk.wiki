@@ -63,40 +63,4 @@ There is a [patch](https://gist.github.com/VinDuv/4db433b6dce39d51a5b7847ee749b2
 
 ## NetBSD
 
-Kernel support for AppleTalk appeared in NetBSD 1.3 in April 1997.
-See the [NetBSD 1.3 release notes](http://www.netbsd.org/changes/changes-1.3.html)
-
-The NetBSD kernel comes with an AppleTalk kernel module, confusingly named *netatalk*, located under *sys/netatalk* in the kernel source tree.
-
 The AppleTalk kernel module is available in NetBSD's default configuration, and should work with *atalkd* out of the box.
-
-## Other BSDs
-
-Kernel support for AppleTalk appears in FreeBSD 2.2-current
-dated after 12 September 1996, as well as OpenBSD 2.2,
-or openbsd-current dated after Aug 1, 1997.
-
-However, both distributions deprecated AppleTalk in the 2010s.
-You can still run Netatalk as an AFP over TCP server on any
-BSD-derived operating system.
-
-## Solaris
-
-Older versions of Netatalk (until v2.3) distributed code for a Solaris STREAMS module that implemented AppleTalk,
-located under *sys/solaris* in the netatalk source tree.
-It was written for the SPARC architecture only.
-
-## Generic
-
-If you would like AppleTalk support on another operating system,
-you will need either need a kernel module for your operating system,
-or a userland AppleTalk stack.
-
-Look at the above Solaris STREAMS module if your operating system supports
-that framework.
-
-Otherwise, look at the ddp code in NetBSD if your operating system
-is BSDish in nature.
-
-If your operating system looks different than these two cases,
-you'll have to roll your own implementation.
