@@ -23,7 +23,7 @@ Address family not supported by protocol
 At the time of writing, Linux and NetBSD are known to have actively maintained AppleTalk kernel modules.
 Many major Linux distros, such as Alpine, Debian, and Ubuntu, ship with the AppleTalk module enabled out of the box.
 
-Other distros, notably Fedora and other Red Hat derivatives, ship is as an optional kernel module,
+Other distros, notably Fedora and other Red Hat derivatives, ship it as an optional kernel module,
 and may have an active blacklisting in the default configuration that needs to be disabled first.
 See the [[Installing Netatalk on Fedora Linux]] guide for more info.
 
