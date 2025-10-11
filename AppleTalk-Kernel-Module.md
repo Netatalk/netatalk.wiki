@@ -1,10 +1,7 @@
-# AppleTalk Networking
-
-This article describes how to get started with [AppleTalk](https://en.wikipedia.org/wiki/AppleTalk) networking.
-
 # AppleTalk Kernel Module
 
-Netatalk relies on AppleTalk support in the kernel to make use of the DDP transport layer for AFP.
+Netatalk relies on [AppleTalk](https://en.wikipedia.org/wiki/AppleTalk) support in the kernel
+to make use of the DDP transport layer for AFP.
 The *atalkd* daemon will attempt to dynamically load the kernel module if not detected,
 and errors out with the following message if all attempts fail:
 
