@@ -10,7 +10,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 -   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
--   Configure netatalk with manual, tests, and localization (requires `po4a`, `cmark-gfm` or `pandoc`, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
+-   Configure netatalk with manual, tests, and localization (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
 
 ```
 meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=true -Dwith-manual-install-path=/path/to/netatalk.io/manual
@@ -23,25 +23,11 @@ meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=tru
 -   Merge and install the localization(s)
 
 ```
-sudo meson install -C build
-```
-
--   Go to the netatalk.io code repo and commit the updated documentation
-
-***Note*** For 3.x and 2.x branches, also update the version string in `VERSION`.
-
--   Configure netatalk with manual and tests (requires `cmark-gfm` or `pandoc`, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
-
-```
-meson setup build -Dwith-appletalk=true -Dwith-testsuite=true
-```
-
-- Compile and install netatalk (the latter will put the updated documentation in the specified netatalk.io code repo)
-
-```
 meson compile -C build
 meson install -C build
 ```
+
+-   Go to the netatalk.io code repo and commit the updated documentation
 
 -   Run the distribution script, and fix any errors
 
