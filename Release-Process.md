@@ -13,7 +13,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 -   Configure netatalk with manual, tests, and localization (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
 
 ```
-meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=true -Dwith-manual-install-path=/path/to/netatalk.io/manual
+meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=true -Dwith-docs-install-path=/path/to/cloned/netatalk.io
 ```
 
 -   Commit the refreshed `COMPILATION.md` file in the root
