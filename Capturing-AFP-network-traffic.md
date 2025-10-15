@@ -1,43 +1,45 @@
-# GUI Tool for packet capturing
+# Tools for capturing AFP network traffic
 
-You can use a nice program called
+## GUI Tool for packet capturing
+
+On macOS, you can use a nice program called
 [CocoaPacketAnalyzer](https://www.tastycocoabytes.com/)
 in order to capture AFP network traffic.
 
-## Step 1
+### Step 1
 
 Download and extract the program from the above link.
 
-## Step 2
+### Step 2
 
 Start it.
 
-## Step 3
+### Step 3
 
 Press “Capturing”.
 
 <img src="https://netatalk.io/gfx/pic1.png" alt="Press Capturing">
 
-## Step 4
+### Step 4
 
 In the dialog window that opens, choose the active network interface.
 The first time, you may be asked to scan for interfaces.
 
 <img src="https://netatalk.io/gfx/pic21.png" alt="Choose network interface">
 
-## Step 5
+### Step 5
 
 Enter “port 548” as the filter expression.
 
 <img src="https://netatalk.io/gfx/pic31.png" alt="Enter filter expression">
 
-## Step 6
+### Step 6
 
 When ready to do the actual trace, press “start.”
 When done with the trace, press “stop.”
 Minimize activities on the AFP volume and perform only necessary actions.
 
-## Step 7
+### Step 7
 
 Finally, choose “Save” from the “File” menu to save the trace to a file.
 
@@ -45,7 +47,7 @@ Finally, choose “Save” from the “File” menu to save the trace to a file.
 rather than the one available in the App Store.
 The latter can only analyze pcap logs, and not capture them.
 
-# Using tcpdump with a ringbuffer
+## Using tcpdump with a ringbuffer
 
 Another useful thing only available in Terminal with tcpdump is using a
 ringbuffer:
@@ -61,7 +63,3 @@ last 10-20 MB will be saved and available for analysis.
 **Author**
 
 > Ralph Böhme
-
-**Published on**
-
-> August 29, 2012
