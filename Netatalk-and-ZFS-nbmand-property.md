@@ -101,10 +101,8 @@ int main(int argc, char *argv[])
 }
 ```
 
-**Author**
+---
+
+**Article author**
 
 > Ralph Böhme
-
-**Published on**
-
-> April 17, 2012
