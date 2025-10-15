@@ -32,7 +32,6 @@ Tech Notes
 * [[Slow AFP read performance]]
 * [[Limiting Time Machine volumes]]
 * [[Netatalk and ZFS nbmand property]]
-* [[DirCache redundant stat ops]]
 
 Retro AFP
 
@@ -51,5 +50,4 @@ Development
 * [[Release Process]]
 * [[Testing]]
 * [[Using GDB to Analyze a Crash]]
-* [[Using libatalk from third party apps]]
 * [[Capturing AFP network traffic]]
