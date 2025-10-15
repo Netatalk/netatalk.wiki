@@ -41,10 +41,8 @@ $ sysctl net.inet.tcp.delayed_ack
 2
 ```
 
-**Author**
+---
+
+**Article author**
 
 > Ralph Böhme
-
-**Published on**
-
-> April 8, 2010
