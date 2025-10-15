@@ -25,6 +25,7 @@ OS Specific Guides
 
 Tech Notes
 
+* [[Capturing AFP network traffic]]
 * [[Kerberos]]
 * [[Special Files and Folders]]
 * [[Spotlight]]
@@ -50,4 +51,3 @@ Development
 * [[Release Process]]
 * [[Testing]]
 * [[Using GDB to Analyze a Crash]]
-* [[Capturing AFP network traffic]]
