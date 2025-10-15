@@ -60,6 +60,8 @@ This limits the captured data to two capture files (-W 2) with a size of
 10 MB each (-C 10). This way for large amount of AFP traffic, only the
 last 10-20 MB will be saved and available for analysis.
 
-**Author**
+---
+
+**Article author**
 
 > Ralph Böhme
