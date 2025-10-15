@@ -42,10 +42,8 @@ The upcoming release of Netatalk 2.1 will have a new volume option
 ***volsizelimit*** which can be used to
 present the AFP client a fake volume size.
 
-**Author**
+---
+
+**Article author**
 
 > Ralph Böhme
-
-**Published on**
-
-> December 1, 2011
