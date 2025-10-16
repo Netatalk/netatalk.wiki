@@ -7,7 +7,7 @@ You can use gdb to detect where and possibly why an afpd process crashes. The fo
 1. Connect to the server, login and wait for the volume list to show up, but do not select a volume yet.
 1. Open a console on the server as root and get the process list with ps. Look for an afpd process, where the uid matches the user you just logged in with (test1 in this example).
 
-```
+```shell
 server:# ps -ef | grep afpd
 UID        PID  PPID  C STIME TTY          TIME CMD
 ...
@@ -18,7 +18,7 @@ test1     2398  2396  0 12:45 ?        00:00:00 /usr/local/sbin/afpd ...
 
 now fire up gdb and tell it to connect to the afpd process, use the afpd path and pid as shown by ps
 
-```
+```shell
 server:# gdb /usr/local/sbin/afpd 2398
 GNU gdb 5.3
 Copyright 2002 Free Software Foundation, Inc.
@@ -29,7 +29,7 @@ Copyright 2002 Free Software Foundation, Inc.
 
 simply type
 
-```
+```shell
 (gdb) c
 ```
 
@@ -38,7 +38,7 @@ simply type
 Now go back to your Mac client and open a volume
 When the afpd process crashes, you should get something similar to this from gdb
 
-```
+```shell
 Program received signal SIGSEGV, Segmentation fault.
 0x400c56b2 in memmove (dest=0x4016e2e5, src=0x4016e24c, len=515187639)
     at ../sysdeps/generic/memmove.c:98
@@ -48,7 +48,7 @@ Program received signal SIGSEGV, Segmentation fault.
 
 Please copy this message and the type
 
-```
+```shell
 (gdb) bt
 ```
 
@@ -56,7 +56,7 @@ and press enter.
 
 This should produce something like this:
 
-```
+```shell
 (gdb) bt
 #0  0x400c56b2 in memmove (dest=0x4016e2e5, src=0x4016e24c, len=515187639)
     at ../sysdeps/generic/memmove.c:98
