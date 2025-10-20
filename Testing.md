@@ -61,7 +61,7 @@ There are otherwise no notable differences bewteen the two.
 
 After installing Docker, or Docker Desktop;
 
-Build Container Image: `docker build --no-cache -f testsuite_alp.Dockerfile -t netatalk-test:latest .`
+Build Container Image: `docker build --no-cache -f distrib/docker/testsuite_alp.Dockerfile -t netatalk-test:latest .`
 
 Initialize Container and run Netatalk: 
 
