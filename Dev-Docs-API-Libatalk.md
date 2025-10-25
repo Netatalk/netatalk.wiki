@@ -19,7 +19,6 @@ The libatalk library provides the core functionality for Netatalk's AFP implemen
 ```
 libatalk/
 ├── adouble/     # AppleDouble format handling
-├── bstring/     # String manipulation utilities
 ├── cnid/        # CNID database interface
 ├── compat/      # Platform compatibility layer
 ├── dsi/         # DSI protocol implementation
