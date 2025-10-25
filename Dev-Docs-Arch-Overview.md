@@ -451,7 +451,7 @@ enum logtypes {
     logtype_atalkd,   // AppleTalk daemon
     logtype_papd,     // Printer Access Protocol daemon
     logtype_uams,     // User Authentication Modules
-    logtype_fce,      // File Change Events
+    logtype_fce,      // Filesystem Change Events
     logtype_ad,       // AppleDouble metadata
     logtype_sl        // Spotlight search
 };
