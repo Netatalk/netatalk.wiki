@@ -251,7 +251,7 @@ The system uses a sophisticated INI-based configuration:
 
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant afpd as AFP Daemon
     participant cnid as CNID System
     participant fs as Filesystem
