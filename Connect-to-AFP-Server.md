@@ -5,7 +5,15 @@ Classic Mac OS and earlier OSX can be a daunting task. This page aims to
 summarize a handful of tips & tricks for getting started with and
 troubleshooting your vintage Mac network.
 
-## Connect from a Mac client with TCP
+The most common use case is the native AFP client that's built in with
+most versions of Mac OS.
+
+On Linux you can choose between one of several open source AFP clients:
+afpfs-ng, afp-perl, or the built-in AFP client in GNOME Files (Nautilus.)
+
+## Mac OS Client
+
+### Connect over TCP
 
 If you have configured Netatalk with support for Zeroconf (for Mac OS X
 10.2 or later) or SLP (if running Netatalk 2.x; for Mac OS X 10.0 and 10.1) service discovery
@@ -30,14 +38,14 @@ On Mac OS X 10.8 or earlier, enter the **Go** menu, **Connect to Server**, enter
 afp://\[ip address\], Connect, and then the same username and
 password as above.
 
-### TCP Troubleshooting
+#### TCP Troubleshooting
 
 Netatalk comes with a handy tool for inquiring the status of an AFP
 server, `asip-status`, regardless of whether it's run by Netatalk or a
 real Mac. Pass the ip (v4/v6) address or "localhost" to the script to
 get a status summary of a running AFP server.
 
-## Connect with AppleTalk
+### Connect over AppleTalk
 
 Note: Netatalk 4.x or 2.x is required for AppleTalk networking.
 
@@ -60,7 +68,7 @@ file server should be detected automatically.
 On Mac OS X 10.8 or earlier, open the Finder and select Network from the
 left drawer. The file server should be detected automatically.
 
-### AppleTalk Troubleshooting
+#### AppleTalk Troubleshooting
 
 Bootstrapping an AppleTalk network can be fiddly on a modern network.
 
@@ -89,7 +97,7 @@ NBP. This can happen when the other daemons start before `atalkd`. In
 this case, wait until `atalkd` is fully started, and then restart
 `netatalk` and any AppleTalk services you were running.
 
-## Mac Emulators
+### Mac Emulators
 
 The AFP share can be accessed also from within a Mac emulator with a
 network bridge, such as Basilisk II.
@@ -101,7 +109,7 @@ TCP/IP control panel, configure DHCP and make sure you can ping the host
 system with OTTool or similar utility. At this point, you should be able
 to reach the shared drive through TCP, if not DDP.
 
-# Cross-Platform Client
+## Cross-Platform Clients
 
 It is possible to connect to an AFP server from a non-Mac machine by using a cross-platform open source AFP client called `afpfs-ng`.
 
