@@ -19,7 +19,8 @@ Netatalk implements a multi-layered architecture that provides Apple Filing Prot
 ```mermaid
 graph TB
     subgraph "Client Layer"
-        A[Mac Clients] --> B[AFP Protocol]
+        A[Mac AFP Clients] --> B[AFP Protocol]
+        Q[3rd Party AFP Clients] --> B[AFP Protocol]
     end
     
     subgraph "Protocol Layer"
