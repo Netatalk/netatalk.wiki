@@ -42,6 +42,10 @@ graph TB
         L[System D-Bus]
     end
     
+    subgraph "CNID Database"
+        M[cnid_dbd - CNID Database Access Daemon]
+    end
+    
     A --> B
     B --> C
     C --> F
@@ -51,6 +55,7 @@ graph TB
     B --> I
     I --> J
     I --> K
+    G --> M
     H --> L
 ```
 
