@@ -71,7 +71,7 @@ meson setup build \
     -Dwith-tests=true
 ```
 
-**Note::** If you are on a 32 bit system, configure with `-Dpkg_config_path=/usr/lib/pkgconfig` instead.
+**Note:** If you are on a 32 bit system, configure with `-Dpkg_config_path=/usr/lib/pkgconfig` instead.
 
 Build, test and install.
 
