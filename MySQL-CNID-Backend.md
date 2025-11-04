@@ -4,8 +4,6 @@ MySQL (or MariaDB) can provide an alternative to BerkeleyDB as the database back
 
 Below follows an example for a production setup on FreeBSD and ZFS pool with NVMe Special Device/Vdev;
 
-This guide was originally written by @andylemin
-
 # Create a ZFS Vol for MySQL data dir;
 `zfs create -o atime=off -o recordsize=32k -o special_small_blocks=16k -o compression=lz4 -o xattr=sa -o dnodesize=auto -o checksum=blake3 -o redundant_metadata=most -o sync=disabled -o mountpoint=/var/db/mysql tank/cnid`
 
