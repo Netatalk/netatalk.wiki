@@ -7,7 +7,11 @@ Below follows an example for a production setup on FreeBSD and ZFS pool with NVM
 
 ## Create a ZFS Vol for MySQL data dir
 
-`zfs create -o atime=off -o recordsize=32k -o special_small_blocks=16k -o compression=lz4 -o xattr=sa -o dnodesize=auto -o checksum=blake3 -o redundant_metadata=most -o sync=disabled -o mountpoint=/var/db/mysql tank/cnid`
+This is an optional step; for when you use ZFS on the host system (Netatalk can be used with any modern file system.)
+
+```
+zfs create -o atime=off -o recordsize=32k -o special_small_blocks=16k -o compression=lz4 -o xattr=sa -o dnodesize=auto -o checksum=blake3 -o redundant_metadata=most -o sync=disabled -o mountpoint=/var/db/mysql tank/cnid
+```
 
 If you don't have a special device vdev, remove `special_small_blocks=16k`, and set `recordsize=16k` instead.
 
@@ -17,20 +21,30 @@ If you don't have a special device vdev, remove `special_small_blocks=16k`, and 
 
 I personally recommend not changing the default MySQL data dir, as changing the default location can be painful, instead just mount the ZFS volume over the top of /var/db/mysql as above with `mountpoint=/var/db/mysql`.
 
-`pkg search mysql`
-`pkg install mysql84-server mysql84-client`
-`sudo service mysql-server enable`
-`sudo service mysql-server start`
+```shell
+pkg search mysql
+pkg install mysql84-server mysql84-client
+sudo service mysql-server enable
+sudo service mysql-server start
+```
 
 ## Run insecure setup script and set root password
 
-`sudo mysql_secure_installation`
+```shell
+sudo mysql_secure_installation
+```
 
 ## Connect to MySQL and create CNID DB
 
-`mysql -u root -p`
-`CREATE DATABASE cnid;`
- Not sure if this is actually needed (it might be created automatically now) but I always do this out of habit.
+This step is optional; if you don't create the database manually, Netatalk will do it for you on the fly.
+
+```shell
+mysql -u root -p
+```
+
+```sql
+CREATE DATABASE cnid;
+```
 
 ## Configure Netatalk to use MySQL
 
@@ -42,7 +56,7 @@ Arguably the hardest part about this is the afp.conf config;
 
 /usr/local/etc/afp.conf
 
-```
+```ini
 [Global]
  cnid mysql host = localhost
  cnid mysql user = root
@@ -55,13 +69,17 @@ Arguably the hardest part about this is the afp.conf config;
 
 ## Start/Restart Netatalk
 
-`/usr/local/etc/rc.d/netatalk restart`
+```shell
+/usr/local/etc/rc.d/netatalk restart
+```
 
 Netatalk will create the required MySQL tables and schema automatically :)
 
 ## Rebuild/populate the CNID DB on MySQL
 
-`dbd -f -F /usr/local/etc/afpd.conf`
+```shell
+dbd -f -F /usr/local/etc/afpd.conf
+```
 
 Ref. [dbd](https://netatalk.io/manual/en/dbd.1) manual page
 
