@@ -4,14 +4,16 @@ MySQL (or MariaDB) can provide an alternative to BerkeleyDB as the database back
 
 Below follows an example for a production setup on FreeBSD and ZFS pool with NVMe Special Device/Vdev;
 
-# Create a ZFS Vol for MySQL data dir;
+## Create a ZFS Vol for MySQL data dir
+
 `zfs create -o atime=off -o recordsize=32k -o special_small_blocks=16k -o compression=lz4 -o xattr=sa -o dnodesize=auto -o checksum=blake3 -o redundant_metadata=most -o sync=disabled -o mountpoint=/var/db/mysql tank/cnid`
 
 If you don't have a special device vdev, remove `special_small_blocks=16k`, and set `recordsize=16k` instead.
 
 `sync=disabled` because it does not matter if the volume is lost/corrupted, as it takes just minutes to recreate (if you have a box with plenty of RAM and a warm ARC cache), so speed is more important.
 
-# Install MySQL
+## Install MySQL
+
 I personally recommend not changing the default MySQL data dir, as changing the default location can be painful, instead just mount the ZFS volume over the top of /var/db/mysql as above with `mountpoint=/var/db/mysql`.
 
 `pkg search mysql`
@@ -19,15 +21,18 @@ I personally recommend not changing the default MySQL data dir, as changing the 
 `sudo service mysql-server enable`
 `sudo service mysql-server start`
 
-# Run insecure setup script and set root password
+## Run insecure setup script and set root password
+
 `sudo mysql_secure_installation`
 
-# Connect to MySQL and create cnid DB.
+## Connect to MySQL and create CNID DB
+
 `mysql -u root -p`
 `CREATE DATABASE cnid;`
  Not sure if this is actually needed (it might be created automatically now) but I always do this out of habit.
 
-# Configure Netatalk to use MySQL
+## Configure Netatalk to use MySQL
+
 Arguably the hardest part about this is the afp.conf config;
 
 [Configuration](https://netatalk.io/manual/en/Configuration) - says very little, and does not mention anything about how Netatalk does the hard work for you of creating the DB Schema etc.
@@ -35,6 +40,7 @@ Arguably the hardest part about this is the afp.conf config;
 [afp.conf](https://netatalk.io/manual/en/afp.conf.5) - lists the 4 Global options under Miscellaneous Options, but does not give you any hints that you also need an associated setting for each of the volumes.. (this caught me out for ages). Ie, to search for `cnid scheme` in a different part of the docs. Having a complete example config (like below) in one place in the docs would help.
 
 /usr/local/etc/afp.conf
+
 ```
 [Global]
  cnid mysql host = localhost
@@ -46,12 +52,14 @@ Arguably the hardest part about this is the afp.conf config;
  cnid scheme = mysql
 ```
 
-# Start/Restart Netatalk
+## Start/Restart Netatalk
+
 `/usr/local/etc/rc.d/netatalk restart`
 
 Netatalk will create the required MySQL tables and schema automatically :)
 
-# Rebuild/populate the CNID DB on MySQL
+## Rebuild/populate the CNID DB on MySQL
+
 `dbd -f -F /usr/local/etc/afpd.conf`
 
 Ref. [dbd](https://netatalk.io/manual/en/dbd.1) manual page
