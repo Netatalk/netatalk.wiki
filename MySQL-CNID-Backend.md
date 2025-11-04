@@ -69,3 +69,7 @@ Worst case you might have to rebuild the CNID DB with `dbd` occasionally.
 
 To be fair, you might have to fiddle with the boot scripts to ensure that the ZFS Vol is mounted before MySQL starts, and that Netatalk starts last after MySQL. And users should probably have MySQL listen on 127.0.0.1 only.
 Otherwise it is very little effort for a stable and significant speed boost.
+
+----
+
+Authored by Andy Lemin
