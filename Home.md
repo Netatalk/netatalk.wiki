@@ -1,8 +1,6 @@
-# Netatalk Wiki
+# Netatalk Knowledge Base
 
-Here in the Netatalk Wiki, you can find and contribute to collaborative articles covering topics regarding Netatalk features as well as Mac and Apple II file sharing and networking.
-
-Editing is open to all GitHub account holders. We're looking forward to your contributions!
+Here you can find articles covering topics regarding Netatalk features as well as Mac and Apple II file sharing and networking.
 
 ## What is Netatalk?
 
