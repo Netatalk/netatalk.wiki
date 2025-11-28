@@ -68,7 +68,7 @@ The main Netatalk implementation resides in these key directories:
 
 ## Project Information
 
-- **License**: GNU General Public License v2
+- **License**: GNU General Public License v2 with portions BSD or MIT
   *License Files*: `COPYING`, `COPYRIGHT`, header comments in source files
 
 - **Language**: C11 with GCC extensions
