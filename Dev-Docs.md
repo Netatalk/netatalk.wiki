@@ -1,10 +1,8 @@
-**THESE ARE COMMUNITY DOCS**
-
 # Netatalk Project Developer Docs
 
 This wiki branch contains documentation and knowledge about the Netatalk project for developers - a Free and Open Source implementation of the Apple Filing Protocol (AFP).
 
-These developer docs are intended to supplement the main user docs (https://netatalk.io) to simplify and encourage contributions to Netatalk.
+These developer docs are intended to supplement the main user docs (https://netatalk.io/manual/en/) to simplify and encourage contributions to Netatalk.
 
 These developer docs include many Mermaid diagrams to make understanding easier and ease the learning curve (hopefully).
 
