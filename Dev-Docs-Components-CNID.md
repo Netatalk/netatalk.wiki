@@ -2,7 +2,7 @@
 
 ## Overview
 
-The CNID (Catalog Node ID) system is a critical component of Netatalk that provides persistent file and directory identification. It solves the fundamental problem of maintaining stable file references across filesystem operations like renames, moves, and remounts, which is essential for Mac clients that expect files to maintain their identity.
+The CNID (Catalog Node ID) system is a critical component of Netatalk that provides persistent file and directory identification. It solves the fundamental problem of maintaining stable file references across filesystem operations like renames, moves, and remounts, which is essential for AFP clients that expect files to maintain their identity. A notable example is Classic Mac OS aliases.
 
 ### Implementation Files
 - `include/atalk/cnid.h` - CNID system interface definitions and structures
@@ -114,9 +114,9 @@ struct _cnid_db *cnid_open(struct vol *vol, char *type, int flags);
 ```mermaid
 graph TB
     subgraph "AFP Clients"
-        A[Mac Client 1]
-        B[Mac Client 2]
-        C[Mac Client N]
+        A[AFP Client 1]
+        B[AFP Client 2]
+        C[AFP Client N]
     end
     
     subgraph "AFP Layer"
@@ -675,7 +675,7 @@ error:
 
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant AFP as afpd
     participant CNID as CNID System
     participant FS as Filesystem
@@ -818,4 +818,4 @@ struct cnid_config {
 };
 ```
 
-The CNID system provides the foundation for reliable file identification in Netatalk, ensuring that Mac clients can maintain stable references to files and directories even as they are renamed, moved, or modified on the server filesystem. Its robust Berkeley DB backend and transaction-based architecture provide excellent reliability and performance characteristics.
+The CNID system provides the foundation for reliable file identification in Netatalk, ensuring that AFP clients can maintain stable references to files and directories even as they are renamed, moved, or modified on the server filesystem. Its robust Berkeley DB backend and transaction-based architecture provide excellent reliability and performance characteristics.
