@@ -245,45 +245,6 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 
 ## Documentation Organization
 
-### File Structure
-```
-doc/developer/
-├── index.md                    # This navigation index
-├── README.md                   # Main developer overview
-├── api/
-│   └── libatalk.md            # API reference
-├── architecture/
-│   ├── overview.md            # System architecture
-│   ├── protocol-stack.md      # Protocol implementation
-│   └── data-flow.md           # Data processing
-├── components/
-│   ├── afpd.md                # AFP daemon
-│   ├── appletalk.md           # AppleTalk support
-│   ├── authentication.md     # Authentication system
-│   ├── cnid-system.md        # CNID database
-│   └── netatalk.md           # System integration
-├── configuration/
-│   ├── setup.md              # Server setup
-│   └── volumes.md            # Volume configuration
-├── deployment/
-│   └── platforms.md          # Platform deployment
-├── development/
-│   └── guidelines.md         # Development process
-├── performance/
-│   └── high-speed-networking.md # Performance optimization
-└── troubleshooting/
-    └── common-issues.md      # Problem resolution
-```
-
-### How to Use This Documentation
-
-1. **New Contributors**: Start with [README.md](README.md) and [Development Guidelines](development/guidelines.md)
-2. **System Understanding**: Review [Architecture](architecture/overview.md) section completely
-3. **Component Development**: Focus on specific [Components](components/) documentation
-4. **Performance Tuning**: See [Performance](performance/high-speed-networking.md) section
-5. **Deployment**: Check [Platform-Specific](deployment/platforms.md) guidance
-6. **API Usage**: Reference [libatalk API](api/libatalk.md) documentation
-
 ### Source Code Navigation
 
 Each documentation section includes direct links to related source code files. Use these references to:
@@ -298,8 +259,3 @@ Each documentation section includes direct links to related source code files. U
 - Review [API Documentation](api/libatalk.md) for programming questions
 - Consult [Architecture Overview](architecture/overview.md) for design questions
 - Follow [Development Guidelines](development/guidelines.md) for contribution process
-
----
-
-*Last Updated: 2025-01-08*
-*Documentation Version: 4.0.0*
