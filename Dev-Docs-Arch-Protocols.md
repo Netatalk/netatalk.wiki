@@ -60,11 +60,11 @@ struct dsi_block {
 ```
 DSI Header (16 bytes):
 +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-|FL|CM|     REQUEST ID        |  DATA OFFSET/CODE |
+|FL|CM|     REQUEST ID        | DATA OFFSET/CODE|
 +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-|           TOTAL DATA LENGTH                     |
+|           TOTAL DATA LENGTH                   |
 +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-|                 RESERVED                        |
+|                 RESERVED                      |
 +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
 
 FL = Flags: DSIFL_REQUEST (0x00) or DSIFL_REPLY (0x01)
