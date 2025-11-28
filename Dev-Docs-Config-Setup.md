@@ -283,7 +283,7 @@ passwd file = /etc/netatalk/afppasswd
 ```
 
 Create local users with `afppasswd`:
-```bash
+```shell
 # Add user to AFP password file
 afppasswd -a username
 
@@ -676,25 +676,16 @@ directory perm = 0777
 
 ### Syntax Checking
 
-```bash
-# Check configuration syntax
-?
-
-# Verify volume accessibility
-netatalk -V
-
+```shell
 # Test specific volume
 afpd -d -f /etc/netatalk/afp.conf
 ```
 
 ### Runtime Configuration
 
-```bash
+```shell
 # Display active configuration
 afpd -V
-
-# Check loaded UAMs
-afpd -h
 
 # Monitor configuration changes
 tail -f /var/log/netatalk.log
