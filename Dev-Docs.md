@@ -1,5 +1,3 @@
-**WIP - ALL LINKS IN THIS WIKI STRUCTURE ARE CURRENTLY BROKEN DURING WIKI MIGRATION**
-
 **THESE ARE COMMUNITY DOCS**
 
 # Netatalk Project Developer Docs
@@ -97,9 +95,6 @@ The main Netatalk implementation resides in these key directories:
    *Development Tools*: `test/`, `.github/`, `include/atalk/standards.h`
 
 ## Project Information
-
-- **Version**: 4.3.0dev (active development)
-  *Version Definition*: `meson.build`, `include/atalk/version.h`
 
 - **License**: GNU General Public License v2
   *License Files*: `COPYING`, `COPYRIGHT`, header comments in source files
