@@ -12,37 +12,22 @@ Netatalk is a robust, lightweight and fast AFP 3.4 server implementation that en
 
 ## Developer Docs Structure
 
-Dev-Docs                        # This Page
 
-[Dev-Docs-Index](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Index)                  # Navigation index and table of contents
-
-[Dev-Docs-API-Libatalk](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-API-Libatalk)           # Core library functions and interfaces
-
-[Dev-Docs-Arch-Overview](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Overview)          # High-level system architecture
-
-[Dev-Docs-Arch-DataFlow](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-DataFlow)          # Component interactions and data flow
-
-[Dev-Docs-Arch-Protocols](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Protocols)         # Network protocol implementation
-
-[Dev-Docs-Components-AFPD](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-AFPD)        # AFP daemon implementation
-
-[Dev-Docs-Components-Appletalk](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Appletalk)   # AppleTalk protocol support
-
-[Dev-Docs-Components-Auth](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Auth)        # User Authentication Modules (UAM)
-
-[Dev-Docs-Components-CNID](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-CNID)        # CNID database system
-
-[Dev-Docs-Components-Netatalk](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Netatalk)    # Master daemon and service coordination
-
-[Dev-Docs-Config-Setup](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Config-Setup)           # Initial setup and configuration
-
-[Dev-Docs-Config-Volumes](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Config-Volumes)         # Volume configuration reference
-
-[Dev-Docs-Dev-Guidelines](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Dev-Guidelines)         # Coding standards and development practices
-
-[Dev-Docs-Performance-Network](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Performance-Network)    # High-performance network tuning
-
-[Dev-Docs-Troubleshooting](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Troubleshooting)        # Frequently encountered problems and solutions
+- [Navigation index and table of contents](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Index)
+- [Core library functions and interfaces](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-API-Libatalk)
+- [High-level system architecture](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Overview)
+- [Component interactions and data flow](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-DataFlow)
+- [Network protocol implementation](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Protocols)
+- [AFP daemon implementation](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-AFPD)
+- [AppleTalk protocol support](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Appletalk)
+- [User Authentication Modules (UAM)](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Auth)
+- [CNID database system](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-CNID)
+- [Master daemon and service coordination](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Netatalk)
+- [Initial setup and configuration](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Config-Setup)
+- [Volume configuration reference](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Config-Volumes)
+- [Coding standards and development practices](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Dev-Guidelines)
+- [High-performance network tuning](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Performance-Network)
+- [Frequently encountered problems and solutions](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Troubleshooting)
 
 ### Source Code Organization
 
@@ -81,17 +66,6 @@ The main Netatalk implementation resides in these key directories:
 - **Cross-Platform** - Supports Linux, BSD variants, macOS, and Solaris
   *Implementation*: `meson.build`, `include/atalk/compat.h`, `libatalk/compat/`
 
-## Quick Start
-
-1. **Installation**: See [`deployment/platforms.md`](deployment/platforms.md) for platform-specific instructions
-   *Build System*: `meson.build`, `meson_options.txt`, `contrib/shell_utils/`
-
-2. **Configuration**: Review [`configuration/setup.md`](configuration/setup.md) for initial setup
-   *Config Parsing*: `libatalk/iniparser/`, `etc/afpd/afp_config.c`, `etc/netatalk/netatalk.c`
-
-3. **Development**: Check [`development/guidelines.md`](development/guidelines.md) for contribution guidelines
-   *Development Tools*: `test/`, `.github/`, `include/atalk/standards.h`
-
 ## Project Information
 
 - **License**: GNU General Public License v2
@@ -106,7 +80,7 @@ The main Netatalk implementation resides in these key directories:
 - **Repository**: https://github.com/Netatalk/netatalk
 - **Website**: https://netatalk.io
 - **Documentation**: https://netatalk.io/manual/en/
-  *Doc Sources*: `doc/manpages/`, `doc/developer/`, `README.md`
+  *Doc Sources*: `doc/manual/`, `doc/manpages/`, `doc/developer/`, `README.md`
 
 ## Community
 
