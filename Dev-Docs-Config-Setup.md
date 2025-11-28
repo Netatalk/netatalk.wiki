@@ -1,7 +1,3 @@
-**WIP - ALL LINKS IN THIS WIKI STRUCTURE ARE CURRENTLY BROKEN DURING WIKI MIGRATION**
-
-**THESE ARE COMMUNITY DOCS**
-
 # Netatalk Configuration Guide
 
 ## Overview
@@ -50,7 +46,7 @@ vol size limit = 1000000
 ### Additional Configuration Files
 
 - **`/etc/netatalk/afppasswd`**: Local AFP user database
-- **`/etc/netatalk/AppleVolumes.system`**: Legacy volume definitions (deprecated)
+- **`/etc/netatalk/atalkd.conf`**: AppleTalk daemon configuration
 - **`/etc/netatalk/papd.conf`**: Printer daemon configuration
 - **`/var/lib/netatalk/`**: Runtime state and database files
 
