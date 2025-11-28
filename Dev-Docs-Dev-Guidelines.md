@@ -1,7 +1,3 @@
-**WIP - ALL LINKS IN THIS WIKI STRUCTURE ARE CURRENTLY BROKEN DURING WIKI MIGRATION**
-
-**THESE ARE COMMUNITY DOCS**
-
 **Information on this page currently either duplicates or conflicts with the official [Developer-Notes](https://github.com/Netatalk/netatalk/wiki/Developer-Notes). This page needs to be cleaned up to accurately supplement the main Dev Notes page**
 
 # Netatalk Development Guidelines
