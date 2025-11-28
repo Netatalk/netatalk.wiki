@@ -19,7 +19,6 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 
 ## Getting Started
 
-### [Main Overview](README.md)
 **Primary Documentation Entry Point**
 - Project overview and architecture summary
 - Build instructions and dependencies
@@ -27,14 +26,13 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Contributing guidelines
 
 **Related Source Code:**
-- Build system: [`meson.build`](../../meson.build)
-- Main headers: [`include/atalk/`](../../include/atalk/)
+- Build system: [`meson.build`](../../blob/main/meson.build)
+- Main headers: [`include/atalk/`](../../blob/main/include/atalk/)
 
 ---
 
 ## API Reference
 
-### [libatalk API Documentation](api/libatalk.md)
 **Programming Interface Reference**
 - Core library functions and structures
 - API usage examples and best practices
@@ -42,15 +40,14 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Error handling and return codes
 
 **Related Source Code:**
-- Library implementation: [`libatalk/`](../../libatalk/)
-- Public headers: [`include/atalk/`](../../include/atalk/)
-- API definitions: [`include/atalk/globals.h`](../../include/atalk/globals.h)
+- Library implementation: [`libatalk/`](../../blob/main/libatalk/)
+- Public headers: [`include/atalk/`](../../blob/main/include/atalk/)
+- API definitions: [`include/atalk/globals.h`](../../blob/main/include/atalk/globals.h)
 
 ---
 
 ## Architecture
 
-### [System Architecture Overview](architecture/overview.md)
 **High-Level System Design**
 - Overall system architecture and component relationships
 - Protocol implementation strategy
@@ -58,10 +55,9 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Security model and access control
 
 **Related Source Code:**
-- Main daemon: [`etc/afpd/`](../../etc/afpd/)
-- Protocol handlers: [`libatalk/dsi/`](../../libatalk/dsi/)
+- Main daemon: [`etc/afpd/`](../../blob/main/etc/afpd/)
+- Protocol handlers: [`libatalk/dsi/`](../../blob/main/libatalk/dsi/)
 
-### [Protocol Stack Implementation](architecture/protocol-stack.md)
 **Network Protocol Layer Analysis**
 - AFP (Apple Filing Protocol) implementation
 - DSI (Data Stream Interface) layer
@@ -69,11 +65,10 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Protocol state management
 
 **Related Source Code:**
-- DSI implementation: [`libatalk/dsi/`](../../libatalk/dsi/)
-- AFP protocol: [`etc/afpd/`](../../etc/afpd/)
-- Network utilities: [`libatalk/util/`](../../libatalk/util/)
+- DSI implementation: [`libatalk/dsi/`](../../blob/main/libatalk/dsi/)
+- AFP protocol: [`etc/afpd/`](../../blob/main/etc/afpd/)
+- Network utilities: [`libatalk/util/`](../../blob/main/libatalk/util/)
 
-### [Data Flow and Processing](architecture/data-flow.md)
 **Request Processing and Data Movement**
 - Request/response cycle analysis
 - Data transformation pipelines
@@ -81,15 +76,14 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - I/O optimization techniques
 
 **Related Source Code:**
-- Request processing: [`etc/afpd/file.c`](../../etc/afpd/file.c), [`etc/afpd/directory.c`](../../etc/afpd/directory.c)
-- Data handling: [`libatalk/adouble/`](../../libatalk/adouble/)
-- VFS layer: [`libatalk/vfs/`](../../libatalk/vfs/)
+- Request processing: [`etc/afpd/file.c`](../../blob/main/etc/afpd/file.c), [`etc/afpd/directory.c`](../../blob/main/etc/afpd/directory.c)
+- Data handling: [`libatalk/adouble/`](../../blob/main/libatalk/adouble/)
+- VFS layer: [`libatalk/vfs/`](../../blob/main/libatalk/vfs/)
 
 ---
 
 ## Components
 
-### [AFP Daemon (afpd)](components/afpd.md)
 **Core Server Implementation**
 - AFP daemon architecture and functionality
 - Client connection management
@@ -97,11 +91,10 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Resource fork handling
 
 **Related Source Code:**
-- AFP daemon: [`etc/afpd/`](../../etc/afpd/)
-- Main entry: [`etc/afpd/main.c`](../../etc/afpd/main.c)
-- Session management: [`etc/afpd/afp_dsi.c`](../../etc/afpd/afp_dsi.c)
+- AFP daemon: [`etc/afpd/`](../../blob/main/etc/afpd/)
+- Main entry: [`etc/afpd/main.c`](../../blob/main/etc/afpd/main.c)
+- Session management: [`etc/afpd/afp_dsi.c`](../../blob/main/etc/afpd/afp_dsi.c)
 
-### [AppleTalk Implementation](components/appletalk.md)
 **Legacy AppleTalk Protocol Support**
 - AppleTalk protocol stack
 - Network routing and discovery
@@ -109,10 +102,9 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Migration considerations
 
 **Related Source Code:**
-- AppleTalk library: [`libatalk/atp/`](../../libatalk/atp/), [`libatalk/asp/`](../../libatalk/asp/)
-- Network utilities: [`bin/`](../../bin/) (AppleTalk tools)
+- AppleTalk library: [`libatalk/atp/`](../../blob/main/libatalk/atp/), [`libatalk/asp/`](../../blob/main/libatalk/asp/)
+- Network utilities: [`bin/`](../../blob/main/bin/) (AppleTalk tools)
 
-### [Authentication System](components/authentication.md)
 **User Authentication and Authorization**
 - Authentication methods (PAM, DHX, etc.)
 - User account management
@@ -120,11 +112,10 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Authorization and permissions
 
 **Related Source Code:**
-- UAMS (User Authentication Modules): [`etc/uams/`](../../etc/uams/)
-- Authentication core: [`libatalk/util/`](../../libatalk/util/)
-- Security utilities: [`include/atalk/uam.h`](../../include/atalk/uam.h), [`include/atalk/acl.h`](../../include/atalk/acl.h)
+- UAMS (User Authentication Modules): [`etc/uams/`](../../blob/main/etc/uams/)
+- Authentication core: [`libatalk/util/`](../../blob/main/libatalk/util/)
+- Security utilities: [`include/atalk/uam.h`](../../blob/main/include/atalk/uam.h), [`include/atalk/acl.h`](../../blob/main/include/atalk/acl.h)
 
-### [CNID Database System](components/cnid-system.md)
 **Catalog Node ID Management**
 - CNID database architecture
 - File/directory indexing system
@@ -132,11 +123,10 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Performance optimization
 
 **Related Source Code:**
-- CNID implementation: [`libatalk/cnid/`](../../libatalk/cnid/)
-- Database daemon: [`etc/cnid_dbd/`](../../etc/cnid_dbd/)
-- CNID utilities: [`bin/ad/`](../../bin/ad/)
+- CNID implementation: [`libatalk/cnid/`](../../blob/main/libatalk/cnid/)
+- Database daemon: [`etc/cnid_dbd/`](../../blob/main/etc/cnid_dbd/)
+- CNID utilities: [`bin/ad/`](../../blob/main/bin/ad/)
 
-### [Netatalk System Integration](components/netatalk.md)
 **System Service and Integration**
 - Service initialization and management
 - Configuration file processing
@@ -144,15 +134,14 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Process coordination
 
 **Related Source Code:**
-- Main service: [`etc/netatalk/`](../../etc/netatalk/)
-- Configuration: [`etc/afpd/afp_config.c`](../../etc/afpd/afp_config.c), [`libatalk/util/netatalk_conf.c`](../../libatalk/util/netatalk_conf.c)
-- System integration: [`distrib/`](../../distrib/)
+- Main service: [`etc/netatalk/`](../../blob/main/etc/netatalk/)
+- Configuration: [`etc/afpd/afp_config.c`](../../blob/main/etc/afpd/afp_config.c), [`libatalk/util/netatalk_conf.c`](../../blob/main/libatalk/util/netatalk_conf.c)
+- System integration: [`distrib/`](../../blob/main/distrib/)
 
 ---
 
 ## Configuration
 
-### [Server Setup and Configuration](configuration/setup.md)
 **Installation and Initial Configuration**
 - Server installation procedures
 - Configuration file structure and options
@@ -160,11 +149,10 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Security configuration
 
 **Related Source Code:**
-- Configuration parsing: [`etc/afpd/afp_config.c`](../../etc/afpd/afp_config.c)
-- Setup utilities: [`bin/misc/`](../../bin/misc/)
-- Default configs: [`config/`](../../config/)
+- Configuration parsing: [`etc/afpd/afp_config.c`](../../blob/main/etc/afpd/afp_config.c)
+- Setup utilities: [`bin/misc/`](../../blob/main/bin/misc/)
+- Default configs: [`config/`](../../blob/main/config/)
 
-### [Volume Configuration](configuration/volumes.md)
 **AFP Volume Management**
 - Volume definition and properties
 - Access control and permissions
@@ -172,15 +160,14 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Performance tuning options
 
 **Related Source Code:**
-- Volume management: [`etc/afpd/volume.c`](../../etc/afpd/volume.c)
-- VFS operations: [`libatalk/vfs/`](../../libatalk/vfs/)
-- Extended attributes: [`libatalk/adouble/`](../../libatalk/adouble/)
+- Volume management: [`etc/afpd/volume.c`](../../blob/main/etc/afpd/volume.c)
+- VFS operations: [`libatalk/vfs/`](../../blob/main/libatalk/vfs/)
+- Extended attributes: [`libatalk/adouble/`](../../blob/main/libatalk/adouble/)
 
 ---
 
 ## Performance
 
-### [High-Speed Network Optimization](performance/high-speed-networking.md)
 **Performance Tuning for 1-10 Gbps Networks**
 - DSI parameter optimization
 - TCP buffer tuning and congestion control
@@ -189,15 +176,14 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Memory scaling and resource management
 
 **Related Source Code:**
-- DSI implementation: [`libatalk/dsi/`](../../libatalk/dsi/)
-- Network tuning: [`etc/afpd/afp_dsi.c`](../../etc/afpd/afp_dsi.c)
-- Performance tools: [`test/testsuite/`](../../test/testsuite/)
+- DSI implementation: [`libatalk/dsi/`](../../blob/main/libatalk/dsi/)
+- Network tuning: [`etc/afpd/afp_dsi.c`](../../blob/main/etc/afpd/afp_dsi.c)
+- Performance tools: [`test/testsuite/`](../../blob/main/test/testsuite/)
 
 ---
 
 ## Deployment
 
-### [Platform-Specific Deployment](deployment/platforms.md)
 **Cross-Platform Installation and Setup**
 - Linux distributions (Ubuntu, CentOS, etc.)
 - FreeBSD installation and configuration
@@ -205,15 +191,14 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Container deployment (Docker)
 
 **Related Source Code:**
-- Build system: [`meson.build`](../../meson.build)
-- Init scripts: [`distrib/initscripts/`](../../distrib/initscripts/)
-- Container support: [`Dockerfile`](../../Dockerfile)
+- Build system: [`meson.build`](../../blob/main/meson.build)
+- Init scripts: [`distrib/initscripts/`](../../blob/main/distrib/initscripts/)
+- Container support: [`Dockerfile`](../../blob/main/Dockerfile)
 
 ---
 
 ## Development
 
-### [Development Guidelines](development/guidelines.md)
 **Contributing to Netatalk**
 - Coding standards and style guidelines
 - Testing procedures and frameworks
@@ -221,15 +206,14 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Code review requirements
 
 **Related Source Code:**
-- Test suite: [`test/`](../../test/)
-- Build configuration: [`meson.build`](../../meson.build), [`meson_options.txt`](../../meson_options.txt)
-- CI/CD: [`.github/`](../../.github/)
+- Test suite: [`test/`](../../blob/main/test/)
+- Build configuration: [`meson.build`](../../blob/main/meson.build), [`meson_options.txt`](../../blob/main/meson_options.txt)
+- CI/CD: [`.github/`](../../blob/main/.github/)
 
 ---
 
 ## Troubleshooting
 
-### [Common Issues and Debugging](troubleshooting/common-issues.md)
 **Problem Diagnosis and Resolution**
 - Frequently encountered problems
 - Debugging techniques and tools
@@ -237,6 +221,6 @@ Welcome to the Netatalk developer documentation. This index provides comprehensi
 - Performance troubleshooting
 
 **Related Source Code:**
-- Logging utilities: [`libatalk/util/`](../../libatalk/util/)
-- Debug tools: [`bin/misc/`](../../bin/misc/)
-- Test utilities: [`test/afpd/`](../../test/afpd/)
+- Logging utilities: [`libatalk/util/`](../../blob/main/libatalk/util/)
+- Debug tools: [`bin/misc/`](../../blob/main/bin/misc/)
+- Test utilities: [`test/afpd/`](../../blob/main/test/afpd/)
