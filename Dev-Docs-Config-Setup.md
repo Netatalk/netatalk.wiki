@@ -273,13 +273,12 @@ account     required    pam_unix.so
 ### Local Password File
 
 **Implementation Files:**
-- `etc/uams/uams_dhx.c` - DHX authentication with local password file
-- `etc/uams/uams_dhx2.c` - DHX2 authentication implementation
+- `etc/uams/randnum.c` - Random Number authentication with local password file
 - `bin/afppasswd/afppasswd.c` - AFP password file management utility
 
 ```ini
 [Global]
-uam list = uams_dhx2.so uams_dhx.so
+uam list = uams_randnum.so
 passwd file = /etc/netatalk/afppasswd
 ```
 
