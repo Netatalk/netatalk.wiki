@@ -17,7 +17,7 @@ This document describes how data flows through the Netatalk system from client r
 ```mermaid
 graph TB
     subgraph "Client Side"
-        A[Mac Client Application]
+        A[AFP Client Application]
         B[macOS Finder/Apps]
     end
     
@@ -164,7 +164,7 @@ Netatalk implements sophisticated character set conversion between Mac and Unix 
 
 ```mermaid
 flowchart TD
-    MacClient["Mac Client<br/>Mac Roman/UTF-8"]
+    MacClient["AFP Client<br/>Mac Roman/UTF-8"]
     
     subgraph "Character Conversion Pipeline"
         Input["Input Character Data"]
@@ -180,11 +180,11 @@ flowchart TD
         subgraph "Unix-to-Mac Conversion"
             UTF8ToMac["Convert from UTF-8"]
             ApplyCaseU2M["Apply Case Folding<br/>AFPVOL_UTOM* flags"]
-            EncodeResult["Encode for Mac Client<br/>Based on AFP version"]
+            EncodeResult["Encode for AFP Client<br/>Based on AFP version"]
         end
         
         FilesystemPath["Unix Filesystem Path<br/>UTF-8 normalized"]
-        MacPath["Mac Client Path<br/>Encoded for transport"]
+        MacPath["AFP Client Path<br/>Encoded for transport"]
     end
     
     MacClient --> Input
@@ -248,7 +248,7 @@ typedef struct {
 
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant Master as netatalk
     participant AFP as afpd
     participant Auth as UAM Module
@@ -277,7 +277,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant AFP as afpd
     participant Vol as Volume Manager
     participant CNID as CNID System
@@ -304,7 +304,7 @@ sequenceDiagram
 - **Cache Integration**: Built into AFP daemon for frequently accessed data
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant AFP as afpd
     participant CNID as CNID System
     participant FS as Unix Filesystem
@@ -338,7 +338,7 @@ sequenceDiagram
 - **AppleDouble Sync**: `libatalk/adouble/ad_write.c` - Metadata file updates
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant AFP as afpd
     participant CNID as CNID System
     participant FS as Unix Filesystem
@@ -423,7 +423,7 @@ struct path {
 
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant AFP as afpd
     participant DirCache as Directory Cache
     participant CNID as CNID System
@@ -663,7 +663,7 @@ Netatalk supports multiple AppleDouble formats:
 
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant AFP as afpd
     participant AD as AppleDouble Handler
     participant FS as Filesystem
@@ -700,7 +700,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant AFP as afpd
     participant AD as AppleDouble Handler
     participant FS as Filesystem
@@ -774,7 +774,7 @@ AppleDouble implements sophisticated file locking for fork management:
 ### Search Request Flow
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant AFP as afpd
     participant SL as Spotlight Module
     participant Tracker as GNOME Tracker
