@@ -4,6 +4,7 @@
 | -------- | ------- | ------- |
 | [UAM with strong cryptography](https://github.com/Netatalk/netatalk/issues/2475) | The strongest AFP UAM, DHX2, can no longer be considered secure. This is to propose and design a new secure UAM for AFP. | *TBD* |
 | [Future-proof search backend](https://github.com/Netatalk/netatalk/issues/1224) | For the Spotlight-compatible search backend, we currently use GNOME Tracker (TinySPARQL) which is designed for a desktop environment, and has weak support outside of the Linux ecosystem. | *TBD* |
+| [Directory cache optimization](https://github.com/Netatalk/netatalk/pull/2447) | Add probabilistic validation for dramatic I/O reduction | 4.4.0 |
 | [Future-proof CNID backend](https://github.com/Netatalk/netatalk/issues/1177) | Current default CNID backend is built on Berkeley DB. The open source version is long-unmaintained, and the commercial version is long-unsupported. It is effectively obsoleted technology. | 4.3.0 |
 | [Future-proof documentation format](https://github.com/Netatalk/netatalk/issues/1588) | Documentation (manual, man pages) is kept in and older DocBook XSL format, which is practically deprecated, as well as rigid and labor intensive to maintain. | 4.2.0 |
 | [Native metadata storage for macOS hosts](https://github.com/Netatalk/netatalk/pull/1813) | Store resource forks natively in the macOS file system as opposed to using "._" AppleDouble files. | 4.1.0 |
