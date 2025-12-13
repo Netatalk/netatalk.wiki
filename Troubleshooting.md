@@ -4,7 +4,7 @@ _Problem:_ I edit afp.conf and restart netatalk, but the new options aren't taki
 
 _What to try:_ Netatalk might be reading afp.conf from a different location than what you expect. Run `netatalk -V` and compare the path that Netatalk expects with the path that you edited. If needed, you can start netatalk with the `-F` parameter.
 
-_Problem:_ The netatalk AFP server doesn't show up in the macOS (Mac OS X) network drawer.
+_Problem:_ The netatalk AFP server can be accessed by IP address, doesn't show up in the macOS (Mac OS X) network drawer.
 
 _What to try:_ This means that Zeroconf isn't working, which can be for a number of reasons. First, check that netatalk is built with Zeroconf support by running `netatalk -V`. If your OS uses Avahi over D-Bus for Zeroconf, make sure D-Bus is running and configured properly. You can use a Zeroconf browser on macOS to see if the netatalk service can be detected, and if not try rebooting the macOS client machine. From our experience, macOS's Zeroconf client cache gets "stuck" sometimes.
 
