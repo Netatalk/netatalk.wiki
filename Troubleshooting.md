@@ -21,7 +21,7 @@ Before reading this guide, please read through the AppleTalk chapters in the man
 
 The basic troubleshooting steps are:
 
-1. Launch `atalkd` and make sure it starts without error. If it errors out, kernel support for AppleTalk networking may be missing. (See the next section.)
+1. Launch `atalkd -d` (directly on the terminal, not through an init system) and make sure it starts without error. If it errors out, kernel support for AppleTalk networking may be missing. (See the next section.)
 2. Run `nbplkup` and validate that the workstation names have been registered, e.g. for a host with hostname `pretrix`:
 
 ```
