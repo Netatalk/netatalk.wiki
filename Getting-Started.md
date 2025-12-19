@@ -17,9 +17,11 @@ netatalk -V
 afpd -V
 ```
 
+Notably, this will tell you the exact location of the *afp.conf* configuration file.
+
 ## Setting
 
-Edit `/usr/local/etc/afp.conf`.
+Edit *afp.conf* – see above for the location.
 
 Ex:
 
@@ -27,17 +29,16 @@ Ex:
 [Global]
 
 [Homes]
-
-   basedir regex = /home
+basedir regex = /home
 
 [Test Volume]
+path = /export/test1
+volume name = Test Volume
 
-   path = /export/test1
-
-[My Time Machine Volume]
-
-   path = /export/timemachine
-   time machine = yes
+[Backup Volume]
+path = /export/timemachine
+volume name = My Time Machine Volume
+time machine = yes
 ```
 
 ## Network configuration
@@ -74,20 +75,18 @@ Ex:
 
 ```
 [Global]
-
-   spotlight = yes
+spotlight = yes
 
 [Homes]
-
-   basedir regex = /home
+basedir regex = /home
 
 [Test Volume]
+path = /export/test1
+volume name = Test Volume
 
-   path = /export/test1
-
-[My Time Machine Volume]
-
-   path = /export/timemachine
-   time machine = yes
-   spotlight = no
+[Backup Volume]
+path = /export/timemachine
+volume name = My Time Machine Volume
+time machine = yes
+spotlight = no
 ```
