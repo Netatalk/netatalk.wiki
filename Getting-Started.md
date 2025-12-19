@@ -73,7 +73,7 @@ sparsebundle is wasteful.
 
 Ex:
 
-```
+```ini
 [Global]
 spotlight = yes
 
