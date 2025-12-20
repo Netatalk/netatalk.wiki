@@ -5,6 +5,7 @@
 Netatalk implements a multi-layered architecture that provides Apple Filing Protocol (AFP) services to Mac clients while integrating seamlessly with Unix filesystem semantics.
 
 **Implementation Files**:
+
 - **Master Daemon**: `etc/netatalk/netatalk.c` - Service coordinator and configuration manager
 - **AFP Daemon**: `etc/afpd/main.c` - Core AFP protocol server implementation
 - **CNID Services**: `etc/cnid_metad/cnid_metad.c` - CNID metadata management daemon
@@ -57,9 +58,11 @@ graph TB
 ## Core Data Structures
 
 ### AFPObj - Central Connection Object
+
 The `AFPObj` structure (defined in `include/atalk/globals.h`) serves as the central management object for AFP connections:
 
 **Implementation Files**:
+
 - **Structure Definition**: `include/atalk/globals.h` - Complete AFPObj structure and related types
 - **Connection Management**: `etc/afpd/afp_options.c` - AFPObj initialization and configuration
 - **Session Handling**: `etc/afpd/main.c` - AFPObj lifecycle management and cleanup
@@ -83,7 +86,9 @@ typedef struct AFPObj {
 ```
 
 ### Configuration Architecture
+
 The `afp_options` structure provides extensive configuration control:
+
 - **Connection Management**: Max connections, timeouts, buffer sizes
 - **Protocol Support**: DSI/ASP protocol selection, quantum sizes
 - **Security Options**: Authentication paths, Kerberos configuration
@@ -92,6 +97,7 @@ The `afp_options` structure provides extensive configuration control:
 - **Database Configuration**: CNID backend selection (Berkeley DB, MySQL, SQLite)
 
 **Implementation Files**:
+
 - **Configuration Parsing**: `etc/afpd/afp_config.c` - Main configuration file parsing and validation
 - **Options Processing**: `etc/afpd/afp_options.c` - Command-line and configuration option handling
 - **INI Parser**: `libatalk/iniparser/` - Configuration file format parsing library
@@ -100,33 +106,39 @@ The `afp_options` structure provides extensive configuration control:
 ## Core Design Principles
 
 ### 1. **Separation of Concerns**
+
 - **Protocol Handling**: Clear separation between AFP protocol logic and filesystem operations
 - **Service Management**: Master daemon coordinates all child services
 - **Data Persistence**: Dedicated CNID system manages file identification independently
 
 **Implementation Files**:
+
 - **AFP Protocol Layer**: `etc/afpd/afp_*.c` - Protocol command implementations
 - **Filesystem Layer**: `etc/afpd/file.c`, `etc/afpd/directory.c` - Unix filesystem interface
 - **Volume Management**: `etc/afpd/volume.c` - Volume abstraction and mounting
 
 ### 2. **Process Architecture**
+
 - **Master Process** (`netatalk`): Service coordinator and configuration manager
 - **Worker Processes** (`afpd`): Handle individual client connections
 - **Database Processes** (`cnid_metad`, `cnid_dbd`): Manage persistent file metadata
 - **Protocol Processes** (`atalkd`): Handle AppleTalk networking stack
 
 **Implementation Files**:
+
 - **Process Management**: `etc/netatalk/netatalk.c` - Master daemon and child process coordination
 - **Connection Handling**: `etc/afpd/main.c` - Client connection management and forking
 - **Database Services**: `etc/cnid_metad/cnid_metad.c` - Metadata daemon service management
 - **IPC Communication**: `libatalk/util/server_ipc.c` - Inter-process communication primitives
 
 ### 3. **Multi-Protocol Support**
+
 - **Modern Clients**: AFP over TCP/IP via DSI (Data Stream Interface)
 - **Legacy Clients**: AFP over AppleTalk via ASP (AppleTalk Session Protocol)
 - **Concurrent Operation**: Both protocols can operate simultaneously
 
 **Implementation Files**:
+
 - **DSI Protocol**: `libatalk/dsi/` - Data Stream Interface implementation
 - **ASP Protocol**: `libatalk/asp/` - AppleTalk Session Protocol implementation
 - **Protocol Selection**: `etc/afpd/main.c` - Protocol detection and initialization
@@ -134,14 +146,17 @@ The `afp_options` structure provides extensive configuration control:
 ## Protocol Implementation Details
 
 ### AFP Command Set
+
 The system implements a comprehensive AFP command set (from `include/atalk/afp.h`):
 
 **Core File Operations:**
+
 - File Management: `AFP_CREATEFILE`, `AFP_DELETE`, `AFP_RENAME`, `AFP_COPYFILE`
 - Directory Operations: `AFP_CREATEDIR`, `AFP_ENUMERATE`, `AFP_OPENDIR`
 - Fork Operations: `AFP_OPENFORK`, `AFP_READ`, `AFP_WRITE`, `AFP_FLUSH`
 
 **Advanced Features:**
+
 - Extended Operations: `AFP_READ_EXT`, `AFP_WRITE_EXT` (AFP 3.0+)
 - Catalog Search: `AFP_CATSEARCH`, `AFP_CATSEARCH_EXT`
 - Access Control: `AFP_GETACL`, `AFP_SETACL` (AFP 3.2+)
@@ -149,6 +164,7 @@ The system implements a comprehensive AFP command set (from `include/atalk/afp.h
 - Spotlight Integration: `AFP_SPOTLIGHT_PRIVATE`
 
 **Implementation Files**:
+
 - **Protocol Definitions**: `include/atalk/afp.h` - Complete AFP command and constant definitions
 - **Command Dispatch**: `etc/afpd/afp_options.c` - AFP command routing and processing
 - **File Operations**: `etc/afpd/file.c` - File management command implementations
@@ -158,7 +174,9 @@ The system implements a comprehensive AFP command set (from `include/atalk/afp.h
 - **Spotlight Commands**: `etc/afpd/spotlight*.c` - Spotlight search integration
 
 ### Server Capability Flags
+
 The implementation supports advanced server features:
+
 ```c
 #define AFPSRVRINFO_COPY         (1<<0)   // Supports copyfile
 #define AFPSRVRINFO_SRVUTF8      (1<<9)   // UTF8 names (AFP 3.1)
@@ -168,7 +186,9 @@ The implementation supports advanced server features:
 ```
 
 ### Configuration System Architecture
+
 The system uses a sophisticated INI-based configuration:
+
 ```c
 #define INISEC_GLOBAL "global"
 #define INISEC_HOMES  "homes"
@@ -179,6 +199,7 @@ The system uses a sophisticated INI-based configuration:
 ```
 
 **Implementation Files**:
+
 - **INI Processing**: `libatalk/iniparser/iniparser.c` - Core INI file parsing engine
 - **Configuration Structure**: `etc/afpd/afp_config.c` - Configuration validation and processing
 - **Section Handling**: `libatalk/iniparser/dictionary.c` - Configuration dictionary management
@@ -226,25 +247,28 @@ The system uses a sophisticated INI-based configuration:
 ### Service Lifecycle Management
 
 1. **Startup Sequence**:
-   - `netatalk` master daemon starts
-   - Configuration parsed and validated
-   - Database services (`cnid_metad`) launched
-   - Network services (`afpd`, `atalkd`) initialized
-   - Service discovery (Bonjour/Avahi) activated
+
+- `netatalk` master daemon starts
+- Configuration parsed and validated
+- Database services (`cnid_metad`) launched
+- Network services (`afpd`, `atalkd`) initialized
+- Service discovery (Bonjour/Avahi) activated
 
 2. **Client Connection Handling**:
-   - Client connects to `afpd` listener
-   - Authentication performed via UAM modules
-   - Worker process forked for connection
-   - Volume access established
-   - File operations processed
+
+- Client connects to `afpd` listener
+- Authentication performed via UAM modules
+- Worker process forked for connection
+- Volume access established
+- File operations processed
 
 3. **Graceful Shutdown**:
-   - SIGTERM sent to master process
-   - Client connections gracefully closed
-   - Database transactions committed
-   - Child processes terminated
-   - Resources cleaned up
+
+- SIGTERM sent to master process
+- Client connections gracefully closed
+- Database transactions committed
+- Child processes terminated
+- Resources cleaned up
 
 ### Data Flow Architecture
 
@@ -274,6 +298,7 @@ sequenceDiagram
 ```c
 #define DEFAULT_MAX_DIRCACHE_SIZE 8192
 ```
+
 The system implements intelligent directory caching with configurable size limits for performance optimization.
 
 ### Optional Feature Support
@@ -342,6 +367,7 @@ struct charset_functions {
 ```
 
 Key features:
+
 - **Universal Conversion**: All character sets convert through UCS2 intermediate format
 - **Unicode Normalization**: Full precomposition/decomposition support (critical for Mac compatibility)
 - **Character Escaping**: Safe handling of problematic characters via hex encoding
