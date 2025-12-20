@@ -53,7 +53,8 @@ struct dsi_block {
 ```
 
 **Header Layout (Network Byte Order):**
-```
+
+```text
 DSI Header (16 bytes):
 +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
 |FL|CM|     REQUEST ID        | DATA OFFSET/CODE|
@@ -400,7 +401,8 @@ sequenceDiagram
 #### Performance Monitoring
 
 **Buffer utilization indicators**:
-```bash
+
+```shell
 # Monitor DSI buffer warnings in logs
 grep "readahead buffer is full" /var/log/afpd.log
 
@@ -554,6 +556,7 @@ AFP defines over 100 commands organized into functional categories:
 - **FPEnumerate**: Enumerate directory contents
 
 #### File Commands
+
 - **FPOpenFork**: Open file fork
 - **FPCloseFork**: Close file fork
 - **FPCreateFile**: Create new file
@@ -566,6 +569,7 @@ AFP defines over 100 commands organized into functional categories:
 ### AFP Data Types
 
 #### File and Directory IDs
+
 ```c
 typedef uint32_t AFPDir;     // Directory ID
 typedef uint32_t AFPFile;    // File ID
@@ -573,6 +577,7 @@ typedef uint16_t AFPFork;    // Fork reference number
 ```
 
 #### Volume and Server Info
+
 ```c
 struct AFPVolParms {
     uint16_t    vp_attr;        // Volume attributes
@@ -716,6 +721,7 @@ struct nbptuple {
 Both protocol stacks implement comprehensive error handling:
 
 #### AFP Error Codes
+
 - **AFPNoErr (0)**: No error
 - **AFPASPSessClosed (-1072)**: ASP session closed
 - **AFPUserNotAuth (-5023)**: User not authenticated
@@ -725,12 +731,14 @@ Both protocol stacks implement comprehensive error handling:
 - **AFPAccessDenied (-5000)**: Access denied
 
 #### DSI Error Recovery
+
 - **Connection timeout**: Automatic reconnection
 - **Request timeout**: Command retry with backoff
 - **Socket errors**: Connection re-establishment
 - **Protocol errors**: Session reset
 
 #### AppleTalk Error Recovery
+
 - **ATP timeout**: Automatic retry with exponential backoff
 - **Network unreachable**: Route rediscovery
 - **Name lookup failure**: NBP retry sequence
@@ -739,12 +747,14 @@ Both protocol stacks implement comprehensive error handling:
 ## Performance Characteristics
 
 ### TCP/IP (DSI) Performance
+
 - **Throughput**: Limited by TCP window size and network bandwidth
 - **Latency**: Single round-trip per AFP command
 - **Concurrency**: Multiple TCP connections supported
 - **Optimization**: TCP_NODELAY, large buffers, sendfile() usage
 
-### AppleTalk (ASP) Performance  
+### AppleTalk (ASP) Performance
+
 - **Throughput**: Limited by ATP packet size (578 bytes max)
 - **Latency**: Multiple round-trips for large operations
 - **Concurrency**: Limited by ATP socket availability
