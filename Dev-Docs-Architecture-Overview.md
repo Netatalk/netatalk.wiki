@@ -13,11 +13,12 @@ Netatalk implements a multi-layered architecture that provides Apple Filing Prot
 - **AppleTalk Support**: `etc/atalkd/main.c` - AppleTalk protocol daemon
 - **Build Integration**: `meson.build` - Complete build system and service coordination
 
+This diagram describes the typical configuration using the Database Daemon CNID backend and Spotlight Indexing, as well as the AppleTalk transport layer.
+
 ```mermaid
 graph TB
     subgraph "Client Layer"
-        A[Mac AFP Clients] --> B[AFP Protocol]
-        Q[3rd Party AFP Clients] --> B[AFP Protocol]
+        A[AFP Client] --> B[AFP Protocol]
     end
     
     subgraph "Protocol Layer"
@@ -43,7 +44,7 @@ graph TB
     
     subgraph "Storage Layer"
         O[Berkeley DB]
-        R[SPARQL]
+        Q[SPARQL]
         N[Unix Filesystem]
         P[Extended Attributes]
     end
@@ -56,8 +57,43 @@ graph TB
     E --> M
     E --> N
     E --> P
-    M --> R
+    M --> Q
     L --> E
+```
+
+Here follows a simplified architecture where optional features are disabled, and an embedded database engine is used. SQLite used as an example, but MySQL/MariaDB is also available.
+
+```mermaid
+graph TB
+    subgraph "Client Layer"
+        A[AFP Client] --> B[AFP Protocol]
+    end
+    
+    subgraph "Protocol Layer"
+        B --> C[DSI over TCP/IP]
+    end
+    
+    subgraph "Core Services"
+        C --> E[afpd - AFP Daemon]
+        E --> F[Volume Management]
+        E --> G[Authentication]
+        E --> H[File Operations]
+    end
+    
+    subgraph "Supporting Services"
+        I[netatalk - Master Daemon]
+    end
+    
+    subgraph "Storage Layer"
+        O[SQLite Database]
+        N[Unix Filesystem]
+        P[Extended Attributes]
+    end
+    
+    I --> E
+    E --> O
+    E --> N
+    E --> P
 ```
 
 ## Core Data Structures
