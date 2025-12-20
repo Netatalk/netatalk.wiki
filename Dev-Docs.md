@@ -10,9 +10,8 @@ These developer docs include many Mermaid diagrams to make understanding easier 
 
 Netatalk is a robust, lightweight and fast AFP 3.4 server implementation that enables Unix/Linux systems to act as native file servers for Mac clients, providing seamless integration with macOS features like Time Machine, Spotlight, and Bonjour service discovery.
 
-## Developer Docs Structure
+## Developer Docs Index
 
-- [[Dev Docs: Index]]
 - [[Dev Docs: Libatalk API]]
 - [[Dev Docs: Architecture Overview]]
 - [[Dev Docs: Architecture Data Flow]]
