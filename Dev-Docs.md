@@ -2,7 +2,7 @@
 
 This wiki branch contains documentation and knowledge about the Netatalk project for developers - a Free and Open Source implementation of the Apple Filing Protocol (AFP).
 
-These developer docs are intended to supplement the main user docs (https://netatalk.io/manual/en/) to simplify and encourage contributions to Netatalk.
+These developer docs are intended to supplement the [main user docs](https://netatalk.io/manual/en/) to simplify and encourage contributions to Netatalk.
 
 These developer docs include many Mermaid diagrams to make understanding easier and ease the learning curve (hopefully).
 
@@ -12,9 +12,8 @@ Netatalk is a robust, lightweight and fast AFP 3.4 server implementation that en
 
 ## Developer Docs Structure
 
-
-- [Navigation index and table of contents](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Index)
-- [Core library functions and interfaces](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-API-Libatalk)
+- [[Dev Docs: Index]]
+- [[Dev Docs: Libatalk API]]
 - [High-level system architecture](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Overview)
 - [Component interactions and data flow](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-DataFlow)
 - [Network protocol implementation](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Protocols)
@@ -77,13 +76,5 @@ The main Netatalk implementation resides in these key directories:
 - **Build System**: Meson (migrated from Autotools)
   *Build Configuration*: `meson.build`, `meson_options.txt`, `subprojects/`
 
-- **Repository**: https://github.com/Netatalk/netatalk
-- **Website**: https://netatalk.io
-- **Documentation**: https://netatalk.io/manual/en/
+- **Documentation**: Markdown with GitHub extensions, code comments in Doxygen format
   *Doc Sources*: `doc/manual/`, `doc/manpages/`, `doc/developer/`, `README.md`
-
-## Community
-
-- **GitHub Discussions**: https://github.com/Netatalk/netatalk/discussions
-- **Mailing Lists**: netatalk-admins, netatalk-devel
-- **Community Forums**: TinkerDifferent, 68kmla, E-Maculation
