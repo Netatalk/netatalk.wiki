@@ -20,7 +20,7 @@ The CNID system is built on a sophisticated pluggable architecture that allows d
 
 - `libatalk/cnid/cnid_init.c` - Module registration and backend discovery
 - `include/atalk/cnid.h` - Plugin interface definitions
-- `libatalk/cnid/dbd/` - Berkeley DB backend implementation
+- `libatalk/cnid/dbd/` - Berkeley DB backend implementation (if enabled)
 - `libatalk/cnid/mysql/` - MySQL backend implementation (if enabled)
 - `libatalk/cnid/sqlite/` - SQLite backend implementation (if enabled)
 
@@ -111,7 +111,11 @@ struct _cnid_db *cnid_open(struct vol *vol, char *type, int flags);
 
 ## Architecture
 
-### Two-Tier Database Architecture
+The Netatalk CNID scheme can operate in two ways: either directly as a statically linked library in libatalk (e.g. MySql, SQLite), or orchestrated in a two-tier arcitecture where the Database Daemon manages database reads and writes over the DBD wire protocol (e.g. Berkeley DB).
+
+See the [CNID developer docs](https://netatalk.io/developer/md_developer_2cnid) and [cnid.lua](https://github.com/Netatalk/netatalk/blob/main/contrib/scripts/cnid.lua) Wireshark extension for more details.
+
+### Two-Tier Database Daemon Architecture
 
 ```mermaid
 graph TB
@@ -153,9 +157,9 @@ graph TB
     I --> K
 ```
 
-### CNID System Operational Flow
+### Database Daemon Operational Flow
 
-The CNID system processes requests through a sophisticated 3-tier message passing architecture:
+The Database Daemon CNID system processes requests through a sophisticated 3-tier message passing architecture:
 
 ```mermaid
 sequenceDiagram
@@ -286,7 +290,7 @@ stateDiagram-v2
     Note right of ParameterError: CNID_ERR_PARAM<br/>0x80000001
 ```
 
-## Core Components
+## Database Daemon Core Components
 
 ### Implementation Files
 
@@ -300,6 +304,7 @@ stateDiagram-v2
 The metadata daemon serves as the coordination point for all CNID operations:
 
 **Implementation Files:**
+
 - `etc/cnid_metad/cnid_metad.c` - Main metadata daemon implementation
 - `etc/cnid_metad/cnid_metad.h` - Metadata daemon structures and definitions
 - `libatalk/util/server_child.c` - Child process management utilities
@@ -340,6 +345,7 @@ struct cnid_metad_state {
 Each volume has a dedicated database daemon that provides:
 
 **Implementation Files:**
+
 - `etc/cnid_dbd/cnid_dbd.c` - Main database daemon implementation
 - `etc/cnid_dbd/db_param.c` - Database parameter management
 - `etc/cnid_dbd/dbif.c` - Database interface layer
@@ -375,6 +381,7 @@ struct cnid_record {
 Netatalk uses Berkeley DB for CNID storage with multiple database files:
 
 **Implementation Files:**
+
 - `libatalk/cnid/dbd/cnid_dbd.c` - Berkeley DB backend implementation
 - `libatalk/cnid/dbd/dbif.c` - Database interface and transaction management
 - `etc/cnid_dbd/db_param.c` - Berkeley DB configuration parameters
