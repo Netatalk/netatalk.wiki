@@ -45,9 +45,9 @@ The following sections are offered for infomational purposes only, every network
 
 Convert MB to bytes, then to hexadecimal
 
-4 MB  = 4 × 1024 × 1024 = 4194304 bytes = 0x400000
-16 MB = 16 × 1024 × 1024 = 16777216 bytes = 0x1000000
-64 MB = 64 × 1024 × 1024 = 67108864 bytes = 0x4000000
+- 4 MB  = 4 × 1024 × 1024 = 4194304 bytes = 0x400000
+- 16 MB = 16 × 1024 × 1024 = 16777216 bytes = 0x1000000
+- 64 MB = 64 × 1024 × 1024 = 67108864 bytes = 0x4000000
 
 ```shell
 # Verification with calculator or script:
