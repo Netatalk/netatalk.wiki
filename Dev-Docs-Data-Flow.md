@@ -5,6 +5,7 @@
 This document describes how data flows through the Netatalk system from client requests to filesystem operations, including the interaction between different components and services.
 
 **Implementation Files**:
+
 - **Master Process Coordination**: `etc/netatalk/netatalk.c` - Service orchestration and process management
 - **AFP Worker Processes**: `etc/afpd/main.c` - Client connection handling and request processing
 - **Authentication Flow**: `etc/afpd/auth.c` - User authentication and session management
@@ -82,6 +83,7 @@ graph TB
 Netatalk uses AppleDouble format for storing Mac metadata on Unix filesystems. The structure provides comprehensive metadata storage:
 
 **Implementation Files**:
+
 - **AppleDouble Core**: `libatalk/adouble/ad_open.c` - AppleDouble file handling and structure management
 - **Metadata Operations**: `libatalk/adouble/ad_attr.c` - Attribute read/write operations
 - **Entry Management**: `libatalk/adouble/ad_read.c`, `libatalk/adouble/ad_write.c` - Entry data I/O
@@ -155,6 +157,7 @@ struct ad_entry {
 Netatalk implements sophisticated character set conversion between Mac and Unix filesystems:
 
 **Implementation Files**:
+
 - **Conversion Engine**: `libatalk/unicode/charset.c` - Core character set conversion system
 - **UTF-8 Support**: `libatalk/unicode/utf8.c` - UTF-8 encoding/decoding functions
 - **Unicode Normalization**: `libatalk/unicode/precompose.c` - NFC/NFD normalization handling
@@ -240,6 +243,7 @@ typedef struct {
 ### 1. Client Connection Establishment
 
 **Implementation Files**:
+
 - **Connection Handling**: `etc/afpd/main.c` - TCP connection acceptance and client process forking
 - **DSI Session Setup**: `libatalk/dsi/dsi_stream.c` - DSI session establishment and parameter negotiation
 - **Authentication Processing**: `etc/afpd/auth.c` - User login and authentication flow
@@ -269,6 +273,7 @@ sequenceDiagram
 ### 2. Volume Mount Process
 
 **Implementation Files**:
+
 - **Volume Operations**: `etc/afpd/volume.c` - Volume mounting, access control, and configuration
 - **Volume Discovery**: `etc/afpd/afp_config.c` - Volume configuration parsing and validation
 - **CNID Initialization**: `etc/cnid_metad/cnid_metad.c` - CNID database service initialization
@@ -297,11 +302,13 @@ sequenceDiagram
 #### Read Operation Flow
 
 **Implementation Files**:
+
 - **Fork Operations**: `etc/afpd/fork.c` - File fork opening, reading, and management
 - **File I/O**: `etc/afpd/file.c` - Core file operation implementations
 - **CNID Resolution**: `libatalk/cnid/cnid.c` - Path-to-CNID resolution and metadata lookup
 - **Buffer Management**: `libatalk/dsi/dsi_stream.c` - DSI read buffering and streaming
 - **Cache Integration**: Built into AFP daemon for frequently accessed data
+
 ```mermaid
 sequenceDiagram
     participant Client as AFP Client
@@ -331,11 +338,13 @@ sequenceDiagram
 #### Write Operation Flow
 
 **Implementation Files**:
+
 - **Write Operations**: `etc/afpd/fork.c` - File writing, data streaming, and fork management
 - **Metadata Updates**: `etc/afpd/file.c` - File size and modification time updates
 - **CNID Updates**: `libatalk/cnid/cnid.c` - Metadata consistency and CNID updates
 - **Extended Attributes**: `etc/afpd/extattrs.c` - Extended attribute synchronization
 - **AppleDouble Sync**: `libatalk/adouble/ad_write.c` - Metadata file updates
+
 ```mermaid
 sequenceDiagram
     participant Client as AFP Client
@@ -364,6 +373,7 @@ sequenceDiagram
 Netatalk implements sophisticated directory management through two primary data structures (from `include/atalk/directory.h`):
 
 **Implementation Files**:
+
 - **Directory Structures**: `include/atalk/directory.h` - Core directory and path structure definitions
 - **Directory Operations**: `etc/afpd/directory.c` - Directory enumeration, caching, and management
 - **Path Resolution**: `etc/afpd/directory.c` - Path parsing and CNID resolution
@@ -491,6 +501,7 @@ static inline int path_isadir(struct path *o_path) {
 ### CNID Resolution Process
 
 **Implementation Files**:
+
 - **CNID Interface**: `libatalk/cnid/cnid.c` - Core CNID operations and database interface
 - **Database Backend**: `etc/cnid_dbd/dbd.c` - Berkeley DB operations and transaction management
 - **CNID Daemon**: `etc/cnid_dbd/main.c` - CNID database daemon service
@@ -513,6 +524,7 @@ graph LR
 ### Database Transaction Flow
 
 **Implementation Files**:
+
 - **Transaction Management**: `etc/cnid_dbd/dbd.c` - Database transaction handling and commit logic
 - **IPC Communication**: `libatalk/util/server_ipc.c` - Inter-process communication between AFP and CNID
 - **Request Processing**: `etc/cnid_dbd/cmd_dbd.c` - CNID request parsing and response generation
@@ -552,6 +564,7 @@ sequenceDiagram
 Netatalk implements sophisticated AppleDouble metadata handling through a comprehensive 231-line structure (from `include/atalk/adouble.h`):
 
 **Implementation Files**:
+
 - **Structure Definitions**: `include/atalk/adouble.h` - Complete AppleDouble structure and constants
 - **File Operations**: `libatalk/adouble/ad_open.c` - AppleDouble file creation and access
 - **Entry Management**: `libatalk/adouble/ad_read.c`, `libatalk/adouble/ad_write.c` - Entry I/O operations
@@ -794,18 +807,21 @@ sequenceDiagram
 ## Performance Optimization Points
 
 ### Buffer Management
+
 - **Read-ahead caching**: Anticipate sequential reads
 - **Write-behind buffering**: Batch filesystem writes  
 - **Directory caching**: Cache frequently accessed directories
 - **CNID caching**: Keep recently accessed CNIDs in memory
 
 ### Connection Optimization
+
 - **Keep-alive handling**: Efficient idle connection management
 - **Request pipelining**: Process multiple requests concurrently
 - **Connection pooling**: Reuse worker processes
 - **Load balancing**: Distribute connections across workers
 
 ### Database Optimization
+
 - **Transaction batching**: Group related operations
 - **Index optimization**: Efficient CNID lookups
 - **Cache warming**: Preload frequently accessed data
@@ -814,6 +830,7 @@ sequenceDiagram
 ## Error Handling and Recovery
 
 ### Connection Error Recovery
+
 ```mermaid
 graph TD
     A[Connection Error] --> B{Error Type}
@@ -829,6 +846,7 @@ graph TD
 ```
 
 ### Database Error Recovery
+
 ```mermaid
 graph TD
     A[Database Error] --> B{Error Type}
