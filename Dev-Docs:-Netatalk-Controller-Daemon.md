@@ -1,8 +1,8 @@
-# Netatalk Master Daemon
+# Netatalk Controller Daemon
 
 ## Overview
 
-The `netatalk` daemon serves as the master coordinator for all Netatalk services. It manages service lifecycle, configuration, process supervision, and graceful shutdown coordination. This daemon was introduced to provide centralized management of the various Netatalk components.
+The `netatalk` daemon serves as the coordinator for all Netatalk services. It manages service lifecycle, configuration, process supervision, and graceful shutdown coordination. This daemon was introduced to provide centralized management of the various Netatalk components.
 
 ### Implementation Files
 - `etc/netatalk/netatalk.c` - Main master daemon implementation and service coordination
