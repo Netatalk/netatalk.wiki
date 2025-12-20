@@ -6,7 +6,7 @@ Netatalk implements a multi-layered architecture that provides Apple Filing Prot
 
 **Implementation Files**:
 
-- **Master Daemon**: `etc/netatalk/netatalk.c` - Service coordinator and configuration manager
+- **Controller Daemon**: `etc/netatalk/netatalk.c` - Service coordinator and configuration manager
 - **AFP Daemon**: `etc/afpd/main.c` - Core AFP protocol server implementation
 - **CNID Services**: `etc/cnid_metad/cnid_metad.c` - CNID metadata management daemon
 - **Database Backend**: `etc/cnid_dbd/main.c` - Berkeley DB backend daemon
@@ -35,7 +35,7 @@ graph TB
     end
     
     subgraph "Supporting Services"
-        I[netatalk - Master Daemon]
+        I[netatalk - Controller Daemon]
         J[cnid_metad - CNID Metadata]
         K[cnid_dbd - Database Backend]
         L[atalkd - AppleTalk Daemon]
@@ -81,7 +81,7 @@ graph TB
     end
     
     subgraph "Supporting Services"
-        I[netatalk - Master Daemon]
+        I[netatalk - Controller Daemon]
     end
     
     subgraph "Storage Layer"
@@ -149,7 +149,7 @@ The `afp_options` structure provides extensive configuration control:
 ### 1. **Separation of Concerns**
 
 - **Protocol Handling**: Clear separation between AFP protocol logic and filesystem operations
-- **Service Management**: Master daemon coordinates all child services
+- **Service Management**: Controller daemon coordinates all child services
 - **Data Persistence**: Dedicated CNID system manages file identification independently
 
 **Implementation Files**:
@@ -160,14 +160,14 @@ The `afp_options` structure provides extensive configuration control:
 
 ### 2. **Process Architecture**
 
-- **Master Process** (`netatalk`): Service coordinator and configuration manager
+- **Controller Process** (`netatalk`): Service coordinator and configuration manager
 - **Worker Processes** (`afpd`): Handle individual client connections
 - **Database Processes** (`cnid_metad`, `cnid_dbd`): Manage persistent file metadata
 - **Protocol Processes** (`atalkd`): Handle AppleTalk networking stack
 
 **Implementation Files**:
 
-- **Process Management**: `etc/netatalk/netatalk.c` - Master daemon and child process coordination
+- **Process Management**: `etc/netatalk/netatalk.c` - Controller daemon and child process coordination
 - **Connection Handling**: `etc/afpd/main.c` - Client connection management and forking
 - **Database Services**: `etc/cnid_metad/cnid_metad.c` - Metadata daemon service management
 - **IPC Communication**: `libatalk/util/server_ipc.c` - Inter-process communication primitives
@@ -289,7 +289,7 @@ The system uses a sophisticated INI-based configuration:
 
 1. **Startup Sequence**:
 
-- `netatalk` master daemon starts
+- `netatalk` Controller daemon starts
 - Configuration parsed and validated
 - Database services (`cnid_metad`) launched
 - Network services (`afpd`, `atalkd`) initialized
@@ -305,7 +305,7 @@ The system uses a sophisticated INI-based configuration:
 
 3. **Graceful Shutdown**:
 
-- SIGTERM sent to master process
+- SIGTERM sent to controller process
 - Client connections gracefully closed
 - Database transactions committed
 - Child processes terminated
@@ -437,7 +437,7 @@ When compiled with DTrace support, the system provides comprehensive tracing:
 ### Connection Management
 
 - **Process-per-connection**: Each client gets dedicated `afpd` worker
-- **Connection pooling**: Master process manages worker lifecycle
+- **Connection pooling**: Controller process manages worker lifecycle
 - **Resource limits**: Configurable limits prevent resource exhaustion
 
 ### Database Performance
@@ -702,8 +702,8 @@ Netatalk implements a sophisticated multi-process architecture with comprehensiv
 
 ```mermaid
 graph TB
-    subgraph "Master Process Domain"
-        Master["netatalk master<br/>PID management & coordination"]
+    subgraph "Controller Process Domain"
+        Controller["netatalk controller<br/>PID management & coordination"]
         ConfigMgr["Configuration Manager<br/>Config file parsing"]
         ServiceCoord["Service Coordinator<br/>Process lifecycle"]
     end
@@ -736,8 +736,8 @@ graph TB
         Tracker["Tracker/TinySPARQL<br/>Full-text search"]
     end
     
-    Master --> ConfigMgr
-    Master --> ServiceCoord
+    Controller --> ConfigMgr
+    Controller --> ServiceCoord
     ServiceCoord --> AFP1
     ServiceCoord --> AFP2
     ServiceCoord --> AFPN
@@ -750,12 +750,12 @@ graph TB
     CNID_Meta -.-> UnixSockets
     CNID_DB -.-> UnixSockets
     
-    Master -.-> SharedMem
+    Controller -.-> SharedMem
     ConfigMgr -.-> SharedMem
     AFP1 -.-> SharedMem
     AFP2 -.-> SharedMem
     
-    Master -.-> Signals
+    Controller -.-> Signals
     ServiceCoord -.-> Signals
     AFP1 -.-> Signals
     AFP2 -.-> Signals
@@ -769,7 +769,7 @@ graph TB
     Spotlight -.-> Tracker
     AFP1 -.-> PAM
     AFP2 -.-> PAM
-    Master -.-> SystemD
+    Controller -.-> SystemD
     
     subgraph "Communication Patterns"
         CP1["Request/Response: AFP ↔ CNID"]
@@ -783,20 +783,10 @@ graph TB
 ### IPC Implementation Details
 
 ```c
-// Master process coordination structure
-struct netatalk_master {
-    pid_t           master_pid;         // Master process ID
-    int             config_fd;          // Configuration socket
-    int             signal_fd;          // Signal handling socket
-    sem_t           *config_sem;        // Configuration semaphore
-    void            *shared_config;     // Shared configuration memory
-    struct afp_child_map *children;     // Child process mapping
-};
-
-// Worker process communication
+// Child process communication
 struct afp_child {
     pid_t           child_pid;          // Worker process ID
-    int             ipc_fd;             // IPC socket to master
+    int             ipc_fd;             // IPC socket to afpd parent
     int             client_count;       // Active client connections
     time_t          last_heartbeat;     // Last health check
     uint32_t        capabilities;       // Process capabilities
