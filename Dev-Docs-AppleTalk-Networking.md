@@ -5,6 +5,7 @@
 The `atalkd` daemon implements the AppleTalk protocol suite, enabling Netatalk to support legacy Mac systems, Apple IIs, and Lisa computers. This component provides the networking foundation for classic AFP over AppleTalk connections and additional services like printer sharing and time synchronization.
 
 **Implementation Files:**
+
 - `etc/atalkd/main.c` - Main AppleTalk daemon entry point and initialization
 - `etc/atalkd/config.c` - AppleTalk network configuration parsing and management
 - `etc/atalkd/route.c` - RTMP routing table management and updates
@@ -63,6 +64,7 @@ graph TB
 DDP provides the network layer functionality for AppleTalk networking.
 
 **Implementation Files:**
+
 - `libatalk/ddp/ddp.c` - DDP packet handling and socket operations
 - `include/atalk/ddp.h` - DDP protocol structures and constants
 - `etc/atalkd/ddp.c` - DDP daemon implementation and packet routing
@@ -115,6 +117,7 @@ struct interface {
 RTMP manages routing between AppleTalk networks.
 
 **Implementation Files:**
+
 - `etc/atalkd/rtmp.c` - RTMP packet processing and route management
 - `etc/atalkd/route.c` - Routing table manipulation and maintenance
 - `include/atalk/rtmp.h` - RTMP protocol definitions and structures
@@ -174,6 +177,7 @@ static int rtmp_packet(struct interface *iface, char *packet, int len) {
 NBP provides name-to-address resolution services.
 
 **Implementation Files:**
+
 - `etc/atalkd/nbp.c` - NBP name registration and lookup implementation
 - `include/atalk/nbp.h` - NBP protocol structures and message types
 - `libatalk/nbp/nbp_name.c` - NBP name parsing and validation functions
@@ -275,6 +279,7 @@ int nbp_lookup(const char *object, const char *type, const char *zone,
 ZIP manages zone information and network-to-zone mappings.
 
 **Implementation Files:**
+
 - `etc/atalkd/zip.c` - ZIP protocol implementation and zone management
 - `include/atalk/zip.h` - ZIP protocol definitions and zone structures
 - `libatalk/zip/zip_getzonelist.c` - Zone list retrieval functions
@@ -346,6 +351,7 @@ static int zip_reply(char *packet, int len, struct sockaddr_at *from) {
 ATP provides reliable transaction services over DDP.
 
 **Implementation Files:**
+
 - `libatalk/atp/atp_packet.c` - ATP packet construction and parsing
 - `libatalk/atp/atp_rresp.c` - ATP response handling and retry logic
 - `include/atalk/atp.h` - ATP protocol definitions and transaction structures
@@ -406,6 +412,7 @@ int atp_sendreq(int socket, struct sockaddr_at *dest,
 ## AppleTalk Service Integration
 
 **Implementation Files:**
+
 - `etc/afpd/afp_asp.c` - AFP over ASP (AppleTalk Session Protocol) integration
 - `libatalk/asp/asp_getsess.c` - ASP session management functions
 - `include/atalk/asp.h` - ASP protocol definitions and session structures
@@ -465,6 +472,7 @@ static int asp_handle_request(struct asp_session *session) {
 Support for AppleTalk printer sharing:
 
 **Implementation Files:**
+
 - `etc/papd/main.c` - PAP daemon main implementation
 - `etc/papd/print.c` - Print job handling and spooling
 - `libatalk/pap/pap_open.c` - PAP connection establishment
@@ -519,6 +527,7 @@ int pap_write(struct pap_conn *conn, const char *data, int len) {
 ## Network Configuration and Management
 
 **Implementation Files:**
+
 - `etc/atalkd/config.c` - AppleTalk network configuration parsing
 - `etc/atalkd/main.c` - Interface initialization and management
 - `etc/atalkd/interface.c` - Network interface handling and setup
@@ -598,6 +607,7 @@ static int acquire_address(struct interface *iface) {
 ## Platform-Specific Implementation
 
 **Implementation Files:**
+
 - `sys/generic/sys_generic.c` - Generic Unix AppleTalk socket implementation
 - `sys/linux/ddp.c` - Linux-specific DDP socket operations
 - `sys/netbsd/ddp_netbsd.c` - NetBSD AppleTalk kernel interface
@@ -656,6 +666,7 @@ static int netbsd_atalk_init(void) {
 ## Legacy Support and Compatibility
 
 **Implementation Files:**
+
 - `etc/atalkd/phase.c` - AppleTalk Phase 1/Phase 2 compatibility handling
 - `libatalk/compat/` - Compatibility functions for legacy protocol versions
 - `etc/atalkd/multicast.c` - EtherTalk multicast address management
