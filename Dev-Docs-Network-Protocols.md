@@ -182,7 +182,7 @@ The DSI layer implements sophisticated flow control to prevent buffer overruns a
 
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant TCP as TCP Layer
     participant DSI as DSI Stream Layer
     participant Buf as Buffer Manager
@@ -266,7 +266,7 @@ stateDiagram-v2
 
 ### Performance Optimization Architecture
 
-The DSI implementation includes sophisticated optimizations critical for Mac client performance:
+The DSI implementation includes sophisticated optimizations critical for AFP client performance:
 
 ```mermaid
 graph TB
@@ -311,7 +311,7 @@ Shows the complete data path through all buffering layers for performance analys
 
 ```mermaid
 sequenceDiagram
-    participant Mac as Mac Client
+    participant Client as AFP Client
     participant Net as TCP Network
     participant DSI as DSI Layer
     participant Buf as Buffer Manager
@@ -335,11 +335,11 @@ sequenceDiagram
     
     DSI->>Buf: dsi_writeflush() - clear remaining buffers
     DSI->>Net: Send AFP success response
-    Net->>Mac: Transfer complete
+    Net->>Client: Transfer complete
     
-    Note over Mac,Disk: Read Pipeline (Server → Client)
+    Note over Client,Disk: Read Pipeline (Server → Client)
     
-    Mac->>DSI: AFP Read Request
+    Client->>DSI: AFP Read Request
     DSI->>Disk: Read file data
     Disk-->>DSI: File content
     DSI->>Buf: dsi_readinit() - setup streaming transfer
@@ -348,7 +348,7 @@ sequenceDiagram
     loop Streaming Loop (quantum-limited)
         DSI->>Buf: dsi_read() - get next chunk
         Buf->>Net: Stream via quantum-sized chunks
-        Net->>Mac: Data delivery
+        Net->>Client: Data delivery
         DSI->>Buf: Update transfer progress
     end
     
@@ -359,7 +359,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant Client as Mac Client
+    participant Client as AFP Client
     participant Server as afpd
     
     Client->>Server: TCP SYN (port 548)
@@ -473,12 +473,12 @@ Data Link Layer:       LocalTalk, EtherTalk, TokenTalk
 graph TB
     subgraph "AppleTalk Internetwork"
         subgraph "Network 1000-1000"
-            A[Mac Client<br/>1000.10]
+            A[AFP Client<br/>1000.10]
             B[Netatalk Server<br/>1000.50]
         end
         
         subgraph "Network 2000-2000"
-            C[Mac Client<br/>2000.25]
+            C[AFP Client<br/>2000.25]
             D[LaserWriter<br/>2000.100]
         end
         
@@ -713,7 +713,7 @@ extern ssize_t dsi_stream_read_file(DSI *, int, off_t off, const size_t len, con
 
 - Bonjour/Zeroconf service registration
 - UTF-8 service name support
-- Automatic service discovery for Mac clients
+- Automatic service discovery for AFP clients
 
 **Connection Multiplexing:**
 
@@ -782,4 +782,4 @@ Both protocol stacks implement comprehensive error handling:
 - **Concurrency**: Limited by ATP socket availability
 - **Optimization**: Packet coalescing, request pipelining
 
-This protocol documentation provides the foundation for understanding how Netatalk communicates with Mac clients across different network configurations and Mac generations.
+This protocol documentation provides the foundation for understanding how Netatalk communicates with AFP clients across different network configurations, as well as new and old client systems.
