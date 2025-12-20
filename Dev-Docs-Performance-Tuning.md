@@ -916,11 +916,11 @@ Wireless networks present unique challenges for AFP performance due to their inh
    - **Maintains high throughput on lossy links**
    - **Configuration**:
 
-   ```shell
-   net.ipv4.tcp_congestion_control=westwood
-   # Enable bandwidth estimation refinements
-   net.ipv4.tcp_westwood_enable=1
-   ```
+```shell
+net.ipv4.tcp_congestion_control=westwood
+# Enable bandwidth estimation refinements
+net.ipv4.tcp_westwood_enable=1
+```
 
 2. **NewReno (Excellent - Universal - Recomended)**
    - **Conservative loss-based algorithm, handles random loss well**
@@ -929,17 +929,17 @@ Wireless networks present unique challenges for AFP performance due to their inh
    - **Default fallback when specialized algorithms unavailable**
    - **Configuration**:
 
-   ```shell
-   # Linux
-   net.ipv4.tcp_congestion_control=reno
-   
-   # FreeBSD
-   net.inet.tcp.cc.algorithm=newreno      # FreeBSD 14+ requires cc_newreno module to be loaded
-   net.inet.tcp.cc.newreno.beta=50        # Conservative for wireless
-   net.inet.tcp.delayed_ack=0             # Better responsiveness
+```shell
+# Linux
+net.ipv4.tcp_congestion_control=reno
 
-   net.inet.tcp.cc.newreno.beta=70        # Do not reduce throughput as much following packet loss, recomended on wireless where packet loss does not indicate congestion
-   ```
+# FreeBSD
+net.inet.tcp.cc.algorithm=newreno      # FreeBSD 14+ requires cc_newreno module to be loaded
+net.inet.tcp.cc.newreno.beta=50        # Conservative for wireless
+net.inet.tcp.delayed_ack=0             # Better responsiveness
+
+net.inet.tcp.cc.newreno.beta=70        # Do not reduce throughput as much following packet loss, recomended on wireless where packet loss does not indicate congestion
+```
 
 3. **Vegas (Good - Delay-Based - However Rarely Used)**
    - **Uses RTT measurements to detect congestion before packet loss**
@@ -948,12 +948,12 @@ Wireless networks present unique challenges for AFP performance due to their inh
    - **Less aggressive than loss-based algorithms**
    - **Configuration**:
 
-   ```shell
-   net.ipv4.tcp_congestion_control=vegas
-   # Fine-tune delay thresholds for wireless
-   net.ipv4.tcp_vegas_alpha=2             # Conservative increase
-   net.ipv4.tcp_vegas_beta=6              # Conservative decrease
-   ```
+```shell
+net.ipv4.tcp_congestion_control=vegas
+# Fine-tune delay thresholds for wireless
+net.ipv4.tcp_vegas_alpha=2             # Conservative increase
+net.ipv4.tcp_vegas_beta=6              # Conservative decrease
+```
 
 4. **CUBIC (Acceptable - Default)**
    - **Default algorithm on most Linux systems**
@@ -962,14 +962,14 @@ Wireless networks present unique challenges for AFP performance due to their inh
    - **Use only when better options unavailable**
    - **Configuration**:
 
-   ```shell
-   net.ipv4.tcp_congestion_control=cubic
-   # Make more conservative for wireless
-   net.ipv4.tcp_cubic_beta=819            # Reduce aggressiveness
-   net.ipv4.tcp_cubic_fast_convergence=0  # Disable for stability
-   ```
+```shell
+net.ipv4.tcp_congestion_control=cubic
+# Make more conservative for wireless
+net.ipv4.tcp_cubic_beta=819            # Reduce aggressiveness
+net.ipv4.tcp_cubic_fast_convergence=0  # Disable for stability
+```
 
-   Warning; https://lists.freebsd.org/archives/freebsd-transport/2023-April/000037.html -> https://reviews.freebsd.org/D46546?id=143400 CUBIC suffers badly on servers with poor timer sources such as virtual machines and low quality hardware, when combined with local, fast, but lossy, wireless networks. newreno freindly region window imported to CUBIC in FreeBSD 15+
+Warning; According to the [freebsd-transport mailing list](https://lists.freebsd.org/archives/freebsd-transport/2023-April/000037.html) -> [FreeBSD Phabricator code review](https://reviews.freebsd.org/D46546?id=143400) CUBIC suffers badly on servers with poor timer sources such as virtual machines and low quality hardware, when combined with local, fast, but lossy, wireless networks. newreno friendly region window imported to CUBIC in FreeBSD 15+
 
 5. **BBR (Problematic - High-Speed Only)**
    - **Designed for high-bandwidth, low-loss datacenter/fiber networks**
@@ -979,13 +979,13 @@ Wireless networks present unique challenges for AFP performance due to their inh
    - **Not recommended for typical wireless deployments**
    - **Configuration** (use with caution):
 
-   ```shell
-   net.ipv4.tcp_congestion_control=bbr
-   net.core.default_qdisc=fq              # Required fair queueing
-   # Consider more conservative pacing for wireless
-   net.ipv4.tcp_pacing_ss_ratio=150       # Reduce from default 200
-   net.ipv4.tcp_pacing_ca_ratio=100       # Reduce from default 120
-   ```
+```shell
+net.ipv4.tcp_congestion_control=bbr
+net.core.default_qdisc=fq              # Required fair queueing
+# Consider more conservative pacing for wireless
+net.ipv4.tcp_pacing_ss_ratio=150       # Reduce from default 200
+net.ipv4.tcp_pacing_ca_ratio=100       # Reduce from default 120
+```
 
 ### Packet Pacing Algorithm Configuration
 
