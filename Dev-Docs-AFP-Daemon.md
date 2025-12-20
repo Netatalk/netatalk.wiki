@@ -63,6 +63,7 @@ graph TB
 - **Protocol Multiplexing**: Supports both DSI and ASP simultaneously
 
 **Implementation Files:**
+
 - `etc/afpd/afp_dsi.c` - DSI protocol handler and TCP/IP connection management
 - `etc/afpd/afp_asp.c` - ASP protocol handler and AppleTalk connection management
 - `libatalk/dsi/` - DSI protocol implementation library
@@ -76,6 +77,7 @@ graph TB
 - **Error Handling**: Manages AFP error codes and recovery
 
 **Implementation Files:**
+
 - `etc/afpd/switch.c` - Main AFP command dispatcher and routing
 - `etc/afpd/afp_util.c` - Common AFP utilities and helper functions
 - `include/atalk/afp.h` - AFP protocol definitions and constants
@@ -88,6 +90,7 @@ graph TB
 - **Security Context**: Manages user identity and group membership
 
 **Implementation Files:**
+
 - `etc/afpd/auth.c` - Authentication handling and session management
 - `etc/afpd/uam.c` - User Authentication Module loading and interface
 - `etc/uams/` - Authentication module implementations (DHX, DHX2, PAM, etc.)
@@ -101,6 +104,7 @@ graph TB
 - **Configuration Integration**: Applies volume-specific settings
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Volume management and configuration
 - `etc/afpd/enumerate.c` - Volume enumeration and discovery
 - `etc/afpd/afp_vols.c` - Volume-specific AFP operations
@@ -114,6 +118,7 @@ graph TB
 - **Metadata Handling**: Processes file attributes and extended metadata
 
 **Implementation Files:**
+
 - `etc/afpd/file.c` - File operations and fork management
 - `etc/afpd/filedir.c` - File and directory parameter handling
 - `etc/afpd/fork.c` - Fork management and I/O operations
@@ -128,6 +133,7 @@ graph TB
 - **Memory Management**: Efficient cache storage and cleanup
 
 **Implementation Files:**
+
 - `etc/afpd/directory.c` - Directory operations and caching
 - `etc/afpd/hash.c` - Hash table implementation for directory cache
 - `libatalk/util/bstring.c` - String utilities for path handling
