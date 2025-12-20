@@ -63,6 +63,7 @@ graph TB
 ### Implementation Architecture
 
 **Core UAM System Files:**
+
 - `include/atalk/uam.h` - UAM export structures and registration functions
 - `etc/afpd/uam.c` - Dynamic module loading and UAM management
 - `etc/afpd/auth.c` - Authentication flow coordination
@@ -250,6 +251,7 @@ sequenceDiagram
 DHX provides secure password authentication using Diffie-Hellman key exchange.
 
 **Implementation Files:**
+
 - `etc/uams/uams_dhx_pam.c` - DHX implementation with PAM backend
 - `etc/uams/uams_dhx_pam.c` - DHX implementation with PAM backend
 - `etc/uams/uams_dhx_passwd.c` - DHX implementation with passwd backend
@@ -333,6 +335,7 @@ static int dhx_login(void *obj, struct passwd **uam_pwd,
 DHX2 improves upon DHX with better security and support for longer passwords.
 
 **Implementation Files:**
+
 - `etc/uams/uams_dhx2_pam.c` - DHX2 implementation with PAM backend
 - `etc/uams/uams_dhx2_pam.c` - DHX2 implementation with PAM backend
 - `etc/uams/uams_dhx2_passwd.c` - DHX2 implementation with passwd backend
@@ -383,6 +386,7 @@ static int dhx2_hash_password(const char *password,
 PAM integration allows Netatalk to use system authentication mechanisms.
 
 **Implementation Files:**
+
 - `etc/uams/uams_pam.c` - Direct PAM authentication implementation
 - `etc/uams/uams_dhx_pam.c` - DHX with PAM backend integration
 - `etc/uams/uams_dhx2_pam.c` - DHX2 with PAM backend integration
@@ -475,6 +479,7 @@ static int pam_conversation(int num_msg, const struct pam_message **msg,
 Provides anonymous access for public volumes.
 
 **Implementation Files:**
+
 - `etc/uams/uams_guest.c` - Guest authentication module implementation
 - `libatalk/util/` - Guest session management utilities
 
@@ -506,6 +511,7 @@ static int guest_login(void *obj, struct passwd **uam_pwd,
 Enterprise authentication using Kerberos tickets.
 
 **Implementation Files:**
+
 - `etc/uams/uams_gss.c` - Kerberos/GSSAPI authentication implementation
 - `libatalk/util/gss_auth.c` - GSS-API utilities and ticket validation
 - `etc/uams/gss_util.c` - Kerberos-specific utility functions
