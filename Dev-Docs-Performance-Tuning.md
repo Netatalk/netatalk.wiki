@@ -29,23 +29,27 @@ The following sections are offered for infomational purposes only, every network
 ### DSI Protocol Tunables
 
 #### `server quantum` - Core Transfer Unit Size
+
 - **Purpose**: Controls maximum DSI data transfer size per operation
 - **Default**: `0x100000` (1 MB)
 - **Range**: `32000` - `0xFFFFFFFFF`
 - **Impact**: Primary bottleneck for high-speed transfers
 
 **High-Speed Recommendations**:
+
 - **1 Gbps**: `0x400000` (4 MB)
 - **10 Gbps**: `0x1000000` (16 MB)  
 - **40+ Gbps**: `0x4000000` (64 MB)
 
 **Binary Value Calculation**:
-```bash
-# Convert MB to bytes, then to hexadecimal
-4 MB  = 4 × 1024 × 1024 = 4194304 bytes  = 0x400000
+
+Convert MB to bytes, then to hexadecimal
+
+4 MB  = 4 × 1024 × 1024 = 4194304 bytes = 0x400000
 16 MB = 16 × 1024 × 1024 = 16777216 bytes = 0x1000000
 64 MB = 64 × 1024 × 1024 = 67108864 bytes = 0x4000000
 
+```shell
 # Verification with calculator or script:
 printf "0x%X\n" 4194304    # Output: 0x400000
 printf "0x%X\n" 16777216   # Output: 0x1000000
@@ -53,12 +57,14 @@ printf "0x%X\n" 67108864   # Output: 0x4000000
 ```
 
 #### `dsireadbuf` - Readahead Buffer Scale Factor
+
 - **Purpose**: Multiplier for total buffer size per client
 - **Formula**: `buffer_size = dsireadbuf × server_quantum`
 - **Default**: `12` (12 MB total with 1 MB quantum)
 - **Range**: `6` - `512`
 
 **High-Speed Recommendations**:
+
 - **1 Gbps**: `8` (32 MB per client with 4 MB quantum)
 - **10 Gbps**: `6` (96 MB per client with 16 MB quantum)
 - **Memory-constrained**: `4` (minimum effective buffering)
@@ -66,29 +72,33 @@ printf "0x%X\n" 67108864   # Output: 0x4000000
 #### TCP Socket Buffer Tunables
 
 ##### `tcprcvbuf` - TCP Receive Buffer
+
 - **Purpose**: Kernel TCP receive buffer size
 - **Default**: `0` (system default, typically 64-128 KB)
 - **Impact**: Critical for high-bandwidth × delay networks
 
 **Bandwidth-Delay Product Calculations**:
-```
+
 BDP = Bandwidth × RTT
-1 Gbps × 10ms = 1.25 MB
-10 Gbps × 10ms = 12.5 MB
-10 Gbps × 100ms = 125 MB (WAN)
-```
+
+- 1 Gbps × 10ms = 1.25 MB
+- 10 Gbps × 10ms = 12.5 MB
+- 10 Gbps × 100ms = 125 MB (WAN)
 
 **High-Speed Recommendations**:
+
 - **1 Gbps LAN**: `2097152` (2 MB)
 - **10 Gbps LAN**: `16777216` (16 MB)
 - **10 Gbps WAN**: `134217728` (128 MB)
 
 ##### `tcpsndbuf` - TCP Send Buffer
+
 - **Purpose**: Kernel TCP send buffer size
 - **Default**: `0` (system default)
 - **Impact**: Critical for sustained high-speed uploads
 
 **High-Speed Recommendations**:
+
 - **1 Gbps**: `2097152` (2 MB)
 - **10 Gbps**: `16777216` (16 MB)
 - **High-latency**: Match `tcprcvbuf` values
@@ -96,16 +106,19 @@ BDP = Bandwidth × RTT
 ### VFS and Storage Optimizations
 
 #### `splice size` - Linux Splice Buffer Size
+
 - **Purpose**: Buffer size for splice() system call optimization
 - **Default**: `65536` (64 KB)
 - **Impact**: Reduces user-kernel copies for large transfers
 - **Range**: `4096` - `1048576`
 
 **High-Speed Recommendations**:
+
 - **1 Gbps**: `262144` (256 KB)
 - **10 Gbps**: `1048576` (1 MB)
 
 #### `use sendfile` - Zero-Copy File Transfers
+
 - **Purpose**: Enable sendfile() for zero-copy file reads
 - **Default**: `true`
 - **Impact**: Eliminates user-space buffer copies
@@ -114,11 +127,13 @@ BDP = Bandwidth × RTT
 #### Directory Cache Settings
 
 ##### `dircachesize` - Directory Cache Entry Count
+
 - **Purpose**: Number of cached directory/file entries
 - **Default**: `8192`
 - **Impact**: Reduces filesystem lookups for metadata operations
 
 **High-Speed Recommendations**:
+
 - **1 Gbps**: `16384` (moderate increase)
 - **10 Gbps**: `32768` (high metadata workload)
 - **Memory-rich**: `65536` (maximum effectiveness)
@@ -128,6 +143,7 @@ BDP = Bandwidth × RTT
 ### Per-Client Memory Consumption
 
 Each AFP client connection allocates:
+
 - **Command buffer**: `server_quantum` bytes
 - **Readahead buffer**: `dsireadbuf × server_quantum` bytes
 - **TCP buffers**: `tcprcvbuf + tcpsndbuf` bytes
@@ -135,33 +151,33 @@ Each AFP client connection allocates:
 
 ### Memory Calculation Formula
 
-```
 Total_Memory = Clients × (server_quantum + (dsireadbuf × server_quantum) + tcprcvbuf + tcpsndbuf)
-```
 
 ### Memory Usage Examples
 
 #### 1 Gbps Configuration (50 clients)
-```
+
+```ini
 server quantum = 0x400000              # 4 MB transfers (4194304 bytes)
 dsireadbuf = 8
 tcprcvbuf = 2097152                    # 2 MB
 tcpsndbuf = 2097152                    # 2 MB
+```
 
 Per client: 4 + (8 × 4) + 2 + 2 = 40 MB
 Total: 50 × 40 MB = 2 GB
-```
 
 #### 10 Gbps Configuration (20 clients)
-```
+
+```ini
 server quantum = 0x1000000             # 16 MB transfers (16777216 bytes)
 dsireadbuf = 6
 tcprcvbuf = 16777216                   # 16 MB
 tcpsndbuf = 16777216                   # 16 MB
+```
 
 Per client: 16 + (6 × 16) + 16 + 16 = 144 MB
 Total: 20 × 144 MB = 2.88 GB
-```
 
 ## Configuration Examples
 
@@ -259,7 +275,7 @@ dircachesize = 16384             # 16K cached entries
 
 #### Network Performance Tunables
 
-```bash
+```shell
 # /etc/sysctl.conf or /etc/sysctl.d/99-netatalk-performance.conf
 
 # Network buffer size limits (critical for high-speed networking)
@@ -301,7 +317,7 @@ net.netfilter.nf_conntrack_tcp_timeout_established = 7200  # 2 hours
 
 #### Memory and Process Tunables
 
-```bash
+```shell
 # Virtual memory tuning
 vm.swappiness = 1                        # Minimize swapping (keep in RAM)
 vm.dirty_ratio = 5                       # Dirty pages % of memory before sync
@@ -327,7 +343,7 @@ kernel.shmmni = 4096                     # Maximum shared memory segments
 
 #### Storage and Filesystem Tunables
 
-```bash
+```shell
 # Block device I/O optimization
 vm.block_dump = 0                        # Disable block device debugging
 vm.laptop_mode = 0                       # Disable laptop mode (always performance)
@@ -343,7 +359,7 @@ echo always > /sys/kernel/mm/transparent_hugepage/defrag
 
 #### Apply Linux Tunables
 
-```bash
+```shell
 # Apply immediately
 sysctl -p /etc/sysctl.d/99-netatalk-performance.conf
 
@@ -356,7 +372,7 @@ sysctl net.ipv4.tcp_congestion_control
 
 #### Network Performance Tunables
 
-```bash
+```shell
 # /etc/sysctl.conf
 
 # Network buffer size limits
@@ -390,12 +406,14 @@ The choice of TCP congestion control algorithm significantly impacts AFP perform
 #### NewReno Algorithm Characteristics
 
 **Algorithm Behavior:**
+
 - **Conservative approach**: Linear window growth during congestion avoidance
 - **Fast recovery**: Multiplicative decrease on packet loss detection  
 - **RTT-based**: Window growth rate inversely proportional to RTT
 - **Loss-based**: Reacts primarily to packet loss events
 
 **Performance Profile:**
+
 ```
 Window Size Growth: Linear (additive increase)
 Loss Response: Fast recovery with 50% window reduction
@@ -404,6 +422,7 @@ Stability: High stability, predictable behavior
 ```
 
 **Optimal Use Cases for AFP:**
+
 - **Low-latency LANs** (< 10ms RTT): Excellent responsiveness
 - **Reliable networks** with minimal packet loss
 - **Mixed workloads** with many concurrent AFP sessions
@@ -412,20 +431,21 @@ Stability: High stability, predictable behavior
 #### CUBIC Algorithm Characteristics
 
 **Algorithm Behavior:**
+
 - **Aggressive growth**: Cubic function window scaling
 - **RTT-independent**: Growth rate not affected by round-trip time
 - **Bandwidth-probing**: Actively probes for available bandwidth
 - **Loss-based with optimization**: Enhanced recovery mechanisms
 
 **Performance Profile:**
-```
-Window Size Growth: Cubic function (more aggressive)
-Loss Response: Optimized fast recovery
-Fairness: Good, but can dominate over NewReno
-Stability: Less predictable, more dynamic
-```
+
+- Window Size Growth: Cubic function (more aggressive)
+- Loss Response: Optimized fast recovery
+- Fairness: Good, but can dominate over NewReno
+- Stability: Less predictable, more dynamic
 
 **Optimal Use Cases for AFP:**
+
 - **High-bandwidth networks** (1+ Gbps) with available capacity
 - **High-latency WANs** (100+ ms RTT): RTT independence advantage
 - **Single or few large transfers**: Maximizes throughput
@@ -447,7 +467,8 @@ Stability: Less predictable, more dynamic
 #### Network Speed and Algorithm Selection
 
 **1 Gbps Networks:**
-```bash
+
+```shell
 # FreeBSD: NewReno recommended for balanced performance
 net.inet.tcp.cc.algorithm=newreno        # TCP congestion control (requires `kldload cc_newreno`, or cc_newreno_load="YES" in /boot/loader.conf)
 net.inet.tcp.cc.newreno.beta=70          # Conservative reduction
@@ -459,7 +480,8 @@ net.ipv4.tcp_congestion_control=cubic
 ```
 
 **10 Gbps Networks:**
-```bash  
+
+```shell  
 # FreeBSD: CUBIC recommended for high throughput
 net.inet.tcp.cc.algorithm=cubic
 net.inet.tcp.cc.cubic.beta=717           # CUBIC-specific beta parameter
@@ -471,7 +493,8 @@ net.ipv4.tcp_congestion_control=cubic
 ```
 
 **40+ Gbps Networks:**
-```bash
+
+```shell
 # FreeBSD: CUBIC essential for maximum utilization
 net.inet.tcp.cc.algorithm=cubic
 net.inet.tcp.cc.cubic.fast_convergence=1 # Enable fast convergence
@@ -485,12 +508,13 @@ net.ipv4.tcp_congestion_control=bbr
 #### AFP Workload-Specific Recommendations
 
 **Interactive AFP Use (Browse, Small Files):**
+
 - **Preferred**: NewReno
 - **Reason**: Lower latency, more predictable response times
 - **Buffer sizing**: Smaller TCP buffers acceptable
 - **Best for**: Desktop productivity, document access
 
-```bash
+```shell
 # Optimized for interactive AFP workloads
 net.inet.tcp.cc.algorithm=newreno        # FreeBSD requires `kldload cc_newreno`, or cc_newreno_load="YES" in /boot/loader.conf
 tcprcvbuf = 1048576                      # 1 MB buffers sufficient
@@ -499,12 +523,13 @@ server quantum = 0x200000               # 2 MB quantum for responsiveness (20971
 ```
 
 **Large File Transfers:**
+
 - **Preferred**: CUBIC (or BBR on Linux)
 - **Reason**: Maximum throughput utilization
 - **Buffer sizing**: Large TCP buffers essential
 - **Best for**: Media files, backups, bulk transfers
 
-```bash
+```shell
 # Optimized for large file AFP transfers  
 net.inet.tcp.cc.algorithm=cubic
 tcprcvbuf = 16777216                     # 16 MB buffers for throughput
@@ -513,6 +538,7 @@ server quantum = 0x1000000              # 16 MB quantum for efficiency (16777216
 ```
 
 **Mixed Workloads:**
+
 - **Preferred**: NewReno (better fairness)
 - **Alternative**: CUBIC with careful buffer tuning
 - **Reason**: Balance between throughput and fairness
@@ -521,31 +547,34 @@ server quantum = 0x1000000              # 16 MB quantum for efficiency (16777216
 #### Algorithm Interaction with DSI Protocol
 
 **DSI Write Pattern Impact:**
-```bash
-# NewReno: Consistent performance with DSI write bursts
-# - Linear growth suits AFP's bursty write patterns
-# - Fast recovery from temporary congestion
 
-# CUBIC: May over-react to DSI burst patterns
-# - Aggressive growth can cause buffer bloat
-# - Better with sustained large transfers
-```
+NewReno: Consistent performance with DSI write bursts
+
+- Linear growth suits AFP's bursty write patterns
+- Fast recovery from temporary congestion
+
+CUBIC: May over-react to DSI burst patterns
+
+- Aggressive growth can cause buffer bloat
+- Better with sustained large transfers
 
 **DSI Read-ahead Interaction:**
-```bash
-# NewReno: Stable interaction with dsireadbuf
-# - Predictable bandwidth utilization
-# - Works well with moderate readahead values
 
-# CUBIC: Can amplify readahead effectiveness  
-# - Aggressive probing matches readahead behavior
-# - Requires larger dsireadbuf values for best results
-```
+NewReno: Stable interaction with dsireadbuf
+
+- Predictable bandwidth utilization
+- Works well with moderate readahead values
+
+CUBIC: Can amplify readahead effectiveness  
+
+- Aggressive probing matches readahead behavior
+- Requires larger dsireadbuf values for best results
 
 ### Testing and Validation
 
 **Performance Testing by Algorithm:**
-```bash
+
+```shell
 # Test NewReno performance
 sysctl net.inet.tcp.cc.algorithm=newreno
 iperf3 -c afp_server -t 60 -P 4
@@ -563,7 +592,8 @@ time find /Volumes/AFPVolume/ -name "*.txt" | head -1000
 ```
 
 **Algorithm-Specific Monitoring:**
-```bash
+
+```shell
 # Monitor congestion window behavior
 ss -i | grep cwnd                        # Linux
 netstat -T | grep cwnd                   # FreeBSD
@@ -583,11 +613,10 @@ The default values for beta are well tuned, and should not need changing unless 
 
 The beta parameter determines how aggressively TCP reduces its congestion window (cwnd) when packet loss is detected:
 
-```
 New_cwnd = Current_cwnd × beta
-```
 
 **Mathematical Relationship:**
+
 - **NewReno Default**: `beta = 0.5` (50% reduction)
 - **CUBIC Default**: `beta = 0.7` (30% reduction)
 - **Range**: 0.1 to 1.0 (10% to no reduction)
@@ -595,13 +624,13 @@ New_cwnd = Current_cwnd × beta
 #### AIMD Algorithm Integration
 
 **Congestion Window Behavior:**
-```
+
 Normal Operation:  cwnd += 1/cwnd per ACK (Additive Increase)
 Loss Detection:    cwnd = cwnd × beta     (Multiplicative Decrease)
 Recovery:          cwnd grows from reduced value
-```
 
 **Impact on AFP Performance:**
+
 - **Higher beta** (0.8-0.9): Faster recovery, more aggressive, higher throughput
 - **Lower beta** (0.3-0.5): Conservative recovery, more stable, lower throughput
 - **Default beta** (0.5-0.7): Balanced approach for most scenarios
@@ -611,7 +640,8 @@ Recovery:          cwnd grows from reduced value
 #### FreeBSD Beta Parameters
 
 **NewReno Beta Configuration:**
-```bash
+
+```shell
 # FreeBSD NewReno beta parameter (range: 10-100, represents percentage)
 net.inet.tcp.cc.newreno.beta=50          # Default: 50% reduction
 net.inet.tcp.cc.newreno.beta=70          # Conservative: 30% reduction  
@@ -622,7 +652,8 @@ sysctl net.inet.tcp.cc.newreno.beta
 ```
 
 **CUBIC Beta Configuration:**
-```bash
+
+```shell
 # FreeBSD CUBIC beta parameter (range: 100-1000, represents 0.1-1.0)
 net.inet.tcp.cc.cubic.beta=717           # Default: ~0.717 (28.3% reduction)
 net.inet.tcp.cc.cubic.beta=819           # Conservative: ~0.819 (18.1% reduction)
@@ -637,7 +668,8 @@ sysctl net.inet.tcp.cc.cubic.beta
 **Note**: Linux beta parameters are typically compiled into the kernel and not directly tunable via sysctl. However, they can be modified through kernel modules or alternative congestion control algorithms.
 
 **Available Linux Controls:**
-```bash
+
+```shell
 # Select congestion control algorithm (affects beta behavior)
 net.ipv4.tcp_congestion_control=cubic    # Uses CUBIC's beta (~0.7)
 net.ipv4.tcp_congestion_control=reno     # Uses NewReno's beta (0.5)
@@ -652,44 +684,50 @@ cat /proc/sys/net/ipv4/tcp_available_congestion_control
 #### High-Speed LAN Networks (1-10 Gbps, <5ms RTT)
 
 **Recommended Configuration:**
-```bash
+
+```shell
 # FreeBSD: Higher beta for fast recovery
 net.inet.tcp.cc.algorithm=cubic
 net.inet.tcp.cc.cubic.beta=819           # Conservative reduction (18.1%)
-
-# Reasoning: Fast networks can handle aggressive recovery
-# - Minimal latency impact from congestion events
-# - Fast link recovery allows higher beta values
-# - Maximizes throughput utilization
 ```
+
+Reasoning: Fast networks can handle aggressive recovery
+
+- Minimal latency impact from congestion events
+- Fast link recovery allows higher beta values
+- Maximizes throughput utilization
 
 #### WAN Networks (100+ ms RTT)
 
 **Recommended Configuration:**
-```bash  
+
+```shell
 # FreeBSD: Lower beta for stability
 net.inet.tcp.cc.algorithm=cubic
 net.inet.tcp.cc.cubic.beta=600           # Moderate reduction (40%)
-
-# Reasoning: High-latency networks benefit from stability
-# - Long RTT means slow recovery from aggressive reductions
-# - Conservative beta prevents overcorrection
-# - Maintains steady-state performance
 ```
+
+Reasoning: High-latency networks benefit from stability
+
+- Long RTT means slow recovery from aggressive reductions
+- Conservative beta prevents overcorrection
+- Maintains steady-state performance
 
 #### Wireless Networks (Variable Latency/Loss)
 
 **Recommended Configuration:**
-```bash
+
+```shell
 # FreeBSD: Very conservative beta
 net.inet.tcp.cc.algorithm=newreno
 net.inet.tcp.cc.newreno.beta=70          # Very conservative (30% reduction)
-
-# Reasoning: Wireless characteristics require careful handling
-# - Packet loss may not indicate congestion
-# - Variable latency complicates recovery timing
-# - Conservative approach maintains connection stability
 ```
+
+Reasoning: Wireless characteristics require careful handling
+
+- Packet loss may not indicate congestion
+- Variable latency complicates recovery timing
+- Conservative approach maintains connection stability
 
 ### Beta Parameter Impact Analysis
 
@@ -705,7 +743,8 @@ net.inet.tcp.cc.newreno.beta=70          # Very conservative (30% reduction)
 #### AFP Workload Considerations
 
 **Large File Transfers:**
-```bash
+
+```shell
 # Optimize for throughput recovery
 net.inet.tcp.cc.cubic.beta=819           # Minimal reduction
 server quantum = 0x1000000              # Large quantum matches aggressive beta (16777216 bytes)
@@ -713,7 +752,8 @@ dsireadbuf = 4                          # Smaller multiplier for fast recovery
 ```
 
 **Interactive Workloads:**
-```bash
+
+```shell
 # Optimize for stability and fairness
 net.inet.tcp.cc.newreno.beta=50          # Standard reduction
 server quantum = 0x200000               # Moderate quantum for responsiveness (2097152 bytes)  
@@ -725,6 +765,7 @@ dsireadbuf = 8                          # Higher multiplier for consistency
 #### Dynamic Beta Adjustment
 
 **Network Monitoring for Beta Optimization:**
+
 ```bash
 #!/bin/bash
 # Monitor packet loss and adjust beta accordingly (Linux only)
@@ -748,7 +789,8 @@ monitor_network_loss() {
 #### Beta and Buffer Size Coordination
 
 **Matched Configuration Strategy:**
-```bash
+
+```shell
 # High beta requires larger buffers for effectiveness
 net.inet.tcp.cc.cubic.beta=819           # Aggressive (18.1% reduction)
 tcprcvbuf = 33554432                     # 32 MB buffer
@@ -765,6 +807,7 @@ tcpsndbuf = 8388608
 #### Performance Testing Framework
 
 **Beta Impact Testing:**
+
 ```bash
 #!/bin/bash
 # Test different beta values systematically (Linux only)
@@ -796,6 +839,7 @@ done
 #### Monitoring Beta Effectiveness
 
 **Real-time Congestion Window Analysis:**
+
 ```bash
 # Monitor cwnd behavior with different beta settings
 while true; do
@@ -814,7 +858,8 @@ done
 #### FreeBSD Beta Scaling
 
 **FreeBSD Parameter Interpretation:**
-```bash
+
+```shell
 # NewReno: beta parameter is percentage (1-100)
 net.inet.tcp.cc.newreno.beta=70          # 70% of original window remains
 # Actual beta = parameter / 100 = 0.7
@@ -827,7 +872,8 @@ net.inet.tcp.cc.cubic.beta=717           # Scaled representation of 0.717
 #### Linux Kernel Beta Behavior
 
 **Algorithm-Specific Beta Values:**
-```bash
+
+```shell
 # CUBIC: Built-in beta ≈ 0.7 (not directly tunable)
 # NewReno: Built-in beta = 0.5 (not directly tunable)
 # BBR: No beta (different congestion control approach)
@@ -845,15 +891,15 @@ Wireless networks present unique challenges for AFP performance due to their inh
 ### Wireless Network Characteristics
 
 **Typical Wireless Performance Profile:**
-```
-Baseline Latency: 5-50ms (vs 1-5ms wired)
-Latency Jitter: ±10-100ms variations
-Bandwidth-Delay Product: Limited due to latency overhead
-Packet Loss: Higher due to RF interference
-Congestion Response: Slower due to medium contention
-```
+
+- Baseline Latency: 5-50ms (vs 1-5ms wired)
+- Latency Jitter: ±10-100ms variations
+- Bandwidth-Delay Product: Limited due to latency overhead
+- Packet Loss: Higher due to RF interference
+- Congestion Response: Slower due to medium contention
 
 **Impact on AFP Protocol:**
+
 - DSI request/response cycles affected by latency jitter
 - File browser responsiveness degraded by variable latency
 - Large file transfers suffer from inefficient congestion window scaling
@@ -869,7 +915,8 @@ Congestion Response: Slower due to medium contention
    - **Uses bandwidth estimation instead of packet loss for window adjustment**
    - **Maintains high throughput on lossy links**
    - **Configuration**:
-   ```bash
+
+   ```shell
    net.ipv4.tcp_congestion_control=westwood
    # Enable bandwidth estimation refinements
    net.ipv4.tcp_westwood_enable=1
@@ -881,7 +928,8 @@ Congestion Response: Slower due to medium contention
    - **Well-tested across all wireless types (WiFi, cellular, satellite)**
    - **Default fallback when specialized algorithms unavailable**
    - **Configuration**:
-   ```bash
+
+   ```shell
    # Linux
    net.ipv4.tcp_congestion_control=reno
    
@@ -899,7 +947,8 @@ Congestion Response: Slower due to medium contention
    - **Works well on stable wireless links with consistent latency**
    - **Less aggressive than loss-based algorithms**
    - **Configuration**:
-   ```bash
+
+   ```shell
    net.ipv4.tcp_congestion_control=vegas
    # Fine-tune delay thresholds for wireless
    net.ipv4.tcp_vegas_alpha=2             # Conservative increase
@@ -912,12 +961,14 @@ Congestion Response: Slower due to medium contention
    - **Acceptable performance but not optimized for wireless characteristics**
    - **Use only when better options unavailable**
    - **Configuration**:
-   ```bash
+
+   ```shell
    net.ipv4.tcp_congestion_control=cubic
    # Make more conservative for wireless
    net.ipv4.tcp_cubic_beta=819            # Reduce aggressiveness
    net.ipv4.tcp_cubic_fast_convergence=0  # Disable for stability
    ```
+
    Warning; https://lists.freebsd.org/archives/freebsd-transport/2023-April/000037.html -> https://reviews.freebsd.org/D46546?id=143400 CUBIC suffers badly on servers with poor timer sources such as virtual machines and low quality hardware, when combined with local, fast, but lossy, wireless networks. newreno freindly region window imported to CUBIC in FreeBSD 15+
 
 5. **BBR (Problematic - High-Speed Only)**
@@ -927,7 +978,8 @@ Congestion Response: Slower due to medium contention
    - **Only suitable for very high-quality wireless (WiFi 6/7 optimal conditions)**
    - **Not recommended for typical wireless deployments**
    - **Configuration** (use with caution):
-   ```bash
+
+   ```shell
    net.ipv4.tcp_congestion_control=bbr
    net.core.default_qdisc=fq              # Required fair queueing
    # Consider more conservative pacing for wireless
@@ -940,7 +992,8 @@ Congestion Response: Slower due to medium contention
 Packet pacing is critical for wireless networks to avoid overwhelming the wireless medium and causing additional contention.
 
 **Linux Packet Pacing (with BBR):**
-```bash
+
+```shell
 # Fair Queueing packet scheduler (required for pacing)
 net.core.default_qdisc=fq
 
@@ -953,7 +1006,8 @@ echo 'fq limit 10000 flow_limit 100' > /sys/class/net/wlan0/qdisc/fq/limit
 ```
 
 **FreeBSD Packet Pacing:**
-```bash
+
+```shell
 # Note: FreeBSD has limited built-in packet pacing compared to Linux
 # Pacing is primarily available through specific congestion control algorithms
 # https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/adventures-in-tcp-ip-pacing-in-the-freebsd-tcp-stack/
@@ -978,7 +1032,8 @@ net.inet.tcp.tso=1                            # Keep TSO enabled
 ```
 
 **Generic Packet Pacing Considerations:**
-```bash
+
+```shell
 # Reduce TCP send buffer to prevent over-buffering
 tcpsndbuf = 524288                             # 512 KB (reduced from wired)
 
@@ -991,7 +1046,8 @@ server quantum = 0x100000                     # 1 MB for smooth pacing (1048576 
 TCP timestamps are particularly valuable for wireless networks due to their ability to provide accurate RTT measurements despite jitter and enable better loss detection.
 
 **Enable TCP Timestamps (Recommended):**
-```bash
+
+```shell
 # Linux configuration
 net.ipv4.tcp_timestamps=1                      # Enable timestamps
 net.ipv4.tcp_tw_reuse=1                        # Reuse TIME_WAIT sockets safely
@@ -1002,12 +1058,13 @@ net.inet.tcp.ts_offset_per_conn=1              # Per-connection offset for secur
 ```
 
 **Timestamp Benefits for Wireless AFP:**
+
 - **Accurate RTT measurement**: Critical for proper congestion window scaling
 - **Better loss detection**: Distinguishes losses from reordering common in wireless
 - **PAWS protection**: Prevents wrapped sequence number issues
 - **Connection reuse**: Faster connection establishment for repeated AFP operations
 
-```bash
+```shell
 # Linux Timestamp-aware TCP socket options
 net.ipv4.tcp_sack=1                            # SACK works better with timestamps  
 net.ipv4.tcp_dsack=1                           # Duplicate SACK for wireless loss patterns
@@ -1019,6 +1076,7 @@ net.inet.tcp.sack.enable=1
 ### DSI Parameter Tuning for Wireless
 
 **Optimized DSI Configuration for Wireless:**
+
 ```ini
 # /etc/netatalk/afp.conf - Wireless-optimized section
 [Global]
@@ -1037,7 +1095,8 @@ splice size = 65536                            # 64 KB splice operations
 ```
 
 **Memory Scaling for Wireless (Conservative):**
-```bash
+
+```shell
 # Calculate total memory for wireless deployment
 # Formula: Clients × (server_quantum + (dsireadbuf × server_quantum) + tcprcvbuf + tcpsndbuf)
 # Example for 10 wireless clients:
@@ -1049,7 +1108,8 @@ splice size = 65536                            # 64 KB splice operations
 ### Wireless-Specific OS Tuning
 
 **Linux Wireless Optimization:**
-```bash
+
+```shell
 # Reduce TCP buffer bloat common in wireless
 net.ipv4.tcp_moderate_rcvbuf=1                 # Enable receive buffer auto-tuning
 net.core.rmem_default=1048576                  # 1 MB default receive buffer
@@ -1066,7 +1126,8 @@ net.ipv4.tcp_thin_dupack=1                    # Handle thin streams better
 ```
 
 **FreeBSD Wireless Optimization:**
-```bash
+
+```shell
 # Conservative TCP parameters for wireless environments
 net.inet.tcp.cc.algorithm=newreno              # Better for variable wireless conditions
 net.inet.tcp.cc.newreno.beta=70                # More conservative than default (0.7)
@@ -1106,6 +1167,7 @@ net.inet.tcp.blackhole=0                       # Respond to probes (wireless nee
 ```
 
 **AFP Configuration for Wireless Clients:**
+
 ```ini
 # afp.conf - Wireless-optimized settings
 
@@ -1122,7 +1184,8 @@ afp read locks = no                          # Reduce locking overhead
 ```
 
 **Network Interface Tuning:**
-```bash
+
+```shell
 # Wireless interface optimization (example for iwn0)
 ifconfig iwn0 txqueue 4                        # Reduce TX queue depth
 ifconfig iwn0 rxqueue 4                        # Reduce RX queue depth
@@ -1137,13 +1200,14 @@ ifconfig em0 polling                           # Enable polling if supported
 ## macOS Client Performance Tuning
 
 **System-Level TCP Tuning:**
-```bash
 
 macOS AFP clients require specific tuning to achieve optimal performance, particularly in high-bandwidth environments. The macOS network stack, Finder integration, and application-level caching systems all impact AFP performance and can be optimized for different use cases.
 
-# Important: macOS uses automatic buffer tuning by default (doautorcvbuf=1)
-# When auto-tuning is enabled, recvspace/sendspace serve as INITIAL sizes only
+Important: macOS uses automatic buffer tuning by default (doautorcvbuf=1)
 
+When auto-tuning is enabled, recvspace/sendspace serve as INITIAL sizes only
+
+```shell
 # Check if auto-tuning is enabled (default=1)
 sysctl net.inet.tcp.doautorcvbuf
 
@@ -1164,7 +1228,8 @@ sudo sysctl -w kern.ipc.maxsockbuf=33554432        # 32 MB max socket buffer (fo
 ```
 
 **Persistent TCP Configuration:**
-```bash
+
+```shell
 # Modern macOS requires LaunchDaemon plist files instead of /etc/sysctl.conf
 # Create persistent sysctl configuration via plist (requires sudo)
 sudo tee /Library/LaunchDaemons/com.afp.sysctl.plist << 'EOF'
@@ -1226,7 +1291,8 @@ tail /var/log/afp-sysctl.error
 ```
 
 **Note on macOS sysctl Persistence:**
-```bash
+
+```shell
 # macOS no longer supports /etc/sysctl.conf for persistent settings
 # LaunchDaemon plist files are now required for system-level sysctl configuration
 # This approach ensures settings persist across reboots and system updates
@@ -1237,15 +1303,18 @@ tail /var/log/afp-sysctl.error
 ```
 
 **Important Note on Delayed ACK:**
-```bash
-# For wireless networks, delayed ACK can be problematic
-# net.inet.tcp.delayed_ack=3 reduces ACK frequency, causing:
-# - Slower window growth in high-latency wireless environments
-# - Increased sensitivity to packet loss
-# - Poor interactive response for AFP browse operations
-# Setting delayed_ack=0 ensures immediate ACK responses for better wireless performance
-# - While Apple fixed delayed_ack implmentation some time ago, disabling delayed_ack may also still be required on Ethernet links above 1GbE
 
+For wireless networks, delayed ACK can be problematic;
+net.inet.tcp.delayed_ack=3 reduces ACK frequency, causing:
+
+- Slower window growth in high-latency wireless environments
+- Increased sensitivity to packet loss
+- Poor interactive response for AFP browse operations
+
+Setting delayed_ack=0 ensures immediate ACK responses for better wireless performance.
+While Apple fixed delayed_ack implmentation some time ago, disabling delayed_ack may also still be required on Ethernet links above 1GbE.
+
+```shell
 delayed_ack=0 responds after every packet (OFF)
 delayed_ack=1 always employs delayed ack, 6 packets can get 1 ack
 delayed_ack=2 immediate ack after 2nd packet, 2 packets per ack (Compatibility Mode)
@@ -1257,7 +1326,8 @@ However on interfaces above 1GbE (NBASE-T, 10GbE), the delayed_ack feature prese
 ```
 
 **Network Interface Optimization:**
-```bash
+
+```shell
 # Check current MTU and adjust if needed
 networksetup -getMTU "Wi-Fi"                       # Check current MTU
 sudo networksetup -setMTU "Wi-Fi" 1500             # Standard Ethernet MTU
@@ -1274,7 +1344,8 @@ netstat -I en0                                     # Monitor interface statistic
 ### AFP Client Connection Optimization
 
 **Client-Side Connection Parameters:**
-```bash
+
+```shell
 # Mount AFP volumes with optimized parameters
 mount -t afp -o volsize=16777216,timeo=600 afp://server/volume /Volumes/volume
 
@@ -1284,7 +1355,8 @@ mount_afp -o rsize=65536,wsize=65536,timeo=600,retrans=3 \
 ```
 
 **Connection Pool Management:**
-```bash
+
+```shell
 # Monitor active AFP connections
 lsof -i | grep :548                                # Show active AFP connections
 netstat -an | grep 548                            # Alternative connection view
@@ -1296,7 +1368,8 @@ ps aux | grep -i afp                              # AFP-related processes
 ### Finder and File System Integration
 
 **Finder Performance Optimization:**
-```bash
+
+```shell
 # Avoid creating .DS_Store files on network volumes
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 # Show all filename extensions in Finder
@@ -1313,13 +1386,15 @@ sudo mdutil -i off /Volumes/AFPVolume
 ```
 
 **File System Tuning:**
-```bash
+
+```shell
 # Increase file system cache effectiveness
 sudo sysctl -w kern.maxvnodes=100000                           # Increase vnode limit (macOS parameter) - Check existing value as autoset from installed RAM
 ```
 
 **Extended Attributes and Resource Forks:**
-```bash
+
+```shell
 # Control extended attribute handling
 export COPYFILE_DISABLE=1                         # Disable auto write/read ._* files by tar/cp and other built-in macos tools
 
@@ -1330,7 +1405,8 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores true
 ### Memory and Cache Management
 
 **AFP-Specific Caching:**
-```bash
+
+```shell
 # Monitor AFP client cache effectiveness
 sudo fs_usage -f filesys | grep AFP                   # Monitor AFP file system activity
 
@@ -1342,7 +1418,8 @@ sudo killall -HUP mDNSResponder                  # Reset network discovery
 ### Application-Specific Optimizations
 
 **Photos.app and Media Applications:**
-```bash
+
+```shell
 # Optimize Photos.app for network photo libraries
 defaults write com.apple.Photos OptimizeStorage false    # Disable storage optimization
 defaults write com.apple.Photos NetworkOptimization true # Enable network optimizations
@@ -1352,7 +1429,8 @@ defaults write com.apple.Preview PVImageCacheSize 268435456    # 256 MB cache
 ```
 
 **Creative Applications (Final Cut Pro, Logic Pro):**
-```bash
+
+```shell
 # Optimize for large media files
 defaults write com.apple.FinalCutPro FFPreferredTransferSize 16777216    # 16 MB transfers
 defaults write com.apple.Logic ArchiveCacheSize 536870912                # 512 MB cache
@@ -1362,7 +1440,8 @@ sudo sysctl -w kern.sched_rt_avoid_cpu0=1        # Avoid RT scheduling conflicts
 ```
 
 **Backup and Sync Applications:**
-```bash
+
+```shell
 # Time Machine optimization for network volumes
 sudo defaults write /Library/Preferences/com.apple.TimeMachine \
     RequiresACPower -bool false                   # Allow battery operation
@@ -1374,7 +1453,8 @@ defaults write com.bombich.ccc NetworkOptimization true
 ### Performance Monitoring and Diagnostics
 
 **Network Performance Analysis:**
-```bash
+
+```shell
 # Monitor AFP performance with built-in tools
 sudo fs_usage -w -f network | grep afp           # Monitor AFP network activity
 sudo iosnoop -a | grep AFP                       # I/O monitoring
@@ -1385,7 +1465,8 @@ nc -z afp_server_ip 548                          # Test AFP port connectivity
 ```
 
 **File Transfer Performance:**
-```bash
+
+```shell
 # Test large file transfer performance
 time cp large_file.dmg /Volumes/AFPVolume/       # Measure copy performance
 time rsync -av --progress large_file.dmg /Volumes/AFPVolume/
@@ -1396,7 +1477,8 @@ iostat -d 1 10                                   # I/O statistics during transfe
 ```
 
 **System Resource Monitoring:**
-```bash
+
+```shell
 # Monitor system resources during AFP operations
 top -l 1 | grep -E "(AFP|mount_afp)"             # AFP process monitoring
 vm_stat 1                                        # Virtual memory statistics
@@ -1409,7 +1491,8 @@ sudo powermetrics -s network --samplers network -n 10    # Detailed network metr
 ### Troubleshooting Common macOS AFP Performance Issues
 
 **Connection Issues:**
-```bash
+
+```shell
 # Reset network state when connections are slow
 sudo dscacheutil -flushcache                     # Flush DNS cache
 sudo killall -HUP mDNSResponder                  # Reset Bonjour
@@ -1422,7 +1505,8 @@ diskutil list | grep AFP                         # Verify unmount
 ```
 
 **Slow Browse Performance:**
-```bash
+
+```shell
 # Check for problematic .DS_Store files
 find /Volumes/AFPVolume -name ".DS_Store" -delete    # Remove problematic files
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
@@ -1433,7 +1517,8 @@ defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 ```
 
 **Large File Transfer Issues:**
-```bash
+
+```shell
 # Check for buffer bloat and TCP issues
 sudo netstat -s | grep -i retrans                     # Check retransmission stats
 sysctl net.inet.tcp | grep -E "(recv|send)"      # Check current buffer sizes
@@ -1446,7 +1531,8 @@ rsync --progress large_file.dmg /Volumes/AFP/    # Compare with rsync
 ### Workflow-Specific Optimizations
 
 **Development Environments:**
-```bash
+
+```shell
 # Optimize Xcode for network project storage
 defaults write com.apple.dt.Xcode DVTSourceControlEnableDebugLog -bool false
 defaults write com.apple.dt.Xcode NetworkFileSystemOptimization -bool true
@@ -1456,16 +1542,17 @@ defaults write com.apple.dt.Xcode FSEventFrameworkOptimization -bool true
 ```
 
 **Media Production Workflows:**
-# Configure scratch disks for network storage
 
-## Character Set Optimization for Performance and Compatibility
+Configure scratch disks for network storage
+
+### Character Set Optimization for Performance and Compatibility
 
 Character set selection and configuration significantly impacts AFP performance, particularly for file operations involving Unicode characters, international filenames, and cross-platform compatibility. Efficient character translation between macOS clients and server storage reduces CPU overhead and improves responsiveness.
 
-### Character Set Performance Analysis
+#### Character Set Performance Analysis
 
 **Translation Performance Hierarchy (Fastest to Slowest):**
-```
+
 1. UTF-8 ↔ UTF-8        : No conversion (optimal)
 2. UTF8-MAC ↔ UTF8-MAC  : No conversion (Mac-optimized)
 3. UTF-8 ↔ UTF-16       : Simple byte reordering
@@ -1474,43 +1561,42 @@ Character set selection and configuration significantly impacts AFP performance,
 6. UTF-8 ↔ MacRoman     : Moderate lookup tables
 7. UTF-8 ↔ Shift-JIS    : Complex multi-byte conversion
 8. UTF-8 ↔ Legacy DBCS  : Expensive conversion algorithms
-```
 
 **UTF8 vs UTF8-MAC Performance Analysis:**
-```
+
 UTF8 (Standard):
-• Uses NFC (Composed) Unicode normalization
-• Compatible with most Unix/Linux systems
-• Minimal conversion overhead on server side
-• May require normalization for Mac clients
+
+- Uses NFC (Composed) Unicode normalization
+- Compatible with most Unix/Linux systems
+- Minimal conversion overhead on server side
+- May require normalization for Mac clients
 
 UTF8-MAC (Mac-Optimized):
-• Uses NFD (Decomposed) Unicode normalization
-• Native macOS HFS+/APFS compatibility
-• Eliminates Mac client-side normalization
-• Slight server overhead for non-Mac compatibility
+
+- Uses NFD (Decomposed) Unicode normalization
+- Native macOS HFS+/APFS compatibility
+- Eliminates Mac client-side normalization
+- Slight server overhead for non-Mac compatibility
 
 Performance Impact:
-• UTF8-MAC → UTF8-MAC: ~0% overhead (optimal for Mac-only)
-• UTF8 → UTF8-MAC: ~15-25% normalization penalty
-• Mixed environments: UTF8-MAC recommended for Mac performance
-```
+
+- UTF8-MAC → UTF8-MAC: ~0% overhead (optimal for Mac-only)
+- UTF8 → UTF8-MAC: ~15-25% normalization penalty
+- Mixed environments: UTF8-MAC recommended for Mac performance
 
 **macOS Character Set Behavior:**
-```bash
-# macOS internally uses UTF-8 for file system operations
-# HFS+ normalizes Unicode to NFD (decomposed form)
-# APFS uses UTF-8 with case preservation and normalization awareness
-```
+- macOS internally uses UTF-8 for file system operations
+- HFS+ normalizes Unicode to NFD (decomposed form)
+- APFS uses UTF-8 with case preservation and normalization awareness
 
 **AFP Protocol Character Translation Flow:**
-```
+
 Client (UTF-8 NFD) → AFP Protocol → Server Storage Encoding
-```
 
 ### Optimal Character Set Configuration
 
 **Recommended Server Configuration: (I run this myself, it is fast and stable - new Mac only clients)**
+
 ```ini
 # /etc/netatalk/afp.conf - Optimal character settings (Mac only clients)
 [Global]
@@ -1521,6 +1607,7 @@ mac charset = UTF8-MAC          # AFP protocol character set
 ```
 
 **Character Set Verification:**
+
 ```bash
 # Check current Netatalk character configuration
 /usr/sbin/afpd -V | grep -i charset    # Display charset support
@@ -1534,7 +1621,8 @@ file -i /path/to/test_file             # Check file encoding
 ### File System Character Set Alignment
 
 **Linux Server File Systems:**
-```bash
+
+```shell
 # ext4 with UTF-8 support (recommended)
 mkfs.ext4 -F -L "AFPVolume" /dev/sdb1
 tune2fs -o user_xattr,acl /dev/sdb1    # Enable extended attributes
@@ -1548,7 +1636,8 @@ xfs_info /mount/point | grep naming    # Check XFS character support
 ```
 
 **FreeBSD Server File Systems:**
-```bash
+
+```shell
 # ZFS with UTF-8 normalization (optimal for macOS)
 zfs create -o normalization=formD \
     -o casesensitivity=mixed \
@@ -1563,7 +1652,8 @@ zfs get normalization,casesensitivity,utf8only tank/afpvolume
 ```
 
 **macOS Server File Systems:**
-```bash
+
+```shell
 # APFS (recommended for macOS servers)
 diskutil apfs createVolume disk1 APFS "AFPVolume"
 # APFS natively handles UTF-8 with normalization-insensitive comparison
@@ -1576,7 +1666,8 @@ diskutil eraseVolume HFS+ "AFPVolume" disk1s1
 ### Character Conversion Performance Impact
 
 **Benchmarking Character Set Performance:**
-```bash
+
+```shell
 #!/bin/bash
 # Test character conversion overhead for different encodings
 
@@ -1603,7 +1694,8 @@ test_charset_performance "SHIFT_JIS"    # Japanese
 ```
 
 **Character Set CPU Overhead Analysis:**
-```bash
+
+```shell
 # Monitor CPU usage during heavy file operations with different character sets
 top -p $(pgrep afpd) &                  # Monitor afpd CPU usage
 
@@ -1621,6 +1713,7 @@ time find /volume -name "*测试*" | wc -l    # Search with Unicode
 ### Platform-Specific Character Set Recommendations
 
 **macOS to Linux Server:**
+
 ```ini
 # Optimal configuration for macOS ↔ Linux AFP
 [Global]
@@ -1638,6 +1731,7 @@ vol charset = UTF8             # Per-volume override if needed
 ```
 
 **macOS to FreeBSD Server:**
+
 ```ini
 # Optimal configuration for macOS ↔ FreeBSD AFP
 [Global]  
@@ -1657,6 +1751,7 @@ vol charset = UTF8
 ```
 
 **macOS to macOS Server:**
+
 ```ini
 # Optimal configuration for macOS ↔ macOS AFP  
 [Global]
@@ -1677,6 +1772,7 @@ vol charset = UTF8
 ### International Character Set Considerations
 
 **Asian Language Support:**
+
 ```ini
 # Optimized for Chinese/Japanese/Korean characters
 [AsianVolume]
@@ -1691,6 +1787,7 @@ vol options = upriv,usedots,longname
 ```
 
 **European Language Support:**
+
 ```ini
 # Optimized for European accented characters  
 [EuropeanVolume]
@@ -1704,7 +1801,8 @@ vol options = upriv,usedots,casefold
 ```
 
 **Legacy Character Set Migration:**
-```bash
+
+```shell
 # Migration from legacy character sets to UTF-8
 # 1. Backup existing data
 rsync -avH --progress /old/volume/ /backup/
@@ -1728,7 +1826,8 @@ sudo systemctl restart netatalk
 ### Performance Monitoring and Diagnostics
 
 **Character Set Performance Metrics:**
-```bash
+
+```shell
 # Monitor iconv performance during AFP operations
 perf record -g iconv &                  # Profile character conversion
 perf record -g afpd &                   # Profile AFP daemon
@@ -1739,7 +1838,8 @@ perf report | grep -i unicode           # Unicode processing overhead
 ```
 
 **File Name Character Analysis:**
-```bash
+
+```shell
 # Analyze character distribution in file names
 find /volume -type f -print0 | while IFS= read -r -d '' file; do
     basename "$file" | od -c             # Show character encoding
@@ -1750,7 +1850,8 @@ file -bi /volume/* | grep -v "utf-8"    # Find non-UTF-8 files
 ```
 
 **Compatibility Testing:**
-```bash
+
+```shell
 # Test file name compatibility across platforms
 test_filename_compat() {
     local testfile="$1"
@@ -1776,6 +1877,7 @@ test_filename_compat "файл_тест.txt"      # Cyrillic
 ### Character Set Best Practices Summary
 
 **Performance Optimization Checklist:**
+
 1. **Use UTF-8 everywhere**: Client, protocol, and server storage
 2. **Match file system encoding**: Align with native file system character support
 3. **Avoid legacy encodings**: Migrate from MacRoman, ISO-8859-*, etc.
@@ -1783,6 +1885,7 @@ test_filename_compat "файл_тест.txt"      # Cyrillic
 5. **Monitor conversion overhead**: Profile character translation performance
 
 **Compatibility Optimization Checklist:**
+
 1. **Normalization awareness**: Handle NFD (macOS) ↔ NFC (Linux) differences
 2. **Case sensitivity alignment**: Match client and server case handling
 3. **Extended attributes**: Preserve character encoding metadata
@@ -1798,7 +1901,8 @@ This character set optimization ensures efficient translation between macOS clie
 ### Application-Specific Optimizations
 
 **Creative Applications:**
-```bash
+
+```shell
 # Adobe Premiere Pro / After Effects
 defaults write com.adobe.PremierePro NetworkScratchDisk /Volumes/AFPVolume/Scratch
 
@@ -1807,7 +1911,8 @@ defaults write com.apple.QuickTimePlayerX NetworkBufferSize 67108864    # 64 MB 
 ```
 
 **Office and Document Workflows:**
-```bash
+
+```shell
 # Optimize Microsoft Office for network storage
 defaults write com.microsoft.Word NetworkOptimization -bool true
 defaults write com.microsoft.Excel NetworkCaching -bool true
@@ -1819,7 +1924,8 @@ defaults write com.apple.iWork.Pages NetworkDocumentOptimization -bool true
 ### Hardware-Specific Considerations
 
 **Mac Studio / Mac Pro (High-Performance Workstations):**
-```bash
+
+```shell
 # Utilize multiple network interfaces if available
 sudo route add -net afp_server_network -interface en1    # Use specific interface
 sudo networksetup -setmanual "Ethernet 2" ip netmask gateway    # Dedicated AFP network
@@ -1830,7 +1936,8 @@ sudo sysctl -w net.inet.tcp.recvspace=16777216           # 16 MB receive buffer
 ```
 
 **MacBook (Mobile/Battery Considerations):**
-```bash
+
+```shell
 # Balance performance with battery life
 sudo sysctl -w net.inet.tcp.sendspace=1048576            # 1 MB for battery savings
 sudo pmset -a tcpkeepalive 0                            # Disable TCP keep-alive on battery
@@ -1840,7 +1947,8 @@ defaults write com.apple.airport.wps NetworkOptimization -bool true
 ```
 
 **Mac mini (Server/Always-On):**
-```bash
+
+```shell
 # Optimize for continuous AFP usage
 sudo pmset -a sleep 0 displaysleep 10 disksleep 0       # Prevent sleep
 sudo sysctl -w net.inet.tcp.always_keepalive=1          # Maintain connections
@@ -1863,11 +1971,10 @@ The TCP `beta` parameter is a critical tunable that controls the multiplicative 
 
 The beta parameter determines how aggressively TCP reduces its congestion window (cwnd) when packet loss is detected:
 
-```
 New_cwnd = Current_cwnd × beta
-```
 
 **Mathematical Relationship:**
+
 - **NewReno Default**: `beta = 0.5` (50% reduction)
 - **CUBIC Default**: `beta = 0.7` (30% reduction)
 - **Range**: 0.1 to 1.0 (10% to no reduction)
@@ -1875,13 +1982,13 @@ New_cwnd = Current_cwnd × beta
 #### AIMD Algorithm Integration
 
 **Congestion Window Behavior:**
-```
-Normal Operation:  cwnd += 1/cwnd per ACK (Additive Increase)
-Loss Detection:    cwnd = cwnd × beta     (Multiplicative Decrease)
-Recovery:          cwnd grows from reduced value
-```
+
+- Normal Operation:  cwnd += 1/cwnd per ACK (Additive Increase)
+- Loss Detection:    cwnd = cwnd × beta     (Multiplicative Decrease)
+- Recovery:          cwnd grows from reduced value
 
 **Impact on AFP Performance:**
+
 - **Higher beta** (0.8-0.9): Faster recovery, more aggressive, higher throughput
 - **Lower beta** (0.3-0.5): Conservative recovery, more stable, lower throughput
 - **Default beta** (0.5-0.7): Balanced approach for most scenarios
@@ -1891,7 +1998,8 @@ Recovery:          cwnd grows from reduced value
 #### FreeBSD Beta Parameters
 
 **NewReno Beta Configuration:**
-```bash
+
+```shell
 # FreeBSD NewReno beta parameter (range: 10-100, represents percentage)
 net.inet.tcp.cc.newreno.beta=50          # Default: 50% reduction
 net.inet.tcp.cc.newreno.beta=70          # Conservative: 30% reduction  
@@ -1902,7 +2010,8 @@ sysctl net.inet.tcp.cc.newreno.beta
 ```
 
 **CUBIC Beta Configuration:**
-```bash
+
+```shell
 # FreeBSD CUBIC beta parameter (range: 100-1000, represents 0.1-1.0)
 net.inet.tcp.cc.cubic.beta=717           # Default: ~0.717 (28.3% reduction)
 net.inet.tcp.cc.cubic.beta=819           # Conservative: ~0.819 (18.1% reduction)
@@ -1917,7 +2026,8 @@ sysctl net.inet.tcp.cc.cubic.beta
 **Note**: Linux beta parameters are typically compiled into the kernel and not directly tunable via sysctl. However, they can be modified through kernel modules or alternative congestion control algorithms.
 
 **Available Linux Controls:**
-```bash
+
+```shell
 # Select congestion control algorithm (affects beta behavior)
 net.ipv4.tcp_congestion_control=cubic    # Uses CUBIC's beta (~0.7)
 net.ipv4.tcp_congestion_control=reno     # Uses NewReno's beta (0.5)
@@ -1932,44 +2042,50 @@ cat /proc/sys/net/ipv4/tcp_available_congestion_control
 #### High-Speed LAN Networks (1-10 Gbps, <5ms RTT)
 
 **Recommended Configuration:**
-```bash
+
+```shell
 # FreeBSD: Higher beta for fast recovery
 net.inet.tcp.cc.algorithm=cubic
 net.inet.tcp.cc.cubic.beta=819           # Conservative reduction (18.1%)
-
-# Reasoning: Fast networks can handle aggressive recovery
-# - Minimal latency impact from congestion events
-# - Fast link recovery allows higher beta values
-# - Maximizes throughput utilization
 ```
+
+Reasoning: Fast networks can handle aggressive recovery
+
+- Minimal latency impact from congestion events
+- Fast link recovery allows higher beta values
+- Maximizes throughput utilization
 
 #### WAN Networks (100+ ms RTT)
 
 **Recommended Configuration:**
-```bash  
+
+```shell  
 # FreeBSD: Lower beta for stability
 net.inet.tcp.cc.algorithm=cubic
 net.inet.tcp.cc.cubic.beta=600           # Moderate reduction (40%)
-
-# Reasoning: High-latency networks benefit from stability
-# - Long RTT means slow recovery from aggressive reductions
-# - Conservative beta prevents overcorrection
-# - Maintains steady-state performance
 ```
+
+Reasoning: High-latency networks benefit from stability
+
+- Long RTT means slow recovery from aggressive reductions
+- Conservative beta prevents overcorrection
+- Maintains steady-state performance
 
 #### Wireless Networks (Variable Latency/Loss)
 
 **Recommended Configuration:**
-```bash
+
+```shell
 # FreeBSD: Very conservative beta
 net.inet.tcp.cc.algorithm=newreno
 net.inet.tcp.cc.newreno.beta=70          # Very conservative (30% reduction)
-
-# Reasoning: Wireless characteristics require careful handling
-# - Packet loss may not indicate congestion
-# - Variable latency complicates recovery timing
-# - Conservative approach maintains connection stability
 ```
+
+Reasoning: Wireless characteristics require careful handling
+
+- Packet loss may not indicate congestion
+- Variable latency complicates recovery timing
+- Conservative approach maintains connection stability
 
 ### Beta Parameter Impact Analysis
 
@@ -1985,7 +2101,8 @@ net.inet.tcp.cc.newreno.beta=70          # Very conservative (30% reduction)
 #### AFP Workload Considerations
 
 **Large File Transfers:**
-```bash
+
+```shell
 # Optimize for throughput recovery
 net.inet.tcp.cc.cubic.beta=819           # Minimal reduction
 server quantum = 0x1000000              # Large quantum matches aggressive beta (16777216 bytes)
@@ -1993,7 +2110,8 @@ dsireadbuf = 4                          # Smaller multiplier for fast recovery
 ```
 
 **Interactive Workloads:**
-```bash
+
+```shell
 # Optimize for stability and fairness
 net.inet.tcp.cc.newreno.beta=50          # Standard reduction
 server quantum = 0x200000               # Moderate quantum for responsiveness (2097152 bytes)  
@@ -2005,7 +2123,8 @@ dsireadbuf = 8                          # Higher multiplier for consistency
 #### Dynamic Beta Adjustment
 
 **Network Monitoring for Beta Optimization:**
-```bash
+
+```shell
 #!/bin/bash
 # Monitor packet loss and adjust beta accordingly
 
@@ -2028,7 +2147,8 @@ monitor_network_loss() {
 #### Beta and Buffer Size Coordination
 
 **Matched Configuration Strategy:**
-```bash
+
+```shell
 # High beta requires larger buffers for effectiveness
 net.inet.tcp.cc.cubic.beta=819           # Aggressive (18.1% reduction)
 tcprcvbuf = 33554432                     # 32 MB buffer
@@ -2045,6 +2165,7 @@ tcpsndbuf = 8388608
 #### Performance Testing Framework
 
 **Beta Impact Testing:**
+
 ```bash
 #!/bin/bash
 # Test different beta values systematically
@@ -2076,6 +2197,7 @@ done
 #### Monitoring Beta Effectiveness
 
 **Real-time Congestion Window Analysis:**
+
 ```bash
 # Monitor cwnd behavior with different beta settings
 while true; do
@@ -2094,7 +2216,8 @@ done
 #### FreeBSD Beta Scaling
 
 **FreeBSD Parameter Interpretation:**
-```bash
+
+```shell
 # NewReno: beta parameter is percentage (1-100)
 net.inet.tcp.cc.newreno.beta=70          # 70% of original window remains
 # Actual beta = parameter / 100 = 0.7
@@ -2107,11 +2230,12 @@ net.inet.tcp.cc.cubic.beta=717           # Scaled representation of 0.717
 #### Linux Kernel Beta Behavior
 
 **Algorithm-Specific Beta Values:**
-```bash
-# CUBIC: Built-in beta ≈ 0.7 (not directly tunable)
-# NewReno: Built-in beta = 0.5 (not directly tunable)
-# BBR: No beta (different congestion control approach)
 
+- CUBIC: Built-in beta ≈ 0.7 (not directly tunable)
+- NewReno: Built-in beta = 0.5 (not directly tunable)
+- BBR: No beta (different congestion control approach)
+
+```shell
 # Alternative: Use tcp_no_metrics_save for reset behavior
 net.ipv4.tcp_no_metrics_save=1           # Forces fresh beta application
 ```
@@ -2122,7 +2246,7 @@ net.ipv4.tcp_no_metrics_save=1           # Forces fresh beta application
 
 ### Additional Wireless-Specific TCP Tunables
 
-```bash
+```shell
 # Conservative wireless TCP settings
 net.inet.tcp.slowstart_flightsize=8           # Slow start with small initial window (not MacOS)
 net.inet.tcp.local_slowstart_flightsize=8     # Apply to local connections too
@@ -2140,19 +2264,21 @@ net.inet.tcp.sendspace=524288                 # 512 KB default send space
 ### AFP Protocol Optimizations for Wireless
 
 **Browse Performance Enhancement:**
-```ini
-# Reduce directory enumeration overhead
-# Directory performance optimized by using SSD for 'vol dbpath' and system-level caching
 
+- Reduce directory enumeration overhead
+- Directory performance optimized by using SSD for 'vol dbpath' and system-level caching
+
+```ini
 # Reduce protocol chatter
 guest account = nobody                        # Avoid unnecessary auth rounds
 ```
 
 **Mobile Device Considerations:**
-```bash
-# iOS/macOS devices often sleep network interfaces
-# Increase tolerance for connection interruptions
 
+- iOS/macOS devices often sleep network interfaces
+- Increase tolerance for connection interruptions
+
+```ini
 [iOS-Mobile]  
 dsi keepalive = 300                           # 5 minutes for mobile devices
 tcp keepalive = 1                             # Essential for sleeping devices
@@ -2165,7 +2291,8 @@ dsireadbuf = 8                               # Reduced readahead for mobile
 ### Performance Monitoring for Wireless
 
 **Wireless-Specific Metrics:**
-```bash
+
+```shell
 # Monitor wireless interface statistics
 iw dev wlan0 station dump                    # Client connection quality
 cat /proc/net/wireless                       # Signal strength and noise
@@ -2179,30 +2306,39 @@ tcpdump -i wlan0 port 548 -c 100 | grep -E "(request|response)"
 ```
 
 **Latency Jitter Impact Analysis:**
-```bash
+
+```shell
+#!/bin/sh
 # Measure AFP response time variability
-ping -c 100 afp_server | awk '/^64 bytes/{print $7}' | cut -d'=' -f2 > latencies.txt
+
+ping -c 100 afp-server | awk '/^64 bytes/{print $7}' | cut -d'=' -f2 > latencies.txt
 sort -n latencies.txt | awk '{
     latencies[NR] = $1
 } 
 END {
-    mean = (latencies[int(NR*0.5)] + latencies[int(NR*0.5)+1]) / 2
-    p95 = latencies[int(NR*0.95)]
-    print "Median:", mean "ms, 95th percentile:", p95 "ms"
-    print "Jitter impact: " (p95 - mean) "ms additional delay"
+    if (NR % 2 == 0) {
+        median = (latencies[NR/2] + latencies[NR/2+1]) / 2
+    } else {
+        median = latencies[int(NR/2)+1]
+    }
+    p95 = latencies[int(NR*0.95)+1]
+    print "Median:", median "ms, 95th percentile:", p95 "ms"
+    print "Jitter impact: " (p95 - median) "ms additional delay"
 }'
 ```
 
 ### Troubleshooting Wireless AFP Performance
 
 **Common Wireless Performance Issues:**
+
 1. **High latency spikes**: Monitor with `ping -c 1000` to identify jitter patterns
 2. **Stalled transfers**: Check for buffer bloat with `ss -i` showing large bytes_in_flight (Linux)
 3. **Connection drops**: Verify keep-alive settings and wireless power management
 4. **Poor interactive response**: Reduce server quantum and enable TCP timestamps
 
 **TCP Diagnostics:**
-```bash
+
+```shell
 # Check for wireless medium contention
 iwconfig wlan0                               # Basic wireless info
 iw dev wlan0 scan | grep -E "(BSS|freq)"     # Nearby networks causing interference
@@ -2232,7 +2368,7 @@ This wireless optimization approach recognizes that wireless networks require fu
 
 ### Performance Monitoring for Algorithm Selection
 
-```bash
+```shell
 # Watch for retransmissions (indicates algorithm stress)
 netstat -s | grep -i retrans
 
@@ -2243,16 +2379,19 @@ ss -tuln | grep :548 | wc -l            # Active AFP connections
 ### Recommendations by Environment
 
 **Enterprise LAN (Low Latency, High Bandwidth):**
+
 - **Algorithm**: NewReno
 - **Reason**: Stable, fair, predictable performance
 - **Use case**: Multiple concurrent users, mixed workloads
 
-**WAN/Internet (High Latency):**  
+**WAN/Internet (High Latency):**
+
 - **Algorithm**: CUBIC
 - **Reason**: RTT independence, aggressive bandwidth utilization
 - **Use case**: Remote access, branch office connections
 
 **Data Center (Ultra High-Speed):**
+
 - **Algorithm**: BBR (Linux) or CUBIC (FreeBSD)
 - **Reason**: Optimal for extreme bandwidth scenarios
 - **Use case**: Bulk data transfers, backup operations
@@ -2267,7 +2406,7 @@ This algorithm selection directly impacts how effectively Netatalk can utilize a
 
 #### TCP Connection Management
 
-```bash
+```shell
 # TCP connection and retransmission tuning
 net.inet.tcp.keepidle=600000             # TCP keepalive idle time (ms)
 net.inet.tcp.keepintvl=15000             # TCP keepalive interval (ms)
@@ -2282,7 +2421,7 @@ net.inet.tcp.fast_finwait2_recycle=1     # Fast TIME_WAIT recycling
 
 ### Memory and Buffer Tunables
 
-```bash
+```shell
 # Memory allocation and limits
 kern.maxproc=40960                       # Maximum processes
 kern.maxprocperuid=32768                 # Maximum processes per user
@@ -2308,7 +2447,7 @@ vfs.zfs.txg.timeout=5                    # Transaction group timeout (seconds)
 
 ### Network Interface and Interrupt Tunables
 
-```bash
+```shell
 # Network interface tuning
 net.inet.ip.intr_queue_maxlen=2048       # IP interrupt queue length
 net.inet.ip.process_options=0            # Skip IP options processing
@@ -2323,7 +2462,7 @@ net.inet.udp.checksum=1                  # Enable UDP checksums
 
 ### Apply FreeBSD Tunables
 
-```bash
+```shell
 # Apply immediately (for current session)
 sysctl net.inet.tcp.recvbuf_max=268435456
 sysctl kern.ipc.nmbclusters=262144
@@ -2340,24 +2479,25 @@ sysctl kern.ipc.nmbclusters
 
 ### Linux-Specific Features
 
-```bash
+```shell
 # IRQ affinity for network interfaces (bind to specific CPUs)
 echo 4 > /proc/irq/24/smp_affinity        # Bind network IRQ to CPU 2
 echo 8 > /proc/irq/25/smp_affinity        # Bind network IRQ to CPU 3
 
 # Network RPS (Receive Packet Steering) for multi-core scaling
 echo f > /sys/class/net/eth0/queues/rx-0/rps_cpus  # Use CPUs 0-3 for RPS
-
-# TCP congestion control algorithms (choose best for environment)
-# bbr (Google's BBR) - excellent for high-speed, high-latency networks
-# cubic (default) - good general purpose
-# htcp - good for high-speed networks
-# vegas - good for low-latency networks
 ```
+
+TCP congestion control algorithms (choose best for environment)
+
+- bbr (Google's BBR) - excellent for high-speed, high-latency networks
+- cubic (default) - good general purpose
+- htcp - good for high-speed networks
+- vegas - good for low-latency networks
 
 ### FreeBSD-Specific Features
 
-```bash
+```shell
 # Network interface tuning (in /etc/rc.conf)
 # For Intel interfaces (em, igb, ixgbe)
 ifconfig_em0="inet 192.168.1.100 netmask 255.255.255.0 rxcsum txcsum tso lro"
@@ -2376,7 +2516,7 @@ security.jail.param.allow.raw_sockets=1  # Allow raw sockets in jails
 
 ### Linux Filesystems
 
-```bash
+```shell
 # XFS mount options (recommended for large files)
 mount -o noatime,largeio,inode64,swalloc,logbsize=256k /dev/sda1 /srv/afp
 
@@ -2392,7 +2532,7 @@ zfs create -o atime=off -o compression=lz4 -o recordsize=1M tank/afp
 
 ### FreeBSD Filesystems
 
-```bash
+```shell
 # UFS mount options
 mount -o noatime,async,softdep /dev/ada0s1a /srv/afp
 
@@ -2410,7 +2550,7 @@ ZFS tuning requires careful alignment with Netatalk's DSI parameters and network
 
 **Critical Principle**: ZFS `recordsize` should align with Netatalk's `server quantum` for optimal I/O efficiency.
 
-```bash
+```shell
 # Alignment examples based on server quantum settings:
 
 # 1 Gbps configuration (server quantum = 0x400000 = 4MB)
@@ -2432,30 +2572,33 @@ zfs set recordsize=2M tank/afp           # 2MB records for 64MB quantum
 
 **ARC tuning must account for Netatalk's buffer usage to avoid memory pressure:**
 
-```bash
-# Calculate total system memory allocation:
-# ARC + (clients × (server_quantum + dsireadbuf × server_quantum)) + OS overhead
+Calculate total system memory allocation:
 
-# Example for 64GB system with 10 Gbps configuration:
-# 50 clients × 144MB = 7.2GB (Netatalk buffers)
-# 8GB OS overhead
-# Available for ARC: 64 - 7.2 - 8 = 48.8GB
+ARC + (clients × (server_quantum + dsireadbuf × server_quantum)) + OS overhead
 
+Example for 64GB system with 10 Gbps configuration:
+
+- 50 clients × 144MB = 7.2GB (Netatalk buffers)
+- 8GB OS overhead
+- Available for ARC: 64 - 7.2 - 8 = 48.8GB
+
+```shell
 vfs.zfs.arc_max=52428800000             # 48.8 GB ARC maximum
 vfs.zfs.arc_min=10737418240             # 10 GB ARC minimum (20% of max)
 vfs.zfs.arc_meta_limit=13107200000      # 12.2 GB metadata limit (25% of max)
 vfs.zfs.arc_meta_min=2684354560         # 2.5 GB metadata minimum
-
-# ARC efficiency monitoring:
-# High hit rates (>90%) indicate good cache sizing
-# Meta hit rates should be >95% for directory-heavy AFP workloads
 ```
+
+ARC efficiency monitoring:
+
+- High hit rates (>90%) indicate good cache sizing
+- Meta hit rates should be >95% for directory-heavy AFP workloads
 
 ### ZIL (ZFS Intent Log) Optimization for AFP Writes
 
 **ZIL performance is critical for AFP write operations and directory updates:**
 
-```bash
+```shell
 # Dedicated SLOG (Separate Intent Log) device configuration:
 # Use high-performance NVMe for synchronous writes
 zpool add tank log mirror /dev/nvme0n1 /dev/nvme1n1
@@ -2479,7 +2622,7 @@ vfs.zfs.dirty_data_sync_pct=20          # Sync at 20% dirty data
 
 **L2ARC extends cache for large AFP file sets that exceed ARC:**
 
-```bash
+```shell
 # Add L2ARC devices (use fast SSDs):
 zpool add tank cache /dev/sda /dev/sdb
 
@@ -2502,7 +2645,7 @@ vfs.zfs.l2arc_feed_again=1              # Re-feed L2ARC during scans
 
 **Compression reduces storage I/O but increases CPU usage:**
 
-```bash
+```shell
 # Compression algorithm selection based on network speed:
 
 # 1 Gbps networks (network is bottleneck):
@@ -2522,7 +2665,7 @@ zfs get compressratio tank/afp           # Should be >1.5x for gzip, >1.2x for l
 
 **Use NVMe special devices for metadata acceleration:**
 
-```bash
+```shell
 # Add special allocation class for metadata:
 zpool add tank special mirror /dev/nvme2n1 /dev/nvme3n1
 
@@ -2542,25 +2685,25 @@ zpool iostat -v tank 1                   # Watch special device IOPS
 
 **Coordinate ZFS prefetch with Netatalk's `dsireadbuf` mechanism:**
 
-```bash
+```shell
 # ZFS prefetch tuning:
 vfs.zfs.prefetch_disable=0               # Enable ZFS prefetch
 vfs.zfs.prefetch.max_distance=134217728  # 128MB max prefetch distance
 vfs.zfs.prefetch.array_rd_sz=16777216    # 16MB array read size
-
-# Alignment with dsireadbuf:
-# If dsireadbuf=8 and server_quantum=16MB:
-# Total Netatalk readahead = 8 × 16MB = 128MB
-# ZFS prefetch should be similar: max_distance=128MB
-
-# This prevents double-buffering and cache competition
 ```
+
+Alignment with dsireadbuf:
+- If dsireadbuf=8 and server_quantum=16MB:
+- Total Netatalk readahead = 8 × 16MB = 128MB
+- ZFS prefetch should be similar: max_distance=128MB
+
+This prevents double-buffering and cache competition
 
 ### Transaction Group (TXG) Tuning for Network Patterns
 
 **TXG timing affects write latency and bandwidth utilization:**
 
-```bash
+```shell
 # Network-aligned TXG tuning:
 
 # 1 Gbps networks (latency tolerant):
@@ -2574,17 +2717,18 @@ vfs.zfs.txg.timeout=5                    # 5 second TXG timeout
 # 40+ Gbps networks (latency sensitive):
 vfs.zfs.txg.timeout=1                    # 1 second TXG timeout
 # Minimize write latency for real-time workloads
-
-# Monitor TXG efficiency:
-# Regular TXG intervals indicate good balance
-# Irregular intervals suggest I/O pressure
 ```
+
+Monitor TXG efficiency:
+
+- Regular TXG intervals indicate good balance
+- Irregular intervals suggest I/O pressure
 
 ### Pool Layout Optimization for Network Patterns
 
 **RAID-Z vs. Mirror selection based on network and workload characteristics:**
 
-```bash
+```shell
 # Network speed vs. storage layout recommendations:
 
 # 1 Gbps networks:
@@ -2626,7 +2770,7 @@ graph TD
 
 ### ZFS Performance Monitoring and Validation
 
-```bash
+```shell
 # Key ZFS metrics for AFP performance:
 
 # ARC efficiency:
@@ -2662,7 +2806,8 @@ zdb -dddd tank/afp | grep "block size"
 ### ZFS Tuning Examples by Network Speed
 
 **1 Gbps Configuration:**
-```bash
+
+```shell
 zfs set recordsize=512K tank/afp         # Smaller records for 4MB quantum
 zfs set compression=gzip-6 tank/afp      # CPU available for compression
 vfs.zfs.txg.timeout=30                   # Longer TXG for batching
@@ -2670,7 +2815,8 @@ vfs.zfs.arc_max=16GB                     # Smaller ARC, network limited
 ```
 
 **10 Gbps Configuration:**
-```bash
+
+```shell
 zfs set recordsize=1M tank/afp           # 1MB records for 16MB quantum
 zfs set compression=lz4 tank/afp         # Fast compression
 vfs.zfs.txg.timeout=5                    # Balanced TXG timing
@@ -2678,7 +2824,8 @@ vfs.zfs.arc_max=48GB                     # Large ARC for caching
 ```
 
 **40+ Gbps Configuration:**
-```bash
+
+```shell
 zfs set recordsize=2M tank/afp           # Large records for 64MB quantum
 zfs set compression=off tank/afp         # No compression, CPU for network
 vfs.zfs.txg.timeout=1                    # Fast TXG for low latency
@@ -2691,7 +2838,7 @@ This end-to-end alignment ensures optimal data flow from storage through ZFS cac
 
 ### Linux System Check
 
-```bash
+```shell
 # Verify network buffer settings
 cat /proc/sys/net/core/rmem_max
 cat /proc/sys/net/ipv4/tcp_rmem
@@ -2706,7 +2853,7 @@ netstat -s | grep -i retrans  # Check retransmission stats
 
 ### FreeBSD System Check
 
-```bash
+```shell
 # Verify network buffer settings
 sysctl net.inet.tcp.recvbuf_max
 sysctl kern.ipc.nmbclusters
@@ -2723,7 +2870,7 @@ netstat -s -p tcp | grep retrans  # Check retransmission stats
 
 ### CPU Affinity and NUMA
 
-```bash
+```shell
 # Linux: Pin Netatalk processes to specific NUMA nodes
 numactl --cpunodebind=0 --membind=0 /usr/sbin/afpd
 numactl --cpunodebind=1 --membind=1 /usr/sbin/cnid_metad
@@ -2735,7 +2882,7 @@ cpuset -l 4-7 /usr/local/sbin/cnid_metad # Pin to CPUs 4-7
 
 ### Network Interface Optimization
 
-```bash
+```shell
 # Linux: Multi-queue network interface setup
 ethtool -L eth0 combined 8               # Enable 8 queues
 ethtool -C eth0 rx-usecs 20 tx-usecs 20  # Interrupt coalescing
@@ -2782,7 +2929,7 @@ graph TD
 
 ### Monitoring Commands
 
-```bash
+```shell
 # Network throughput monitoring
 iftop -i eth0 -n -P
 
@@ -2800,32 +2947,44 @@ lsof -u afpd | wc -l  # Active connections
 ## Troubleshooting Common Issues
 
 ### Memory Exhaustion
+
 **Symptoms**: `OOM killer`, `malloc failed`, slow performance
+
 **Solutions**:
+
 - Reduce `dsireadbuf` to 4-6
 - Lower `server quantum` to 2-8 MB
 - Decrease `tcprcvbuf`/`tcpsndbuf`
 - Limit concurrent client connections
 
 ### CPU Saturation
+
 **Symptoms**: High CPU usage, slow response times
+
 **Solutions**:
+
 - Increase `server quantum` to reduce system call overhead
 - Enable `use sendfile` for zero-copy transfers
 - Check for inefficient storage I/O patterns
 - Consider CPU affinity for network interrupts
 
 ### Network Underutilization
+
 **Symptoms**: Low network usage despite client demand
+
 **Solutions**:
+
 - Increase `server quantum` (primary bottleneck)
 - Raise `tcprcvbuf`/`tcpsndbuf` for high-latency links
 - Verify TCP congestion control settings
 - Check for network infrastructure bottlenecks
 
 ### Storage I/O Bottlenecks
+
 **Symptoms**: High disk wait time, low network utilization
+
 **Solutions**:
+
 - Optimize filesystem mount options (`noatime`, `largeio`)
 - Increase storage bandwidth (RAID, SSD)
 - Enable `sendfile` to reduce disk → memory → network copies
@@ -2839,7 +2998,7 @@ lsof -u afpd | wc -l  # Active connections
 
 For multi-socket systems, ensure network interrupts and afpd processes run on the same NUMA node:
 
-```bash
+```shell
 # Pin network interrupts to specific CPU cores
 echo 4 > /proc/irq/24/smp_affinity  # Pin to CPU 2
 echo 8 > /proc/irq/25/smp_affinity  # Pin to CPU 3
@@ -2850,7 +3009,7 @@ numactl --cpunodebind=0 --membind=0 /usr/sbin/afpd
 
 ### Multi-Queue Network Interface Setup
 
-```bash
+```shell
 # Enable multi-queue for network interface
 ethtool -L eth0 combined 8
 
@@ -2895,7 +3054,7 @@ services:
 
 ### Testing Tools
 
-```bash
+```shell
 # Built-in Netatalk performance test
 make -C test/testsuite
 ./test/testsuite/speedtest -h <server> -s <volume> -d 1024 -q 16384
@@ -2922,6 +3081,7 @@ High-performance AFP over DSI requires careful tuning of multiple interrelated p
 Properly tuned, Netatalk can achieve 80-95% of theoretical network bandwidth on modern high-speed networks while maintaining stability and reasonable resource consumption.
 
 For networks exceeding 10 Gbps or requiring extreme optimization, consider additional factors like:
+
 - SR-IOV network virtualization
 - DPDK user-space networking
 - NVMe storage optimization
