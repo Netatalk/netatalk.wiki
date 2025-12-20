@@ -14,8 +14,8 @@ Netatalk is a robust, lightweight and fast AFP 3.4 server implementation that en
 
 - [[Dev Docs Libatalk API]]
 - [[Dev Docs Architecture Overview]]
-- [[Dev Docs Architecture Data Flow]]
-- [[Dev Docs Architecture Network Protocols]]
+- [[Dev Docs Data Flow]]
+- [[Dev Docs Network Protocols]]
 - [[Dev Docs AFP Daemon]]
 - [[Dev Docs AppleTalk Networking]]
 - [[Dev Docs User Authentication]]
