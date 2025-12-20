@@ -38,12 +38,13 @@ graph TB
         J[cnid_metad - CNID Metadata]
         K[cnid_dbd - Database Backend]
         L[atalkd - AppleTalk Daemon]
-        M[Spotlight Integration]
+        M[Spotlight Indexing]
     end
     
     subgraph "Storage Layer"
-        N[Unix Filesystem]
         O[Berkeley DB]
+        R[SPARQL]
+        N[Unix Filesystem]
         P[Extended Attributes]
     end
     
@@ -51,9 +52,12 @@ graph TB
     I --> J
     J --> K
     K --> O
+    E --> K
+    E --> M
     E --> N
     E --> P
-    E --> M
+    M --> R
+    L --> E
 ```
 
 ## Core Data Structures
