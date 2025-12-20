@@ -9,6 +9,7 @@ This guide covers frequently encountered problems with Netatalk installations, t
 ### Problem: Clients Cannot Connect to Server
 
 #### Implementation Files
+
 - `etc/afpd/main.c` - AFP daemon initialization and network binding
 - `etc/netatalk/netatalk.c` - Master daemon service coordination
 - `libatalk/dsi/dsi_tcp.c` - TCP connection handling and socket management
@@ -16,12 +17,14 @@ This guide covers frequently encountered problems with Netatalk installations, t
 - `etc/afpd/afp_config.c` - Network interface and port configuration parsing
 
 #### Symptoms
+
 - Mac clients cannot see the server in Finder's Network section
 - Connection attempts timeout or fail immediately
 - "Connection failed" errors in Finder
 
 #### Diagnosis
-```bash
+
+```shell
 # Check if AFP daemon is running
 systemctl status netatalk
 ps aux | grep afpd
@@ -42,7 +45,8 @@ ufw status | grep 548
 #### Common Causes and Solutions
 
 **1. AFP Daemon Not Running**
-```bash
+
+```shell
 # Start the service
 systemctl start netatalk
 systemctl enable netatalk
@@ -52,7 +56,8 @@ journalctl -u netatalk -f
 ```
 
 **2. Firewall Blocking Connections**
-```bash
+
+```shell
 # Ubuntu/Debian with ufw
 ufw allow 548
 
@@ -65,6 +70,7 @@ iptables -A INPUT -p tcp --dport 548 -j ACCEPT
 ```
 
 **3. Network Interface Binding Issues**
+
 ```ini
 # /etc/netatalk/afp.conf
 [Global]
@@ -75,6 +81,7 @@ afp interfaces = eth0        # Limit to specific interface
 ```
 
 **4. Service Discovery Problems**
+
 ```ini
 # Enable Bonjour/mDNS
 [Global]
@@ -87,17 +94,20 @@ systemctl status avahi-daemon
 ### Problem: Connection Drops Frequently
 
 #### Implementation Files
+
 - `libatalk/dsi/dsi_stream.c` - DSI connection state management and timeouts
 - `etc/afpd/afp_options.c` - Connection timeout and keepalive configuration
 - `libatalk/dsi/dsi_tcp.c` - TCP socket keepalive and buffer settings
 - `etc/afpd/switch.c` - AFP session management and idle handling
 
 #### Symptoms
+
 - Clients disconnect after period of inactivity
 - "Server unexpectedly closed connection" errors
 - File transfers interrupted
 
 #### Solutions
+
 ```ini
 # /etc/netatalk/afp.conf
 [Global]
@@ -117,6 +127,7 @@ disconnect time = 300
 ### Problem: Login Failures
 
 #### Implementation Files
+
 - `etc/uams/` - User Authentication Module implementations directory
 - `etc/afpd/auth.c` - Core authentication processing and UAM coordination
 - `etc/uams/uams_pam.so.c` - PAM authentication module implementation
@@ -125,12 +136,14 @@ disconnect time = 300
 - `libatalk/util/server_child.c` - Authentication state management
 
 #### Symptoms
+
 - "Authentication failed" errors
 - Valid credentials rejected
 - Guest access not working
 
 #### Diagnosis
-```bash
+
+```shell
 # Check available UAMs
 afpd -V | grep UAM
 
@@ -148,6 +161,7 @@ tail -f /var/log/netatalk.log
 #### Common Solutions
 
 **1. Missing or Incorrect UAM Modules**
+
 ```ini
 [Global]
 uam list = uams_dhx2.so uams_dhx.so uams_pam.so uams_guest.so
@@ -155,7 +169,8 @@ uam path = /usr/local/lib/netatalk
 ```
 
 **2. PAM Configuration Issues**
-```bash
+
+```shell
 # Create /etc/pam.d/netatalk
 cat > /etc/pam.d/netatalk << EOF
 #%PAM-1.0
@@ -165,7 +180,8 @@ EOF
 ```
 
 **3. AFP Password File Problems**
-```bash
+
+```shell
 # Recreate AFP password file
 afppasswd -c username
 
@@ -175,17 +191,17 @@ chmod 600 /etc/netatalk/afppasswd
 ```
 
 **4. Guest Access Issues**
+
 ```ini
 [Global]
+uam list = uams_guest.so
 guest account = nobody
-
-[Volume]
-guest ok = yes
 ```
 
 ### Problem: Permission Denied Errors
 
 #### Implementation Files
+
 - `etc/afpd/unix.c` - Unix permission checking and file access control
 - `etc/afpd/volume.c` - Volume-level permission enforcement
 - `libatalk/vfs/` - Virtual File System permission handling directory
@@ -193,12 +209,14 @@ guest ok = yes
 - `etc/afpd/directory.c` - Directory permission checking and ACL support
 
 #### Symptoms
+
 - Cannot read/write files despite correct credentials
 - "You don't have permission" errors
 - Volume appears but files are inaccessible
 
 #### Diagnosis
-```bash
+
+```shell
 # Check file system permissions
 ls -la /path/to/volume/
 getfacl /path/to/volume/
@@ -212,9 +230,11 @@ sudo -u username ls /path/to/volume/
 ```
 
 #### Solutions
+
 ```ini
 # Fix permission model
 [Volume]
+path = /path/to/volume
 unix priv = yes
 inherit perms = yes
 
@@ -233,6 +253,7 @@ force group = sharegroup
 ### Problem: Volumes Not Appearing
 
 #### Implementation Files
+
 - `etc/afpd/volume.c` - Volume initialization and configuration processing
 - `etc/afpd/afp_options.c` - Volume configuration parsing from afp.conf
 - `etc/afpd/enumerate.c` - Volume enumeration for client display
@@ -240,15 +261,14 @@ force group = sharegroup
 - `etc/afpd/main.c` - Volume loading during AFP daemon startup
 
 #### Symptoms
+
 - Configured volumes don't show up in Finder
 - Server connects but no volumes available
 - Some volumes missing from list
 
 #### Diagnosis
-```bash
-# Check configuration syntax
-netatalk -t  # (Not implmented yet)
 
+```shell
 # Verify volume paths exist
 ls -la /path/to/volume/
 
@@ -260,7 +280,8 @@ afpd -d -f /etc/netatalk/afp.conf
 ```
 
 #### Solutions
-```bash
+
+```shell
 # Create missing directories
 mkdir -p /path/to/volume
 chown appropriate_user:appropriate_group /path/to/volume
@@ -275,6 +296,7 @@ systemctl restart netatalk
 ### Problem: Time Machine Backup Failures
 
 #### Implementation Files
+
 - `etc/afpd/volume.c` - Time Machine volume configuration and validation
 - `etc/afpd/afp_options.c` - Time Machine specific option parsing
 - `etc/afpd/file.c` - File operations for sparsebundle handling
@@ -282,12 +304,14 @@ systemctl restart netatalk
 - `etc/afpd/desktop.c` - Desktop database management for backup metadata
 
 #### Symptoms
+
 - "Time Machine couldn't complete the backup"
 - Backup starts but fails partway through
 - Sparsebundle corruption errors
 
 #### Diagnosis
-```bash
+
+```shell
 # Check Time Machine volume settings
 grep -A 10 "time machine" /etc/netatalk/afp.conf
 
@@ -299,6 +323,7 @@ fsck /dev/disk_device
 ```
 
 #### Solutions
+
 ```ini
 [TimeMachine]
 path = /srv/timemachine
@@ -309,7 +334,7 @@ spotlight = no
 ea = ad
 ```
 
-```bash
+```shell
 # Fix sparsebundle corruption
 hdiutil attach /path/to/backup.sparsebundle
 diskutil repairVolume /Volumes/BackupVolume
@@ -321,6 +346,7 @@ hdiutil detach /Volumes/BackupVolume
 ### Problem: Slow File Transfers
 
 #### Implementation Files
+
 - `libatalk/dsi/dsi_stream.c` - DSI data streaming and buffer management
 - `libatalk/dsi/dsi_tcp.c` - TCP buffer optimization and socket tuning
 - `etc/afpd/fork.c` - File fork handling and data transfer optimization
@@ -328,12 +354,14 @@ hdiutil detach /Volumes/BackupVolume
 - `libatalk/util/queue.c` - I/O queue management for throughput optimization
 
 #### Symptoms
+
 - File transfers much slower than expected
 - Network appears underutilized during transfers
 - Large files take excessive time
 
 #### Diagnosis
-```bash
+
+```shell
 # Monitor network utilization
 iftop -i eth0
 netstat -i
@@ -348,6 +376,7 @@ iperf3 -c server_ip  # On client
 ```
 
 #### Solutions
+
 ```ini
 [Global]
 # Optimize TCP buffers
@@ -360,7 +389,7 @@ max connections = 50
 sleep time = 1
 ```
 
-```bash
+```shell
 # Enable sendfile if available
 echo 'net.core.rmem_max = 262144' >> /etc/sysctl.conf
 echo 'net.core.wmem_max = 262144' >> /etc/sysctl.conf
@@ -370,6 +399,7 @@ sysctl -p
 ### Problem: High Memory Usage
 
 #### Implementation Files
+
 - `libatalk/util/server_child.c` - Child process memory management
 - `etc/afpd/directory.c` - Directory cache memory allocation and cleanup
 - `libatalk/cnid/cnid_dbd.c` - CNID database connection pooling and memory
@@ -377,12 +407,14 @@ sysctl -p
 - `libatalk/util/talloc.c` - Memory allocation tracking and leak detection
 
 #### Symptoms
+
 - Netatalk processes consuming excessive memory
 - System becomes unresponsive
 - Out of memory errors
 
 #### Diagnosis
-```bash
+
+```shell
 # Monitor memory usage
 ps aux | grep afpd | head -20
 pmap -d $(pgrep afpd)
@@ -392,6 +424,7 @@ valgrind --leak-check=full afpd -d
 ```
 
 #### Solutions
+
 ```ini
 [Global]
 # Limit connections
@@ -402,6 +435,7 @@ cache size = 32768
 
 [Volume]
 # Disable unnecessary features
+path = /path/to/volume
 spotlight = no
 stat vol = no
 ```
@@ -411,6 +445,7 @@ stat vol = no
 ### Problem: CNID Database Corruption
 
 #### Implementation Files
+
 - `etc/cnid_dbd/` - CNID database daemon implementation directory
 - `libatalk/cnid/cnid_dbd.c` - CNID database client interface
 - `etc/cnid_metad/` - CNID metadata coordinator daemon
@@ -418,12 +453,14 @@ stat vol = no
 - `include/atalk/cnid_dbd_private.h` - CNID database internal structures
 
 #### Symptoms
+
 - Files appear with wrong icons or types
 - "Database needs repair" messages in logs
 - File operations extremely slow
 
 #### Diagnosis
-```bash
+
+```shell
 # Check database files
 ls -la /var/lib/netatalk/CNID/
 
@@ -435,52 +472,26 @@ tail -f /var/log/netatalk.log | grep -i cnid
 ```
 
 #### Solutions
-```bash
+
+```shell
 # Stop netatalk service
 systemctl stop netatalk
 
-# Backup database
-cp -r /var/lib/netatalk/CNID /var/lib/netatalk/CNID.backup
-
 # Rebuild database
-rm -rf /var/lib/netatalk/CNID/*
-systemctl start netatalk
-
-# OR manual database repair
-db_recover -h /var/lib/netatalk/CNID
-```
-
-### Problem: Database Lock Issues
-
-#### Implementation Files
-- `etc/cnid_dbd/main.c` - CNID database daemon startup and lock management
-- `etc/cnid_dbd/dbd_lookup.c` - Database lookup operations with locking
-- `libatalk/cnid/cnid_dbd.c` - Client-side database locking coordination
-- `etc/cnid_metad/cnid_metad.c` - Cross-volume database lock coordination
-
-#### Symptoms
-- "Database locked" errors
-- CNID operations hang
-- Multiple database processes
-
-#### Solutions
-```bash
-# Stop all netatalk processes
-systemctl stop netatalk
-pkill -f cnid
-
-# Remove lock files
-rm -f /var/lib/netatalk/CNID/__db.*
-
-# Restart service
+dbd -f /path/to/volume
 systemctl start netatalk
 ```
+
+This will rebuild all CNID databases from scratch
+
+Note: This may change file IDs, affecting aliases and bookmarks
 
 ## Spotlight Issues
 
 ### Problem: Search Not Working
 
 #### Implementation Files
+
 - `etc/afpd/spotlight.c` - Spotlight search query processing
 - `etc/afpd/spotlight_marshall.c` - Spotlight protocol marshalling
 - `libatalk/util/tracker.c` - Tracker search engine integration
@@ -488,12 +499,14 @@ systemctl start netatalk
 - `include/atalk/spotlight.h` - Spotlight protocol definitions and structures
 
 #### Symptoms
+
 - Spotlight searches return no results
 - Search functionality unavailable
 - Indexing appears stalled
 
 #### Diagnosis
-```bash
+
+```shell
 # Check Tracker status
 tracker3 status
 
@@ -505,7 +518,8 @@ ps aux | grep tracker
 ```
 
 #### Solutions
-```bash
+
+```shell
 # Restart Tracker
 tracker3 reset --hard
 systemctl restart tracker-miner-fs
@@ -526,18 +540,21 @@ spotlight size limit = 10000
 ### Problem: Server Not Appearing in Network Browser
 
 #### Implementation Files
+
 - `etc/afpd/afp_avahi.c` - Avahi/Bonjour service registration and advertisement
 - `etc/netatalk/netatalk.c` - Master daemon service discovery coordination
 - `libatalk/util/avahi.c` - Avahi integration utilities
 - `etc/afpd/main.c` - Service discovery initialization during startup
 
 #### Symptoms
+
 - Server doesn't appear in Finder sidebar
 - Bonjour/mDNS advertisement not working
 - Manual connection required
 
 #### Diagnosis
-```bash
+
+```shell
 # Check Avahi status
 systemctl status avahi-daemon
 
@@ -549,7 +566,8 @@ dig @224.0.0.251 -p 5353 _afpovertcp._tcp.local
 ```
 
 #### Solutions
-```bash
+
+```shell
 # Enable and start Avahi
 systemctl enable avahi-daemon
 systemctl start avahi-daemon
@@ -569,6 +587,7 @@ mimic model = Xserve
 ### Enabling Debug Logging
 
 #### Implementation Files
+
 - `libatalk/util/logger.c` - Core logging system with level control
 - `include/atalk/logger.h` - Log level definitions and logging macros
 - `etc/afpd/main.c` - AFP daemon logging initialization
@@ -587,19 +606,22 @@ log file = /var/log/netatalk-debug.log
 ### Common Log Messages
 
 **Authentication Failures:**
-```
+
+```text
 afpd[pid]: login authentication failed for user
 afpd[pid]: UAM: uams_dhx2.so: login authentication failed
 ```
 
 **Permission Errors:**
-```
+
+```text
 afpd[pid]: AFP_ACCESS denied: path/to/file
 afpd[pid]: perm_check: Permission denied
 ```
 
 **Database Issues:**
-```
+
+```text
 cnid_dbd[pid]: Error opening database
 cnid_dbd[pid]: Berkeley DB error: Lock table is full
 ```
@@ -607,6 +629,7 @@ cnid_dbd[pid]: Berkeley DB error: Lock table is full
 ### Log File Locations
 
 #### Implementation Files
+
 - `libatalk/util/logger.c` - Log file path configuration and rotation
 - `etc/afpd/afp_options.c` - Log file option parsing from configuration
 - `include/atalk/paths.h` - Default log file path definitions
@@ -615,56 +638,5 @@ cnid_dbd[pid]: Berkeley DB error: Lock table is full
 - **Debug log**: Custom location via `log file` setting
 - **System journal**: `journalctl -u netatalk`
 - **Daemon-specific**: `/var/log/daemon.log`
-
-## Emergency Recovery
-
-### Complete Service Reset
-
-#### Implementation Files
-- `etc/netatalk/netatalk.c` - Master daemon shutdown and cleanup procedures
-- `etc/afpd/main.c` - AFP daemon graceful shutdown implementation
-- `etc/cnid_dbd/main.c` - CNID database daemon shutdown and recovery
-- `libatalk/util/server_child.c` - Child process cleanup and termination
-- `libatalk/cnid/cnid_dbd.c` - Database connection cleanup and reset
-
-```bash
-# Stop all services
-systemctl stop netatalk
-pkill -f afpd
-pkill -f cnid
-
-# Backup configuration
-cp -r /etc/netatalk /etc/netatalk.backup
-
-# Reset to minimal configuration
-cat > /etc/netatalk/afp.conf << EOF
-[Global]
-log level = default:info
-uam list = uams_dhx2.so uams_guest.so
-
-[TestVolume]
-path = /tmp/netatalk-test
-guest ok = yes
-EOF
-
-# Create test directory
-mkdir -p /tmp/netatalk-test
-chmod 777 /tmp/netatalk-test
-
-# Restart service
-systemctl start netatalk
-```
-
-### Database Recovery
-
-```bash
-# Complete database reset
-systemctl stop netatalk
-rm -rf /var/lib/netatalk/CNID/*
-systemctl start netatalk
-
-# This will rebuild all CNID databases from scratch
-# Note: This may change file IDs, affecting aliases and bookmarks
-```
 
 This troubleshooting guide covers the most common issues encountered with Netatalk installations. For issues not covered here, consult the project documentation, community forums, or consider filing a bug report with detailed logs and system information.
