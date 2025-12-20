@@ -634,6 +634,8 @@ cnid_dbd[pid]: Berkeley DB error: Lock table is full
 - `etc/afpd/afp_options.c` - Log file option parsing from configuration
 - `include/atalk/paths.h` - Default log file path definitions
 
+Common log locations:
+
 - **Main log**: `/var/log/netatalk.log` or syslog
 - **Debug log**: Custom location via `log file` setting
 - **System journal**: `journalctl -u netatalk`
