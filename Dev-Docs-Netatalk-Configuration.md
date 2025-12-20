@@ -5,6 +5,7 @@
 This guide covers the configuration of Netatalk services, including AFP volumes, authentication methods, network settings, and advanced features. Netatalk uses a centralized configuration system based on INI-style configuration files.
 
 **Implementation Files:**
+
 - `libatalk/iniparser/` - INI-style configuration file parsing library
 - `etc/afpd/afp_config.c` - AFP daemon configuration processing and validation
 - `libatalk/util/netatalk_conf.c` - Main configuration management and global settings
@@ -15,11 +16,12 @@ This guide covers the configuration of Netatalk services, including AFP volumes,
 
 ### Primary Configuration File
 
-**Location**: `/etc/netatalk/afp.conf` (or custom path via `--with-pkgconfdir-path`)
+**Example Location**: `/etc/netatalk/afp.conf`
 
 The main configuration file uses INI format with sections for global settings, individual volumes, and service-specific options.
 
 **Implementation Files:**
+
 - `libatalk/iniparser/iniparser.c` - INI file parsing and section/key extraction
 - `libatalk/util/netatalk_conf.c` - Configuration file loading and structure population
 - `etc/afpd/afp_config.c` - AFP-specific configuration validation and processing
@@ -53,6 +55,7 @@ vol size limit = 1000000
 ## Global Configuration
 
 **Implementation Files:**
+
 - `libatalk/util/netatalk_conf.c` - Global configuration processing and defaults
 - `etc/afpd/afp_config.c` - Server identification and network configuration
 - `libatalk/util/server_logging.c` - Logging configuration and initialization
@@ -83,6 +86,7 @@ tcp sndbuf = 87380
 ### Authentication Configuration
 
 **Implementation Files:**
+
 - `etc/afpd/auth.c` - Authentication configuration processing and UAM loading
 - `etc/uams/` - User Authentication Module implementations (DHX, DHX2, PAM, Guest, Kerberos)
 - `libatalk/util/netatalk_conf.c` - Authentication method selection and configuration
@@ -109,6 +113,7 @@ login message = "Welcome to Netatalk Server"
 ### Service Discovery
 
 **Implementation Files:**
+
 - `etc/afpd/afp_zeroconf.c` - Bonjour/mDNS service advertisement
 - `etc/atalkd/main.c` - AppleTalk zone configuration and registration
 - `libatalk/util/server_ipc.c` - Service coordination and discovery management
@@ -127,6 +132,7 @@ zone = "Engineering"
 ## Volume Configuration
 
 **Implementation Files:**
+
 - `libatalk/util/netatalk_conf.c` - Volume configuration parsing and validation
 - `etc/afpd/volume.c` - Volume mounting, permissions, and access control
 - `libatalk/util/volinfo.c` - Volume information and metadata management
@@ -153,6 +159,7 @@ case sensitive = no
 ### Volume Types and Templates
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Volume type handling and template processing
 - `libatalk/util/netatalk_conf.c` - Home directory and template volume configuration
 - `etc/afpd/afp_config.c` - Volume type validation and setup
@@ -249,6 +256,7 @@ spotlight size limit = 10000  # 10GB limit for indexing
 ## Authentication Methods
 
 **Implementation Files:**
+
 - `etc/afpd/auth.c` - Authentication method coordination and UAM selection
 - `etc/uams/uams_pam.so.c` - PAM authentication module implementation
 - `include/atalk/uam.h` - User Authentication Module interface definitions
@@ -274,6 +282,7 @@ account     required    pam_unix.so
 ### Local Password File
 
 **Implementation Files:**
+
 - `etc/uams/randnum.c` - Random Number authentication with local password file
 - `bin/afppasswd/afppasswd.c` - AFP password file management utility
 
@@ -299,6 +308,7 @@ afppasswd -d username
 ### LDAP Authentication
 
 **Implementation Files:**
+
 - `etc/uams/uams_pam.so.c` - PAM-based LDAP authentication integration
 - `etc/afpd/auth.c` - LDAP authentication configuration processing
 - System PAM configuration files for LDAP integration
@@ -324,6 +334,7 @@ account     required    pam_unix.so
 ### Kerberos/GSSAPI
 
 **Implementation Files:**
+
 - `etc/uams/uams_gss.so.c` - GSSAPI/Kerberos authentication module
 - `etc/afpd/gettok.c` - Kerberos token processing and validation
 - `libatalk/util/gss_util.c` - GSSAPI utility functions and ticket management
@@ -339,6 +350,7 @@ uam list = uams_gss.so
 ## Network Configuration
 
 **Implementation Files:**
+
 - `etc/afpd/afp_config.c` - Network interface and TCP configuration
 - `libatalk/dsi/dsi_tcp.c` - DSI over TCP socket management and tuning
 - `etc/netatalk/netatalk.c` - Network service initialization and binding
@@ -361,6 +373,7 @@ tcp sndbuf = 131072    # 128KB send buffer
 ### AppleTalk Configuration
 
 **Implementation Files:**
+
 - `etc/atalkd/config.c` - AppleTalk network configuration parsing
 - `etc/atalkd/main.c` - AppleTalk daemon initialization and zone setup
 - `libatalk/compat/` - AppleTalk compatibility layer for modern systems
@@ -380,6 +393,7 @@ zone = "Engineering Zone"
 ### Service Discovery
 
 **Implementation Files:**
+
 - `etc/afpd/afp_zeroconf.c` - Zeroconf/Bonjour service discovery implementation
 - `etc/afpd/afp_avahi.c` - Avahi mDNS service registration and management
 - `libatalk/util/netatalk_conf.c` - Service discovery configuration processing
@@ -399,6 +413,7 @@ advertise ssh = yes
 ## Logging Configuration
 
 **Implementation Files:**
+
 - `libatalk/util/server_logging.c` - Logging system initialization and level management
 - `include/atalk/logger.h` - Logging interface definitions and macros
 - `etc/afpd/main.c` - AFP daemon logging setup and configuration
@@ -420,6 +435,7 @@ log level = default:debug9
 ### Log Destinations
 
 **Implementation Files:**
+
 - `libatalk/util/logger.c` - Log destination configuration (file, syslog)
 - `etc/netatalk/netatalk.c` - Master daemon logging coordination
 - System syslog configuration for Netatalk log routing
@@ -449,6 +465,7 @@ daemon.debug                    /var/log/netatalk-debug.log
 ## Advanced Features
 
 **Implementation Files:**
+
 - `etc/afpd/spotlight.c` - Spotlight search integration and configuration
 - `etc/afpd/volume.c` - Volume-specific advanced feature configuration
 - `libatalk/util/netatalk_conf.c` - Advanced feature parsing and validation
@@ -481,6 +498,7 @@ crawling-interval=7200
 ### File Type Mapping
 
 **Implementation Files:**
+
 - `etc/afpd/filedir.c` - File type mapping and Mac metadata handling
 - `libatalk/adouble/ad_attr.c` - AppleDouble attribute and type mapping
 - `etc/afpd/volume.c` - Volume-specific file type configuration
@@ -499,6 +517,7 @@ veto files = *.tmp/~*/.*
 ### CNID Backend Configuration
 
 **Implementation Files:**
+
 - `libatalk/util/netatalk_conf.c` - CNID backend selection and configuration
 - `etc/cnid_dbd/main.c` - Berkeley DB CNID daemon configuration
 - `libatalk/cnid/` - CNID backend interface and implementation files
@@ -517,6 +536,7 @@ vol dbpath = /var/lib/netatalk/volumes/MyVolume
 ## Performance Tuning
 
 **Implementation Files:**
+
 - `etc/afpd/afp_config.c` - Performance parameter configuration and validation
 - `libatalk/dsi/dsi_tcp.c` - TCP buffer and connection tuning
 - `etc/netatalk/netatalk.c` - Process limit and resource management
@@ -533,6 +553,7 @@ sleep time = 10
 ### Filesystem Optimization
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Volume-specific performance and caching configuration
 - `etc/afpd/directory.c` - Directory caching and optimization settings
 - `libatalk/util/netatalk_conf.c` - Filesystem performance parameter processing
@@ -557,6 +578,7 @@ stat vol = no         # Don't update volume stats frequently
 ### Database Tuning
 
 **Implementation Files:**
+
 - `etc/cnid_dbd/main.c` - Berkeley DB daemon configuration and optimization
 - `etc/cnid_metad/main.c` - CNID metadata coordinator configuration
 - `libatalk/cnid/cnid_dbd/` - Berkeley DB backend tuning and configuration
@@ -573,6 +595,7 @@ cnid server ipconfig = localhost:4700
 ## Security Configuration
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Volume access control and permission management
 - `etc/afpd/auth.c` - Authentication and authorization configuration
 - `libatalk/util/netatalk_conf.c` - Security parameter validation and processing
@@ -601,6 +624,7 @@ force group = secure-data
 ### Network Security
 
 **Implementation Files:**
+
 - `etc/afpd/afp_config.c` - Network interface restrictions and security settings
 - `libatalk/dsi/dsi_tcp.c` - TCP connection security and validation
 - `etc/afpd/auth.c` - Authentication security requirements and enforcement
@@ -618,6 +642,7 @@ guest account =          # Disable guest access
 ### File System Security
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Unix privilege enforcement and permission management
 - `etc/afpd/file.c` - File operation security and access validation
 - `libatalk/adouble/ad_lock.c` - File locking and concurrent access security
