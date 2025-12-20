@@ -187,7 +187,8 @@ The system uses a sophisticated INI-based configuration:
 ## Protocol Stack Architecture
 
 ### AFP over TCP/IP (Modern)
-```
+
+```text
 +---------------------+
 |   AFP Protocol      |  <- Application layer file operations
 +---------------------+
@@ -203,7 +204,8 @@ The system uses a sophisticated INI-based configuration:
 ```
 
 ### AFP over AppleTalk (Legacy)
-```
+
+```text
 +---------------------+
 |   AFP Protocol      |  <- Application layer file operations
 +---------------------+
@@ -222,6 +224,7 @@ The system uses a sophisticated INI-based configuration:
 ## Component Interaction Patterns
 
 ### Service Lifecycle Management
+
 1. **Startup Sequence**:
    - `netatalk` master daemon starts
    - Configuration parsed and validated
@@ -267,13 +270,16 @@ sequenceDiagram
 ## Implementation-Specific Features
 
 ### Directory Caching System
+
 ```c
 #define DEFAULT_MAX_DIRCACHE_SIZE 8192
 ```
 The system implements intelligent directory caching with configurable size limits for performance optimization.
 
 ### Optional Feature Support
+
 The architecture supports conditional compilation of features:
+
 ```c
 #define OPTION_SPOTLIGHT     (1 << 13) // Spotlight search integration
 #define OPTION_SPOTLIGHT_VOL (1 << 14) // Per-volume Spotlight control
@@ -343,12 +349,15 @@ Key features:
 - **Multi-Byte Support**: Complete support for Asian languages and complex scripts
 
 ### Multi-Database Backend Support
+
 - **Berkeley DB**: Primary CNID backend
 - **MySQL**: Alternative relational backend (`cnid_mysql_*` configuration)
 - **SQLite**: Lightweight embedded option
 
 ### DTrace Integration
+
 When compiled with DTrace support, the system provides comprehensive tracing:
+
 ```c
 #define AFP_AFPFUNC_START(a,b)  // Function entry tracing
 #define AFP_CNID_START(a)       // CNID operation tracing
@@ -359,16 +368,19 @@ When compiled with DTrace support, the system provides comprehensive tracing:
 ## Scalability Considerations
 
 ### Connection Management
+
 - **Process-per-connection**: Each client gets dedicated `afpd` worker
 - **Connection pooling**: Master process manages worker lifecycle
 - **Resource limits**: Configurable limits prevent resource exhaustion
 
 ### Database Performance
+
 - **Centralized CNID**: Single database instance per volume
 - **Transaction batching**: Efficient metadata updates
 - **Index optimization**: Berkeley DB tuned for AFP access patterns
 
 ### Memory Management
+
 - **Shared libraries**: Common code shared across processes
 - **Memory mapping**: Efficient large file handling
 - **Buffer management**: Optimized I/O operations
@@ -376,6 +388,7 @@ When compiled with DTrace support, the system provides comprehensive tracing:
 ## Security Architecture
 
 ### Authentication Flow
+
 ```mermaid
 graph LR
     A[Client] --> B[AFP Login]
@@ -391,6 +404,7 @@ graph LR
 ```
 
 ### Access Control
+
 - **Unix Permissions**: Standard filesystem ACLs
 - **AFP Permissions**: Mac-specific access controls
 - **Volume-level Security**: Per-volume access restrictions
@@ -399,16 +413,19 @@ graph LR
 ## Extension Points
 
 ### User Authentication Modules (UAMs)
+
 - **Pluggable Architecture**: Dynamic loading of auth modules
 - **Standard Modules**: DHX, DHX2, PAM, Guest, Randnum
 - **Custom Extensions**: Support for organization-specific auth
 
 ### Volume Plugins
+
 - **Filesystem Abstraction**: Support for different storage backends
 - **Metadata Handling**: Extensible attribute systems
 - **Quota Management**: Pluggable quota enforcement
 
 ### Protocol Extensions
+
 - **Spotlight Search**: GNOME Tracker integration
 - **Time Machine**: Backup service support
 - **Custom AFP Extensions**: Organization-specific features
@@ -420,6 +437,7 @@ graph LR
 The comprehensive logging system (`include/atalk/logger.h`, 164 lines) provides multi-level, multi-type logging with flexible output destinations and configuration:
 
 #### Log Levels (11 levels)
+
 ```c
 enum loglevels {
     log_none,       // No logging
@@ -438,6 +456,7 @@ enum loglevels {
 ```
 
 #### Log Types (11 specialized types)
+
 ```c
 enum logtypes {
     logtype_default,  // Default system logging
@@ -455,6 +474,7 @@ enum logtypes {
 ```
 
 #### Configuration Structures
+
 ```c
 // Main logging configuration
 typedef struct {
@@ -482,6 +502,7 @@ typedef struct {
 The Spotlight system (`include/atalk/spotlight.h`, 160 lines) provides advanced search capabilities using Tracker/TinySPARQL backends with complete query state management:
 
 #### RPC Command Structure
+
 ```c
 #define SPOTLIGHT_CMD_OPEN    1   // Open search session
 #define SPOTLIGHT_CMD_FLAGS   2   // Set search flags
@@ -490,6 +511,7 @@ The Spotlight system (`include/atalk/spotlight.h`, 160 lines) provides advanced 
 ```
 
 #### Data Type System
+
 ```c
 typedef DALLOC_CTX     sl_array_t;     // Dynamic arrays
 typedef DALLOC_CTX     sl_dict_t;      // Key/value dictionaries
@@ -585,6 +607,7 @@ sequenceDiagram
 ```
 
 #### Query Management Structure (139 lines)
+
 ```c
 typedef struct _slq_t {
     struct list_head  slq_list;      // Query list linkage
@@ -730,6 +753,7 @@ struct cnid_dbd_rqst {
 The comprehensive utility system (`include/atalk/util.h`, 248 lines) provides essential infrastructure for networking, locking, process management, and system operations:
 
 #### Error Handling System
+
 ```c
 // Exit error codes
 #define EXITERR_CLNT 1    // Client-related error
@@ -743,6 +767,7 @@ The comprehensive utility system (`include/atalk/util.h`, 248 lines) provides es
 ```
 
 #### Network Utilities
+
 ```c
 // Endian conversion for 64-bit values
 #ifdef WORDS_BIGENDIAN
@@ -756,6 +781,7 @@ The comprehensive utility system (`include/atalk/util.h`, 248 lines) provides es
 ```
 
 #### Socket Event Management
+
 ```c
 enum asev_fdtype { IPC_FD, LISTEN_FD };
 
@@ -774,6 +800,7 @@ struct asev {
 ```
 
 #### File Locking Interface
+
 ```c
 // Locking macros built on lock_reg()
 #define read_lock(fd, offset, whence, len) \
@@ -785,6 +812,7 @@ struct asev {
 ```
 
 #### Dynamic Module Loading
+
 - **Cross-platform dlopen support**: NetBSD, OpenBSD, and standard implementations
 - **mod_open/mod_close**: Dynamic library management
 - **mod_symbol**: Symbol resolution from loaded modules
@@ -793,12 +821,14 @@ struct asev {
 ## Performance Characteristics
 
 ### Optimizations
+
 - **Zero-copy I/O**: Sendfile and splice system calls
 - **Asynchronous Operations**: Event-driven networking via libevent
 - **Efficient Metadata**: Optimized AppleDouble format handling
 - **Connection Multiplexing**: Efficient TCP connection reuse
 
 ### Monitoring Points
+
 - **Connection Statistics**: Active sessions and throughput
 - **Database Performance**: CNID operation metrics
 - **Resource Usage**: Memory and CPU utilization
