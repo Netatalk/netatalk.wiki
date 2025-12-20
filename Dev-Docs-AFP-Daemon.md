@@ -5,6 +5,7 @@
 The `afpd` daemon is the core component of Netatalk that implements the Apple Filing Protocol (AFP) server functionality. It handles client connections, processes AFP commands, manages file operations, and coordinates with other system components to provide native Mac file sharing services.
 
 ### Implementation Files
+
 - `etc/afpd/main.c` - Main daemon entry point and process management
 - `etc/afpd/afp_config.c` - Configuration parsing and initialization
 - `etc/afpd/afp_options.c` - Command-line option processing
@@ -55,6 +56,7 @@ graph TB
 ### Core Components
 
 #### 1. Network Layer
+
 - **DSI Protocol Handler**: Manages AFP over TCP/IP connections
 - **ASP Protocol Handler**: Manages AFP over AppleTalk connections
 - **Connection State Management**: Tracks session state and cleanup
@@ -67,6 +69,7 @@ graph TB
 - `libatalk/asp/` - ASP protocol implementation library
 
 #### 2. AFP Command Processor
+
 - **Command Dispatch**: Routes AFP commands to appropriate handlers
 - **Request Validation**: Validates command parameters and permissions
 - **Response Generation**: Formats and sends AFP responses
@@ -78,6 +81,7 @@ graph TB
 - `include/atalk/afp.h` - AFP protocol definitions and constants
 
 #### 3. Authentication System
+
 - **UAM Integration**: Loads and manages User Authentication Modules
 - **Session Management**: Maintains authenticated user sessions
 - **Access Control**: Enforces volume and file-level permissions
@@ -90,6 +94,7 @@ graph TB
 - `include/atalk/uam.h` - UAM interface definitions
 
 #### 4. Volume Manager
+
 - **Volume Discovery**: Enumerates available volumes for clients
 - **Mount Management**: Handles volume mounting and unmounting
 - **Permission Checking**: Validates user access to volumes
@@ -102,6 +107,7 @@ graph TB
 - `libatalk/util/volinfo.c` - Volume information utilities
 
 #### 5. File Operations
+
 - **File Access**: Implements AFP file operations (open, read, write, close)
 - **Directory Operations**: Handles directory creation, enumeration, deletion
 - **Fork Management**: Manages data and resource forks
@@ -115,6 +121,7 @@ graph TB
 - `etc/afpd/desktop.c` - Desktop database and file type handling
 
 #### 6. Directory Cache
+
 - **Performance Optimization**: Caches frequently accessed directory information
 - **CNID Integration**: Coordinates with CNID system for file identification
 - **Cache Invalidation**: Maintains cache consistency with filesystem changes
@@ -128,12 +135,14 @@ graph TB
 ## Key Data Structures
 
 ### Implementation Files
+
 - `include/atalk/afp.h` - Core AFP data structure definitions
 - `include/atalk/volume.h` - Volume structure definitions
 - `include/atalk/directory.h` - Directory cache structure definitions
 - `etc/afpd/globals.h` - Global variables and configuration structures
 
 ### AFPObj Structure
+
 The main AFP object that maintains session state:
 
 ```c
@@ -161,6 +170,7 @@ typedef struct AFPObj {
 ```
 
 ### Volume Structure
+
 Represents a shared volume:
 
 ```c
@@ -188,6 +198,7 @@ struct vol {
 ```
 
 ### Directory Entry Cache
+
 Optimizes directory operations:
 
 ```c
@@ -214,6 +225,7 @@ struct dir {
 ## AFP Command Implementation
 
 ### Implementation Files
+
 - `etc/afpd/afp_*.c` - Individual AFP command implementations
 - `etc/afpd/catsearch.c` - Catalog search implementation
 - `etc/afpd/extattrs.c` - Extended attributes handling
@@ -245,18 +257,21 @@ sequenceDiagram
 ### Key AFP Commands
 
 #### Session Management
+
 - **`FPLogin`**: User authentication and session establishment
 - **`FPLoginExt`**: Extended authentication with additional options
 - **`FPLogout`**: Session termination and cleanup
 - **`FPGetUserInfo`**: Retrieve user information and capabilities
 
 #### Volume Operations
+
 - **`FPGetSrvrParms`**: Get server parameters and volume list
 - **`FPOpenVol`**: Open volume for access
 - **`FPCloseVol`**: Close volume and cleanup resources
 - **`FPGetVolParms`**: Get volume parameters and statistics
 
 #### File Operations
+
 - **`FPCreateFile`**: Create new file with specified parameters
 - **`FPOpenFork`**: Open file fork (data or resource)
 - **`FPCloseFork`**: Close file fork and flush data
@@ -265,6 +280,7 @@ sequenceDiagram
 - **`FPDelete`**: Delete file or directory
 
 #### Directory Operations
+
 - **`FPCreateDir`**: Create new directory
 - **`FPEnumerate`**: Enumerate directory contents
 - **`FPGetFileDirParms`**: Get file/directory parameters
@@ -274,12 +290,14 @@ sequenceDiagram
 ## Integration Points
 
 ### Implementation Files
+
 - `libatalk/cnid/` - CNID database interface implementations
 - `etc/cnid_dbd/cnid_metad.c` - CNID metadata daemon interface
 - `etc/afpd/spotlight.c` - Spotlight search integration
 - `libatalk/compat/` - Platform compatibility layer
 
 ### CNID Database Integration
+
 ```c
 // CNID operations in afpd
 cnid_t cnid_add(struct cnid_db *cdb, 
@@ -303,6 +321,7 @@ int cnid_update(struct cnid_db *cdb,
 ```
 
 ### Authentication Module Interface
+
 ```c
 // UAM registration and usage
 struct uam_export {
@@ -319,6 +338,7 @@ struct uam_export *uam_attach(void *handle, const char *name);
 ```
 
 ### Volume Configuration
+
 ```c
 // Volume initialization
 struct vol *getvolbyvid(const uint16_t vid);
@@ -330,24 +350,28 @@ void unload_volumes(struct AFPObj *obj);
 ## Performance Optimizations
 
 ### Implementation Files
+
 - `etc/afpd/afp_zeroconf.c` - Zero-configuration networking optimizations
 - `libatalk/util/server_child.c` - Process pool management
 - `libatalk/util/queue.h` - Queue data structures for performance
 - `etc/afpd/afp_avahi.c` - Service discovery optimizations
 
 ### Connection Management
+
 - **Connection Pooling**: Reuse worker processes for multiple sessions
 - **Keep-Alive Handling**: Efficient idle connection management
 - **Resource Limits**: Configurable connection and memory limits
 - **Load Balancing**: Even distribution of connections across workers
 
 ### I/O Optimizations
+
 - **Sendfile Support**: Zero-copy file transfers where supported
 - **Asynchronous I/O**: Non-blocking I/O operations via libevent
 - **Buffer Management**: Efficient memory usage for large transfers
 - **Read-Ahead Caching**: Anticipate sequential file access patterns
 
 ### Directory Caching
+
 - **LRU Cache**: Least Recently Used eviction policy
 - **Path Resolution Cache**: Speed up repeated path lookups  
 - **Stat Cache**: Cache filesystem metadata
@@ -356,24 +380,28 @@ void unload_volumes(struct AFPObj *obj);
 ## Configuration Options
 
 ### Implementation Files
+
 - `etc/afpd/afp_config.c` - Configuration file parsing
 - `etc/afpd/afp_options.c` - Command-line and runtime options
 - `etc/netatalk/netatalk.c` - Global configuration management
 - `libatalk/util/cnid_open.c` - CNID configuration handling
 
 ### Network Configuration
+
 - **Listen Addresses**: Specify binding addresses and ports
 - **Protocol Support**: Enable/disable DSI and ASP protocols
 - **Connection Limits**: Maximum concurrent connections
 - **Timeout Settings**: Various protocol timeouts
 
-### Authentication Configuration  
+### Authentication Configuration
+
 - **UAM Modules**: Specify available authentication methods
 - **Guest Access**: Enable/disable anonymous access
 - **Password Policies**: Password complexity requirements
 - **Session Timeouts**: Idle session timeout values
 
 ### Volume Configuration
+
 - **Volume Definitions**: Specify shared directories
 - **Access Controls**: Per-volume permission settings
 - **Features**: Enable/disable volume-specific features
@@ -382,6 +410,7 @@ void unload_volumes(struct AFPObj *obj);
 ## Debugging and Monitoring
 
 ### Implementation Files
+
 - `libatalk/util/logger.c` - Logging system implementation
 - `etc/afpd/status.c` - Server status reporting
 - `etc/afpd/afp_util.c` - Debugging utilities and helpers
@@ -389,6 +418,7 @@ void unload_volumes(struct AFPObj *obj);
 - `contrib/debugging/` - Additional debugging tools and scripts
 
 ### Log Categories
+
 - **Connection Events**: Client connect/disconnect
 - **Authentication**: Login attempts and failures
 - **File Operations**: File access and modifications
@@ -396,12 +426,14 @@ void unload_volumes(struct AFPObj *obj);
 - **Performance**: Timing and throughput metrics
 
 ### Diagnostic Tools
+
 - **Status Commands**: Check daemon status and statistics
 - **Configuration Dump**: Display active configuration
 - **Connection List**: Show active client sessions
 - **Performance Counters**: I/O and protocol statistics
 
 ### Common Issues
+
 - **Connection Refused**: Network configuration problems
 - **Authentication Failures**: UAM or credential issues
 - **Permission Denied**: Filesystem or AFP access problems
