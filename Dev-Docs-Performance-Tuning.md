@@ -2652,9 +2652,8 @@ services:
 ### Testing Tools
 
 ```shell
-# Built-in Netatalk performance test
-make -C test/testsuite
-./test/testsuite/speedtest -h <server> -s <volume> -d 1024 -q 16384
+# Built-in Netatalk performance test (build with -Dwith-testsuite=true)
+speedtest -h <server> -s <volume> -d 1024 -q 16384
 
 # Network bandwidth measurement
 iperf3 -c <server> -t 30 -P 8
