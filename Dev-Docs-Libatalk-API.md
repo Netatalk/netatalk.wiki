@@ -12,7 +12,7 @@ The libatalk library provides the core functionality for Netatalk's AFP implemen
 
 ### libatalk Structure
 
-```
+```text
 libatalk/
 ├── adouble/     # AppleDouble format handling
 ├── cnid/        # CNID database interface
