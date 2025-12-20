@@ -4,9 +4,9 @@
 
 The libatalk library provides the core functionality for Netatalk's AFP implementation. This document covers the primary APIs, data structures, and utility functions available to developers working with or extending Netatalk.
 
-**Source Code Location**: `libatalk/` directory contains all core library implementations
-**Header Files**: `include/atalk/` directory contains public API definitions
-**Build Configuration**: `libatalk/meson.build` defines library structure and dependencies
+- **Source Code Location**: `libatalk/` directory contains all core library implementations
+- **Header Files**: `include/atalk/` directory contains public API definitions
+- **Build Configuration**: `libatalk/meson.build` defines library structure and dependencies
 
 ## Core Libraries
 
@@ -24,6 +24,7 @@ libatalk/
 ```
 
 **Implementation Files**:
+
 - **Core Library Build**: `libatalk/meson.build` - Library compilation and linking configuration
 - **Public Headers**: `include/atalk/*.h` - API definitions and structures
 - **Private Headers**: Each subdirectory contains internal headers for implementation details
@@ -35,6 +36,7 @@ libatalk/
 The AppleDouble API handles Mac metadata storage on Unix filesystems.
 
 **Implementation Files**:
+
 - **Core Implementation**: `libatalk/adouble/ad_open.c` - File opening and initialization
 - **Metadata Operations**: `libatalk/adouble/ad_attr.c` - Attribute handling
 - **Entry Management**: `libatalk/adouble/ad_read.c`, `libatalk/adouble/ad_write.c` - I/O operations
@@ -135,6 +137,7 @@ if (ad_open(&ad, "/path/to/file", ADFLAGS_HF | ADFLAGS_CREATE, 0666) == 0) {
 The CNID API provides file identification services.
 
 **Implementation Files**:
+
 - **Core Interface**: `libatalk/cnid/cnid.c` - Main CNID operations and database interface
 - **Database Backend**: `etc/cnid_dbd/` - CNID database daemon implementation
 - **Database Operations**: `etc/cnid_dbd/cmd_dbd.c` - Database command processing
@@ -217,6 +220,7 @@ if (cdb) {
 The DSI API implements the Data Stream Interface protocol.
 
 **Implementation Files**:
+
 - **Protocol Core**: `libatalk/dsi/dsi_stream.c` - Main DSI protocol implementation
 - **Network I/O**: `libatalk/dsi/dsi_tcp.c` - TCP transport layer and socket handling
 - **Command Processing**: `libatalk/dsi/dsi_cmdreply.c` - Command/reply processing
@@ -292,6 +296,7 @@ typedef struct DSI {
 Character encoding conversion and Unicode support.
 
 **Implementation Files**:
+
 - **Charset Conversion**: `libatalk/unicode/charset.c` - Core character set conversion engine
 - **UTF-8 Support**: `libatalk/unicode/utf8.c` - UTF-8 encoding/decoding functions
 - **Unicode Normalization**: `libatalk/unicode/precompose.c` - Unicode composition/decomposition
@@ -348,6 +353,7 @@ typedef enum {
 General utility functions and macros.
 
 **Implementation Files**:
+
 - **String Utilities**: `libatalk/util/string.c` - Safe string functions and utilities
 - **Path Operations**: `libatalk/util/unix.c` - Unix path and filesystem utilities
 - **Network Utilities**: `libatalk/util/socket.c` - Socket and network helper functions
@@ -427,6 +433,7 @@ char *strdup_safe(const char *s);
 Centralized logging system.
 
 **Implementation Files**:
+
 - **Core Logging**: `libatalk/util/logger.c` - Main logging system implementation
 - **Log Configuration**: `etc/afpd/afp_config.c` - Logging setup and configuration parsing
 - **Log Levels**: `include/atalk/logger.h` - Log level definitions and macros
@@ -484,6 +491,7 @@ log_close();
 Configuration file parsing and management.
 
 **Implementation Files**:
+
 - **Configuration Parser**: `etc/afpd/afp_config.c` - Main configuration file parsing
 - **Volume Configuration**: `etc/afpd/volume.c` - Volume-specific configuration handling
 - **INI Parser**: `libatalk/iniparser/` - Configuration file parsing library
@@ -540,16 +548,19 @@ struct afp_options {
 ## Additional Development Resources
 
 **Build System Integration**:
+
 - **Library Compilation**: `libatalk/meson.build` - Complete build configuration for all library components
 - **Dependency Management**: `meson_options.txt` - Build-time feature selection and dependencies
 - **Feature Detection**: `meson.build` (root) - Platform and feature detection logic
 
 **Testing and Debugging**:
+
 - **Unit Tests**: `test/afpd_test.c` - Core functionality testing
 - **Performance Tests**: `test/performance/` - Performance benchmarking utilities
 - **Memory Debugging**: Compile-time DEBUG_MEMORY support throughout codebase
 
 **Platform Compatibility**:
+
 - **Compatibility Layer**: `libatalk/compat/` - Platform-specific implementations
 - **System Headers**: `include/atalk/compat.h` - Cross-platform compatibility definitions
 
