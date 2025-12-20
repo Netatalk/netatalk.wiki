@@ -5,6 +5,7 @@
 Netatalk supports two distinct network protocol stacks for AFP communication, allowing it to serve both modern and legacy Mac clients.
 
 **Implementation Files**:
+
 - **DSI Protocol**: `libatalk/dsi/` - Data Stream Interface implementation for TCP/IP
 - **ASP Protocol**: `libatalk/asp/` - AppleTalk Session Protocol implementation
 - **AppleTalk Stack**: `libatalk/atp/`, `etc/atalkd/` - AppleTalk transport and routing
@@ -22,6 +23,7 @@ DSI is the session layer protocol that carries AFP over TCP/IP connections. It p
 - **Error Handling**: Connection recovery and error reporting
 
 **Implementation Files**:
+
 - **Core DSI Implementation**: `libatalk/dsi/dsi_stream.c` - Main DSI protocol engine
 - **TCP Transport**: `libatalk/dsi/dsi_tcp.c` - TCP socket handling and network I/O
 - **Connection Management**: `libatalk/dsi/dsi_init.c` - DSI session initialization and cleanup
@@ -33,6 +35,7 @@ DSI is the session layer protocol that carries AFP over TCP/IP connections. It p
 The DSI protocol uses a fixed 16-byte header for all messages:
 
 **Implementation Files**:
+
 - **Header Definitions**: `include/atalk/dsi.h` - DSI message format constants and structures
 - **Header Processing**: `libatalk/dsi/dsi_stream.c` - DSI header parsing and construction
 - **Network Byte Order**: `libatalk/dsi/dsi_tcp.c` - Endianness handling for network transmission
@@ -63,14 +66,14 @@ DSI Header (16 bytes):
 +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
 |                 RESERVED                      |
 +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-
-FL = Flags: DSIFL_REQUEST (0x00) or DSIFL_REPLY (0x01)
-CM = Command (1 byte)
-REQUEST ID = Request identifier (2 bytes, network order)
-DATA OFFSET/CODE = Data offset (requests) or error code (replies) (4 bytes)
-TOTAL DATA LENGTH = Total message length (4 bytes, network order)
-RESERVED = Reserved field (4 bytes)
 ```
+
+- FL = Flags: DSIFL_REQUEST (0x00) or DSIFL_REPLY (0x01)
+- CM = Command (1 byte)
+- REQUEST ID = Request identifier (2 bytes, network order)
+- DATA OFFSET/CODE = Data offset (requests) or error code (replies) (4 bytes)
+- TOTAL DATA LENGTH = Total message length (4 bytes, network order)
+- RESERVED = Reserved field (4 bytes)
 
 ### DSI Commands
 
@@ -108,6 +111,7 @@ RESERVED = Reserved field (4 bytes)
 | DSIOPT_REPLCSIZE | 0x02 | AFP replaycache size |
 
 **Quantum Configuration:**
+
 - Default server quantum: 1MB (`DSI_SERVQUANT_DEF = 0x100000L`)
 - Minimum server quantum: 32KB (`DSI_SERVQUANT_MIN = 32000`)
 - Maximum server quantum: 4GB (`DSI_SERVQUANT_MAX = 0xffffffff`)
@@ -118,6 +122,7 @@ RESERVED = Reserved field (4 bytes)
 The DSI implementation uses a sophisticated 4-layer buffering system from network to filesystem that is critical for performance and debugging:
 
 **Implementation Files**:
+
 - **Buffer Management**: `libatalk/dsi/dsi_stream.c` - Core buffering logic and read-ahead management
 - **Socket Buffers**: `libatalk/dsi/dsi_tcp.c` - TCP socket buffer configuration (SO_RCVBUF/SO_SNDBUF)
 - **DSI Buffers**: `include/atalk/dsi.h` - DSI buffer structure definitions (DSI_DATASIZ, etc.)
@@ -381,18 +386,21 @@ sequenceDiagram
 #### Critical Buffer Configuration
 
 **Read-ahead Buffer Size (`-dsireadbuf` option)**:
+
 - **Default**: System-dependent, typically 16KB-32KB
 - **Recommended**: Match or exceed server quantum (1MB default)
 - **Symptoms of undersized buffer**: "readahead buffer is full" log messages
 - **Large file transfers**: Increase to 2-4MB for optimal performance
 
 **Server Quantum Configuration**:
+
 - **Default**: 1MB (`DSI_SERVQUANT_DEF = 0x100000L`)
 - **Range**: 32KB (`DSI_SERVQUANT_MIN`) to 4GB (`DSI_SERVQUANT_MAX`)
 - **Network optimization**: Match network MTU and latency characteristics
 - **High-latency links**: Increase quantum size to reduce round trips
 
 **Implementation Files**:
+
 - **Buffer Configuration**: `etc/afpd/afp_config.c` - dsireadbuf parsing and validation
 - **Quantum Management**: `libatalk/dsi/dsi_stream.c` - Quantum negotiation and enforcement
 - **Performance Constants**: `include/atalk/dsi.h` - DSI_SERVQUANT_* definitions
@@ -414,6 +422,7 @@ grep "DSI_.*:" /var/log/afpd.log
 ```
 
 **Key performance metrics**:
+
 - **Buffer overruns**: Frequency of "buffer is full" warnings
 - **Quantum efficiency**: Data throughput vs configured quantum size
 - **State transition frequency**: Excessive DSI_DISCONNECTED events
@@ -431,6 +440,7 @@ ASP provides session services over the AppleTalk protocol suite:
 - **Error Recovery**: Automatic retry mechanisms
 
 **Implementation Files**:
+
 - **ASP Implementation**: `libatalk/asp/asp_getsess.c` - ASP session management
 - **ATP Transport**: `libatalk/atp/atp_open.c` - AppleTalk Transaction Protocol
 - **Session State**: `libatalk/asp/asp_proto.c` - ASP protocol state machine
@@ -449,6 +459,7 @@ Data Link Layer:       LocalTalk, EtherTalk, TokenTalk
 ```
 
 **Implementation Files**:
+
 - **ATP Layer**: `libatalk/atp/` - AppleTalk Transaction Protocol implementation
 - **DDP Layer**: `etc/atalkd/ddp.c` - Datagram Delivery Protocol handling
 - **RTMP**: `etc/atalkd/rtmp.c` - Routing Table Maintenance Protocol
@@ -484,15 +495,16 @@ graph TB
 
 NBP provides name-to-address resolution in AppleTalk networks:
 
-```
 NBP Tuple Format: object:type@zone
+
 Examples:
+
 - MyServer:AFPServer@Engineering
 - LaserWriter:LaserWriter@*
 - TimeLord:TimeLord@Engineering
-```
 
 **Implementation Files**:
+
 - **NBP Implementation**: `etc/atalkd/nbp.c` - Name binding protocol engine
 - **NBP Utilities**: `bin/nbp/nbplkup.c` - NBP lookup utilities and tools
 - **Name Registration**: `etc/afpd/status.c` - AFP server NBP registration
@@ -507,6 +519,7 @@ ZIP manages AppleTalk network zones:
 - **GetZoneList**: Client discovery of available zones
 
 **Implementation Files**:
+
 - **ZIP Implementation**: `etc/atalkd/zip.c` - Zone Information Protocol engine
 - **Zone Management**: `etc/atalkd/config.c` - Zone configuration parsing
 - **Network Mapping**: `etc/atalkd/rtmp.c` - Network-to-zone relationship management
@@ -519,6 +532,7 @@ ZIP manages AppleTalk network zones:
 AFP defines over 100 commands organized into functional categories:
 
 **Implementation Files**:
+
 - **Command Definitions**: `include/atalk/afp.h` - Complete AFP command constants and structures
 - **Command Dispatch**: `etc/afpd/switch.c` - AFP command routing and execution table
 - **Server Commands**: `etc/afpd/status.c` - FPGetSrvrInfo and server capability implementation
@@ -529,11 +543,13 @@ AFP defines over 100 commands organized into functional categories:
 - **Fork Commands**: `etc/afpd/fork.c` - Fork (data/resource) handling implementations
 
 #### Server Commands
+
 - **FPGetSrvrInfo**: Get server capabilities and version
 - **FPGetSrvrParms**: Get server parameters
 - **FPGetSrvrMsg**: Get server message
 
 #### Session Commands
+
 - **FPLogin**: Authenticate user session
 - **FPLoginExt**: Extended authentication
 - **FPLogout**: End user session
@@ -541,12 +557,14 @@ AFP defines over 100 commands organized into functional categories:
 - **FPMapName**: Map user/group names
 
 #### Volume Commands
+
 - **FPOpenVol**: Open volume for access
 - **FPCloseVol**: Close volume
 - **FPGetVolParms**: Get volume parameters
 - **FPSetVolParms**: Set volume parameters
 
 #### Directory Commands
+
 - **FPOpenDir**: Open directory
 - **FPCloseDir**: Close directory
 - **FPCreateDir**: Create directory
@@ -677,12 +695,14 @@ The DSI implementation uses comprehensive state flags:
 ### Advanced DSI Features
 
 **Readahead Buffering System:**
+
 The DSI implementation includes sophisticated buffering for performance:
 - Configurable readahead buffer size (`dsireadbuf`)
 - Smart buffer management with `start`, `eof`, and `end` pointers
 - Efficient `dsi_peek()` operations for protocol parsing
 
 **Zero-Copy Operations:**
+
 ```c
 #ifdef WITH_SENDFILE
 extern ssize_t dsi_stream_read_file(DSI *, int, off_t off, const size_t len, const int err);
@@ -690,11 +710,13 @@ extern ssize_t dsi_stream_read_file(DSI *, int, off_t off, const size_t len, con
 ```
 
 **Service Discovery Integration:**
+
 - Bonjour/Zeroconf service registration
 - UTF-8 service name support
 - Automatic service discovery for Mac clients
 
 **Connection Multiplexing:**
+
 - Multiple listening addresses support (`next` pointer for address chaining)
 - Per-connection AFP object association
 - Efficient connection pooling and management
