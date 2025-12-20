@@ -5,6 +5,7 @@
 The `netatalk` daemon serves as the coordinator for all Netatalk services. It manages service lifecycle, configuration, process supervision, and graceful shutdown coordination. This daemon was introduced to provide centralized management of the various Netatalk components.
 
 ### Implementation Files
+
 - `etc/netatalk/netatalk.c` - Main master daemon implementation and service coordination
 - `etc/netatalk/netatalk.h` - Master daemon definitions and structures
 - `etc/netatalk/afp_config.c` - Configuration parsing and management
@@ -58,6 +59,7 @@ graph TB
 ## Core Functionality
 
 ### Implementation Files
+
 - `etc/netatalk/service.c` - Service lifecycle management and coordination
 - `libatalk/util/daemon.c` - Daemon utilities and process control
 - `include/atalk/service.h` - Service management definitions
@@ -89,6 +91,7 @@ struct service_info {
 ### 2. Process Supervision
 
 #### Startup Sequence
+
 ```mermaid
 sequenceDiagram
     participant Init as System Init
@@ -110,6 +113,7 @@ sequenceDiagram
 ```
 
 #### Service Monitoring
+
 ```c
 // Process monitoring implementation
 static void monitor_services(void) {
@@ -140,6 +144,7 @@ static void monitor_services(void) {
 ### 3. Configuration Management
 
 #### Configuration Loading
+
 ```c
 // Configuration structure
 struct netatalk_config {
@@ -177,6 +182,7 @@ static void reload_configuration(void) {
 ### 4. Signal Handling
 
 #### Graceful Shutdown Process
+
 ```mermaid
 sequenceDiagram
     participant System as System Signal
@@ -207,6 +213,7 @@ sequenceDiagram
 ```
 
 #### Signal Handler Implementation
+
 ```c
 // Signal handling for graceful shutdown
 static void handle_sigterm(int sig) {
@@ -239,6 +246,7 @@ static void handle_timer(int fd, short event, void *arg) {
 ## Event-Driven Architecture
 
 ### Implementation Files
+
 - `libatalk/util/event.c` - Event handling wrapper utilities
 - `etc/netatalk/netatalk_event.c` - Master daemon event loop implementation
 - `libatalk/util/signal.c` - Signal handling utilities
@@ -313,6 +321,7 @@ static void handle_sigchld(int sig) {
 ## Service Integration Features
 
 ### Implementation Files
+
 - `etc/netatalk/spotlight.c` - Spotlight service integration and volume management
 - `etc/netatalk/dbus.c` - D-Bus service integration
 - `etc/netatalk/avahi.c` - Avahi/mDNS service discovery integration
@@ -391,6 +400,7 @@ static int setup_service_discovery(void) {
 ## Configuration File Integration
 
 ### Implementation Files
+
 - `libatalk/iniparser/` - INI configuration file parser library
 - `etc/netatalk/extmap.c` - File extension mapping configuration
 - `libatalk/util/cnid_open.c` - CNID configuration handling
@@ -429,6 +439,7 @@ static int parse_main_config(const char *configfile) {
 ## Performance and Reliability Features
 
 ### Implementation Files
+
 - `libatalk/util/server_lock.c` - Resource locking and management
 - `libatalk/util/server_child.c` - Process pool and child management
 - `etc/netatalk/status.c` - Health monitoring and status reporting
@@ -490,6 +501,7 @@ static void check_service_health(void) {
 ## Runtime Statistics and Monitoring
 
 ### Implementation Files
+
 - `bin/netatalk-config/netatalk-config.c` - Configuration reporting tool
 - `etc/netatalk/status.c` - Runtime status collection
 - `libatalk/util/server_ipc.c` - Inter-process communication for monitoring
@@ -518,6 +530,7 @@ struct netatalk_status {
 ## Integration with System Services
 
 ### Implementation Files
+
 - `distrib/systemd/` - systemd service files and integration
 - `distrib/initscripts/` - System V init scripts
 - `etc/netatalk/systemd.c` - systemd notification integration
