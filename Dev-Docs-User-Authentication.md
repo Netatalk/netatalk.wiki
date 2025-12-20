@@ -5,6 +5,7 @@
 Netatalk's authentication system is built around User Authentication Modules (UAMs) that provide pluggable authentication mechanisms. This modular design allows support for various authentication methods while maintaining compatibility with different Mac client versions and organizational security requirements.
 
 ### Implementation Files
+
 - `include/atalk/uam.h` - UAM interface definitions and structures
 - `etc/afpd/auth.c` - Main authentication handling and session management
 - `etc/afpd/uam.c` - UAM module loading and registration system
@@ -236,6 +237,7 @@ sequenceDiagram
 ## UAM Module Types
 
 ### Implementation Files for UAM Modules
+
 - `etc/uams/uams_dhx_pam.c` - DHX with PAM backend authentication
 - `etc/uams/uams_dhx2_pam.c` - DHX2 with PAM backend authentication
 - `etc/uams/uams_pam.c` - Direct PAM authentication module
@@ -253,6 +255,7 @@ DHX provides secure password authentication using Diffie-Hellman key exchange.
 - `etc/uams/uams_dhx_passwd.c` - DHX implementation with passwd backend
 
 #### Security Features
+
 - **Key Exchange**: Establishes shared secret without transmitting passwords
 - **Challenge/Response**: Uses random challenges to prevent replay attacks
 - **Password Encryption**: Encrypts passwords using the shared secret
@@ -284,6 +287,7 @@ stateDiagram-v2
 ```
 
 #### Implementation
+
 ```c
 // DHX UAM structure
 struct dhx_context {
@@ -334,12 +338,14 @@ DHX2 improves upon DHX with better security and support for longer passwords.
 - `etc/uams/uams_dhx2_passwd.c` - DHX2 implementation with passwd backend
 
 #### Enhancements
+
 - **Larger Key Size**: Uses 512-bit or 1024-bit DH parameters
 - **Better Hashing**: Uses SHA-1 instead of MD5
 - **Extended Password Support**: Supports passwords longer than 8 characters
 - **Unicode Support**: Handles UTF-8 encoded passwords
 
 #### Key Differences from DHX
+
 ```c
 // DHX2 uses larger DH parameters
 static DH *dhx2_generate_params(void) {
@@ -383,6 +389,7 @@ PAM integration allows Netatalk to use system authentication mechanisms.
 - `libatalk/util/` - PAM conversation and utility functions
 
 #### PAM Integration
+
 ```c
 // PAM authentication implementation
 static int pam_authenticate_user(const char *username, const char *password) {
