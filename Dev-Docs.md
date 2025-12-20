@@ -14,19 +14,18 @@ Netatalk is a robust, lightweight and fast AFP 3.4 server implementation that en
 
 - [[Dev Docs: Index]]
 - [[Dev Docs: Libatalk API]]
-- [High-level system architecture](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Overview)
-- [Component interactions and data flow](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-DataFlow)
-- [Network protocol implementation](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Arch-Protocols)
-- [AFP daemon implementation](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-AFPD)
-- [AppleTalk protocol support](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Appletalk)
-- [User Authentication Modules (UAM)](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Auth)
-- [CNID database system](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-CNID)
-- [Master daemon and service coordination](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Components-Netatalk)
-- [Initial setup and configuration](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Config-Setup)
-- [Volume configuration reference](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Config-Volumes)
-- [Coding standards and development practices](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Dev-Guidelines)
-- [High-performance network tuning](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Performance-Network)
-- [Frequently encountered problems and solutions](https://github.com/Netatalk/netatalk/wiki/Dev-Docs-Troubleshooting)
+- [[Dev Docs: Architecture Overview]]
+- [[Dev Docs: Architecture Data Flow]]
+- [[Dev Docs: Architecture Network Protocols]]
+- [[Dev Docs: AFP Daemon]]
+- [[Dev Docs: AppleTalk Networking]]
+- [[Dev Docs: User Authentication]
+- [[Dev Docc: CNID Database System]]
+- [[Dev Docs: Netatalk Controller Daemon]]
+- [[Dev Docs: Netatalk Configuration]]
+- [[Dev Docs: Shared Volumes]]
+- [[Dev Docs: Performance Tuning]]
+- [[Dev Docs: Troubleshooting]]
 
 ### Source Code Organization
 
