@@ -2,7 +2,7 @@
 
 ## Network Protocol Architecture
 
-Netatalk supports two distinct network protocol stacks for AFP communication, allowing it to serve both modern and legacy Mac clients.
+Netatalk supports two distinct network protocol stacks for AFP communication, allowing it to serve both modern and legacy Mac AFP clients, as well as cross-platform AFP clients
 
 **Implementation Files**:
 
@@ -271,7 +271,7 @@ The DSI implementation includes sophisticated optimizations critical for AFP cli
 ```mermaid
 graph TB
     subgraph "Network Optimizations"
-        A[TCP_NODELAY<br/>Disable Nagle algorithm<br/>Essential for Mac responsiveness]
+        A[TCP_NODELAY<br/>Disable Nagle algorithm<br/>Essential for client responsiveness]
         B[writev Coalescing<br/>Combine DSI header + data<br/>Reduce system calls]
         C[Socket Buffer Tuning<br/>SO_RCVBUF/SO_SNDBUF<br/>Match quantum sizes]
     end
@@ -317,9 +317,9 @@ sequenceDiagram
     participant Buf as Buffer Manager
     participant Disk as Filesystem
     
-    Note over Mac,Disk: Write Pipeline (Client → Server → Disk)
+    Note over Client,Disk: Write Pipeline (Client → Server → Disk)
     
-    Mac->>Net: AFP Write + Data Stream
+    Client->>Net: AFP Write + Data Stream
     Net->>DSI: TCP segments
     DSI->>Buf: dsi_stream_receive()
     Buf->>DSI: Fill read-ahead buffer (dsireadbuf)
