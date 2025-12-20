@@ -2,7 +2,7 @@
 
 ## Network Protocol Architecture
 
-Netatalk supports two distinct network protocol stacks for AFP communication, allowing it to serve both modern and legacy Mac AFP clients, as well as cross-platform AFP clients
+Netatalk supports two distinct network protocol stacks for AFP communication, allowing it to serve both modern and legacy Mac AFP clients: DSI and AppleTalk, respectively. The former is what the vast majority of cross-platform AFP clients use, while AppleTalk is strictly for communicating with very old Mac clients.
 
 **Implementation Files**:
 
