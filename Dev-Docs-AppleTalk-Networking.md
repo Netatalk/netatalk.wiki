@@ -69,6 +69,7 @@ DDP provides the network layer functionality for AppleTalk networking.
 - `libatalk/ddp/ddp_addr.c` - AppleTalk address manipulation functions
 
 #### Network Address Structure
+
 ```c
 // AppleTalk network address
 struct at_addr {
@@ -86,6 +87,7 @@ struct sockaddr_at {
 ```
 
 #### Network Configuration
+
 ```c
 // Interface configuration
 struct interface {
@@ -119,6 +121,7 @@ RTMP manages routing between AppleTalk networks.
 - `libatalk/rtmp/rtmp_send.c` - RTMP packet transmission functions
 
 #### Routing Table Management
+
 ```c
 // Routing table entry
 struct rtmptab {
@@ -177,6 +180,7 @@ NBP provides name-to-address resolution services.
 - `libatalk/nbp/nbp_rgstr.c` - NBP registration and confirmation handling
 
 #### Name Tuple Structure
+
 ```c
 // NBP name tuple
 struct nbptuple {
@@ -197,6 +201,7 @@ struct nbpentry {
 ```
 
 #### Name Registration and Lookup
+
 ```c
 // Register a service name
 int nbp_register(const char *object, const char *type, const char *zone,
@@ -276,6 +281,7 @@ ZIP manages zone information and network-to-zone mappings.
 - `etc/atalkd/zones.c` - Zone table management and updates
 
 #### Zone Management
+
 ```c
 // Zone table entry
 struct ziptab {
@@ -346,6 +352,7 @@ ATP provides reliable transaction services over DDP.
 - `libatalk/atp/atp_sreq.c` - ATP request transmission and timeout management
 
 #### Transaction Management
+
 ```c
 // ATP transaction control block
 struct atp_tcb {
