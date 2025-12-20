@@ -5,6 +5,7 @@
 This document provides detailed information about configuring AFP volumes in Netatalk, including volume types, access controls, performance settings, and advanced features like Time Machine and Spotlight integration. This includes both the configuration interface and the underlying architectural implementation.
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Core volume management, mounting, and access control
 - `include/atalk/volume.h` - Volume structure definitions and capability flags
 - `libatalk/util/netatalk_conf.c` - Volume configuration parsing and validation
@@ -16,6 +17,7 @@ This document provides detailed information about configuring AFP volumes in Net
 The volume system implements a comprehensive lifecycle state machine to manage volume states from initialization to shutdown:
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Volume lifecycle state management and transitions
 - `etc/afpd/main.c` - Volume initialization during AFP daemon startup
 - `libatalk/util/server_child.c` - Per-client volume state management
@@ -117,6 +119,7 @@ sequenceDiagram
 ## Volume Architecture
 
 **Implementation Files:**
+
 - `include/atalk/volume.h` - Central volume structure definitions and macros
 - `etc/afpd/volume.c` - Volume structure management and operations
 - `libatalk/vfs/vfs.c` - Virtual File System integration layer
@@ -248,6 +251,7 @@ Netatalk implements sophisticated character set conversion with case folding sup
 Each volume integrates with Netatalk's sophisticated Virtual File System layer through pluggable modules. From `include/atalk/vfs.h`:
 
 **Implementation Files:**
+
 - `include/atalk/vfs.h` - VFS operations interface and function pointers
 - `libatalk/vfs/vfs.c` - Core VFS implementation and module loading
 - `libatalk/vfs/sys_ea.c` - System extended attributes VFS backend
@@ -345,6 +349,7 @@ const struct vfs_ops *vfs_modules[4]; // Up to 4 pluggable VFS modules
 ```
 
 This VFS architecture enables Netatalk to support:
+
 - **Multiple Filesystems**: HFS+, ext4, ZFS, APFS compatibility layers
 - **Platform-Specific Optimizations**: Linux, macOS, FreeBSD VFS backends
 - **Advanced Features**: ACLs, Extended Attributes, custom file operations
@@ -383,6 +388,7 @@ AFP protocol-level volume attributes are managed through parameter bits:
 ## Volume Definition Syntax
 
 **Implementation Files:**
+
 - `libatalk/iniparser/` - INI-style configuration parsing for volume definitions
 - `libatalk/util/netatalk_conf.c` - Volume syntax parsing and validation
 - `etc/afpd/afp_config.c` - Volume definition processing and structure population
@@ -405,6 +411,7 @@ path = /path/to/directory
 ## Volume Types
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Volume type detection and handling logic
 - `libatalk/util/netatalk_conf.c` - Volume type configuration processing
 - `etc/afpd/afp_config.c` - Volume type validation and setup
@@ -455,6 +462,7 @@ valid users = @developers
 ## Access Control
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Volume access control enforcement and user validation
 - `etc/afpd/auth.c` - Authentication integration with volume access control
 - `libatalk/util/netatalk_conf.c` - Access control configuration parsing
@@ -538,6 +546,7 @@ delete readonly = no
 ## Volume Attributes
 
 **Implementation Files:**
+
 - `etc/afpd/volume.c` - Volume attribute management and AFP parameter handling
 - `include/atalk/afp.h` - AFP volume attribute constants and flags
 - `etc/afpd/afp_volume.c` - AFP volume parameter request processing
