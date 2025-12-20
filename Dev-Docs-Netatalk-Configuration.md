@@ -264,7 +264,8 @@ uam list = uams_pam.so
 ```
 
 Create `/etc/pam.d/netatalk`:
-```
+
+```ini
 #%PAM-1.0
 auth        required    pam_unix.so
 account     required    pam_unix.so
@@ -283,6 +284,7 @@ passwd file = /etc/netatalk/afppasswd
 ```
 
 Create local users with `afppasswd`:
+
 ```shell
 # Add user to AFP password file
 afppasswd -a username
@@ -310,7 +312,8 @@ uam list = uams_pam.so
 ```
 
 Example PAM LDAP configuration in `/etc/pam.d/netatalk`:
-```
+
+```shell
 #%PAM-1.0
 auth        sufficient  pam_ldap.so
 auth        required    pam_unix.so     try_first_pass
@@ -436,7 +439,8 @@ log file = /var/log/netatalk/afpd.log
 ### Syslog Configuration
 
 Add to `/etc/rsyslog.conf` or `/etc/syslog.conf`:
-```
+
+```ini
 # Netatalk logging
 daemon.info                     /var/log/netatalk.log
 daemon.debug                    /var/log/netatalk-debug.log
@@ -466,6 +470,7 @@ spotlight size limit = 5000               # 5GB indexing limit
 ```
 
 Configure GNOME Tracker (if using):
+
 ```ini
 # ~/.config/tracker/tracker.cfg
 [indexing]
