@@ -5,6 +5,7 @@
 The CNID (Catalog Node ID) system is a critical component of Netatalk that provides persistent file and directory identification. It solves the fundamental problem of maintaining stable file references across filesystem operations like renames, moves, and remounts, which is essential for AFP clients that expect files to maintain their identity. A notable example is Classic Mac OS aliases.
 
 ### Implementation Files
+
 - `include/atalk/cnid.h` - CNID system interface definitions and structures
 - `libatalk/cnid/` - CNID backend implementations directory
 - `etc/cnid_dbd/` - CNID database daemon implementation
@@ -16,6 +17,7 @@ The CNID (Catalog Node ID) system is a critical component of Netatalk that provi
 The CNID system is built on a sophisticated pluggable architecture that allows different backend implementations while providing a consistent interface to AFP operations.
 
 ### Implementation Files
+
 - `libatalk/cnid/cnid_init.c` - Module registration and backend discovery
 - `include/atalk/cnid.h` - Plugin interface definitions
 - `libatalk/cnid/dbd/` - Berkeley DB backend implementation
@@ -287,6 +289,7 @@ stateDiagram-v2
 ## Core Components
 
 ### Implementation Files
+
 - `etc/cnid_metad/cnid_metad.c` - Metadata coordinator daemon main implementation
 - `etc/cnid_dbd/cnid_dbd.c` - Database daemon main implementation
 - `libatalk/cnid/dbd/cnid_dbd.c` - Berkeley DB backend implementation
@@ -302,12 +305,14 @@ The metadata daemon serves as the coordination point for all CNID operations:
 - `libatalk/util/server_child.c` - Child process management utilities
 
 #### Responsibilities
+
 - **Process Management**: Spawns and manages `cnid_dbd` processes
 - **Request Routing**: Routes CNID requests to appropriate database daemons
 - **Connection Multiplexing**: Handles multiple AFP daemon connections
 - **Resource Management**: Manages database daemon lifecycle
 
 #### Process Architecture
+
 ```c
 // Metadata daemon state
 struct cnid_metad_state {
@@ -342,12 +347,14 @@ Each volume has a dedicated database daemon that provides:
 - `etc/cnid_dbd/pack.c` - Data serialization utilities
 
 #### Core Functions
+
 - **CNID Assignment**: Generates unique identifiers for files/directories
 - **Path Resolution**: Converts file paths to CNIDs and vice versa
 - **Database Maintenance**: Handles Berkeley DB operations and maintenance
 - **Transaction Management**: Ensures database consistency and recovery
 
 #### Database Schema
+
 ```c
 // CNID database record structure
 struct cnid_record {
@@ -375,12 +382,14 @@ Netatalk uses Berkeley DB for CNID storage with multiple database files:
 - `bin/cnid/dbd.c` - Database maintenance tools
 
 #### Database Files
+
 - **`cnid2.db`**: Main CNID-to-metadata mapping
 - **`devino.db`**: Device/inode to CNID mapping  
 - **`didname.db`**: Directory ID + name to CNID mapping
 - **`shortname.db`**: Short name (8.3) to CNID mapping
 
 #### Database Organization
+
 ```mermaid
 graph LR
     subgraph "Berkeley DB Files"
@@ -406,6 +415,7 @@ graph LR
 ## CNID Operations
 
 ### Implementation Files
+
 - `libatalk/cnid/dbd/cnid_dbd_add.c` - CNID assignment implementation
 - `libatalk/cnid/dbd/cnid_dbd_get.c` - CNID lookup operations
 - `libatalk/cnid/dbd/cnid_dbd_lookup.c` - Path resolution implementation
@@ -469,6 +479,7 @@ cnid_t cnid_resolve_path(struct cnid_db *cdb, const char *path) {
 ### 3. Database Lookup Operations
 
 #### Primary Operations
+
 ```c
 // Core CNID operations
 cnid_t cnid_add(struct cnid_db *cdb, const struct stat *st,
@@ -490,6 +501,7 @@ cnid_t cnid_rebuild_add(struct cnid_db *cdb, const struct stat *st,
 ```
 
 #### Database Query Patterns
+
 ```c
 // Device/inode lookup for duplicate detection
 static cnid_t get_cnid_by_devino(DB *db, dev_t dev, ino_t ino) {
@@ -518,6 +530,7 @@ static cnid_t get_cnid_by_devino(DB *db, dev_t dev, ino_t ino) {
 ## Transaction Management
 
 ### Implementation Files
+
 - `etc/cnid_dbd/dbif.c` - Transaction management and database interface
 - `libatalk/cnid/dbd/cnid_dbd_resolve.c` - Transaction-safe path resolution
 - `etc/cnid_dbd/db_param.c` - Transaction configuration parameters
@@ -599,6 +612,7 @@ int cnid_recover_database(const char *db_dir) {
 ### 1. Caching Strategies
 
 #### CNID Cache
+
 ```c
 // CNID lookup cache
 struct cnid_cache_entry {
@@ -631,6 +645,7 @@ static cnid_t cnid_cache_lookup(cnid_t did, const char *name) {
 ### 2. Database Tuning
 
 #### Berkeley DB Configuration
+
 ```c
 // Database environment setup
 static int setup_db_environment(DB_ENV **env, const char *db_dir) {
