@@ -8,8 +8,8 @@ troubleshooting your vintage Mac network.
 The most common use case is the native AFP client that's built in with
 most versions of Mac OS.
 
-On Linux you can choose between one of several open source AFP clients:
-[afpfs-ng](https://github.com/Netatalk/afpfs-ng), [afp-perl](https://github.com/demonfoo/afp-perl),
+On Linux and other Unix-like operating systems, you can choose between one of several open source AFP clients.
+We recommend [afpfs-ng](https://github.com/Netatalk/afpfs-ng), [afp-perl](https://github.com/demonfoo/afp-perl),
 or the built-in AFP client in [GNOME Files](https://apps.gnome.org/Nautilus/) (a.k.a. Nautilus.)
 
 ## Mac OS Client
