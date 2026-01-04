@@ -39,14 +39,14 @@ meson dist -C build
 -   Requires a PGP public key to be registered with GitHub in order to sign the tag and tarball.
 
 ```
-git tag -s netatalk-3-2-0
-git push origin netatalk-3-2-0
+git tag -s netatalk-4-4-0 -m "netatalk 4.4.0"
+git push origin netatalk-4-4-0
 ```
 
 -   Sign the release tarball
 
 ```
-gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.3.1.tar.xz
+gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.4.0.tar.xz
 ```
 
 -   Create the Webmin Module release tarball
@@ -57,7 +57,7 @@ meson compile -C build
 meson install -C build --tags webmin
 ```
 
--   Reset version to the "dev" version of the next planned release, e.g. `3.1.19dev`, and commit the changes
+-   Reset version to the "dev" version of the next planned release, e.g. `4.4.1dev`, and commit the changes
 
 -   In the GitHub web interface, draft a new release. Choose the tag
     that you just pushed to the remote. Name the release and generate
