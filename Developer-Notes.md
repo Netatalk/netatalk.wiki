@@ -132,25 +132,20 @@ queue, "git rebase -i" might help you out.
 
 ## Links to Developer Resources
 
--   [AFP Programming
-    Guide](https://developer.apple.com/library/mac/#documentation/Networking/Conceptual/AFP/Introduction/Introduction.html)
--   [AFP Reference
-    Guide](https://web.archive.org/web/20130906023421/https://developer.apple.com/library/mac/documentation/Networking/Reference/AFP_Reference/Reference/reference.html)
--   [Inside Macintosh: Macintosh Toolbox Essentials Chapter 7 - Finder
-    Interface](http://developer.apple.com/legacy/mac/library/documentation/mac/toolbox/Toolbox-463.html)
--   [Inside AppleTalk: AppleTalk Filing Protocol v1.1](https://archive.org/details/inside-appletalk/page/n201/mode/2up)
--   [Finder Interface
-    Reference](https://web.archive.org/web/20100317155553/http://developer.apple.com/legacy/mac/library/documentation/Carbon/Reference/Finder_Interface/Reference/reference.html)
--   [Technical Note TN1150 HFS Plus Volume
-    Format](http://developer.apple.com/mac/library/technotes/tn/tn1150.html#FinderInfo)
--   [CarbonHeaders source
-    (Mac OS X 10.5 SDK)](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX10.5.sdk/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers/Finder.h)
--   [VFS xattr source
-    (Mac OS X 10.6.8)](https://github.com/apple-oss-distributions/xnu/blob/rel/xnu-1504/bsd/vfs/vfs_xattr.c)
--   [AppleSingle and AppleDouble v1 format
-    internals](https://web.archive.org/web/20120721220757/http://users.phg-online.de/tk/netatalk/doc/Apple/v1/)
--   [AppleSingle/AppleDouble Formats for Foreign Files Developer's Note
-    (version2)](https://archive.org/details/AppleSingle_AppleDouble)
--   [AppleShare: Platforms and Mac OS Releases Supported](https://web.archive.org/web/20160327000117/https://support.apple.com/kb/TA21622?locale=en_US)
--   [AppleShare and AppleShare IP File Sharing: Chart of All Limitations](https://web.archive.org/web/20150402101950/https://support.apple.com/kb/TA21611?locale=en_US)
--   [AFP Version Differences](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/AFP/AFPVersionDifferences/AFPVersionDifferences.html#//apple_ref/doc/uid/TP40000854-CH230-SW1)
+- [AFP Programming Guide](https://developer.apple.com/library/mac/#documentation/Networking/Conceptual/AFP/Introduction/Introduction.html)
+- [AFP Reference Guide](https://web.archive.org/web/20130906023421/https://developer.apple.com/library/mac/documentation/Networking/Reference/AFP_Reference/Reference/reference.html)
+- [Inside AppleTalk: AppleTalk Filing Protocol v1.1](https://archive.org/details/inside-appletalk/page/n201/mode/2up)
+- [AppleShare: Platforms and Mac OS Releases Supported](https://web.archive.org/web/20160327000117/https://support.apple.com/kb/TA21622?locale=en_US)
+- [AppleShare and AppleShare IP File Sharing: Chart of All Limitations](https://web.archive.org/web/20150402101950/https://support.apple.com/kb/TA21611?locale=en_US)
+- [AFP Version Differences](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/AFP/AFPVersionDifferences/AFPVersionDifferences.html#//apple_ref/doc/uid/TP40000854-CH230-SW1)
+
+### AppleSingle/AppleDouble dump references
+
+- [AppleSingle and AppleDouble v1 format internals](https://web.archive.org/web/20120721220757/http://users.phg-online.de/tk/netatalk/doc/Apple/v1/)
+- [AppleSingle/AppleDouble Formats for Foreign Files Developer's Note (version2)](https://archive.org/details/AppleSingle_AppleDouble)
+- [Inside Macintosh: Macintosh Toolbox Essentials Chapter 7 - Finder Interface](http://developer.apple.com/legacy/mac/library/documentation/mac/toolbox/Toolbox-463.html)
+- [Finder Interface Reference](https://web.archive.org/web/20100317155553/http://developer.apple.com/legacy/mac/library/documentation/Carbon/Reference/Finder_Interface/Reference/reference.html)
+- [Technical Note TN1150 HFS Plus Volume Format](http://developer.apple.com/mac/library/technotes/tn/tn1150.html#FinderInfo)
+- [CarbonHeaders source from Mac OS X 10.4 SDK](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX10.4u.sdk/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers/Finder.h)
+- [CarbonHeaders source from Mac OS X 10.5 SDK](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX10.5.sdk/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers/Finder.h)
+- [Mac OS X 10.6.8 kernel source](https://github.com/apple-oss-distributions/xnu/blob/rel/xnu-1504/bsd/vfs/vfs_xattr.c)
