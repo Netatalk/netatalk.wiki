@@ -143,10 +143,10 @@ queue, "git rebase -i" might help you out.
     Reference](https://web.archive.org/web/20100317155553/http://developer.apple.com/legacy/mac/library/documentation/Carbon/Reference/Finder_Interface/Reference/reference.html)
 -   [Technical Note TN1150 HFS Plus Volume
     Format](http://developer.apple.com/mac/library/technotes/tn/tn1150.html#FinderInfo)
--   [CarbonHeaders
-    source (Mac OS X 10.5 SDK)](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX10.5.sdk/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers/Finder.h)
--   [Mac OS X 10.6.8
-    VFS xattr source](https://github.com/apple-oss-distributions/xnu/blob/rel/xnu-1504/bsd/vfs/vfs_xattr.c)
+-   [CarbonHeaders source
+    (Mac OS X 10.5 SDK)](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX10.5.sdk/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers/Finder.h)
+-   [VFS xattr source
+    (Mac OS X 10.6.8)](https://github.com/apple-oss-distributions/xnu/blob/rel/xnu-1504/bsd/vfs/vfs_xattr.c)
 -   [AppleSingle and AppleDouble v1 format
     internals](https://web.archive.org/web/20120721220757/http://users.phg-online.de/tk/netatalk/doc/Apple/v1/)
 -   [AppleSingle/AppleDouble Formats for Foreign Files Developer's Note
