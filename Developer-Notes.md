@@ -144,9 +144,9 @@ queue, "git rebase -i" might help you out.
 -   [Technical Note TN1150 HFS Plus Volume
     Format](http://developer.apple.com/mac/library/technotes/tn/tn1150.html#FinderInfo)
 -   [CarbonHeaders
-    source](https://web.archive.org/web/20130929082911/http://www.opensource.apple.com/source/CarbonHeaders/CarbonHeaders-9A581/Finder.h)
--   [Mac OS X 10.6.2
-    source](http://www.opensource.apple.com/source/xnu/xnu-1486.2.11/bsd/vfs/vfs_xattr.c)
+    source (Mac OS X 10.5 SDK)](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX10.5.sdk/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers/Finder.h)
+-   [Mac OS X 10.6.8
+    source](https://github.com/apple-oss-distributions/xnu/blob/rel/xnu-1504/bsd/vfs/vfs_xattr.c)
 -   [AppleSingle and AppleDouble v1 format
     internals](https://web.archive.org/web/20120721220757/http://users.phg-online.de/tk/netatalk/doc/Apple/v1/)
 -   [AppleSingle/AppleDouble Formats for Foreign Files Developer's Note
