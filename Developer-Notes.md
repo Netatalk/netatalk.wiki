@@ -146,7 +146,7 @@ queue, "git rebase -i" might help you out.
 -   [CarbonHeaders
     source (Mac OS X 10.5 SDK)](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX10.5.sdk/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers/Finder.h)
 -   [Mac OS X 10.6.8
-    source](https://github.com/apple-oss-distributions/xnu/blob/rel/xnu-1504/bsd/vfs/vfs_xattr.c)
+    VFS xattr source](https://github.com/apple-oss-distributions/xnu/blob/rel/xnu-1504/bsd/vfs/vfs_xattr.c)
 -   [AppleSingle and AppleDouble v1 format
     internals](https://web.archive.org/web/20120721220757/http://users.phg-online.de/tk/netatalk/doc/Apple/v1/)
 -   [AppleSingle/AppleDouble Formats for Foreign Files Developer's Note
