@@ -136,6 +136,7 @@ queue, "git rebase -i" might help you out.
 - [AFP Reference Guide](https://web.archive.org/web/20130906023421/https://developer.apple.com/library/mac/documentation/Networking/Reference/AFP_Reference/Reference/reference.html)
 - [AFP Version Differences](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/AFP/AFPVersionDifferences/AFPVersionDifferences.html#//apple_ref/doc/uid/TP40000854-CH230-SW1)
 - [Inside AppleTalk: AppleTalk Filing Protocol v1.1](https://archive.org/details/inside-appletalk/page/n201/mode/2up)
+- [Inside AppleTalk, Second Edition](https://vintageapple.org/macbooks/pdf/Inside_AppleTalk_Second_Edition_1990.pdf)
 - [AppleShare: Platforms and Mac OS Releases Supported](https://web.archive.org/web/20160327000117/https://support.apple.com/kb/TA21622?locale=en_US)
 - [AppleShare and AppleShare IP File Sharing: Chart of All Limitations](https://web.archive.org/web/20150402101950/https://support.apple.com/kb/TA21611?locale=en_US)
 
