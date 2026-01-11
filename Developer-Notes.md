@@ -130,7 +130,7 @@ Obviously, replace "origin/main" by whatever branch you are
 developing against. If you have created a mess in your local patch
 queue, "git rebase -i" might help you out.
 
-## Links to Developer Resources
+## Links to Developer References
 
 ### AFP
 
@@ -142,7 +142,7 @@ queue, "git rebase -i" might help you out.
 - [AppleShare: Platforms and Mac OS Releases Supported](https://web.archive.org/web/20160327000117/https://support.apple.com/kb/TA21622?locale=en_US)
 - [AppleShare and AppleShare IP File Sharing: Chart of All Limitations](https://web.archive.org/web/20150402101950/https://support.apple.com/kb/TA21611?locale=en_US)
 
-### AppleSingle/AppleDouble Format
+### AppleDouble
 
 - [AppleSingle and AppleDouble v1 format internals](https://web.archive.org/web/20120721220757/http://users.phg-online.de/tk/netatalk/doc/Apple/v1/)
 - [AppleSingle/AppleDouble Formats for Foreign Files Developer's Note (version2)](https://archive.org/details/AppleSingle_AppleDouble)
