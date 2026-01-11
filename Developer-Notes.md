@@ -132,6 +132,8 @@ queue, "git rebase -i" might help you out.
 
 ## Links to Developer Resources
 
+### AFP
+
 - [AFP Programming Guide](https://developer.apple.com/library/mac/#documentation/Networking/Conceptual/AFP/Introduction/Introduction.html)
 - [AFP Reference Guide](https://web.archive.org/web/20130906023421/https://developer.apple.com/library/mac/documentation/Networking/Reference/AFP_Reference/Reference/reference.html)
 - [AFP Version Differences](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/AFP/AFPVersionDifferences/AFPVersionDifferences.html#//apple_ref/doc/uid/TP40000854-CH230-SW1)
