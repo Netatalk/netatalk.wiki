@@ -38,6 +38,8 @@ A GPG key is required to sign the tag (and later tarball)
 
 -   Go to the netatalk.io code repo and commit the updated documentation
 
+----
+
 ***NOTE*** this section is automated in the Release workflow
 
 -   Run the distribution build which will generate release tarballs in build/meson-dist
@@ -63,6 +65,8 @@ meson install -C build --tags webmin
 -   Build and publish netatalk container images. (See the Docker section below)
 
 ***END OF AUTOMATION***
+
+----
 
 -   Sign the release tarball
 
