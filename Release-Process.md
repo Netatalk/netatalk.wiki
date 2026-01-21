@@ -91,21 +91,10 @@ gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.4.0.tar.xz
 
 -   Reset version to the "dev" version of the next planned release, e.g. `4.4.1dev` in meson.build, and commit the changes
 
-### Versioning Scheme
+-   Send a release announcement email to the [netatalk-admins](https://sourceforge.net/p/netatalk/mailman/netatalk-admins/)
+    mailing list on SourceForge
 
-This project uses a custom variant of [Semantic Versioning](https://semver.org/).
-
-Given a version number **MAJOR.MINOR.PATCH**, increment the:
-
-1. **MAJOR** version when you make incompatible API changes
-1. **MINOR** version when you add functionality, deprecate unused functionality, or introduce changes that require modification to configuration in existing deployment
-1. **PATCH** version when you make backward compatible bug fixes, or add minor functionality
-
-Historically, this project has used **alpha** and **beta** suffices for early major and minor releases, but this is not a practice at the time of writing.
-
-## wikidata
-
-Update [netatalk wikidata](https://www.wikidata.org/wiki/Q1235942):
+-   Update [netatalk wikidata](https://www.wikidata.org/wiki/Q1235942):
 
 1. Create a new *software version identifier* value
 2. Define properties *publication date* and *version type*
@@ -250,3 +239,15 @@ When working off older branches, i.e. 2.x, the following manual process can be u
 1. Tag the release `git tag x.y.z~ds-n`
 1. Push all branches (upstream/latest debian/latest pristine-tar) and tags (upstream/x.y.z debian/x.y.z~ds-n) to remote
 1. You did it!
+
+## Versioning Scheme
+
+This project uses a custom variant of [Semantic Versioning](https://semver.org/).
+
+Given a version number **MAJOR.MINOR.PATCH**, increment the:
+
+1. **MAJOR** version when you make incompatible API changes
+1. **MINOR** version when you add functionality, deprecate unused functionality, or introduce changes that require modification to configuration in existing deployment
+1. **PATCH** version when you make backward compatible bug fixes, or add minor functionality
+
+Historically, this project has used **alpha** and **beta** suffices for early major and minor releases, but this is not a practice at the time of writing.
