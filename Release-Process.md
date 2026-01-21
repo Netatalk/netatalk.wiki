@@ -24,29 +24,26 @@ meson setup build -Dwith-appletalk=true -Dwith-website=true -Dwith-docs-l10n=tru
 
 ```
 meson compile -C build
-meson install -C build
+sudo meson install -C build
 ```
 
--   Go to the netatalk.io code repo and commit the updated documentation
-
--   Run the distribution script, and fix any errors
-
-```
-meson dist -C build
-```
-
--   Once the distribution builds cleanly, tag the release.
--   Requires a PGP public key to be registered with GitHub in order to sign the tag and tarball.
+-   If no errors are thrown by the build system, tag the release.
 
 ```
 git tag -s netatalk-4-4-0 -m "netatalk 4.4.0"
 git push origin netatalk-4-4-0
 ```
 
--   Sign the release tarball
+A GPG key is required to sign the tag (and later tarball)
+
+-   Go to the netatalk.io code repo and commit the updated documentation
+
+***NOTE*** this section is automated in the Release workflow
+
+-   Run the distribution build which will generate release tarballs in build/meson-dist
 
 ```
-gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.4.0.tar.xz
+meson dist -C build
 ```
 
 -   Create the Webmin Module release tarball
@@ -57,20 +54,31 @@ meson compile -C build
 meson install -C build --tags webmin
 ```
 
--   Reset version to the "dev" version of the next planned release, e.g. `4.4.1dev`, and commit the changes
-
 -   In the GitHub web interface, draft a new release. Choose the tag
     that you just pushed to the remote. Name the release and generate
     the release notes. Write a summary of the release, and touch up the changelog if needed.
-    **(This step is automated in the Release workflow)**
 
--   Upload the xz compressed tarball, checksum file(s), asc signature, and the Webmin Module tarball
+-   Upload the xz compressed tarball, checksum file(s), and the Webmin Module tarball
 
--   In the [netatalk.io](https://github.com/Netatalk/netatalk.io) repository, author the news story and other version bumps, commit and push.
+-   Build and publish netatalk container images. (See the Docker section below)
+
+***END OF AUTOMATION***
+
+-   Sign the release tarball
+
+```
+gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.4.0.tar.xz
+```
+
+-   Upload the asc signature to the GitHub release
+
+-   In the [netatalk.io](https://github.com/Netatalk/netatalk.io) repository, add a news story and version bump, commit and push.
 
 -   Synchronize branches and tags with the [netatalk GitLab mirror](https://gitlab.com/netatalk-team/netatalk)
 
 -   Go to [SourceForge Files](https://sourceforge.net/projects/netatalk/files/) and flag the new release tarball as the latest version
+
+-   Reset version to the "dev" version of the next planned release, e.g. `4.4.1dev` in meson.build, and commit the changes
 
 ### Versioning Scheme
 
@@ -98,7 +106,7 @@ This metadata will propagate to Wikipedia articles and elsewhere.
 
 ## Docker
 
-Build and publish netatalk Docker images. **(This step is automated in the Release workflow)**
+Build and publish netatalk Docker images.
 
 ### Build and publish netatalk image
 
