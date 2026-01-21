@@ -42,6 +42,13 @@ A GPG key is required to sign the tag (and later tarball)
 
 ***NOTE*** this section is automated in the Release workflow
 
+<img width="350" height="346" alt="image" src="https://github.com/user-attachments/assets/c4666f2a-e0b2-49ad-9474-f4080451e64d" />
+
+In GitHub, go to the [Release](https://github.com/Netatalk/netatalk/actions/workflows/release.yml) workflow
+and run it with the appropriate branch and tag parameters, e.g. netatalk-branch-4-4 and netatalk-4-4-1 in this example.
+
+Manual steps follow below for reference.
+
 -   Run the distribution build which will generate release tarballs in build/meson-dist
 
 ```
