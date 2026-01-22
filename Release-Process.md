@@ -4,6 +4,8 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 ## Making a stable release
 
+### Step 1, preparation
+
 -   Update `CONTRIBUTORS.md` if any new code contributors have emerged
 
 -   Update `NEWS.md` and commit the changes.
@@ -38,7 +40,7 @@ A GPG key is required to sign the tag (and later tarball)
 
 -   Go to the netatalk.io code repo and commit the updated documentation
 
-----
+### Step 2, release artifacts
 
 ***NOTE*** this section is automated in the Release workflow
 
@@ -73,7 +75,7 @@ meson install -C build --tags webmin
 
 ***END OF AUTOMATION***
 
-----
+### Step 3, post-release tasks
 
 -   Sign the release tarball
 
