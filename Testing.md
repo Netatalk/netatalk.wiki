@@ -19,7 +19,7 @@ Any novel test failures should be fixed, and new AFP functionality should be cov
 It is strongly recommended to run the tests locally before submitting a PR.
 
 
-# Run the afpd stateless tests during build
+## Run the afpd stateless tests during build
 
 In order to run the tests, build Netatalk with tests enabled, then run the `meson test` target from within the *build* directory:
 
@@ -51,7 +51,7 @@ Full log written to /home/atalk/devel/netatalk/build/meson-logs/testlog.txt
 Note that the suite contains multiple tests. See [test.c](https://github.com/Netatalk/netatalk/blob/main/test/afpd/test.c) for the full list of assertions.
 
 
-# Docker - Run testsuite in Container for software changes
+## Docker - Run testsuite in Container for software changes
 
 The prefered method to test Netatalk software changes is using Docker.
 The Netatalk codebase includes two Dockerfiles for testing; `testsuite_alp.Dockerfile` and `testsuite_deb.Dockerfile`
@@ -111,7 +111,7 @@ The above example runs the [afp_lantest](https://netatalk.io/manual/en/afp_lante
 
 Other tests can be run with; `TESTSUITE=login` for [afp_logintest](https://netatalk.io/manual/en/afp_logintest.1), `TESTSUITE=spectest` for [afp_spectest](https://netatalk.io/manual/en/afp_spectest.1), or `TESTSUITE=speed` for [afp_speedtest](https://netatalk.io/manual/en/afp_speedtest.1).
 
-## Run the Container in developer mode
+### Run the Container in developer mode
 
 Running afp_lantest with IO performance monitoring enabled (Linux only), requires elevated privileges (`--privileged`) and permissive proc mount inside the container (`IO_MONITORING=1`);
 
@@ -128,11 +128,11 @@ docker run --rm -it --privileged --network host --cap-add=NET_ADMIN \
 ```
 
 
-# Local - Run testsuite natively
+## Local - Run testsuite natively
 
 This can be used to test distribution specific issues, or for testing network performance between different client and server hosts.
 
-## Build netatalk with the testsuite enabled
+### Build netatalk with the testsuite enabled
 
 ```shell
 meson setup build -Dwith-testsuite=true
@@ -144,13 +144,13 @@ meson install -C build
 
 Stop netatalk if running, and then configure the environment.
 
-### Create users and groups
+#### Create users and groups
 
 We only set up the requirements for the *tier 1* spectests, namely those that can run remotely, without test suite access to the host file system.
 
 Root privileges are required to execute these commands.
 
-#### Debian Linux
+##### Debian Linux
 
 The following steps were run on Debian Linux, but may work on other Linux flavors.
 
@@ -162,7 +162,7 @@ echo "atalk1:afpafp" | chpasswd
 echo "atalk2:afpafp" | chpasswd
 ```
 
-#### FreeBSD
+##### FreeBSD
 
 ```shell
 pw groupadd afpusers
@@ -172,7 +172,7 @@ passwd atalk1
 passwd atalk2
 ```
 
-#### OpenBSD
+##### OpenBSD
 
 ```shell
 groupadd afpusers
@@ -182,7 +182,7 @@ passwd atalk1
 passwd atalk2
 ```
 
-### Create test volume dirs
+#### Create test volume dirs
 
 The paths are arbitrary, but need to match up with afp.conf below.
 
@@ -195,7 +195,7 @@ chmod 2775 /tmp/afptest1
 chmod 2775 /tmp/afptest2
 ```
 
-### Configure Netatalk
+#### Configure Netatalk
 
 Modify the netatalk config files with test users, volumes, and UAMs.
 
@@ -221,11 +221,11 @@ cat <<EXT > /usr/local/etc/extmap.conf
 EXT
 ```
 
-### Restart netatalk
+#### Restart netatalk
 
 Once all configurations are done, start the netatalk daemon and get ready to run the tests.
 
-## `spectest` (AFP Specification Conformance)
+### `spectest` (AFP Specification Conformance)
 
 The AFP spectest test suite ensures there are no breakages in AFP specification conformance.
 The test runner binary is called `afp_spectest`.
@@ -248,7 +248,7 @@ For additional instructions, see the [afp_spectest man page](https://netatalk.io
 
 The majority of the spec tests are also running in the GitHub CI workflow, the only exceptions being a handful that require special setup that is cumbersome to replicate or take too long time to run.
 
-### Inspect implemented test functions
+#### Inspect implemented test functions
 
 To get an authoritative list of test methods that are actually implemented, e.g. not commented out, you can inspect the compiled test binaries.
 
@@ -262,7 +262,7 @@ nm afp_logintest afp_spectest | cut -d " " -f 3 | egrep "^test[[:digit:]]+" | so
 This should give you an exhaustive list of tests.
 
 
-## `afp_lantest` (Netatalk Performance Testing)
+### `afp_lantest` (Netatalk Performance Testing)
 
 As above, you will need to build Netatalk with the testsuite (-Dwith-testsuite=true).
 
@@ -356,7 +356,7 @@ Average AFPD Reads per AFP OP: 0.711
 Average AFPD Writes per AFP OP: 1.144
 ```
 
-### Result Columns
+#### Result Columns
 
     Time(ms) = Test runtime in milliseconds
     Time±    = Test runtime standard deviation
@@ -366,7 +366,7 @@ Average AFPD Writes per AFP OP: 1.144
     AFPD_W±  = afpd process IO Write operation standard deviation
     CNID_*   = IO measurements for the cnid_dbd process (optional)
 
-### IO Monitoring
+#### IO Monitoring
 
 The afp_lantest IO Monitoring capability is an analysis mechanism to enable Netatalk developers to validate
 end-to-end performance across the Netatalk codebase by quantifying AFP Client Operations -to- Netatalk Server Storage IO Operations.
@@ -380,19 +380,19 @@ Example - Run as root to allow 'root' GID access to /proc_io for other UIDs (whe
 
 IO Monitoring also works with the Netatalk test Docker container (see `testsuite_alp.Dockerfile`), to enable simple performance and regression testing.
 
-### DSI Quantum Size Impact
+#### DSI Quantum Size Impact
 
 The DSI (Data Stream Interface) protocol default quantum size is **1MB (1048576 bytes)**, which affects how many
 read/write operations are performed for large data transfers. Ie, for a 1MB file, with the default 1MB quantum, only 1 AFP operation and 1 disk IO operation is required to read or write 1MB.
 
-### AFP Operation Counts Analysis
+#### AFP Operation Counts Analysis
 
 The number of AFP (Apple Filing Protocol) operations performed by each test in lantest.c (afp_lantest).
 
 The AFP operation counts are measured between `starttimer()` and `stoptimer()` calls to understand the actual workload
 each test generates.
 
-#### 1. TEST_OPENSTATREAD - Open, stat and read 512 bytes from 1000 files
+##### 1. TEST_OPENSTATREAD - Open, stat and read 512 bytes from 1000 files
 
 **Total AFP Operations: 8,000**
 
@@ -414,7 +414,7 @@ Operations per file: 8
 
 Total: 8 × 1000 files = 8,000 AFP operations
 
-#### 2. TEST_WRITE100MB - Writing one large file
+##### 2. TEST_WRITE100MB - Writing one large file
 
 **Total AFP Operations: 103**
 
@@ -425,7 +425,7 @@ Total: 8 × 1000 files = 8,000 AFP operations
 
 Total: 103 AFP operations (100MB @1MB quantum)
 
-#### 3. TEST_READ100MB - Reading one large file
+##### 3. TEST_READ100MB - Reading one large file
 
 **Total AFP Operations: 102**
 
@@ -435,7 +435,7 @@ Total: 103 AFP operations (100MB @1MB quantum)
 
 Total: 102 AFP operations (100MB @1MB quantum)
 
-#### 4. TEST_LOCKUNLOCK - Locking/Unlocking 10000 times each
+##### 4. TEST_LOCKUNLOCK - Locking/Unlocking 10000 times each
 
 **Total AFP Operations: 20,000**
 
@@ -444,7 +444,7 @@ Total: 102 AFP operations (100MB @1MB quantum)
 
 Total: 20,000 AFP operations
 
-#### 5. TEST_CREATE2000FILES - Creating dir with 2000 files
+##### 5. TEST_CREATE2000FILES - Creating dir with 2000 files
 
 **Total AFP Operations: 4,000**
 
@@ -454,7 +454,7 @@ Total: 20,000 AFP operations
 
 Total: 4,000 AFP operations
 
-#### 6. TEST_ENUM2000FILES - Enumerate dir with 2000 files
+##### 6. TEST_ENUM2000FILES - Enumerate dir with 2000 files
 
 **Total AFP Operations: ~51**
 
@@ -465,7 +465,7 @@ Total: 4,000 AFP operations
 
 This test demonstrates the efficiency of enumeration through batching.
 
-#### 7. TEST_DELETE2000FILES - Deleting dir with 2000 files
+##### 7. TEST_DELETE2000FILES - Deleting dir with 2000 files
 
 **Total AFP Operations: 2,000**
 
@@ -474,7 +474,7 @@ This test demonstrates the efficiency of enumeration through batching.
 
 Total: 2,000 AFP operations
 
-#### 8. TEST_CREATEDIR - Create directory tree with 1000 dirs
+##### 8. TEST_CREATEDIR - Create directory tree with 1000 dirs
 
 **Total AFP Operations: 1,110**
 
@@ -486,7 +486,7 @@ Creates nested structure: 10 × 10 × 10 directories + 10 top-level
 
 Total: 10 + 100 + 1,000 dirs = 1,110 AFP operations
 
-#### 9. TEST_DIRCACHE_HITS - Directory cache hits
+##### 9. TEST_DIRCACHE_HITS - Directory cache hits
 
 **Total AFP Operations: 11,100**
 
@@ -496,7 +496,7 @@ Total: 10 + 100 + 1,000 dirs = 1,110 AFP operations
 
 Total: 100 + 1,000 + 10,000 dirs = 1,110 AFP operations
 
-#### 10. TEST_DIRCACHE_MIXED - Mixed cache operations
+##### 10. TEST_DIRCACHE_MIXED - Mixed cache operations
 
 **Total AFP Operations: 820**
 
@@ -511,7 +511,7 @@ For each of 10 iterations (with 20 files each):
 Operations per iteration: 82
 Total for 10 iterations: 820 AFP operations
 
-#### 11. TEST_DIRCACHE_TRAVERSE - Deep path traversal
+##### 11. TEST_DIRCACHE_TRAVERSE - Deep path traversal
 
 **Total AFP Operations: 3,500**
 
@@ -528,7 +528,7 @@ For each of 50 traversals (within timed section):
 Operations per traversal: 70
 Total: 50 traversals × 70 operations = 3,500 AFP operations
 
-#### 12. TEST_CACHE_VALIDATION - Cache validation efficiency
+##### 12. TEST_CACHE_VALIDATION - Cache validation efficiency
 
 **Total AFP Operations: 30,000**
 
@@ -543,7 +543,7 @@ Total: 50 traversals × 70 operations = 3,500 AFP operations
 
 Total: ~30,000 AFP operations
 
-### Test Key Insights
+#### Test Key Insights
 
 1. **Enumeration Efficiency**: The enumeration test (TEST_ENUM2000FILES) performs only ~51 operations for 2000
    files due to batching, making it the most efficient operation per item.
