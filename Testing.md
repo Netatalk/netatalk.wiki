@@ -566,3 +566,29 @@ These operation counts help identify which tests are best suited for:
 - **Stress testing**: Cache validation, lock/unlock, open/stat/read
 - **Metadata performance**: Directory operations, cache hits
 - **Real-world simulation**: Mixed operations, open/stat/read patterns
+
+## Test multiarch
+
+The section describes how to do cross-platform testing in controlled environments.
+QEMU is an extremely capable software that can emulate any architecture that netatalk supports.
+However configuring and bootstrapping a usable environment from scratch is a tall feat.
+
+The [multiarch](https://github.com/multiarch) project provides pre-bootstrapped container images that we can use for this purpose.
+
+How to set up a one-off s390x dev environment using Docker:
+
+```
+docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+docker run --rm -it --platform linux/s390x s390x/debian:testing /bin/bash
+```
+
+Note that this only works on Intel hosts. The multiarch project doesn't ship aarch64 containers at the time of writing.
+
+Also note that the s390x Debian container doesn't come with pkg-config and cmake out of the box. They're hidden requirements for Meson.
+
+To create a more persistent container that can be reused:
+
+```
+docker run -ti --platform linux/s390x --network host --cap-add=NET_ADMIN --volume s390xtmp:/tmp --name s390x_deb s390x/debian:testing
+docker exec -ti s390x_deb /bin/bash
+```
