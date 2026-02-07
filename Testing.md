@@ -255,8 +255,7 @@ To get an authoritative list of test methods that are actually implemented, e.g.
 Build the netatalk source code with testsuite enabled, then run the following commands.
 
 ```shell
-cd build/test/testsuite
-nm afp_logintest afp_spectest | cut -d " " -f 3 | egrep "^test[[:digit:]]+" | sort -n -k 1.5
+nm build/test/testsuite/afp_spectest | cut -d " " -f 3 | egrep "^test[[:digit:]]+" | sort -n -k 1.5
 ```
 
 This should give you an exhaustive list of tests.
