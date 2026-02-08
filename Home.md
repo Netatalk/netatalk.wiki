@@ -13,11 +13,11 @@ The Netatalk software runs on a *NIX host machine (Linux distro, *BSD distro, So
 while a client would connect to the file server via the Network drawer / Locations (on macOS)
 or the Chooser (on Classic Mac OS), or a 3rd party AFP client (any OS).
 
-<img src="https://netatalk.io/gfx/gnome-nautilus-afp.png" alt="macOS Network Drawer screenshot" width="600">
+<img src="https://netatalk.io/gfx/gnome-nautilus-afp.png" alt="macOS Network Drawer screenshot" width="600" style="border: 2px solid #333;">
 
 _GNOME Files (Nautilus) Example_
 
-<img src="https://netatalk.io/gfx/kde-dolphin-afp.png" alt="macOS Network Drawer screenshot" width="600">
+<img src="https://netatalk.io/gfx/kde-dolphin-afp.png" alt="macOS Network Drawer screenshot" width="600" style="border: 2px solid #333;">
 
 _KDE Dolphin Example (experimental)_
 
