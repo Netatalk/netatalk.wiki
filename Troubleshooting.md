@@ -8,6 +8,10 @@ _Problem:_ The netatalk AFP server can be accessed by IP address, doesn't show u
 
 _What to try:_ This means that Zeroconf isn't working, which can be for a number of reasons. First, check that netatalk is built with Zeroconf support by running `netatalk -V`. If your OS uses Avahi over D-Bus for Zeroconf, make sure D-Bus is running and configured properly. You can use a Zeroconf browser on macOS to see if the netatalk service can be detected, and if not try rebooting the macOS client machine. From our experience, macOS's Zeroconf client cache gets "stuck" sometimes.
 
+_Problem:_ I'm running a very old Mac OS version (e.g. Mac OS 8) and the file sizes are displayed completely incorrectly in a mounted Netatalk volume.
+
+_What to try:_ Upgrade to the latest version of the AppleShare Client that is available for your Mac OS version. For instance, AppleShare Client 3.7.x is known to have several interoperability quirks with newer AFP servers that were fixed in 3.8.x.
+
 # AppleTalk Troubleshooting
 
 Getting the AppleTalk (DDP) transport layer working in modern environments can often be a steep hill to climb.
