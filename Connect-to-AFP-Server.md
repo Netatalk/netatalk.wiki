@@ -32,6 +32,10 @@ later.) It is also recommended to install [Open Transport
 1.3](https://macintoshgarden.org/apps/open-transport-13-gold-master) if
 a compatible version of Open Transport is not already installed.
 
+In general, it is recommended that you run the most recent version of the AppleShare Client
+that is available for your Mac OS version.
+Later versions fixes many bugs and quirks of the older clients.
+
 On Classic Mac OS, open the Chooser, click on AppleShare, and then the
 **Server IP Address...** button.
 
