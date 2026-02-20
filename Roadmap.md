@@ -40,6 +40,7 @@ Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 * Filesystem Change Events (FCE) API
 
 2.1
+
 * AFP 3.2 compliance
 * IPv6 support
 * **ad** toolsuite
