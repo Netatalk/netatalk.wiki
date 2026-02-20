@@ -33,6 +33,7 @@ Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 * Filesystem Extended Attributes metadata backend
 * Unified afp.conf configuration file
 * **netatalk** service controller daemon
+* **afpstats** utility
 
 2.2
 
