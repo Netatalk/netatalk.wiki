@@ -24,18 +24,19 @@ _KDE Dolphin Example (experimental)_
 
 _macOS 15.1 Network Drawer Example_
 
-Examples of clients that Netatalk has been tested with:
+### Examples of clients that Netatalk has been tested with
 
-* AppleShare Workstation 1.1 (AFP1.1)
-* Apple IIgs GS/OS System 6.0.1 (AFP2.0)
-* Apple IIgs GS/OS System 6.0.1 using AFPBridge to connect via TCP/IP (AFP2.0)
-* Apple IIgs ProDOS 8 2.0.3 client bundled with the above (AFP2.0)
-* Macintosh System 7.1 with the stock AppleShare Client 3.5 (AFP2.1)
-* Mac OS 8.1 with the stock AppleShare Client 3.7.4 via both AppleTalk and TCP/IP (AFP2.2)
-* Mac OS 9.0.4 with the stock AppleShare Client 3.8.6 via TCP/IP (AFP2.2)
-* Mac OS X 10.1 via TCP/IP (AFP3.0)
-* Mac OS X 10.4 via TCP/IP (AFP3.2)
-* macOS 15.1 via TCP/IP (AFP3.4)
+* AppleShare Workstation 1.1 (AFP 1.1)
+* Apple IIgs GS/OS System 6.0.1 (AFP2 .0)
+* Apple IIgs GS/OS System 6.0.1 using AFPBridge to connect via TCP/IP (AFP 2.0)
+* Apple IIgs ProDOS 8 with 2.0.3 client (AFP 2.0)
+* Macintosh System 7.1 with the stock AppleShare Client 3.5 (AFP 2.1)
+* Mac OS 8.1 with the stock AppleShare Client 3.7.4 via both AppleTalk and TCP/IP (AFP 2.2)
+* Mac OS 9.0.4 with the stock AppleShare Client 3.8.6 via TCP/IP (AFP 2.2)
+* Mac OS X 10.1 via TCP/IP (AFP 3.0)
+* Mac OS X 10.4 via TCP/IP (AFP 3.2)
+* macOS 15.1 via TCP/IP (AFP 3.4)
+* macOS 26.2 via TCP/IP (AFP 3.4)
 
 ## Features
 
