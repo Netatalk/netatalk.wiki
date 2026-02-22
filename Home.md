@@ -58,7 +58,7 @@ latest version of Netatalk provides.
 | Apple II Network Booting | Yes: //e and IIGS (via `a2boot`) |
 | AppleTalk Printing to modern printers | Yes (via `papd`) |
 | Printing to [LocalTalk](https://en.wikipedia.org/wiki/LocalTalk) printers | Yes (via `pap`) |
-| AppleTalk Time Server | [Timelord](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html)-compatible (via `timelord`) |
+| AppleTalk Time Server | Compatible with [Tardis](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html) (via `timelord`) |
 | AppleTalk Router | Yes (via `atalkd`) |
 | [MacIP](https://en.wikipedia.org/wiki/MacIP) Gateway | Yes (via `macipgw`) |
 | Administrative GUI | [Webmin](https://webmin.com/) module |
