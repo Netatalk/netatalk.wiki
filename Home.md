@@ -53,7 +53,7 @@ latest version of Netatalk provides.
 | Macintosh File System Metadata | macOS / OSX extended attributes, Classic Mac OS resource forks |
 | Service Discovery | *[Zeroconf](https://en.wikipedia.org/wiki/Zero-configuration_networking)* on macOS / OSX, *AppleTalk* on Classic Mac OS |
 | Remote Backups | Compatible with *[Time Machine](https://en.wikipedia.org/wiki/Time_Machine_(macOS))* on macOS / OSX |
-| Indexed Search | Compatible with *[Spotlight](https://en.wikipedia.org/wiki/Spotlight_(Apple))*on macOS / OSX, *CatalogSearch* on Classic Mac OS |
+| Indexed Search | Compatible with *[Spotlight](https://en.wikipedia.org/wiki/Spotlight_(Apple))* on macOS / OSX, *CatalogSearch* on Classic Mac OS |
 | Macintosh Network Booting | *[NetBoot](https://en.wikipedia.org/wiki/NetBoot)* 1.0-compatible (usage example: [kea-mboot](https://github.com/saybur/kea-mboot)) |
 | Apple II Network Booting | Yes: //e and IIGS (via `a2boot`) |
 | AppleTalk Printing to modern printers | Yes (via `papd`) |
