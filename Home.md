@@ -51,17 +51,17 @@ latest version of Netatalk provides.
 | AFP over TCP | Yes |
 | AFP over [AppleTalk](https://en.wikipedia.org/wiki/AppleTalk) | Yes (supported on Linux, NetBSD) |
 | Macintosh File System Metadata | macOS / OSX extended attributes, Classic Mac OS resource forks |
-| Service Discovery | *[Zeroconf](https://en.wikipedia.org/wiki/Zero-configuration_networking)* on macOS / OSX, *AppleTalk* on Classic Mac OS |
-| Remote Backups | Compatible with *[Time Machine](https://en.wikipedia.org/wiki/Time_Machine_(macOS))* on macOS / OSX |
-| Indexed Search | Compatible with *[Spotlight](https://en.wikipedia.org/wiki/Spotlight_(Apple))* on macOS / OSX, *CatalogSearch* on Classic Mac OS |
-| Macintosh Network Booting | *[NetBoot](https://en.wikipedia.org/wiki/NetBoot)* 1.0-compatible (usage example: [kea-mboot](https://github.com/saybur/kea-mboot)) |
+| Service Discovery | [Zeroconf](https://en.wikipedia.org/wiki/Zero-configuration_networking) on macOS / OSX, *AppleTalk* on Classic Mac OS |
+| Remote Backups | Compatible with [Time Machine](https://en.wikipedia.org/wiki/Time_Machine_(macOS)) on macOS / OSX |
+| Indexed Search | Compatible with [Spotlight](https://en.wikipedia.org/wiki/Spotlight_(Apple)) on macOS / OSX, *CatalogSearch* on Classic Mac OS |
+| Macintosh Network Booting | [NetBoot](https://en.wikipedia.org/wiki/NetBoot) 1.0-compatible (usage example: [kea-mboot](https://github.com/saybur/kea-mboot)) |
 | Apple II Network Booting | Yes: //e and IIGS (via `a2boot`) |
 | AppleTalk Printing to modern printers | Yes (via `papd`) |
 | Printing to [LocalTalk](https://en.wikipedia.org/wiki/LocalTalk) printers | Yes (via `pap`) |
-| AppleTalk Time Server | *[Timelord](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html)*-compatible (via `timelord`) |
+| AppleTalk Time Server | [Timelord](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html)-compatible (via `timelord`) |
 | AppleTalk Router | Yes (via `atalkd`) |
 | [MacIP](https://en.wikipedia.org/wiki/MacIP) Gateway | Yes (via `macipgw`) |
-| Administrative GUI | *[Webmin](https://webmin.com/)* module |
+| Administrative GUI | [Webmin](https://webmin.com/) module |
 
 ## External Links
 
