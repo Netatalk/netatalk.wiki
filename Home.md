@@ -51,9 +51,9 @@ latest version of Netatalk provides.
 | AFP over TCP | Yes |
 | AFP over [AppleTalk](https://en.wikipedia.org/wiki/AppleTalk) | Yes (supported on Linux, NetBSD) |
 | Macintosh File System Metadata | macOS / OSX extended attributes, Classic Mac OS resource forks |
-| Service Discovery | *[Bonjour](https://en.wikipedia.org/wiki/Bonjour_(software))*-compatible on macOS / OSX, *AppleTalk* on Classic Mac OS |
-| Remote Backups | *[Time Machine](https://en.wikipedia.org/wiki/Time_Machine_(macOS))*-compatible |
-| Indexed Search | *[Spotlight](https://en.wikipedia.org/wiki/Spotlight_(Apple))*-compatible on macOS / OSX, *CatalogSearch* on Classic Mac OS |
+| Service Discovery | *[Zeroconf](https://en.wikipedia.org/wiki/Zero-configuration_networking)* on macOS / OSX, *AppleTalk* on Classic Mac OS |
+| Remote Backups | Compatible with *[Time Machine](https://en.wikipedia.org/wiki/Time_Machine_(macOS))* on macOS / OSX |
+| Indexed Search | Compatible with *[Spotlight](https://en.wikipedia.org/wiki/Spotlight_(Apple))*on macOS / OSX, *CatalogSearch* on Classic Mac OS |
 | Macintosh Network Booting | *[NetBoot](https://en.wikipedia.org/wiki/NetBoot)* 1.0-compatible (usage example: [kea-mboot](https://github.com/saybur/kea-mboot)) |
 | Apple II Network Booting | Yes: //e and IIGS (via `a2boot`) |
 | AppleTalk Printing to modern printers | Yes (via `papd`) |
