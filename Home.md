@@ -37,7 +37,7 @@ _macOS 15.1 Network Drawer Example_
 * Mac OS X 10.4 via TCP/IP (AFP 3.2)
 * macOS 15.1 via TCP/IP (AFP 3.4)
 * macOS 26.2 via TCP/IP (AFP 3.4)
-* Ubuntu 24.04 with GNOME 46 via TCP/IP (AFP 3.4)
+* Ubuntu 24.04 with GNOME 46, Files 46.4 via TCP/IP (AFP 3.4)
 * Fedora 43 with KDE Plasma 6.5 via TCP/IP (AFP 3.4)
 
 ## Features
