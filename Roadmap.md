@@ -39,6 +39,7 @@ Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 
 * AFP 3.3 compliance
 * Filesystem Change Events (FCE) API
+* Zeroconf service discovery
 
 2.1
 
