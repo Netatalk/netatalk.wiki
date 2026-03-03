@@ -18,7 +18,7 @@ _GNOME Files (Nautilus) Example_
 
 <img src="https://netatalk.io/gfx/kde-dolphin-afp.png" alt="macOS Network Drawer screenshot" width="600" style="border: 2px solid #333;">
 
-_KDE Dolphin Example (experimental)_
+_KDE Dolphin Example (via kio-afp)_
 
 <img src="https://netatalk.io/gfx/network-drawer-macos15.png" alt="macOS Network Drawer screenshot" width="600">
 
