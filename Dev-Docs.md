@@ -25,6 +25,7 @@ Netatalk is a robust, lightweight and fast AFP 3.4 server implementation that en
 - [[Dev Docs Shared Volumes]]
 - [[Dev Docs Performance Tuning]]
 - [[Dev Docs Troubleshooting]]
+- [[Dev Docs Virtual Icon]]
 
 ### Source Code Organization
 
