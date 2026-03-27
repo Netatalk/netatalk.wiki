@@ -80,7 +80,9 @@ processes, have a look at [[Using GDB to Analyze a Crash]].
 
 ## Which CNID scheme should I choose for my volumes?
 
-In the vast majority of scenarios, use `dbd`.
+For most scenarios, use `dbd`, which is the default.
+
+As of v4.4, the new `sqlite` backend is considered stable and a drop-in replacement for `dbd` where Berkeley DB is not available.
 
 The `last` backend is only suitable for sharing HFS CD-ROMs directly
 with Netatalk. Avoid if at all possible as this backend can lead to
