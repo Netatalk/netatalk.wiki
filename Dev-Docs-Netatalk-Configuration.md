@@ -79,8 +79,8 @@ log file = /var/log/netatalk.log
 # Performance settings
 max connections = 200
 sleep time = 10
-tcp rcvbuf = 87380
-tcp sndbuf = 87380
+tcprcvbuf = 87380
+tcpsndbuf = 87380
 ```
 
 ### Authentication Configuration
@@ -126,7 +126,7 @@ mimic model = Xserve
 
 # Legacy AppleTalk settings (if supported)
 appletalk = yes
-zone = "Engineering"
+ddp zone = "Engineering"
 ```
 
 ## Volume Configuration
@@ -187,11 +187,6 @@ time machine = yes
 
 # Size limits
 vol size limit = 1000000  # 1TB in MB
-quota = yes
-
-# Time Machine specific options
-tm used size = yes
-spotlight = no
 ```
 
 #### Public Share
@@ -199,7 +194,6 @@ spotlight = no
 ```ini
 [Public]
 path = /srv/public
-guest ok = yes
 read only = no
 
 # Public access settings
@@ -214,11 +208,6 @@ directory perm = 0777
 [Archive]
 path = /srv/archive
 read only = yes
-guest ok = yes
-
-# Archive optimization
-spotlight = yes
-vol charset = UTF8
 ```
 
 ### Advanced Volume Options
@@ -249,8 +238,8 @@ path = /srv/documents
 spotlight = yes
 
 # Spotlight specific settings
-spotlight expr = "kMDItemContentType != 'public.folder'"
-spotlight size limit = 10000  # 10GB limit for indexing
+spotlight expr = true
+sparql results limit = 1000
 ```
 
 ## Authentication Methods
@@ -366,8 +355,8 @@ afp listen = 192.168.1.100:548 [::1]:548
 afp interfaces = eth0 eth1
 
 # TCP tuning
-tcp rcvbuf = 131072    # 128KB receive buffer
-tcp sndbuf = 131072    # 128KB send buffer
+tcprcvbuf = 131072    # 128KB receive buffer
+tcpsndbuf = 131072    # 128KB send buffer
 ```
 
 ### AppleTalk Configuration
@@ -384,7 +373,7 @@ tcp sndbuf = 131072    # 128KB send buffer
 appletalk = yes
 
 # AppleTalk zone
-zone = "Engineering Zone"
+ddp zone = "Engineering Zone"
 
 # Network configuration file (optional)
 # Detailed AppleTalk settings in separate file
@@ -482,8 +471,8 @@ path = /srv/documents
 spotlight = yes
 
 # Spotlight tuning
-spotlight expr = "kMDItemFSName != '.*'"  # Exclude hidden files
-spotlight size limit = 5000               # 5GB indexing limit
+spotlight expr = false       # disallow complex expressions
+sparql results limit = 50    # query result limit
 ```
 
 Configure GNOME Tracker (if using):
@@ -569,27 +558,10 @@ vol charset = UTF8    # Efficient character encoding
 mac charset = MAC_ROMAN
 
 # Caching
-dircachesize = 131072 # Max directory cache entries
+dircache size = 131072 # Max directory cache entries
 dsireadbuf = 32       # Scale factor for DSI/TCP readahead buffer, default is 12. Is multiplies of DSI server quantum (1MB by default).
 
 stat vol = no         # Don't update volume stats frequently
-```
-
-### Database Tuning
-
-**Implementation Files:**
-
-- `etc/cnid_dbd/main.c` - Berkeley DB daemon configuration and optimization
-- `etc/cnid_metad/main.c` - CNID metadata coordinator configuration
-- `libatalk/cnid/cnid_dbd/` - Berkeley DB backend tuning and configuration
-
-```ini
-[Global]
-# Berkeley DB tuning
-cnid server ipconfig = localhost:4700
-
-# CNID database optimization occurs in Berkeley DB configuration
-# Set via environment variables or database-specific config
 ```
 
 ## Security Configuration
@@ -635,7 +607,7 @@ force group = secure-data
 afp interfaces = eth0  # Limit to internal network interface
 
 # Authentication requirements
-uam list = uams_dhx2.so  # Require encrypted authentication
+uam list = uams_dhx2.so  # Require strongest encrypted authentication
 guest account =          # Disable guest access
 ```
 
@@ -657,9 +629,6 @@ inherit perms = yes
 file perm = 0640
 directory perm = 0750
 umask = 027
-
-# Prevent certain operations
-delete readonly = no
 ```
 
 ## Troubleshooting Configuration
@@ -684,8 +653,8 @@ sleep time = 1         # Reduce sleep time for testing
 max connections = 10   # Limit connections during debugging
 
 # Network debugging
-tcp rcvbuf = 8192     # Smaller buffers for testing
-tcp sndbuf = 8192
+tcprcvbuf = 8192     # Smaller buffers for testing
+tcpsndbuf = 8192
 ```
 
 ### Volume Testing
@@ -693,7 +662,6 @@ tcp sndbuf = 8192
 ```ini
 [TestVolume]
 path = /tmp/netatalk-test
-guest ok = yes
 
 # Minimal restrictions for testing
 read only = no
