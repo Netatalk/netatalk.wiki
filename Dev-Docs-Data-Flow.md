@@ -16,7 +16,7 @@ This document describes how data flows through the Netatalk system from client r
 ## High-Level Data Flow
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 20, 'rankSpacing': 45, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 20, 'rankSpacing': 45, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
 graph TB
     subgraph clients["Client Side"]
         A["AFP Client Application"]:::client
@@ -86,7 +86,7 @@ Netatalk uses AppleDouble format for storing Mac metadata on Unix filesystems. T
 - **Date Management**: `libatalk/adouble/ad_date.c` - Timestamp handling for AppleDouble entries
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
 graph TB
     subgraph adfile["AppleDouble File Structure"]
         Header["AppleDouble Header<br/>26 bytes"]:::header
@@ -141,7 +141,7 @@ Netatalk implements character set conversion between Mac and Unix filesystems:
 - **Path Conversion**: `etc/afpd/directory.c` - Filename conversion in directory operations
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
 flowchart TD
     MacClient["AFP Client<br/>Mac Roman / UTF-8"]:::client
 
@@ -443,7 +443,7 @@ access it, to eliminate writes to broken pipes and enable direct
 table iteration.
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 flowchart TD
     A([Main Event Loop]):::loop --> SIG[Unblock signals]:::signal
     SIG --> B{"poll()<br/>with dynamic timeout"}:::poll
@@ -503,7 +503,7 @@ from children accumulate in the kernel socket buffer and are read on
 the next `poll()` iteration. No data is lost.
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
 flowchart LR
     subgraph children["Child Workers"]
         CW["Child afpd<br/>modifies file/dir"]:::child
@@ -550,7 +550,7 @@ Netatalk supports multiple CNID backends: **Berkeley DB** (via `cnid_dbd`), **SQ
 - **Database Utilities**: `bin/dbd/cmd_dbd.c` - Database maintenance and repair utilities
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 graph LR
     A["File Path"]:::input --> B["Path Parser"]:::process
     B --> C["Component Lookup"]:::process
@@ -750,7 +750,7 @@ sequenceDiagram
 Spotlight search is implemented using **GNOME Tracker** as the indexing backend with SPARQL queries:
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 sequenceDiagram
     participant Client as AFP Client
     participant AFP as afpd Worker
@@ -774,7 +774,7 @@ sequenceDiagram
 ### Connection Error Recovery
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 graph TD
     A["Connection Error"]:::error --> B{"Error Type"}:::decision
     B -->|Network| C["Reconnect with backoff"]:::recovery
@@ -793,7 +793,7 @@ graph TD
 ### Database Error Recovery
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 graph TD
     A["Database Error"]:::error --> B{"Error Type"}:::decision
     B -->|Corruption| C["Database repair"]:::recovery
