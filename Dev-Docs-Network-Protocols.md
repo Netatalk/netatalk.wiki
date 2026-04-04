@@ -1,44 +1,68 @@
-# Protocol Stack Documentation
+# Network Protocol Stack
 
-## Network Protocol Architecture
+Netatalk supports two network protocol stacks for AFP (Apple Filing Protocol) file sharing. The primary stack, **DSI** (Data Stream Interface), carries AFP over TCP/IP and is used by all modern clients. The legacy stack, **ASP** (AppleTalk Session Protocol), carries AFP over DDP and serves vintage Macintosh systems that predate TCP/IP networking.
 
-Netatalk supports two distinct network protocol stacks for AFP communication, allowing it to serve both modern and legacy Mac AFP clients: DSI and AppleTalk, respectively. The former is what the vast majority of cross-platform AFP clients use, while AppleTalk is strictly for communicating with very old Mac clients.
+This page documents both stacks—from wire format and session management through AFP command dispatch—based on the actual implementation in the Netatalk source tree.
 
-**Implementation Files**:
+## Protocol Stack Overview
 
-- **DSI Protocol**: `libatalk/dsi/` - Data Stream Interface implementation for TCP/IP
-- **ASP Protocol**: `libatalk/asp/` - AppleTalk Session Protocol implementation
-- **AppleTalk Stack**: `libatalk/atp/`, `etc/atalkd/` - AppleTalk transport and routing
-- **Protocol Headers**: `include/atalk/dsi.h`, `include/atalk/asp.h` - Protocol constants and structures
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#4a90d9', 'primaryTextColor': '#fff', 'lineColor': '#5c6370', 'secondaryColor': '#7c4dff', 'tertiaryColor': '#e8f5e9'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 30}}}%%
+graph TB
+    subgraph "AFP over TCP/IP — Modern"
+        A["AFP Commands<br/><i>include/atalk/afp.h</i>"]
+        B["DSI Session Layer<br/><i>libatalk/dsi/</i>"]
+        C["TCP/IP Transport<br/>Port 548"]
+    end
+    subgraph "AFP over AppleTalk — Legacy"
+        D["AFP Commands<br/><i>include/atalk/afp.h</i>"]
+        E["ASP Session Layer<br/><i>libatalk/asp/</i>"]
+        F["ATP Transaction Layer<br/><i>libatalk/atp/</i>"]
+        G["DDP Network Layer<br/><i>etc/atalkd/</i>"]
+    end
+    A --> B --> C
+    D --> E --> F --> G
+    style A fill:#4a90d9,color:#fff
+    style B fill:#7c4dff,color:#fff
+    style C fill:#43a047,color:#fff
+    style D fill:#4a90d9,color:#fff
+    style E fill:#7c4dff,color:#fff
+    style F fill:#e65100,color:#fff
+    style G fill:#c62828,color:#fff
+```
 
-## AFP over TCP/IP (DSI Protocol)
+The protocol identifier constants are defined in [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/afp.h):
 
-### Data Stream Interface (DSI)
+```c
+#define AFPPROTO_ASP           1
+#define AFPPROTO_DSI           2
+```
 
-DSI is the session layer protocol that carries AFP over TCP/IP connections. It provides:
+## DSI Protocol (AFP over TCP)
 
-- **Session Management**: Connection establishment and teardown
-- **Request/Response Framing**: Message boundaries and sequencing
-- **Flow Control**: Data streaming and buffering
-- **Error Handling**: Connection recovery and error reporting
+DSI is the session layer that frames AFP commands for transport over TCP/IP. It handles connection establishment, request/response message boundaries, keep-alive tickles, server attention notifications, and flow control through quantum negotiation. The DSI implementation lives in `libatalk/dsi/` and is the only actively developed transport in Netatalk.
 
-**Implementation Files**:
+### Source Files
 
-- **Core DSI Implementation**: `libatalk/dsi/dsi_stream.c` - Main DSI protocol engine
-- **TCP Transport**: `libatalk/dsi/dsi_tcp.c` - TCP socket handling and network I/O
-- **Connection Management**: `libatalk/dsi/dsi_init.c` - DSI session initialization and cleanup
-- **Command Processing**: `libatalk/dsi/dsi_cmdreply.c` - Command/reply message handling
-- **Attention Handling**: `libatalk/dsi/dsi_attn.c` - Server attention message processing
+| File | Purpose |
+|------|---------|
+| [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h) | All DSI structs, constants, flags, and function prototypes |
+| [libatalk/dsi/dsi_init.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_init.c) | `dsi_init()` — allocate and initialize a DSI handle |
+| [libatalk/dsi/dsi_tcp.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_tcp.c) | `dsi_tcp_init()` — create TCP listening socket; `dsi_tcp_open()` — accept and fork child |
+| [libatalk/dsi/dsi_getsess.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_getsess.c) | `dsi_getsession()` — session creation with fork, IPC pipe setup |
+| [libatalk/dsi/dsi_opensess.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_opensess.c) | `dsi_opensession()` — parse client options, send server quantum |
+| [libatalk/dsi/dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c) | `dsi_stream_send()`, `dsi_stream_receive()`, `dsi_stream_read()`, `dsi_stream_write()` |
+| [libatalk/dsi/dsi_read.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_read.c) | `dsi_readinit()`, `dsi_read()`, `dsi_readdone()` — server→client streaming |
+| [libatalk/dsi/dsi_write.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_write.c) | `dsi_writeinit()`, `dsi_write()`, `dsi_writeflush()` — client→server streaming |
+| [libatalk/dsi/dsi_cmdreply.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_cmdreply.c) | `dsi_cmdreply()` — send AFP reply with error code |
+| [libatalk/dsi/dsi_tickle.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_tickle.c) | `dsi_tickle()` — send keep-alive tickle packet |
+| [libatalk/dsi/dsi_attn.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_attn.c) | `dsi_attention()` — send server attention to client |
+| [libatalk/dsi/dsi_close.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_close.c) | `dsi_close()` — send DSI CloseSession and free resources |
+| [libatalk/dsi/dsi_getstat.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_getstat.c) | `dsi_getstatus()` — reply with server status block |
 
-### DSI Message Format
+### Wire Format — `struct dsi_block`
 
-The DSI protocol uses a fixed 16-byte header for all messages:
-
-**Implementation Files**:
-
-- **Header Definitions**: `include/atalk/dsi.h` - DSI message format constants and structures
-- **Header Processing**: `libatalk/dsi/dsi_stream.c` - DSI header parsing and construction
-- **Network Byte Order**: `libatalk/dsi/dsi_tcp.c` - Endianness handling for network transmission
+Every DSI message starts with a 16-byte header defined in [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h):
 
 ```c
 #define DSI_BLOCKSIZ 16
@@ -55,731 +79,830 @@ struct dsi_block {
 };
 ```
 
-**Header Layout (Network Byte Order):**
+The header is serialized by `dsi_header_pack_reply()` and deserialized by `dsi_stream_receive()`, both in [libatalk/dsi/dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c). All multi-byte fields use network byte order, as stated in the header's documentation comment:
+
+> CONVENTION: anything with a dsi_ prefix is kept in network byte order.
 
 ```text
-DSI Header (16 bytes):
-+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-|FL|CM|     REQUEST ID        | DATA OFFSET/CODE|
-+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-|           TOTAL DATA LENGTH                   |
-+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-|                 RESERVED                      |
-+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
+Byte:  0     1     2-3          4-7                  8-11            12-15
+     +-----+-----+------------+--------------------+-----------------+---------+
+     |Flags| Cmd | Request ID | Code / Data Offset | Total Data Len | Reserved|
+     +-----+-----+------------+--------------------+-----------------+---------+
 ```
 
-- FL = Flags: DSIFL_REQUEST (0x00) or DSIFL_REPLY (0x01)
-- CM = Command (1 byte)
-- REQUEST ID = Request identifier (2 bytes, network order)
-- DATA OFFSET/CODE = Data offset (requests) or error code (replies) (4 bytes)
-- TOTAL DATA LENGTH = Total message length (4 bytes, network order)
-- RESERVED = Reserved field (4 bytes)
+### DSI Flags
+
+Defined in [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h):
+
+| Constant | Value | Meaning |
+|----------|-------|---------|
+| `DSIFL_REQUEST` | `0x00` | Client-to-server request |
+| `DSIFL_REPLY` | `0x01` | Server-to-client reply |
 
 ### DSI Commands
 
-| Command | Value | Description |
-|---------|-------|-------------|
-| DSIFUNC_CLOSE | 1 | Close the DSI session |
-| DSIFUNC_CMD | 2 | AFP command request |
-| DSIFUNC_STAT | 3 | Get server status |
-| DSIFUNC_OPEN | 4 | Open new DSI session |
-| DSIFUNC_TICKLE | 5 | Keep-alive message |
-| DSIFUNC_WRITE | 6 | Write data to server |
-| DSIFUNC_ATTN | 8 | Server attention message |
+Defined in [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h):
+
+| Constant | Value | Description | Handler |
+|----------|-------|-------------|---------|
+| `DSIFUNC_CLOSE` | 1 | Close session | `dsi_close()` in [dsi_close.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_close.c) |
+| `DSIFUNC_CMD` | 2 | AFP command | dispatched in `afp_over_dsi()` in [afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c) |
+| `DSIFUNC_STAT` | 3 | Get server status | `dsi_getstatus()` in [dsi_getstat.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_getstat.c) |
+| `DSIFUNC_OPEN` | 4 | Open session | `dsi_opensession()` in [dsi_opensess.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_opensess.c) |
+| `DSIFUNC_TICKLE` | 5 | Keep-alive | `dsi_tickle()` in [dsi_tickle.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_tickle.c) |
+| `DSIFUNC_WRITE` | 6 | Write data (FPWrite) | dispatched in `afp_over_dsi()` in [afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c) |
+| `DSIFUNC_ATTN` | 8 | Server attention | `dsi_attention()` in [dsi_attn.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_attn.c) |
+
+Value 7 is deliberately skipped (it was `ASPFUNC_WRTCONT` in the AppleTalk equivalent). `DSIFUNC_MAX` is defined as 8 for bounds checking during connection setup.
 
 ### DSI Error Codes
 
-| Error | Value | Description |
-|-------|-------|-------------|
-| DSIERR_OK | 0x0000 | Success |
-| DSIERR_BADVERS | 0xfbd6 | Bad version |
-| DSIERR_BUFSMALL | 0xfbd5 | Buffer too small |
-| DSIERR_NOSESS | 0xfbd4 | No session |
-| DSIERR_NOSERV | 0xfbd3 | No server |
-| DSIERR_PARM | 0xfbd2 | Parameter error |
-| DSIERR_SERVBUSY | 0xfbd1 | Server busy |
-| DSIERR_SESSCLOS | 0xfbd0 | Session closed |
-| DSIERR_SIZERR | 0xfbcf | Size error |
-| DSIERR_TOOMANY | 0xfbce | Too many connections |
+Defined in [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h):
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `DSIERR_OK` | `0x0000` | Success |
+| `DSIERR_BADVERS` | `0xfbd6` | Bad version |
+| `DSIERR_BUFSMALL` | `0xfbd5` | Buffer too small |
+| `DSIERR_NOSESS` | `0xfbd4` | No session |
+| `DSIERR_NOSERV` | `0xfbd3` | No server |
+| `DSIERR_PARM` | `0xfbd2` | Parameter error |
+| `DSIERR_SERVBUSY` | `0xfbd1` | Server busy |
+| `DSIERR_SESSCLOS` | `0xfbd0` | Session closed |
+| `DSIERR_SIZERR` | `0xfbcf` | Size error |
+| `DSIERR_TOOMANY` | `0xfbce` | Too many connections |
+| `DSIERR_NOACK` | `0xfbcd` | No acknowledgement |
 
 ### DSI Session Options
 
-| Option | Value | Description |
-|--------|-------|-------------|
-| DSIOPT_SERVQUANT | 0x00 | Server request quantum |
-| DSIOPT_ATTNQUANT | 0x01 | Attention quantum |
-| DSIOPT_REPLCSIZE | 0x02 | AFP replaycache size |
-
-**Quantum Configuration:**
-
-- Default server quantum: 1MB (`DSI_SERVQUANT_DEF = 0x100000L`)
-- Minimum server quantum: 32KB (`DSI_SERVQUANT_MIN = 32000`)
-- Maximum server quantum: 4GB (`DSI_SERVQUANT_MAX = 0xffffffff`)
-- Default attention quantum: 2 (`DSI_DEFQUANT = 2`)
-
-### End-to-End Multi-Layer Buffering Architecture
-
-The DSI implementation uses a sophisticated 4-layer buffering system from network to filesystem that is critical for performance and debugging:
-
-**Implementation Files**:
-
-- **Buffer Management**: `libatalk/dsi/dsi_stream.c` - Core buffering logic and read-ahead management
-- **Socket Buffers**: `libatalk/dsi/dsi_tcp.c` - TCP socket buffer configuration (SO_RCVBUF/SO_SNDBUF)
-- **DSI Buffers**: `include/atalk/dsi.h` - DSI buffer structure definitions (DSI_DATASIZ, etc.)
-- **Flow Control**: `libatalk/dsi/dsi_stream.c` - dsi_peek() and buffer space management
-- **Configuration**: `etc/afpd/afp_config.c` - dsireadbuf and quantum configuration parsing
-
-```mermaid
-graph TB
-    subgraph "Network Layer"
-        A[TCP Socket Buffer<br/>Kernel managed]
-        B[Socket Receive Buffer<br/>SO_RCVBUF]
-        C[Socket Send Buffer<br/>SO_SNDBUF]
-    end
-    
-    subgraph "DSI Stream Layer"
-        D[DSI Read Buffer<br/>dsi->buffer to dsi->end<br/>Configurable via -dsireadbuf]
-        E[DSI Command Buffer<br/>dsi->commands<br/>Receives DSI headers]
-        F[DSI Data Buffer<br/>dsi->data array DSI_DATASIZ<br/>64KB reply buffer]
-    end
-    
-    subgraph "DSI Buffer Management"
-        G[Read-ahead Pointers<br/>start, eof, buffer, end]
-        H[Quantum Control<br/>server_quantum: 32KB-4GB<br/>Default: 1MB]
-        I[Flow Control<br/>dsi_peek and select logic]
-    end
-    
-    subgraph "AFP Command Layer"
-        J[AFP Command Processing<br/>afp_* functions]
-        K[Volume Operations<br/>File/Directory operations]
-    end
-    
-    subgraph "VFS/Filesystem"
-        L[VFS Buffer Cache<br/>Kernel page cache]
-        M[Disk I/O<br/>Physical storage]
-    end
-    
-    A --> D
-    B --> D
-    D --> G
-    G --> E
-    E --> J
-    J --> K
-    K --> L
-    L --> M
-    
-    F --> C
-    C --> A
-    
-    H -.-> D
-    H -.-> F
-    I -.-> G
-```
-
-### DSI Quantum Management and Flow Control Pipeline
-
-The DSI layer implements sophisticated flow control to prevent buffer overruns and optimize performance:
-
-```mermaid
-sequenceDiagram
-    participant Client as AFP Client
-    participant TCP as TCP Layer
-    participant DSI as DSI Stream Layer
-    participant Buf as Buffer Manager
-    participant AFP as AFP Layer
-    
-    Note over Client,AFP: DSI Session Establishment with Quantum Negotiation
-    Client->>DSI: OpenSession (request quantum)
-    DSI->>Client: Server Quantum: 1MB (default)
-    
-    Note over Client,AFP: Large File Transfer with Flow Control
-    Client->>TCP: Large AFP Write Request
-    TCP->>DSI: Data chunks
-    DSI->>Buf: Check buffer space (dsi_peek)
-    
-    alt Buffer has space
-        Buf->>DSI: Read into dsi->buffer
-        DSI->>AFP: Process command
-    else Buffer full (dsi->eof >= dsi->end)
-        Buf->>DSI: Log "readahead buffer full"
-        DSI->>Buf: Wait for space (select)
-        Buf->>DSI: Buffer space available
-    end
-    
-    AFP->>DSI: Response data
-    DSI->>Buf: Fill reply buffer (64KB chunks)
-    Buf->>TCP: Send via writev() coalescing
-    TCP->>Client: Response chunks
-    
-    Note over DSI: TCP_NODELAY for small packets
-    Note over Buf: Signal blocking during writes
-```
-
-### Enhanced DSI State Machine with Buffer Integration
-
-The DSI implementation maintains 9 sophisticated state flags that interact with buffer management:
-
-```mermaid
-stateDiagram-v2
-    [*] --> Closed
-    
-    state "DSI Protocol States" as DSI {
-        Closed --> Connected: TCP Connect
-        Connected --> SessionOpen: DSI OpenSession
-        SessionOpen --> DataReceived: DSI_DATA flag set
-        DataReceived --> AFPRunning: DSI_RUNNING flag set
-        AFPRunning --> DataReceived: More commands
-    }
-    
-    state "Buffer Management States" as Buf {
-        BufferEmpty --> BufferFilling: dsi_stream_read()
-        BufferFilling --> BufferReady: Data available
-        BufferReady --> BufferProcessing: AFP command
-        BufferProcessing --> BufferEmpty: Command complete
-        BufferReady --> BufferFull: dsi->eof >= dsi->end
-        BufferFull --> BufferReady: Space available
-    }
-    
-    state "Advanced Connection States" as Advanced {
-        AFPRunning --> Sleeping: DSI_SLEEPING (FPZzz)
-        AFPRunning --> ExtSleeping: DSI_EXTSLEEP
-        AFPRunning --> NoReply: DSI_NOREPLY (streaming)
-        AFPRunning --> Disconnected: DSI_DISCONNECTED
-        AFPRunning --> Dying: DSI_DIE (SIGUSR1)
-        AFPRunning --> LoggedOut: DSI_AFP_LOGGED_OUT
-        AFPRunning --> Reconnecting: DSI_RECONSOCKET
-        AFPRunning --> ReconInProgress: DSI_RECONINPROG
-    }
-    
-    DSI --> Buf: Buffer operations
-    DSI --> Advanced: State transitions
-    
-    Sleeping --> AFPRunning: Wake up
-    ExtSleeping --> AFPRunning: Extended wake
-    NoReply --> AFPRunning: Stream complete
-    Disconnected --> [*]: Connection lost
-    Dying --> [*]: Graceful shutdown
-    LoggedOut --> Closed: Client logout
-    Reconnecting --> AFPRunning: New socket
-    ReconInProgress --> AFPRunning: Reconnect complete
-```
-
-### Performance Optimization Architecture
-
-The DSI implementation includes sophisticated optimizations critical for AFP client performance:
-
-```mermaid
-graph TB
-    subgraph "Network Optimizations"
-        A[TCP_NODELAY<br/>Disable Nagle algorithm<br/>Essential for client responsiveness]
-        B[writev Coalescing<br/>Combine DSI header + data<br/>Reduce system calls]
-        C[Socket Buffer Tuning<br/>SO_RCVBUF/SO_SNDBUF<br/>Match quantum sizes]
-    end
-    
-    subgraph "DSI Buffer Optimizations"
-        D[Read-ahead Buffering<br/>dsireadbuf configuration<br/>Prevents excessive reads]
-        E[Quantum Management<br/>1MB default, 32KB-4GB range<br/>Network condition tuning]
-        F[Zero-copy Pointers<br/>start/eof/end management<br/>Minimize data copying]
-    end
-    
-    subgraph "Signal Safety Architecture"
-        G[Atomic Write Protection<br/>SIG_BLOCK during transfers<br/>Prevents corruption]
-        H[Tickle Suppression<br/>SIGALRM disabled during<br/>large file transfers]
-        I[Attention Buffer Isolation<br/>Separate buffers for<br/>SIGHUP/SIGTERM handlers]
-    end
-    
-    subgraph "AFP Layer Integration"
-        J[Streaming Read Pipeline<br/>dsi_readinit/dsi_read<br/>Large file optimization]
-        K[Partial Packet Handling<br/>dsi_write incomplete<br/>packet management]
-        L[Sendfile Integration<br/>Zero-copy reads when<br/>available if compiled with sendfile support]
-    end
-    
-    A --> D
-    B --> E
-    C --> F
-    D --> G
-    E --> H
-    F --> I
-    G --> J
-    H --> K
-    I --> L
-```
-
-### Detailed Read/Write Pipeline with Buffer Flow
-
-Shows the complete data path through all buffering layers for performance analysis:
-
-```mermaid
-sequenceDiagram
-    participant Client as AFP Client
-    participant Net as TCP Network
-    participant DSI as DSI Layer
-    participant Buf as Buffer Manager
-    participant Disk as Filesystem
-    
-    Note over Client,Disk: Write Pipeline (Client → Server → Disk)
-    
-    Client->>Net: AFP Write + Data Stream
-    Net->>DSI: TCP segments
-    DSI->>Buf: dsi_stream_receive()
-    Buf->>DSI: Fill read-ahead buffer (dsireadbuf)
-    DSI->>DSI: Parse 16-byte DSI header
-    DSI->>Buf: dsi_writeinit(buflen, datasize)
-    
-    loop Transfer Loop (until datasize = 0)
-        Buf->>DSI: dsi_write() - extract buffered data
-        DSI->>Disk: Write data chunk to file
-        Disk-->>DSI: Write acknowledgment
-        DSI->>Buf: Update remaining datasize counter
-    end
-    
-    DSI->>Buf: dsi_writeflush() - clear remaining buffers
-    DSI->>Net: Send AFP success response
-    Net->>Client: Transfer complete
-    
-    Note over Client,Disk: Read Pipeline (Server → Client)
-    
-    Client->>DSI: AFP Read Request
-    DSI->>Disk: Read file data
-    Disk-->>DSI: File content
-    DSI->>Buf: dsi_readinit() - setup streaming transfer
-    DSI->>Net: Send DSI header + initial data
-    
-    loop Streaming Loop (quantum-limited)
-        DSI->>Buf: dsi_read() - get next chunk
-        Buf->>Net: Stream via quantum-sized chunks
-        Net->>Client: Data delivery
-        DSI->>Buf: Update transfer progress
-    end
-    
-    DSI->>Buf: dsi_readdone() - cleanup transfer state
-```
-
-### TCP Connection Management
-
-```mermaid
-sequenceDiagram
-    participant Client as AFP Client
-    participant Server as afpd
-    
-    Client->>Server: TCP SYN (port 548)
-    Server-->>Client: TCP SYN-ACK
-    Client->>Server: TCP ACK
-    
-    Client->>Server: DSI OpenSession
-    Server-->>Client: DSI OpenSession Reply
-    
-    loop AFP Operations
-        Client->>Server: DSI Command (AFP Request)
-        Server-->>Client: DSI Command Reply (AFP Response)
-    end
-    
-    Client->>Server: DSI CloseSession
-    Server-->>Client: DSI CloseSession Reply
-    
-    Client->>Server: TCP FIN
-    Server-->>Client: TCP FIN-ACK
-```
-
-### DSI Performance Tuning Guidelines
-
-#### Critical Buffer Configuration
-
-**Read-ahead Buffer Size (`-dsireadbuf` option)**:
-
-- **Default**: System-dependent, typically 16KB-32KB
-- **Recommended**: Match or exceed server quantum (1MB default)
-- **Symptoms of undersized buffer**: "readahead buffer is full" log messages
-- **Large file transfers**: Increase to 2-4MB for optimal performance
-
-**Server Quantum Configuration**:
-
-- **Default**: 1MB (`DSI_SERVQUANT_DEF = 0x100000L`)
-- **Range**: 32KB (`DSI_SERVQUANT_MIN`) to 4GB (`DSI_SERVQUANT_MAX`)
-- **Network optimization**: Match network MTU and latency characteristics
-- **High-latency links**: Increase quantum size to reduce round trips
-
-**Implementation Files**:
-
-- **Buffer Configuration**: `etc/afpd/afp_config.c` - dsireadbuf parsing and validation
-- **Quantum Management**: `libatalk/dsi/dsi_stream.c` - Quantum negotiation and enforcement
-- **Performance Constants**: `include/atalk/dsi.h` - DSI_SERVQUANT_* definitions
-- **Buffer Monitoring**: `libatalk/dsi/dsi_stream.c` - Buffer fullness logging and warnings
-
-#### Performance Monitoring
-
-**Buffer utilization indicators**:
-
-```shell
-# Monitor DSI buffer warnings in logs
-grep "readahead buffer is full" /var/log/afpd.log
-
-# Check quantum negotiation
-grep "DSI quantum" /var/log/afpd.log
-
-# Monitor connection state changes
-grep "DSI_.*:" /var/log/afpd.log
-```
-
-**Key performance metrics**:
-
-- **Buffer overruns**: Frequency of "buffer is full" warnings
-- **Quantum efficiency**: Data throughput vs configured quantum size
-- **State transition frequency**: Excessive DSI_DISCONNECTED events
-- **Signal handler interference**: Write interruption patterns
-
-## AFP over AppleTalk (ASP Protocol)
-
-### AppleTalk Session Protocol (ASP)
-
-ASP provides session services over the AppleTalk protocol suite:
-
-- **Session Management**: ATP-based reliable sessions
-- **Request Queuing**: Multiple outstanding requests
-- **Status Monitoring**: Server status broadcasts
-- **Error Recovery**: Automatic retry mechanisms
-
-**Implementation Files**:
-
-- **ASP Implementation**: `libatalk/asp/asp_getsess.c` - ASP session management
-- **ATP Transport**: `libatalk/atp/atp_open.c` - AppleTalk Transaction Protocol
-- **Session State**: `libatalk/asp/asp_proto.c` - ASP protocol state machine
-- **Status Broadcasting**: `etc/afpd/status.c` - Server status information via ASP
-- **Header Definitions**: `include/atalk/asp.h` - ASP protocol constants and structures
-
-### AppleTalk Protocol Stack
-
-```
-Application Layer:     AFP (Apple Filing Protocol)
-Session Layer:         ASP (AppleTalk Session Protocol)
-Transport Layer:       ATP (AppleTalk Transaction Protocol)
-Network Services:      RTMP, NBP, ZIP, AEP
-Network Layer:         DDP (Datagram Delivery Protocol)
-Data Link Layer:       LocalTalk, EtherTalk, TokenTalk
-```
-
-**Implementation Files**:
-
-- **ATP Layer**: `libatalk/atp/` - AppleTalk Transaction Protocol implementation
-- **DDP Layer**: `etc/atalkd/ddp.c` - Datagram Delivery Protocol handling
-- **RTMP**: `etc/atalkd/rtmp.c` - Routing Table Maintenance Protocol
-- **NBP**: `etc/atalkd/nbp.c` - Name Binding Protocol implementation
-- **ZIP**: `etc/atalkd/zip.c` - Zone Information Protocol
-- **AppleTalk Daemon**: `etc/atalkd/main.c` - AppleTalk routing daemon
-
-### AppleTalk Network Architecture
-
-```mermaid
-graph TB
-    subgraph "AppleTalk Internetwork"
-        subgraph "Network 1000-1000"
-            A[AFP Client<br/>1000.10]
-            B[Netatalk Server<br/>1000.50]
-        end
-        
-        subgraph "Network 2000-2000"
-            C[AFP Client<br/>2000.25]
-            D[LaserWriter<br/>2000.100]
-        end
-        
-        E[AppleTalk Router]
-    end
-    
-    A -.-> B
-    C -.-> E
-    E -.-> B
-    C -.-> D
-```
-
-### NBP (Name Binding Protocol)
-
-NBP provides name-to-address resolution in AppleTalk networks:
-
-NBP Tuple Format: object:type@zone
-
-Examples:
-
-- MyServer:AFPServer@Engineering
-- LaserWriter:LaserWriter@*
-- TimeLord:TimeLord@Engineering
-
-**Implementation Files**:
-
-- **NBP Implementation**: `etc/atalkd/nbp.c` - Name binding protocol engine
-- **NBP Utilities**: `bin/nbp/nbplkup.c` - NBP lookup utilities and tools
-- **Name Registration**: `etc/afpd/status.c` - AFP server NBP registration
-- **Header Definitions**: `include/atalk/nbp.h` - NBP protocol constants
-
-### Zone Information Protocol (ZIP)
-
-ZIP manages AppleTalk network zones:
-
-- **Zone Lists**: Maintains network-to-zone mappings
-- **Zone Information**: Provides zone names for networks
-- **GetZoneList**: Client discovery of available zones
-
-**Implementation Files**:
-
-- **ZIP Implementation**: `etc/atalkd/zip.c` - Zone Information Protocol engine
-- **Zone Management**: `etc/atalkd/config.c` - Zone configuration parsing
-- **Network Mapping**: `etc/atalkd/rtmp.c` - Network-to-zone relationship management
-- **Header Definitions**: `include/atalk/zip.h` - ZIP protocol constants
-
-## AFP Protocol Layer
-
-### AFP Commands
-
-AFP defines over 100 commands organized into functional categories:
-
-**Implementation Files**:
-
-- **Command Definitions**: `include/atalk/afp.h` - Complete AFP command constants and structures
-- **Command Dispatch**: `etc/afpd/switch.c` - AFP command routing and execution table
-- **Server Commands**: `etc/afpd/status.c` - FPGetSrvrInfo and server capability implementation
-- **Session Commands**: `etc/afpd/auth.c` - FPLogin, FPLogout, and authentication handling
-- **Volume Commands**: `etc/afpd/volume.c` - FPOpenVol, FPCloseVol, and volume management
-- **Directory Commands**: `etc/afpd/directory.c` - Directory manipulation command implementations
-- **File Commands**: `etc/afpd/file.c` - File operation command implementations
-- **Fork Commands**: `etc/afpd/fork.c` - Fork (data/resource) handling implementations
-
-#### Server Commands
-
-- **FPGetSrvrInfo**: Get server capabilities and version
-- **FPGetSrvrParms**: Get server parameters
-- **FPGetSrvrMsg**: Get server message
-
-#### Session Commands
-
-- **FPLogin**: Authenticate user session
-- **FPLoginExt**: Extended authentication
-- **FPLogout**: End user session
-- **FPMapID**: Map user/group IDs
-- **FPMapName**: Map user/group names
-
-#### Volume Commands
-
-- **FPOpenVol**: Open volume for access
-- **FPCloseVol**: Close volume
-- **FPGetVolParms**: Get volume parameters
-- **FPSetVolParms**: Set volume parameters
-
-#### Directory Commands
-
-- **FPOpenDir**: Open directory
-- **FPCloseDir**: Close directory
-- **FPCreateDir**: Create directory
-- **FPDelete**: Delete file or directory
-- **FPGetFileDirParms**: Get file/directory parameters
-- **FPSetFileDirParms**: Set file/directory parameters
-- **FPEnumerate**: Enumerate directory contents
-
-#### File Commands
-
-- **FPOpenFork**: Open file fork
-- **FPCloseFork**: Close file fork
-- **FPCreateFile**: Create new file
-- **FPRead**: Read from file
-- **FPWrite**: Write to file
-- **FPFlush**: Flush file data
-- **FPGetForkParms**: Get fork parameters
-- **FPSetForkParms**: Set fork parameters
-
-### AFP Data Types
-
-#### File and Directory IDs
+Negotiated during `DSIFUNC_OPEN` in `dsi_opensession()` ([dsi_opensess.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_opensess.c)). Defined in [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h):
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `DSIOPT_SERVQUANT` | `0x00` | Server request quantum |
+| `DSIOPT_ATTNQUANT` | `0x01` | Attention quantum |
+| `DSIOPT_REPLCSIZE` | `0x02` | AFP replay cache size |
+
+**Quantum Constants** from [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h):
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `DSI_DEFQUANT` | 2 | Default attention quantum |
+| `DSI_SERVQUANT_DEF` | `0x100000L` (1 MB) | Default server quantum |
+| `DSI_SERVQUANT_MIN` | 32000 | Minimum server quantum |
+| `DSI_SERVQUANT_MAX` | `0xffffffff` | Maximum server quantum |
+| `DSI_AFPOVERTCP_PORT` | 548 | Default TCP listening port |
+
+### `DSI` Session Structure
+
+The main session handle, defined in [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h):
 
 ```c
-typedef uint32_t AFPDir;     // Directory ID
-typedef uint32_t AFPFile;    // File ID
-typedef uint16_t AFPFork;    // Fork reference number
-```
-
-#### Volume and Server Info
-
-```c
-struct AFPVolParms {
-    uint16_t    vp_attr;        // Volume attributes
-    uint16_t    vp_sig;         // Volume signature
-    uint32_t    vp_cdate;       // Creation date
-    uint32_t    vp_mdate;       // Modification date
-    uint32_t    vp_bdate;       // Backup date
-    uint16_t    vp_vid;         // Volume ID
-    uint32_t    vp_bytes_free;  // Free bytes
-    uint32_t    vp_bytes_total; // Total bytes
-    uint8_t     vp_name[28];    // Volume name
-};
-```
-
-## Protocol Implementation Details
-
-### DSI Connection Structure
-
-The complete DSI connection structure provides sophisticated connection management:
-
-```c
-#define DSI_DATASIZ 65536
+#define DSI_DATASIZ       65536
 
 typedef struct DSI {
     struct DSI *next;             /* multiple listening addresses */
-    AFPObj   *AFPobj;            /* back-reference to AFP object */
-    
-    // Server identification
+    AFPObj   *AFPobj;
     int      statuslen;
-    char     status[1400];       /* server status block */
-    char     *signature;         /* server signature */
-    
-    // Protocol header and addressing
+    char     status[1400];        /* server status block */
+    char     *signature;
     struct dsi_block        header;
     struct sockaddr_storage server, client;
     struct itimerval        timer;
-    
-    // Connection state management
-    int      tickle;            /* tickle count for keepalive */
-    int      in_write;          /* write operation in progress */
-    int      msg_request;       /* pending message to client */
-    int      down_request;      /* pending shutdown request */
-    
-    // Performance and flow control
-    uint32_t attn_quantum;      /* attention quantum size */
-    uint32_t datasize;          /* current data size */
-    uint32_t server_quantum;    /* server quantum size */
-    uint16_t serverID, clientID; /* connection identifiers */
-    
-    // I/O buffers
-    uint8_t  *commands;         /* DSI receive buffer */
-    uint8_t  data[DSI_DATASIZ]; /* DSI reply buffer (64KB) */
-    size_t   datalen, cmdlen;   /* buffer lengths */
-    off_t    read_count, write_count; /* I/O statistics */
-    
-    // Connection management
-    uint32_t flags;             /* DSI state flags */
-    int      socket;            /* AFP session socket */
-    int      serversock;        /* listening socket (-1 for client connections) */
-    
-    // Advanced buffering system
-    size_t   dsireadbuf;        /* DSI readahead buffer size */
-    char     *buffer;           /* buffer start */
-    char     *start;            /* current buffer head */
-    char     *eof;              /* end of currently used buffer */
-    char     *end;              /* buffer end */
-    
-#ifdef USE_ZEROCONF
-    char *bonjourname;          /* Bonjour service name */
-    int zeroconf_registered;    /* Zeroconf registration status */
-#endif
-    
-    // Protocol-specific function pointers
+    int      tickle;              /* tickle count */
+    int      in_write;            /* signal blocking during writes */
+    int      msg_request;         /* pending message to client */
+    int      down_request;        /* pending SIGUSR1 shutdown */
+
+    uint32_t attn_quantum, datasize, server_quantum;
+    uint16_t serverID, clientID;
+    uint8_t  *commands;           /* DSI receive buffer (server_quantum bytes) */
+    uint8_t  data[DSI_DATASIZ];   /* DSI reply buffer (64 KB) */
+    size_t   datalen, cmdlen;
+    off_t    read_count, write_count;
+    uint32_t flags;               /* DSI state flags */
+    int      socket;              /* AFP session socket */
+    int      serversock;          /* listening socket */
+
+    /* readahead buffer for dsi_peek */
+    size_t   dsireadbuf;          /* multiplier for readahead buffer */
+    char     *buffer;             /* buffer start */
+    char     *start;              /* current read head */
+    char     *eof;                /* end of buffered data */
+    char     *end;                /* buffer end */
+
+    /* protocol-specific function pointers */
     pid_t (*proto_open)(struct DSI *);
     void (*proto_close)(struct DSI *);
 } DSI;
 ```
 
-### DSI State Management
+The `commands` buffer is allocated in `dsi_init_buffer()` ([dsi_tcp.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_tcp.c)) to `server_quantum` bytes. The readahead buffer is `dsireadbuf * server_quantum` bytes.
 
-The DSI implementation uses comprehensive state flags:
+### DSI State Flags
 
-```c
-/* DSI session State flags */
-#define DSI_DATA             (1 << 0) /* received a DSI command */
-#define DSI_RUNNING          (1 << 1) /* received an AFP command */
-#define DSI_SLEEPING         (1 << 2) /* sleeping after FPZzz */
-#define DSI_EXTSLEEP         (1 << 3) /* extended sleep mode */
-#define DSI_DISCONNECTED     (1 << 4) /* disconnected state after socket error */
-#define DSI_DIE              (1 << 5) /* SIGUSR1, shutting down in 5 minutes */
-#define DSI_NOREPLY          (1 << 6) /* generate own replies in dsi_write */
-#define DSI_RECONSOCKET      (1 << 7) /* new socket from primary reconnect */
-#define DSI_RECONINPROG      (1 << 8) /* reconnection in progress */
-#define DSI_AFP_LOGGED_OUT   (1 << 9) /* client called afp_logout */
+Defined in [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h). These are bitmask values set on `dsi->flags`:
+
+| Flag | Value | Meaning |
+|------|-------|---------|
+| `DSI_DATA` | `1 << 0` | Received a DSI command |
+| `DSI_RUNNING` | `1 << 1` | AFP command in progress |
+| `DSI_SLEEPING` | `1 << 2` | Sleeping after FPZzz |
+| `DSI_EXTSLEEP` | `1 << 3` | Extended sleep mode |
+| `DSI_DISCONNECTED` | `1 << 4` | Disconnected after socket error |
+| `DSI_DIE` | `1 << 5` | SIGUSR1 received, shutting down in 5 min |
+| `DSI_NOREPLY` | `1 << 6` | Streaming read generates own reply |
+| `DSI_RECONSOCKET` | `1 << 7` | New socket from primary reconnect |
+| `DSI_RECONINPROG` | `1 << 8` | Reconnection in progress |
+| `DSI_AFP_LOGGED_OUT` | `1 << 9` | Client called FPLogout |
+
+The flags are tracked and logged in `alarm_handler()` ([afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c)).
+
+### DSI Session State Machine
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#4a90d9', 'primaryTextColor': '#fff', 'lineColor': '#5c6370', 'secondaryColor': '#7c4dff', 'tertiaryColor': '#e8f5e9'}, 'flowchart': {'nodeSpacing': 25, 'rankSpacing': 25}}}%%
+stateDiagram-v2
+    [*] --> TCPListen: dsi_tcp_init()
+    TCPListen --> ChildForked: accept() + fork()\nin dsi_tcp_open()
+    ChildForked --> OpenSession: DSIFUNC_OPEN\n→ dsi_opensession()
+    ChildForked --> StatusReply: DSIFUNC_STAT\n→ dsi_getstatus() → exit
+    OpenSession --> Running: DSI_RUNNING set\nper command
+    Running --> Running: DSIFUNC_CMD\nDSIFUNC_WRITE
+    Running --> Sleeping: FPZzz\n→ DSI_SLEEPING
+    Running --> ExtSleep: Extended\n→ DSI_EXTSLEEP
+    Running --> Dying: SIGUSR1\n→ DSI_DIE
+    Running --> Disconnected: socket error\n→ dsi_disconnect()
+    Running --> LoggedOut: FPLogout\n→ DSI_AFP_LOGGED_OUT
+    Running --> Reconnecting: SIGURG\n→ DSI_RECONSOCKET
+    Sleeping --> Running: client data\n→ clear DSI_SLEEPING
+    Sleeping --> Disconnected: tickle timeout
+    ExtSleep --> Running: wakeup
+    Disconnected --> Running: primary reconnect\nsucceeds
+    Disconnected --> [*]: reconnect timer\nexpires → exit
+    Dying --> [*]: SIGALRM after 5 min\n→ afp_dsi_die()
+    LoggedOut --> [*]: next EOF → exit
+    Reconnecting --> Running: DSI_RECONSOCKET\nhandled
+    Running --> [*]: DSIFUNC_CLOSE\n→ dsi_close()
 ```
 
-### Advanced DSI Features
+### Tickle Mechanism
 
-**Readahead Buffering System:**
+The keep-alive system uses `SIGALRM` with a periodic interval timer. Each time the timer fires, `alarm_handler()` in [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c) runs through this decision chain:
 
-The DSI implementation includes sophisticated buffering for performance:
-- Configurable readahead buffer size (`dsireadbuf`)
-- Smart buffer management with `start`, `eof`, and `end` pointers
-- Efficient `dsi_peek()` operations for protocol parsing
+1. If `DSI_DATA` is set, the client recently sent traffic. Clear the flag and return—no tickle needed.
+2. Increment the `dsi->tickle` counter (counts consecutive idle intervals).
+3. If `DSI_SLEEPING`: compare `tickle` against `options.sleep`. Terminate the session if the sleep limit is exceeded.
+4. If `DSI_DISCONNECTED`: compare `tickle` against `options.disconnected`. Terminate if the reconnect window has expired.
+5. If `tickle >= options.timeout`: the client has gone silent too long. Enter the disconnected state via `dsi_disconnect()` in [dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c).
+6. Otherwise: send a keep-alive tickle via `dsi_tickle()` in [dsi_tickle.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_tickle.c).
 
-**Zero-Copy Operations:**
+`dsi_tickle()` constructs a bare 16-byte DSI header (flags=`DSIFL_REQUEST`, command=`DSIFUNC_TICKLE`, no data payload) and writes it with `DSI_NOWAIT` so it does not block. The function is a no-op when `DSI_SLEEPING` is set or `dsi->in_write` is non-zero, preventing corruption of an in-progress multi-packet transfer.
 
-```c
-#ifdef WITH_SENDFILE
-extern ssize_t dsi_stream_read_file(DSI *, int, off_t off, const size_t len, const int err);
-#endif
+### Stream Operations
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#4a90d9', 'primaryTextColor': '#fff', 'lineColor': '#5c6370', 'secondaryColor': '#7c4dff', 'tertiaryColor': '#e8f5e9'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 30}}}%%
+graph TB
+    subgraph "Receive Path"
+        A["dsi_stream_receive()"] --> B["dsi_buffered_stream_read()<br/>Read 16-byte header"]
+        B --> C["from_buf()<br/>Check readahead buffer"]
+        C --> D{Data in buffer?}
+        D -->|Yes| E["Return buffered bytes"]
+        D -->|No| F["recv() from socket"]
+        B --> G["dsi_stream_read()<br/>Read command payload"]
+        G --> H["buf_read() loop"]
+    end
+    subgraph "Send Path"
+        I["dsi_stream_send()"] --> J["dsi_header_pack_reply()<br/>Pack 16-byte header"]
+        J --> K["writev()<br/>Header + data in one syscall"]
+        K --> L{EAGAIN?}
+        L -->|Yes| M["dsi_peek()<br/>Read to unblock client"]
+        M --> K
+        L -->|No| N["Write complete"]
+    end
+    style A fill:#4a90d9,color:#fff
+    style I fill:#43a047,color:#fff
+    style C fill:#7c4dff,color:#fff
+    style M fill:#e65100,color:#fff
+    style E fill:#81c784,color:#000
+    style N fill:#81c784,color:#000
+    style F fill:#ffb74d,color:#000
+    style H fill:#ffb74d,color:#000
 ```
 
-**Service Discovery Integration:**
+**Receive path** — `dsi_stream_receive()` in [dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c) first reads the 16-byte header through `dsi_buffered_stream_read()`, which checks the readahead buffer before falling through to the socket. After parsing all header fields, `cmdlen` is clamped to `server_quantum` to prevent buffer overflows. The command payload is then read into `dsi->commands`. For `DSIFUNC_WRITE` requests, the `dsi_doff` (data offset) field determines how many bytes are command parameters versus write data—write data is consumed later by the AFP write handler, not here.
 
-- Bonjour/Zeroconf service registration
-- UTF-8 service name support
-- Automatic service discovery for AFP clients
+**Send path** — `dsi_stream_send()` serializes the 16-byte header into a stack buffer, then uses `writev()` to transmit the header and reply data as a single scatter/gather I/O operation, avoiding an extra copy. During the write, `block_sig()` increments `dsi->in_write` to prevent `dsi_tickle()` and `dsi_attention()` from interleaving packets on the socket.
 
-**Connection Multiplexing:**
+**Deadlock avoidance** — When `send()` returns `EAGAIN` (socket buffer full), `dsi_peek()` uses `select()` to simultaneously monitor the socket for write-readiness and read-readiness. If the client has pending data (e.g., a tickle), `dsi_peek()` reads it into the readahead buffer. This breaks a potential deadlock where both client and server have full send buffers and neither can make progress.
 
-- Multiple listening addresses support (`next` pointer for address chaining)
-- Per-connection AFP object association
-- Efficient connection pooling and management
+### Readahead Buffer
 
-### AppleTalk Address Resolution
+Allocated in `dsi_init_buffer()` in [libatalk/dsi/dsi_tcp.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_tcp.c):
 
 ```c
-// AppleTalk network address
-struct at_addr {
-    uint16_t s_net;              // Network number
-    uint8_t  s_node;             // Node number
+dsi->commands = malloc(dsi->server_quantum);
+dsi->buffer = malloc(dsi->dsireadbuf * dsi->server_quantum);
+dsi->start = dsi->buffer;
+dsi->eof = dsi->buffer;
+dsi->end = dsi->buffer + (dsi->dsireadbuf * dsi->server_quantum);
+```
+
+With default quantum of 1 MB and `dsireadbuf` of 12, this creates a 12 MB readahead buffer. `dsi_peek()` logs a warning when the buffer is full:
+
+> `dsi_peek: readahead buffer is full, possibly increase -dsireadbuf option`
+
+### Streaming Data Transfer (Read/Write)
+
+**Server→Client reads** (AFP FPRead):
+
+1. `dsi_readinit()` — sets `DSI_NOREPLY`, sends DSI header + initial buffer via `dsi_stream_send()`
+2. `dsi_read()` — sends subsequent chunks via `dsi_stream_write()`, decrements `dsi->datasize`
+3. `dsi_readdone()` — decrements `in_write` counter
+4. With sendfile: `dsi_stream_read_file()` — zero-copy from file descriptor, platform-specific (`sendfile`/`sendfilev`)
+
+All in [libatalk/dsi/dsi_read.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_read.c) and [libatalk/dsi/dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c).
+
+**Client→Server writes** (AFP FPWrite):
+
+1. `dsi_writeinit()` — calculates `datasize` from `dsi_len - dsi_doff`, drains readahead buffer first
+2. `dsi_write()` — reads chunks from socket via `dsi_stream_read()`, decrements `datasize`
+3. `dsi_writeflush()` — discards any unread remaining data
+
+All in [libatalk/dsi/dsi_write.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_write.c).
+
+### Replay Cache
+
+Defined in [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c):
+
+```c
+typedef struct {
+    uint16_t DSIreqID;
+    uint8_t  AFPcommand;
+    uint32_t result;
+} rc_elem_t;
+
+static rc_elem_t replaycache[REPLAYCACHE_SIZE];
+```
+
+`REPLAYCACHE_SIZE` is 128 (from [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/afp.h)). Indexed by `dsi->clientID % REPLAYCACHE_SIZE`. When a request ID and command match a cache entry, the cached result is returned without re-executing the AFP function. The cache size is communicated to the client as `DSIOPT_REPLCSIZE` during `dsi_opensession()`.
+
+## AFP Protocol Layer
+
+AFP defines the application-level file sharing commands that are transported over DSI (or ASP for legacy AppleTalk). In every DSI request, the first byte of `dsi->commands` identifies the AFP command to execute.
+
+### Source Files
+
+| File | Purpose |
+|------|---------|
+| [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/afp.h) | All AFP command codes, error codes, attention codes, server flags |
+| [include/atalk/globals.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/globals.h) | `AFPCmd` function pointer typedef, `AFPObj` structure |
+| [etc/afpd/switch.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/switch.c) | Pre-auth and post-auth command dispatch tables |
+| [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c) | `afp_over_dsi()` — main DSI command loop |
+
+### AFP Command Dispatch
+
+The `AFPCmd` type is defined in [include/atalk/globals.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/globals.h):
+
+```c
+typedef int (*AFPCmd)(AFPObj *obj, char *ibuf, size_t ibuflen, char *rbuf, size_t *rbuflen);
+```
+
+Two 256-entry dispatch tables in [etc/afpd/switch.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/switch.c):
+
+- `preauth_switch[]` — only `afp_login` (18), `afp_logincont` (19), `afp_logout` (20), and `afp_login_ext` (63) are non-NULL
+- `postauth_switch[]` — full set of AFP commands after authentication
+
+The global pointer `afp_switch` initially references `preauth_switch`, restricting unauthenticated clients to login commands only. After successful authentication, it is redirected to `postauth_switch` to unlock the full command set. UAM modules can also modify individual dispatch entries through `uam_afpserver_action()`.
+
+### AFP Command Codes
+
+All defined in [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/afp.h). Key commands by category:
+
+**Session & Authentication:**
+
+| Constant | Value | Function in `postauth_switch` |
+|----------|-------|-------------------------------|
+| `AFP_LOGIN` | 18 | `afp_login` |
+| `AFP_LOGINCONT` | 19 | `afp_logincont` |
+| `AFP_LOGOUT` | 20 | `afp_logout` |
+| `AFP_LOGIN_EXT` | 63 | `afp_login_ext` |
+| `AFP_GETSRVINFO` | 15 | `afp_getsrvrinfo` |
+| `AFP_GETSRVPARAM` | 16 | `afp_getsrvrparms` |
+| `AFP_GETSRVRMSG` | 38 | `afp_getsrvrmesg` |
+| `AFP_CHANGEPW` | 36 | `afp_changepw` |
+| `AFP_GETUSERINFO` | 37 | `afp_getuserinfo` |
+| `AFP_MAPID` | 21 | `afp_mapid` |
+| `AFP_MAPNAME` | 22 | `afp_mapname` |
+
+**Volume Operations:**
+
+| Constant | Value | Function |
+|----------|-------|----------|
+| `AFP_OPENVOL` | 24 | `afp_openvol` |
+| `AFP_CLOSEVOL` | 2 | `afp_closevol` |
+| `AFP_GETVOLPARAM` | 17 | `afp_getvolparams` |
+| `AFP_SETVOLPARAM` | 32 | `afp_setvolparams` |
+| `AFP_FLUSH` | 10 | `afp_flush` |
+
+**File/Directory Operations:**
+
+| Constant | Value | Function |
+|----------|-------|----------|
+| `AFP_OPENDIR` | 25 | `afp_opendir` |
+| `AFP_CLOSEDIR` | 3 | `afp_closedir` |
+| `AFP_CREATEDIR` | 6 | `afp_createdir` |
+| `AFP_CREATEFILE` | 7 | `afp_createfile` |
+| `AFP_DELETE` | 8 | `afp_delete` |
+| `AFP_RENAME` | 28 | `afp_rename` |
+| `AFP_MOVE` | 23 | `afp_moveandrename` |
+| `AFP_ENUMERATE` | 9 | `afp_enumerate` |
+| `AFP_GETFLDRPARAM` | 34 | `afp_getfildirparams` |
+| `AFP_SETFLDRPARAM` | 35 | `afp_setfildirparams` |
+| `AFP_SETDIRPARAM` | 29 | `afp_setdirparams` |
+| `AFP_SETFILEPARAM` | 30 | `afp_setfilparams` |
+
+**Fork (Read/Write) Operations:**
+
+| Constant | Value | Function |
+|----------|-------|----------|
+| `AFP_OPENFORK` | 26 | `afp_openfork` |
+| `AFP_CLOSEFORK` | 4 | `afp_closefork` |
+| `AFP_READ` | 27 | `afp_read` |
+| `AFP_WRITE` | 33 | `afp_write` |
+| `AFP_FLUSHFORK` | 11 | `afp_flushfork` |
+| `AFP_GETFORKPARAM` | 14 | `afp_getforkparams` |
+| `AFP_SETFORKPARAM` | 31 | `afp_setforkparams` |
+| `AFP_BYTELOCK` | 1 | `afp_bytelock` |
+
+**AFP 3.0 Extensions:**
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `AFP_BYTELOCK_EXT` | 59 | 64-bit byte range locks |
+| `AFP_READ_EXT` | 60 | 64-bit read |
+| `AFP_WRITE_EXT` | 61 | 64-bit write |
+| `AFP_ENUMERATE_EXT` | 66 | Extended enumerate |
+| `AFP_CATSEARCH_EXT` | 67 | Extended catalog search |
+| `AFP_GETSESSTOKEN` | 64 | Get session token (reconnect) |
+| `AFP_DISCTOLDSESS` | 65 | Disconnect old session |
+
+**AFP 3.1+ Extensions:**
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `AFP_ENUMERATE_EXT2` | 68 | Further extended enumerate |
+| `AFP_SYNCDIR` | 78 | Sync directory |
+| `AFP_SYNCFORK` | 79 | Sync fork |
+| `AFP_ZZZ` | 122 | Sleep/wake |
+| `AFP_SPOTLIGHT_PRIVATE` | 76 | Spotlight search |
+
+**AFP 3.2 Extensions (Extended Attributes / ACLs):**
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `AFP_GETEXTATTR` | 69 | Get extended attribute |
+| `AFP_SETEXTATTR` | 70 | Set extended attribute |
+| `AFP_REMOVEATTR` | 71 | Remove extended attribute |
+| `AFP_LISTEXTATTR` | 72 | List extended attributes |
+| `AFP_GETACL` | 73 | Get ACL |
+| `AFP_SETACL` | 74 | Set ACL |
+| `AFP_ACCESS` | 75 | Check access |
+
+### AFP Error Codes
+
+Defined in [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/afp.h):
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `AFP_OK` | 0 | Success |
+| `AFPERR_ACCESS` | -5000 | Permission denied |
+| `AFPERR_AUTHCONT` | -5001 | Authentication continuing |
+| `AFPERR_BADUAM` | -5002 | UAM does not exist |
+| `AFPERR_BADVERS` | -5003 | Bad AFP version number |
+| `AFPERR_BITMAP` | -5004 | Invalid bitmap |
+| `AFPERR_DENYCONF` | -5006 | Synchronization lock conflict |
+| `AFPERR_DIRNEMPT` | -5007 | Directory not empty |
+| `AFPERR_DFULL` | -5008 | Disk full |
+| `AFPERR_EOF` | -5009 | End of file |
+| `AFPERR_BUSY` | -5010 | File busy |
+| `AFPERR_NOITEM` | -5012 | Item not found |
+| `AFPERR_LOCK` | -5013 | Lock error |
+| `AFPERR_MISC` | -5014 | Miscellaneous error |
+| `AFPERR_EXIST` | -5017 | Object already exists |
+| `AFPERR_NOOBJ` | -5018 | Object not found |
+| `AFPERR_PARAM` | -5019 | Parameter error |
+| `AFPERR_SESSCLOS` | -5022 | Session closed |
+| `AFPERR_NOTAUTH` | -5023 | User not authenticated |
+| `AFPERR_NOOP` | -5024 | Command not supported |
+| `AFPERR_VLOCK` | -5031 | Volume locked |
+| `AFPERR_MAXSESS` | -1068 | Maximum sessions reached |
+
+### AFP Server Flags
+
+Defined in [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/afp.h), these are advertised in the server status block:
+
+| Flag | Bit | Description |
+|------|-----|-------------|
+| `AFPSRVRINFO_COPY` | 0 | Supports CopyFile |
+| `AFPSRVRINFO_PASSWD` | 1 | Supports change password |
+| `AFPSRVRINFO_NOSAVEPASSWD` | 2 | Don't allow save password |
+| `AFPSRVRINFO_SRVMSGS` | 3 | Supports server messages |
+| `AFPSRVRINFO_SRVSIGNATURE` | 4 | Supports server signature |
+| `AFPSRVRINFO_TCPIP` | 5 | Supports TCP/IP |
+| `AFPSRVRINFO_SRVNOTIFY` | 6 | Supports server notifications |
+| `AFPSRVRINFO_SRVRECONNECT` | 7 | Supports reconnect |
+| `AFPSRVRINFO_SRVUTF8` | 9 | Supports UTF-8 server name (AFP 3.1) |
+| `AFPSRVRINFO_UUID` | 10 | Supports UUIDs |
+| `AFPSRVRINFO_EXTSLEEP` | 11 | Supports extended sleep |
+
+### AFP Attention Codes
+
+Defined in [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/afp.h), sent via `DSIFUNC_ATTN`:
+
+| Constant | Bit | Description |
+|----------|-----|-------------|
+| `AFPATTN_SHUTDOWN` | 15 | Server shutting down |
+| `AFPATTN_CRASH` | 14 | Server crashed |
+| `AFPATTN_MESG` | 13 | Server has message |
+| `AFPATTN_NORECONNECT` | 12 | Don't reconnect |
+| `AFPATTN_VOLCHANGED` | 0 | Volume changed (extended) |
+| `AFPATTN_TIME(x)` | 0-11 | Time in minutes (shutdown countdown) |
+
+### AFP Command Processing Loop
+
+The main event loop `afp_over_dsi()` in [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c):
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#4a90d9', 'primaryTextColor': '#fff', 'lineColor': '#5c6370', 'secondaryColor': '#7c4dff', 'tertiaryColor': '#e8f5e9'}, 'flowchart': {'nodeSpacing': 25, 'rankSpacing': 25}}}%%
+flowchart TD
+    A["poll() on socket + hint_fd"] --> B["dsi_stream_receive()"]
+    B --> C{cmd?}
+    C -->|"0 — error"| D{"DSI_RECONSOCKET?"}
+    D -->|Yes| A
+    D -->|No| E["dsi_disconnect()"]
+    E --> F["pause() until\nSIGURG / SIGALRM"]
+    F --> A
+    C -->|DSIFUNC_CLOSE| G["afp_dsi_close() → exit"]
+    C -->|DSIFUNC_TICKLE| H["Reset DSI_DATA flag"]
+    C -->|DSIFUNC_CMD| I["Extract function byte"]
+    I --> J{"Replay cache\nhit?"}
+    J -->|Yes| K["Return cached result"]
+    J -->|No| L["afp_switch&#91;function&#93;()"]
+    L --> M["dsi_cmdreply()"]
+    K --> M
+    C -->|DSIFUNC_WRITE| N["afp_switch&#91;function&#93;()"]
+    N --> O["dsi_wrtreply()"]
+    C -->|DSIFUNC_ATTN| P["Ignore — client ack"]
+    M --> Q["pending_request()\nfce_pending_events()"]
+    O --> Q
+    H --> Q
+    P --> Q
+    Q --> A
+    style A fill:#4a90d9,color:#fff
+    style L fill:#43a047,color:#fff
+    style G fill:#c62828,color:#fff
+    style E fill:#e65100,color:#fff
+    style M fill:#7c4dff,color:#fff
+    style O fill:#7c4dff,color:#fff
+    style K fill:#81c784,color:#000
+    style N fill:#43a047,color:#fff
+```
+
+### Signal Handlers
+
+Installed by `afp_over_dsi_sighandlers()` in [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c):
+
+| Signal | Handler | Purpose |
+|--------|---------|---------|
+| `SIGALRM` | `alarm_handler()` | Tickle timer, sleep/disconnect monitoring |
+| `SIGTERM` | `afp_dsi_die()` | Clean shutdown |
+| `SIGQUIT` | `afp_dsi_die()` | Clean shutdown |
+| `SIGUSR1` | `afp_dsi_timedown()` | Scheduled shutdown in 5 min |
+| `SIGUSR2` | `afp_dsi_getmesg()` | Send server message attention |
+| `SIGHUP` | `afp_dsi_reload()` | Reload configuration |
+| `SIGURG` | `afp_dsi_transfer_session()` | Primary reconnect — receive new socket via IPC |
+| `SIGINT` | `afp_dsi_debug()` | Toggle max debug logging |
+
+## Connection Lifecycle
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#4a90d9', 'primaryTextColor': '#fff', 'lineColor': '#5c6370', 'secondaryColor': '#7c4dff', 'tertiaryColor': '#e8f5e9'}, 'sequence': {'noteMargin': 8}}}%%
+sequenceDiagram
+    participant C as AFP Client
+    participant M as afpd Master
+    participant W as afpd Worker
+
+    C->>M: TCP SYN to port 548
+    M-->>C: TCP SYN-ACK
+    C->>M: TCP ACK
+
+    Note over M: accept() in dsi_tcp_open()
+    Note over M: fork() child process
+    M->>W: Child inherits socket
+
+    C->>W: DSI OpenSession (DSIFUNC_OPEN=4)<br/>with DSIOPT_ATTNQUANT
+    Note over W: dsi_opensession() parses options
+    W-->>C: DSI OpenSession Reply<br/>DSIOPT_SERVQUANT (1MB)<br/>DSIOPT_REPLCSIZE (128)
+
+    C->>W: DSI Command (DSIFUNC_CMD=2)<br/>AFP FPLogin (cmd=18)
+    Note over W: preauth_switch[18] = afp_login
+    W-->>C: DSI Reply: AFP_OK or AFPERR_AUTHCONT
+    Note over W: Switch afp_switch → postauth_switch
+
+    loop AFP Operations
+        C->>W: DSI Command (DSIFUNC_CMD=2)<br/>AFP command byte
+        Note over W: postauth_switch[cmd]()
+        W-->>C: DSI Reply with result
+    end
+
+    par Keep-alive
+        W->>C: DSI Tickle (DSIFUNC_TICKLE=5)
+        C->>W: DSI Tickle (DSIFUNC_TICKLE=5)
+    end
+
+    C->>W: DSI CloseSession (DSIFUNC_CLOSE=1)
+    Note over W: afp_dsi_close() → dsi_close()
+    W-->>C: DSI Close → TCP FIN
+```
+
+## ASP Protocol (AFP over AppleTalk)
+
+ASP is the legacy session layer for AFP over AppleTalk networks. It provides the same session semantics as DSI (open, command, write, tickle, attention, close) but runs over ATP/DDP rather than TCP. ASP requires kernel-level AppleTalk support and is only compiled when `NO_DDP` is not defined.
+
+### Source Files
+
+| File | Purpose |
+|------|---------|
+| [include/atalk/asp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/asp.h) | ASP struct, constants, function prototypes |
+| [libatalk/asp/asp_getsess.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_getsess.c) | `asp_getsession()` — handle open/stat/tickle, fork child |
+| [libatalk/asp/asp_close.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_close.c) | `asp_close()` — send final ATP response, close handle |
+| [libatalk/asp/asp_cmdreply.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_cmdreply.c) | Send AFP reply over ASP |
+| [libatalk/asp/asp_getreq.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_getreq.c) | Get next AFP request from ATP |
+| [libatalk/asp/asp_write.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_write.c) | Write continuation for FPWrite |
+| [libatalk/asp/asp_tickle.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_tickle.c) | ASP keep-alive tickles |
+| [libatalk/asp/asp_init.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_init.c) | Initialize ASP handle from ATP |
+| [libatalk/asp/asp_shutdown.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_shutdown.c) | Shut down ASP session |
+| [libatalk/asp/asp_attn.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_attn.c) | Send attention to client |
+
+### ASP Structure
+
+Defined in [include/atalk/asp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/asp.h):
+
+```c
+#define ASP_HDRSIZ        4
+#define ASP_CMDSIZ        578
+#define ASP_MAXPACKETS    8
+
+typedef struct ASP {
+    ATP          asp_atp;         /* underlying ATP handle */
+    struct sockaddr_at asp_sat;   /* AppleTalk address */
+    uint8_t      asp_wss;        /* workstation session socket */
+    uint8_t      asp_sid;        /* session ID */
+    int          asp_flags;      /* ASPFL_SLS or ASPFL_SSS */
+    char         child, inited, *commands;
+    char         cmdbuf[ASP_CMDMAXSIZ];   /* 582 bytes */
+    char         data[ASP_DATAMAXSIZ];    /* 4624 bytes */
+    size_t       cmdlen, datalen;
+    off_t        read_count, write_count;
+} *ASP;
+```
+
+The maximum data per ATP transaction is 578 bytes × 8 packets = 4,624 bytes (`ASP_DATASIZ`). This is orders of magnitude smaller than DSI's default 1 MB quantum, which is why AppleTalk file transfers are significantly slower.
+
+### ASP Commands
+
+Defined in [include/atalk/asp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/asp.h). Parallel to DSI commands:
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `ASPFUNC_CLOSE` | 1 | Close session |
+| `ASPFUNC_CMD` | 2 | AFP command |
+| `ASPFUNC_STAT` | 3 | Get server status |
+| `ASPFUNC_OPEN` | 4 | Open session |
+| `ASPFUNC_TICKLE` | 5 | Keep-alive |
+| `ASPFUNC_WRITE` | 6 | Write data |
+| `ASPFUNC_WRTCONT` | 7 | Write continue |
+| `ASPFUNC_ATTN` | 8 | Attention |
+
+### ASP Error Codes
+
+Defined in [include/atalk/asp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/asp.h). Mirror DSI error codes exactly:
+
+| Constant | Value |
+|----------|-------|
+| `ASPERR_OK` | `0x0000` |
+| `ASPERR_BADVERS` | `0xfbd6` |
+| `ASPERR_BUFSMALL` | `0xfbd5` |
+| `ASPERR_NOSESS` | `0xfbd4` |
+| `ASPERR_NOSERV` | `0xfbd3` |
+| `ASPERR_PARM` | `0xfbd2` |
+| `ASPERR_SERVBUSY` | `0xfbd1` |
+| `ASPERR_SESSCLOS` | `0xfbd0` |
+| `ASPERR_SIZERR` | `0xfbcf` |
+| `ASPERR_TOOMANY` | `0xfbce` |
+| `ASPERR_NOACK` | `0xfbcd` |
+
+### ASP Session Handling
+
+`asp_getsession()` in [libatalk/asp/asp_getsess.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/asp/asp_getsess.c) handles three request types:
+
+- **`ASPFUNC_TICKLE`** — resets the connection state for the session ID
+- **`ASPFUNC_STAT`** — sends the server status block via ATP response packets
+- **`ASPFUNC_OPEN`** — opens a new ATP socket, forks a child process, returns the session ID and port
+
+The parent process runs a periodic `tickle_handler()` via `SIGALRM` that iterates all session slots, sending tickles and killing timed-out children.
+
+## AppleTalk Protocol Stack
+
+The lower-layer AppleTalk protocols that ASP depends on. All are conditionally compiled behind `#ifndef NO_DDP`.
+
+### DDP (Datagram Delivery Protocol)
+
+Header: [include/atalk/ddp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/ddp.h). Defines the DDP socket type constants:
+
+| Constant | Value | Protocol |
+|----------|-------|----------|
+| `DDPTYPE_RTMPRD` | 1 | RTMP Response/Data |
+| `DDPTYPE_NBP` | 2 | Name Binding Protocol |
+| `DDPTYPE_ATP` | 3 | AppleTalk Transaction Protocol |
+| `DDPTYPE_AEP` | 4 | AppleTalk Echo Protocol |
+| `DDPTYPE_RTMPR` | 5 | RTMP Request |
+| `DDPTYPE_ZIP` | 6 | Zone Information Protocol |
+| `DDPTYPE_ADSP` | 7 | AppleTalk Data Stream Protocol |
+
+### ATP (AppleTalk Transaction Protocol)
+
+Header: [include/atalk/atp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h). Implementation: [libatalk/atp/](https://github.com/Netatalk/netatalk/blob/main/libatalk/atp/).
+
+ATP provides reliable request-response transactions over DDP datagrams. It supports exactly-once (XO) delivery, multi-packet responses (up to 8 segments), and configurable retransmission timers. The core header structure is `struct atphdr`:
+
+```c
+struct atphdr {
+    uint8_t   atphd_ctrlinfo;  /* control: function(2) + XO + EOM + STS + TREL(3) */
+    uint8_t   atphd_bitmap;    /* bitmap or sequence number */
+    uint16_t  atphd_tid;       /* transaction ID */
 };
+```
 
-// NBP name tuple
+Constants:
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `ATP_MAXDATA` | 582 | Maximum ATP data size (578+4 user bytes) |
+| `ATP_BUFSIZ` | 587 | Maximum packet size |
+| `ATP_HDRSIZE` | 5 | Header size (includes DDP type) |
+| `ATP_TREQ` | `1<<6` | Transaction Request |
+| `ATP_TRESP` | `2<<6` | Transaction Response |
+| `ATP_TREL` | `3<<6` | Transaction Release |
+| `ATP_XO` | `1<<5` | Exactly-Once mode |
+| `ATP_EOM` | `1<<4` | End of Message |
+| `ATP_STS` | `1<<3` | Send Transaction Status |
+
+API functions: `atp_open()`, `atp_close()`, `atp_sreq()` (send request), `atp_rresp()` (receive response), `atp_rreq()` (receive request), `atp_sresp()` (send response).
+
+### NBP (Name Binding Protocol)
+
+Header: [include/atalk/nbp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/nbp.h). Implementation: [etc/atalkd/nbp.c](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/nbp.c).
+
+NBP provides name-to-address resolution for AppleTalk networks, analogous to DNS for IP. Services register themselves as named entities in the format `object:type@zone` (e.g., `MyServer:AFPServer@Engineering`), and clients discover them through broadcast lookups.
+
+`struct nbptuple` — the address portion of an NBP entity:
+
+```c
 struct nbptuple {
-    char object[32];             // Object name
-    char type[32];               // Service type  
-    char zone[32];               // Zone name
+    uint16_t   nt_net;     /* network number */
+    uint8_t    nt_node;    /* node number */
+    uint8_t    nt_port;    /* socket (port) number */
+    uint8_t    nt_enum;    /* enumerator */
 };
 ```
 
-### Error Handling
+`struct nbpnve` — a Network Visible Entity (full name + address):
 
-Both protocol stacks implement comprehensive error handling:
+```c
+struct nbpnve {
+    struct sockaddr_at nn_sat;
+    uint8_t  nn_objlen;
+    char     nn_obj[NBPSTRLEN];    /* 32 chars max */
+    uint8_t  nn_typelen;
+    char     nn_type[NBPSTRLEN];
+    uint8_t  nn_zonelen;
+    char     nn_zone[NBPSTRLEN];
+};
+```
 
-#### AFP Error Codes
+NBP operations:
 
-- **AFPNoErr (0)**: No error
-- **AFPASPSessClosed (-1072)**: ASP session closed
-- **AFPUserNotAuth (-5023)**: User not authenticated
-- **AFPVolLocked (-5006)**: Volume locked
-- **AFPDirNotEmpty (-5013)**: Directory not empty
-- **AFPFileBusy (-5016)**: File busy
-- **AFPAccessDenied (-5000)**: Access denied
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `NBPOP_BRRQ` | `0x1` | Broadcast Request |
+| `NBPOP_LKUP` | `0x2` | Lookup |
+| `NBPOP_LKUPREPLY` | `0x3` | Lookup Reply |
+| `NBPOP_FWD` | `0x4` | Forward |
+| `NBPOP_RGSTR` | `0x7` | Register |
+| `NBPOP_UNRGSTR` | `0x8` | Unregister |
+| `NBPOP_CONFIRM` | `0x9` | Confirm |
 
-#### DSI Error Recovery
+API: `nbp_lookup()`, `nbp_rgstr()`, `nbp_unrgstr()`, `nbp_name()`. Command-line tools: [bin/nbp/nbplkup.c](https://github.com/Netatalk/netatalk/blob/main/bin/nbp/nbplkup.c), [bin/nbp/nbprgstr.c](https://github.com/Netatalk/netatalk/blob/main/bin/nbp/nbprgstr.c), [bin/nbp/nbpunrgstr.c](https://github.com/Netatalk/netatalk/blob/main/bin/nbp/nbpunrgstr.c).
 
-- **Connection timeout**: Automatic reconnection
-- **Request timeout**: Command retry with backoff
-- **Socket errors**: Connection re-establishment
-- **Protocol errors**: Session reset
+### RTMP (Routing Table Maintenance Protocol)
 
-#### AppleTalk Error Recovery
+Header: [include/atalk/rtmp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/rtmp.h). Implementation: [etc/atalkd/rtmp.c](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c).
 
-- **ATP timeout**: Automatic retry with exponential backoff
-- **Network unreachable**: Route rediscovery
-- **Name lookup failure**: NBP retry sequence
-- **Zone information stale**: ZIP refresh
+```c
+struct rtmpent {
+    uint16_t   re_net;    /* network number */
+    uint8_t    re_hops;   /* hop count */
+};
+```
+
+Constants: `RTMPHOPS_MAX` = 15, `RTMPHOPS_POISON` = 31, `RTMPROP_REQUEST` = 1.
+
+### ZIP (Zone Information Protocol)
+
+Header: [include/atalk/zip.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/zip.h). Implementation: [etc/atalkd/zip.c](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.c).
+
+```c
+struct ziphdr {
+    uint8_t    zh_op;     /* operation */
+    uint8_t    zh_cnt;    /* count / zero / flags */
+};
+```
+
+ZIP operations:
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `ZIPOP_QUERY` | 1 | Query zones for networks |
+| `ZIPOP_REPLY` | 2 | Reply with zone list |
+| `ZIPOP_GNI` | 5 | Get Network Info |
+| `ZIPOP_GNIREPLY` | 6 | Get Network Info Reply |
+| `ZIPOP_NOTIFY` | 7 | Zone change notification |
+| `ZIPOP_EREPLY` | 8 | Extended Reply |
+| `ZIPOP_GETMYZONE` | 7 | Get My Zone (via ATP) |
+| `ZIPOP_GETZONELIST` | 8 | Get Zone List (via ATP) |
+| `ZIPOP_GETLOCALZONES` | 9 | Get Local Zones (via ATP) |
+
+Maximum zone name: `MAX_ZONE_LENGTH` = 32.
+
+### AppleTalk Protocol Stack Diagram
+
+```text
+Application Layer:     AFP (Apple Filing Protocol)
+                       ─────────────────────────────
+Session Layer:         ASP (AppleTalk Session Protocol)
+                       ─────────────────────────────
+Transport Layer:       ATP (AppleTalk Transaction Protocol)
+                       ─────────────────────────────
+Network Services:      RTMP    NBP     ZIP     AEP
+                       ─────────────────────────────
+Network Layer:         DDP (Datagram Delivery Protocol)
+                       ─────────────────────────────
+Link Layer:            EtherTalk / LocalTalk / TokenTalk
+```
 
 ## Performance Characteristics
 
-### TCP/IP (DSI) Performance
+### DSI vs ASP Comparison
 
-- **Throughput**: Limited by TCP window size and network bandwidth
-- **Latency**: Single round-trip per AFP command
-- **Concurrency**: Multiple TCP connections supported
-- **Optimization**: TCP_NODELAY, large buffers, sendfile() usage
+| Property | DSI (TCP/IP) | ASP (AppleTalk) |
+|----------|-------------|-----------------|
+| Max data per request | 1 MB default (configurable 32 KB – 4 GB) | 4624 bytes (578 × 8 ATP packets) |
+| Reply buffer | 64 KB (`DSI_DATASIZ`) | 4624 bytes (`ASP_DATAMAXSIZ`) |
+| Readahead buffer | `dsireadbuf × quantum` (default ~12 MB) | None |
+| Zero-copy (sendfile) | Yes, when compiled with `WITH_SENDFILE` | No |
+| Vectored I/O | Yes, `writev()` for header+data | No |
+| Replay cache | 128 entries (`REPLAYCACHE_SIZE`) | No |
+| TCP optimizations | `TCP_NODELAY`, `SO_RCVBUF`/`SO_SNDBUF` | N/A |
+| Keep-alive | DSI tickles via `SIGALRM` timer | ASP tickles via `SIGALRM` timer |
+| Reconnect | Primary reconnect via SIGURG + socket passing | Not supported |
+| Default port | 548 (`DSI_AFPOVERTCP_PORT`) | Dynamic DDP socket |
 
-### AppleTalk (ASP) Performance
+### DSI Performance Tuning
 
-- **Throughput**: Limited by ATP packet size (578 bytes max)
-- **Latency**: Multiple round-trips for large operations
-- **Concurrency**: Limited by ATP socket availability
-- **Optimization**: Packet coalescing, request pipelining
+**Readahead buffer** (`dsireadbuf` afp.conf option):
 
-This protocol documentation provides the foundation for understanding how Netatalk communicates with AFP clients across different network configurations, as well as new and old client systems.
+The total readahead buffer size is `dsireadbuf × server_quantum`. With the defaults (12 × 1 MB = 12 MB), this provides buffering for read-ahead during `dsi_peek()` operations. When the buffer fills, `dsi_peek()` in [libatalk/dsi/dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c) logs a warning:
+
+> `dsi_peek: readahead buffer is full, possibly increase -dsireadbuf option`
+
+Note; The default value is very low for modern file servers with fast disks and networking. For example with a 10GbE network between the client and Netatalk and fast disks, requires a total readahead buffer of at least 128MB.
+
+**Server quantum** (`server quantum` afp.conf option):
+
+The server quantum controls the maximum AFP request/reply payload size. It is stored in `dsi->server_quantum`, initialized from `obj->options.server_quantum` in `dsi_init()` ([dsi_init.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_init.c)), and communicated to the client during `DSI OpenSession`. Valid range: `DSI_SERVQUANT_MIN` (32 KB) to `DSI_SERVQUANT_MAX` (4 GB), default `DSI_SERVQUANT_DEF` (1 MB). Larger values reduce the number of round-trips needed for large file transfers.
+
+Note; For fileservers `server quantum` should rarely ever need to be smaller than 1MB. For Netatalk on ZFS if the ZFS `recordsize` is larger than 1MB, the `server quantum` can be increased to match the record size but should not be reduced.
+
+**TCP socket buffers** (`SO_RCVBUF` / `SO_SNDBUF`):
+
+Configured in `afp_over_dsi()` ([afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c)) via `setsockopt()` using `obj->options.tcp_rcvbuf` and `obj->options.tcp_sndbuf`. Additionally, `TCP_NODELAY` is set on the session socket to disable Nagle's algorithm, ensuring small AFP replies are sent immediately without coalescing delay.
+
+Note; TCP Send & Recv buffer sizes are scaled automatically, and some operating systems may reject Netatalk's request to increase these values. Setting these values also fixes their size, effectively disabling the auto scaling. These should rarely need to be set.
+
+**Zeroconf / Bonjour service discovery:**
+
+When compiled with `USE_ZEROCONF`, the `DSI` struct carries a `zeroconfname` field (UTF-8 service name) and a `zeroconf_registered` flag (see [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h)). This enables automatic Bonjour/mDNS service advertisement, allowing AFP clients to discover the server on the local network without manual configuration.
+
