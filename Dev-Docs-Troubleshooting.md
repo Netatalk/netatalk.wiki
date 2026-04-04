@@ -867,6 +867,13 @@ lsof -p <afpd_pid> | grep <filename>
 | [bin/dbd/cmd_dbd_scanvol.c](https://github.com/Netatalk/netatalk/blob/main/bin/dbd/cmd_dbd_scanvol.c) | Volume scanning and CNID verification |
 | [etc/afpd/unix.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/unix.c) | Unix permission mapping |
 | [etc/afpd/acls.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/acls.c) | ACL support |
+| [etc/afpd/auth.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/auth.c) | Authentication coordination, UAM dispatch |
+| [etc/uams/](https://github.com/Netatalk/netatalk/tree/main/etc/uams) | User Authentication Module implementations |
+| [etc/afpd/volume.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/volume.c) | Volume mounting, configuration, Time Machine |
+| [etc/afpd/afp_options.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_options.c) | Volume/connection option parsing |
+| [etc/afpd/afp_config.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_config.c) | Network interface and Zeroconf configuration |
+| [etc/afpd/spotlight.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/spotlight.c) | Spotlight search via Tracker SPARQL |
+| [etc/afpd/spotlight_marshalling.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/spotlight_marshalling.c) | Spotlight protocol marshalling |
 | [etc/afpd/fork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/fork.c) | Fork operations, rfork cache integration in `afp_read()` |
 | [etc/afpd/ofork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ofork.c) | Open fork management, `of_closefork()` |
 | [config/afp.conf.in](https://github.com/Netatalk/netatalk/blob/main/config/afp.conf.in) | Default configuration template |
