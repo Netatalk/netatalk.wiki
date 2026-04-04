@@ -83,24 +83,24 @@ When compiled with `NO_DEBUG`, the macro also gates on `LOG_MAX` (defined as `lo
 ### Logging Architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#74b9ff', 'primaryTextColor': '#000', 'lineColor': '#5c6370'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 30}}}%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
 flowchart TD
-    A["afp.conf<br/><code>log level = afpd:debug, cnid:info</code>"] --> B["afp_config_parse()<br/><i>netatalk_conf.c</i>"]
-    B --> C["setuplog()<br/><i>logger.c</i>"]
-    C --> D["setuplog_internal()<br/>per module:level pair"]
-    D --> E["type_configs\[logtype\].level<br/>= configured level"]
-    F["LOG(log_debug, logtype_afpd, ...)"] --> G{"level ≤<br/>type_configs\[afpd\].level?"}
-    G -->|Yes| H["make_log_entry()<br/>→ syslog / file"]
-    G -->|No| I["Suppressed<br/>(no-op)"]
-    style A fill:#ffeaa7,color:#000,rx:10,ry:10
-    style B fill:#74b9ff,color:#000,rx:10,ry:10
-    style C fill:#74b9ff,color:#000,rx:10,ry:10
-    style D fill:#a29bfe,color:#000,rx:10,ry:10
-    style E fill:#55efc4,color:#000,rx:10,ry:10
-    style F fill:#fab1a0,color:#000,rx:10,ry:10
-    style G fill:#dfe6e9,color:#000,rx:10,ry:10
-    style H fill:#55efc4,color:#000,rx:10,ry:10
-    style I fill:#dfe6e9,color:#000,rx:10,ry:10
+    A["afp.conf<br/><code>log level = afpd:debug, cnid:info</code>"]:::yellow
+    A --> B["afp_config_parse()<br/><i>netatalk_conf.c</i>"]:::blue
+    B --> C["setuplog()<br/><i>logger.c</i>"]:::blue
+    C --> D["setuplog_internal()<br/>per module:level pair"]:::purple
+    D --> E["type_configs\[logtype\].level<br/>= configured level"]:::green
+    F["LOG(log_debug, logtype_afpd, ...)"]:::salmon
+    F --> G{"level ≤<br/>type_configs\[afpd\].level?"}:::grey
+    G -->|Yes| H["make_log_entry()<br/>→ syslog / file"]:::green
+    G -->|No| I["Suppressed<br/>(no-op)"]:::grey
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#333,rx:10,ry:10
+    classDef grey fill:#dfe6e9,stroke:#333,rx:10,ry:10
+    classDef salmon fill:#fab1a0,stroke:#333,rx:10,ry:10
 ```
 
 ---
@@ -232,19 +232,21 @@ kill -INT <afpd_child_pid>
 ### Session Shutdown Sequence
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#74b9ff', 'primaryTextColor': '#000', 'lineColor': '#5c6370'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 30}}}%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
 flowchart TD
-    A["Child exit triggered<br/>(SIGTERM / client disconnect / tickle timeout)"] --> B["idle_worker_stop_signal_safe()"]
-    B --> C["idle_worker_log_stats()<br/>Log idle worker statistics"]
-    C --> D["log_dircache_stat()<br/>Log dircache + AD cache + rfork cache stats"]
-    D --> E["dircache_rfork_shutdown()<br/>Free rfork LRU resources"]
-    E --> F["dsi_close()<br/>Close DSI connection"]
-    style A fill:#ee5a5a,color:#000,rx:10,ry:10
-    style B fill:#ff9f43,color:#000,rx:10,ry:10
-    style C fill:#ffeaa7,color:#000,rx:10,ry:10
-    style D fill:#74b9ff,color:#000,rx:10,ry:10
-    style E fill:#a29bfe,color:#000,rx:10,ry:10
-    style F fill:#55efc4,color:#000,rx:10,ry:10
+    A["Child exit triggered<br/>(SIGTERM / client disconnect / tickle timeout)"]:::red
+    A --> B["idle_worker_stop_signal_safe()"]:::orange
+    B --> C["idle_worker_log_stats()<br/>Log idle worker statistics"]:::yellow
+    C --> D["log_dircache_stat()<br/>Log dircache + AD cache + rfork cache stats"]:::blue
+    D --> E["dircache_rfork_shutdown()<br/>Free rfork LRU resources"]:::purple
+    E --> F["dsi_close()<br/>Close DSI connection"]:::green
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#333,rx:10,ry:10
+    classDef red fill:#ee5a5a,stroke:#333,rx:10,ry:10
+    classDef orange fill:#ff9f43,stroke:#333,rx:10,ry:10
 ```
 
 This sequence is implemented in the child exit path of `afp_over_dsi()` in [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c).
@@ -311,30 +313,28 @@ systemctl start netatalk
 ### CNID Database Repair Flow
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#74b9ff', 'primaryTextColor': '#000', 'lineColor': '#5c6370'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 30}}}%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
 flowchart TD
-    A["dbd invoked<br/><code>dbd -f /vol</code>"] --> B["afp_config_parse()<br/>Load afp.conf"]
-    B --> C["cnid_init()<br/>Initialize CNID subsystem"]
-    C --> D["load_volumes()<br/>Locate target volume"]
-    D --> E["cnid_open()<br/>Open CNID database"]
-    E --> F{"-f flag set?"}
-    F -->|Yes| G["cnid_wipe()<br/>Delete existing database"]
-    F -->|No| H["Proceed with existing DB"]
-    G --> I["cmd_dbd_scanvol()<br/><i>cmd_dbd_scanvol.c</i>"]
+    A["dbd invoked<br/><code>dbd -f /vol</code>"]:::yellow
+    A --> B["afp_config_parse()<br/>Load afp.conf"]:::blue
+    B --> C["cnid_init()<br/>Initialize CNID subsystem"]:::blue
+    C --> D["load_volumes()<br/>Locate target volume"]:::purple
+    D --> E["cnid_open()<br/>Open CNID database"]:::purple
+    E --> F{"-f flag set?"}:::grey
+    F -->|Yes| G["cnid_wipe()<br/>Delete existing database"]:::red
+    F -->|No| H["Proceed with existing DB"]:::green
+    G --> I["cmd_dbd_scanvol()<br/><i>cmd_dbd_scanvol.c</i>"]:::orange
     H --> I
-    I --> J["Walk filesystem tree<br/>Verify/create CNID entries"]
-    J --> K["cnid_close()<br/>Finalize database"]
-    style A fill:#ffeaa7,color:#000,rx:10,ry:10
-    style B fill:#74b9ff,color:#000,rx:10,ry:10
-    style C fill:#74b9ff,color:#000,rx:10,ry:10
-    style D fill:#a29bfe,color:#000,rx:10,ry:10
-    style E fill:#a29bfe,color:#000,rx:10,ry:10
-    style F fill:#dfe6e9,color:#000,rx:10,ry:10
-    style G fill:#ee5a5a,color:#000,rx:10,ry:10
-    style H fill:#55efc4,color:#000,rx:10,ry:10
-    style I fill:#ff9f43,color:#000,rx:10,ry:10
-    style J fill:#ff9f43,color:#000,rx:10,ry:10
-    style K fill:#55efc4,color:#000,rx:10,ry:10
+    I --> J["Walk filesystem tree<br/>Verify/create CNID entries"]:::orange
+    J --> K["cnid_close()<br/>Finalize database"]:::green
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#333,rx:10,ry:10
+    classDef grey fill:#dfe6e9,stroke:#333,rx:10,ry:10
+    classDef red fill:#ee5a5a,stroke:#333,rx:10,ry:10
+    classDef orange fill:#ff9f43,stroke:#333,rx:10,ry:10
 ```
 
 ---
@@ -346,21 +346,22 @@ Netatalk maintains three tiers of caching, all with statistics logged at session
 ### Three-Tier Cache Architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#74b9ff', 'primaryTextColor': '#000', 'lineColor': '#5c6370'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 30}}}%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
 flowchart TB
     subgraph "Tier 0 — Directory Cache"
-        T0["LRU/ARC cache of struct dir entries<br/>Maps CNID ↔ path, avoids DB lookups<br/><i>dircache.c</i>"]
+        T0["LRU/ARC cache of struct dir entries<br/>Maps CNID ↔ path, avoids DB lookups<br/><i>dircache.c</i>"]:::blue
     end
     subgraph "Tier 1 — AD Metadata Cache"
-        T1["FinderInfo, FileDatesI, AFPFileI, rlen<br/>Stored in struct dir fields<br/><i>ad_cache.c</i>"]
+        T1["FinderInfo, FileDatesI, AFPFileI, rlen<br/>Stored in struct dir fields<br/><i>ad_cache.c</i>"]:::purple
     end
     subgraph "Tier 2 — Resource Fork Data Cache"
-        T2["Complete rfork data in memory<br/>Budget-managed LRU<br/><i>ad_cache.c + dircache.c</i>"]
+        T2["Complete rfork data in memory<br/>Budget-managed LRU<br/><i>ad_cache.c + dircache.c</i>"]:::green
     end
     T0 --> T1 --> T2
-    style T0 fill:#74b9ff,color:#000
-    style T1 fill:#a29bfe,color:#000
-    style T2 fill:#55efc4,color:#000
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
 ```
 
 ### Tier 0: Directory Cache (dircache)
@@ -413,33 +414,31 @@ The AD cache stores parsed AppleDouble metadata directly in `struct dir` entries
 **Key function — `ad_metadata_cached()`:**
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#74b9ff', 'primaryTextColor': '#000', 'lineColor': '#5c6370'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 30}}}%%
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
 flowchart TD
-    A["ad_metadata_cached()<br/><i>ad_cache.c</i>"] --> B{"strict mode?"}
-    B -->|"strict=true<br/>(rename, delete)"| C["ostat() file"]
-    C --> D{"ctime/inode match<br/>cached values?"}
-    D -->|Yes| E{"dcache_rlen ≥ 0?"}
-    D -->|No| F["dir_modify(DCMOD_STAT)<br/>Invalidate + re-stat"]
-    F --> G["Fall through to disk read"]
-    E -->|Yes| H["ad_rebuild_from_cache()<br/>→ ad_cache_hits++"]
-    E -->|"rlen = −2"| I["No AD exists<br/>→ ad_cache_no_ad++"]
-    B -->|"strict=false<br/>(enumerate, GetFilDirParms)"| J{"dcache_rlen ≥ 0?"}
+    A["ad_metadata_cached()<br/><i>ad_cache.c</i>"]:::blue
+    A --> B{"strict mode?"}:::grey
+    B -->|"strict=true<br/>(rename, delete)"| C["ostat() file"]:::purple
+    C --> D{"ctime/inode match<br/>cached values?"}:::grey
+    D -->|Yes| E{"dcache_rlen ≥ 0?"}:::grey
+    D -->|No| F["dir_modify(DCMOD_STAT)<br/>Invalidate + re-stat"]:::red
+    F --> G["Fall through to disk read"]:::orange
+    E -->|Yes| H["ad_rebuild_from_cache()<br/>→ ad_cache_hits++"]:::green
+    E -->|"rlen = −2"| I["No AD exists<br/>→ ad_cache_no_ad++"]:::yellow
+    B -->|"strict=false<br/>(enumerate, GetFilDirParms)"| J{"dcache_rlen ≥ 0?"}:::grey
     J -->|Yes| H
     J -->|No| G
-    G --> K["ad_metadata() disk read<br/>→ ad_cache_misses++"]
-    K --> L["ad_store_to_cache()"]
-    style A fill:#74b9ff,color:#000,rx:10,ry:10
-    style B fill:#dfe6e9,color:#000,rx:10,ry:10
-    style C fill:#a29bfe,color:#000,rx:10,ry:10
-    style D fill:#dfe6e9,color:#000,rx:10,ry:10
-    style E fill:#dfe6e9,color:#000,rx:10,ry:10
-    style F fill:#ee5a5a,color:#000,rx:10,ry:10
-    style G fill:#ff9f43,color:#000,rx:10,ry:10
-    style H fill:#55efc4,color:#000,rx:10,ry:10
-    style I fill:#ffeaa7,color:#000,rx:10,ry:10
-    style J fill:#dfe6e9,color:#000,rx:10,ry:10
-    style K fill:#fab1a0,color:#000,rx:10,ry:10
-    style L fill:#55efc4,color:#000,rx:10,ry:10
+    G --> K["ad_metadata() disk read<br/>→ ad_cache_misses++"]:::salmon
+    K --> L["ad_store_to_cache()"]:::green
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#333,rx:10,ry:10
+    classDef grey fill:#dfe6e9,stroke:#333,rx:10,ry:10
+    classDef salmon fill:#fab1a0,stroke:#333,rx:10,ry:10
+    classDef red fill:#ee5a5a,stroke:#333,rx:10,ry:10
+    classDef orange fill:#ff9f43,stroke:#333,rx:10,ry:10
 ```
 
 ### Tier 2: Resource Fork Data Cache (rfork cache)
