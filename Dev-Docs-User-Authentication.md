@@ -760,7 +760,7 @@ afppasswd
 
 ### Transport Encryption
 
-DHX and DHX2 protect the password during authentication, but **all subsequent AFP traffic is unencrypted** unless DSI-level encryption is used. For full transport security, tunnel AFP over SSH or use a VPN.
+DHX and DHX2 protect the password during the authentication exchange, but **all subsequent AFP traffic is unencrypted**. Netatalk's DSI (Data Stream Interface) does not provide transport-level encryption. For full transport security, tunnel AFP over SSH or use a VPN.
 
 ### Recommendations
 
