@@ -2,842 +2,656 @@
 
 ## Overview
 
-The CNID (Catalog Node ID) system is a critical component of Netatalk that provides persistent file and directory identification. It solves the fundamental problem of maintaining stable file references across filesystem operations like renames, moves, and remounts, which is essential for AFP clients that expect files to maintain their identity. A notable example is Classic Mac OS aliases.
+The CNID (Catalog Node ID) system provides persistent file and directory identification for Netatalk. AFP clients expect files to maintain stable identity across filesystem operations like renames, moves, and remounts — essential for Classic Mac OS aliases and modern Finder references. CNIDs map each file and directory to a unique 32-bit integer that persists independently of the underlying inode or pathname.
 
-### Implementation Files
+### Key Constants
 
-- `include/atalk/cnid.h` - CNID system interface definitions and structures
-- `libatalk/cnid/` - CNID backend implementations directory
-- `etc/cnid_dbd/` - CNID database daemon implementation
-- `etc/cnid_metad/` - CNID metadata coordinator daemon
-- `libatalk/cnid/cnid_init.c` - CNID system initialization and module management
-
-## Pluggable Architecture
-
-The CNID system is built on a sophisticated pluggable architecture that allows different backend implementations while providing a consistent interface to AFP operations.
-
-### Implementation Files
-
-- `libatalk/cnid/cnid_init.c` - Module registration and backend discovery
-- `include/atalk/cnid.h` - Plugin interface definitions
-- `libatalk/cnid/dbd/` - Berkeley DB backend implementation (if enabled)
-- `libatalk/cnid/mysql/` - MySQL backend implementation (if enabled)
-- `libatalk/cnid/sqlite/` - SQLite backend implementation (if enabled)
-
-### CNID Module System
+Defined in [`include/atalk/cnid.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid.h):
 
 ```c
-/*
- * CNID module - represents particular CNID implementation
- */
+#define CNID_INVALID   0        /* Not a valid CNID */
+#define CNID_START     17       /* First assignable ID (1–16 reserved by AFP spec) */
+
+#define CNID_ERR_PARAM 0x80000001   /* Bad parameter */
+#define CNID_ERR_PATH  0x80000002   /* Path too long or inaccessible */
+#define CNID_ERR_DB    0x80000003   /* Database error */
+#define CNID_ERR_CLOSE 0x80000004   /* Database was not open */
+#define CNID_ERR_MAX   0x80000005   /* CNID space exhausted */
+```
+
+### Architecture Summary
+
+The CNID system is built on a **pluggable dispatch architecture**. Three backends are available:
+
+| Backend | Module Name | Storage | Daemon Required | Notes |
+|---------|-------------|---------|-----------------|-------|
+| **SQLite** | `sqlite` | Embedded `.sqlite` file | None (in-process) | **Default** |
+| **MySQL** | `mysql` | MySQL server | None (in-process) | Highest performance, Setup required |
+| **BDB** (Berkeley DB) | `dbd` | On-disk BDB files | `cnid_metad` → `cnid_dbd` | Most mature, slowest |
+
+```mermaid
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
+graph TB
+    subgraph "AFP Operations"
+        A["cnid_add()"]:::blue
+        B["cnid_get()"]:::blue
+        C["cnid_lookup()"]:::blue
+        D["cnid_resolve()"]:::blue
+        E["cnid_update()"]:::blue
+        F["cnid_delete()"]:::blue
+        G["cnid_find()"]:::blue
+    end
+
+    subgraph "Dispatch Layer"
+        H["cnid_db function pointers"]:::purple
+        I["cnid_init() / cnid_register()"]:::purple
+    end
+
+    subgraph "Backends"
+        K["sqlite — Embedded SQLite (default)"]:::yellow
+        L["mysql — Remote MySQL"]:::salmon
+        J["dbd — BDB via cnid_dbd daemon"]:::green
+    end
+
+    A & B & C & D & E & F & G --> H
+    I --> K & L & J
+    H --> K & L & J
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#333,rx:10,ry:10
+    classDef salmon fill:#fab1a0,stroke:#333,rx:10,ry:10
+```
+
+---
+
+## CNID Dispatch Layer
+
+### Module Registration
+
+Backend registration uses a linked list of `_cnid_module` entries. At startup, `cnid_init()` in [`libatalk/cnid/cnid_init.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/cnid/cnid_init.c) registers all compile-time-enabled backends via `cnid_register()`:
+
+```c
 struct _cnid_module {
-    char *name;                          // Module name (e.g., "dbd", "mysql", "sqlite")
-    struct list_head db_list;            // Bidirectional list for module management
-    struct _cnid_db *(*cnid_open)(struct cnid_open_args *args);  // Open function
-    uint32_t flags;                      // Module-specific capability flags
+    char *name;                                              /* "dbd", "sqlite", "mysql" */
+    struct list_head db_list;                                 /* Bidirectional linked list */
+    struct _cnid_db *(*cnid_open)(struct cnid_open_args *args); /* Backend open function */
+    uint32_t flags;                                          /* Capability flags */
 };
 ```
 
-### CNID Database Abstraction
+Each backend defines a static module instance:
+- **SQLite**: `cnid_sqlite_module` in [`libatalk/cnid/sqlite/cnid_sqlite.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/cnid/sqlite/cnid_sqlite.c) — `{ "sqlite", {NULL,NULL}, cnid_sqlite_open, 0 }`
+- **MySQL**: `cnid_mysql_module` in [`libatalk/cnid/mysql/cnid_mysql.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/cnid/mysql/cnid_mysql.c) — `{ "mysql", {NULL,NULL}, cnid_mysql_open, 0 }`
+- **BDB**: `cnid_dbd_module` in [`libatalk/cnid/dbd/cnid_dbd.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/cnid/dbd/cnid_dbd.c) — `{ "dbd", {NULL,NULL}, cnid_dbd_open, 0 }`
 
-The core abstraction layer uses function pointers for complete backend independence:
+Conditional compilation guards in `cnid_init()`:
+
+```c
+void cnid_init(void)
+{
+#ifdef CNID_BACKEND_DBD
+    cnid_register(&cnid_dbd_module);
+#endif
+#ifdef CNID_BACKEND_MYSQL
+    cnid_register(&cnid_mysql_module);
+#endif
+#ifdef CNID_BACKEND_SQLITE
+    cnid_register(&cnid_sqlite_module);
+#endif
+}
+```
+
+### The cnid_db Abstraction
+
+Every open volume gets a `cnid_db` instance (defined in [`include/atalk/cnid.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid.h)) populated by the backend's `cnid_open` function. Operations dispatch through function pointers:
 
 ```c
 typedef struct _cnid_db {
-    uint32_t      cnid_db_flags;         // Backend capability flags
-    struct vol   *cnid_db_vol;           // Associated volume
-    void         *cnid_db_private;       // Backend-specific data
+    uint32_t      cnid_db_flags;       /* CNID_FLAG_PERSISTENT | CNID_FLAG_LAZY_INIT etc. */
+    struct vol   *cnid_db_vol;         /* Associated volume */
+    void         *cnid_db_private;     /* Backend-specific state */
 
-    // Core operations (function pointers for pluggability)
-    cnid_t (*cnid_add)(struct _cnid_db *cdb, const struct stat *st, cnid_t did,
-                       const char *name, size_t, cnid_t hint);
-    int (*cnid_delete)(struct _cnid_db *cdb, cnid_t id);
+    /* Operation function pointers */
+    cnid_t (*cnid_add)(struct _cnid_db *cdb, const struct stat *st,
+                       cnid_t did, const char *name, size_t, cnid_t hint);
+    int    (*cnid_delete)(struct _cnid_db *cdb, cnid_t id);
     cnid_t (*cnid_get)(struct _cnid_db *cdb, cnid_t did, const char *name, size_t);
     cnid_t (*cnid_lookup)(struct _cnid_db *cdb, const struct stat *st,
                           cnid_t did, const char *name, size_t);
     cnid_t (*cnid_nextid)(struct _cnid_db *cdb);
-    char *(*cnid_resolve)(struct _cnid_db *cdb, cnid_t *id, void *buffer, size_t len);
-    int (*cnid_update)(struct _cnid_db *cdb, cnid_t id, const struct stat *st,
-                       cnid_t did, const char *name, size_t len);
-    void (*cnid_close)(struct _cnid_db *cdb);
-    int (*cnid_getstamp)(struct _cnid_db *cdb, void *buffer, const size_t len);
+    char  *(*cnid_resolve)(struct _cnid_db *cdb, cnid_t *id, void *buffer, size_t len);
+    int    (*cnid_update)(struct _cnid_db *cdb, cnid_t id, const struct stat *st,
+                          cnid_t did, const char *name, size_t len);
+    void   (*cnid_close)(struct _cnid_db *cdb);
+    int    (*cnid_getstamp)(struct _cnid_db *cdb, void *buffer, const size_t len);
     cnid_t (*cnid_rebuild_add)(struct _cnid_db *, const struct stat *, cnid_t,
                                const char *, size_t, cnid_t);
-    int (*cnid_find)(struct _cnid_db *cdb, const char *name, size_t namelen,
-                     void *buffer, size_t buflen);
-    int (*cnid_wipe)(struct _cnid_db *cdb);
+    int    (*cnid_find)(struct _cnid_db *cdb, const char *name, size_t namelen,
+                        void *buffer, size_t buflen);
+    int    (*cnid_wipe)(struct _cnid_db *cdb);
 } cnid_db;
 ```
 
-### CNID Backend Capability Flags
+### Backend Capability Flags
+
+Defined in [`include/atalk/cnid.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid.h):
+
+| Flag | Value | Meaning |
+|------|-------|---------|
+| `CNID_FLAG_PERSISTENT` | `0x01` | Backend implements DID persistence |
+| `CNID_FLAG_MANGLING` | `0x02` | Has name mangling feature |
+| `CNID_FLAG_SETUID` | `0x04` | Set db owner to parent folder owner |
+| `CNID_FLAG_BLOCK` | `0x08` | Block signals in update |
+| `CNID_FLAG_NODEV` | `0x10` | Don't use device number, only inode |
+| `CNID_FLAG_LAZY_INIT` | `0x20` | Supports lazy initialization |
+| `CNID_FLAG_INODE` | `0x80` | In `cnid_add` the inode is authoritative |
+
+All three backends set `CNID_FLAG_PERSISTENT | CNID_FLAG_LAZY_INIT` at open time.
+
+### Open Args
+
+Passed from `cnid_open()` to each backend's open function via `cnid_open_args`:
 
 ```c
-/* CNID object flags */
-#define CNID_FLAG_PERSISTENT   0x01      // Implements DID persistence
-#define CNID_FLAG_MANGLING     0x02      // Has name mangling feature
-#define CNID_FLAG_SETUID       0x04      // Set db owner to parent folder owner
-#define CNID_FLAG_BLOCK        0x08      // Block signals in update
-#define CNID_FLAG_NODEV        0x10      // Don't use device number only inode
-#define CNID_FLAG_LAZY_INIT    0x20      // Supports lazy initialization
-#define CNID_FLAG_INODE        0x80      // In cnid_add the inode is authoritative
+struct cnid_open_args {
+    uint32_t cnid_args_flags;
+    struct vol *cnid_args_vol;
+};
 ```
 
-### CNID Constants and Error Codes
+---
+
+## SQLite Backend (Default)
+
+The SQLite backend ([`libatalk/cnid/sqlite/cnid_sqlite.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/cnid/sqlite/cnid_sqlite.c)) runs **in-process** within each afpd child, eliminating the daemon overhead. It is the **default CNID backend**. The private state is `CNID_sqlite_private` (defined in [`include/atalk/cnid_sqlite_private.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid_sqlite_private.h)):
 
 ```c
-#define CNID_INVALID   0        // Invalid CNID value
-#define CNID_START     17       // First valid ID (IDs 1-16 reserved)
-
-// Error codes
-#define CNID_ERR_PARAM 0x80000001   // Parameter error
-#define CNID_ERR_PATH  0x80000002   // Path error
-#define CNID_ERR_DB    0x80000003   // Database error
-#define CNID_ERR_CLOSE 0x80000004   // Database was not open
-#define CNID_ERR_MAX   0x80000005   // Maximum error code
+typedef struct CNID_sqlite_private {
+    struct vol *vol;
+    uint32_t cnid_sqlite_flags;          /* CNID_SQLITE_FLAG_DEPLETED */
+    sqlite3 *cnid_sqlite_con;            /* SQLite connection */
+    char *cnid_sqlite_voluuid_str;       /* Volume UUID (dashes stripped) */
+    cnid_t cnid_sqlite_hint;             /* CNID hint from AppleDouble */
+    sqlite3_stmt *cnid_lookup_stmt;      /* Prepared: lookup by did+name OR dev+ino */
+    sqlite3_stmt *cnid_add_stmt;         /* Prepared: INSERT without explicit Id */
+    sqlite3_stmt *cnid_put_stmt;         /* Prepared: INSERT with explicit Id (hint) */
+    sqlite3_stmt *cnid_get_stmt;         /* Prepared: SELECT by did+name */
+    sqlite3_stmt *cnid_resolve_stmt;     /* Prepared: SELECT by Id */
+    sqlite3_stmt *cnid_delete_stmt;      /* Prepared: DELETE by Id */
+    sqlite3_stmt *cnid_getstamp_stmt;    /* Prepared: get stamp from volumes table */
+    sqlite3_stmt *cnid_find_stmt;        /* Prepared: search by LIKE pattern */
+} CNID_sqlite_private;
 ```
 
-### Backend Registration System
+### Schema
+
+**Database location**: `<v_dbpath>/<vol_localname>.sqlite` (or `<statedir>CNID/<vol_localname>/<vol_localname>.sqlite`). Created with WAL journal mode and `PRAGMA synchronous=NORMAL`.
+
+**volumes table** (shared across volumes in the same db file):
+
+```sql
+CREATE TABLE IF NOT EXISTS volumes (
+    VolUUID   CHAR(32) PRIMARY KEY,
+    VolPath   TEXT(4096),
+    Stamp     BINARY(8),
+    Depleted  INT
+);
+CREATE INDEX IF NOT EXISTS idx_volpath ON volumes(VolPath);
+```
+
+**Per-volume CNID table** (named by stripped volume UUID):
+
+```sql
+CREATE TABLE IF NOT EXISTS "<voluuid>" (
+    Id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name     VARCHAR(255) NOT NULL,
+    Did      INTEGER NOT NULL,
+    DevNo    INTEGER NOT NULL,
+    InodeNo  INTEGER NOT NULL,
+    UNIQUE (Did, Name),
+    UNIQUE (DevNo, InodeNo)
+);
+```
+
+The `AUTOINCREMENT` sequence starts at 16 (reserved CNIDs 1–16 per AFP spec). When the CNID space overflows `UINT32_MAX`, the backend sets `CNID_SQLITE_FLAG_DEPLETED`, truncates the table, resets the sequence to 16, and ignores future CNID hints from AppleDouble files.
+
+### Advantages and Limitations
+
+**Advantages**: No daemon processes, simple deployment, WAL mode provides concurrent read access, automatic recovery.
+
+**Limitations**: File-level locking limits write concurrency to one afpd process at a time (mitigated by `sqlite3_busy_timeout` of 2000ms). `cnid_sqlite_rebuild_add()` is not supported — returns `CNID_INVALID`.
+
+---
+
+## MySQL Backend
+
+The MySQL backend ([`libatalk/cnid/mysql/cnid_mysql.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/cnid/mysql/cnid_mysql.c)) also runs **in-process**, connecting to a remote MySQL server. It is the **preferred backend** for multi-server deployments requiring true concurrent access. The private state is `CNID_mysql_private` (defined in [`include/atalk/cnid_mysql_private.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid_mysql_private.h)):
 
 ```c
-// Initialize the CNID backend system
-void cnid_init(void);
-
-// Register new CNID backend module
-void cnid_register(struct _cnid_module *module);
-
-// Open CNID database for volume
-struct _cnid_db *cnid_open(struct vol *vol, char *type, int flags);
+typedef struct CNID_mysql_private {
+    struct vol *vol;
+    uint32_t      cnid_mysql_flags;       /* CNID_MYSQL_FLAG_DEPLETED */
+    MYSQL        *cnid_mysql_con;         /* MySQL connection */
+    char         *cnid_mysql_voluuid_str; /* Volume UUID (dashes stripped) */
+    cnid_t        cnid_mysql_hint;        /* CNID hint from AppleDouble */
+    MYSQL_STMT   *cnid_lookup_stmt;       /* Prepared: lookup */
+    MYSQL_STMT   *cnid_add_stmt;          /* Prepared: INSERT without Id */
+    MYSQL_STMT   *cnid_put_stmt;          /* Prepared: INSERT with Id (hint) */
+} CNID_mysql_private;
 ```
 
-## Architecture
+### Schema
 
-The Netatalk CNID scheme can operate in two ways: either directly as a statically linked library in libatalk (e.g. MySql, SQLite), or orchestrated in a two-tier arcitecture where the Database Daemon manages database reads and writes over the DBD wire protocol (e.g. Berkeley DB).
+**volumes table**:
 
-See the [CNID developer docs](https://netatalk.io/developer/md_developer_2cnid) and [cnid.lua](https://github.com/Netatalk/netatalk/blob/main/contrib/scripts/cnid.lua) Wireshark extension for more details.
+```sql
+CREATE TABLE IF NOT EXISTS volumes (
+    VolUUID  CHAR(32) PRIMARY KEY,
+    VolPath  TEXT(4096),
+    Stamp    BINARY(8),
+    Depleted INT,
+    INDEX(VolPath(64))
+);
+```
 
-### Two-Tier Database Daemon Architecture
+**Per-volume CNID table** (named by stripped volume UUID):
+
+```sql
+CREATE TABLE IF NOT EXISTS `<voluuid>` (
+    Id       BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+    Name     VARCHAR(255) NOT NULL,
+    Did      INT UNSIGNED NOT NULL,
+    DevNo    BIGINT UNSIGNED NOT NULL,
+    InodeNo  BIGINT UNSIGNED NOT NULL,
+    UNIQUE DidName(Did, Name),
+    UNIQUE DevIno(DevNo, InodeNo)
+) AUTO_INCREMENT=17;
+```
+
+### Connection Management
+
+`cnid_mysql_open()` configures:
+- `MYSQL_OPT_RECONNECT` enabled
+- 30-second connect/read/write timeouts
+- `utf8mb4` charset for UTF-8 volumes
+- `TCP_NODELAY` for TCP connections (reduced latency)
+- `CLIENT_MULTI_STATEMENTS` for transactional wipe operations
+
+On `CR_SERVER_LOST`, prepared statements are automatically re-initialized.
+
+### Advantages and Limitations
+
+**Advantages**: Centralized database for multi-server deployments, true concurrent access, proven durability, network-accessible.
+
+**Limitations**: External MySQL server dependency, network latency, `cnid_mysql_rebuild_add()` not supported. Uses raw `mysql_query()` for get/resolve/delete/find (not prepared statements for those operations).
+
+---
+
+## BDB Backend (Legacy)
+
+The BDB backend uses a **two-tier daemon architecture** where database access is managed by dedicated per-volume daemon processes, orchestrated by a coordinator daemon. It is the most mature backend but also the slowest due to the inter-process communication overhead.
+
+### Key Source Files
+
+| Component | File |
+|-----------|------|
+| Metadata coordinator | [`etc/cnid_dbd/cnid_metad.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/cnid_metad.c) |
+| Per-volume daemon | [`etc/cnid_dbd/main.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/main.c) |
+| BDB interface layer | [`etc/cnid_dbd/dbif.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/dbif.c), [`etc/cnid_dbd/dbif.h`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/dbif.h) |
+| IPC communication | [`etc/cnid_dbd/comm.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/comm.c), [`etc/cnid_dbd/comm.h`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/comm.h) |
+| Wire format packing | [`etc/cnid_dbd/pack.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/pack.c), [`etc/cnid_dbd/pack.h`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/pack.h) |
+| Unix socket handling | [`etc/cnid_dbd/usockfd.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/usockfd.c) |
+| Database parameters | [`etc/cnid_dbd/db_param.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/db_param.c), [`etc/cnid_dbd/db_param.h`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/db_param.h) |
+| Client-side library | [`libatalk/cnid/dbd/cnid_dbd.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/cnid/dbd/cnid_dbd.c), [`libatalk/cnid/dbd/cnid_dbd.h`](https://github.com/Netatalk/netatalk/blob/main/libatalk/cnid/dbd/cnid_dbd.h) |
+
+### Connection Flow
 
 ```mermaid
-graph TB
-    subgraph "AFP Clients"
-        A[AFP Client 1]
-        B[AFP Client 2]
-        C[AFP Client N]
-    end
-    
-    subgraph "AFP Layer"
-        D[afpd Process 1]
-        E[afpd Process 2]
-        F[afpd Process N]
-    end
-    
-    subgraph "CNID Coordination Layer"
-        G[cnid_metad - Metadata Coordinator]
-    end
-    
-    subgraph "CNID Database Layer"
-        H[cnid_dbd - Database Daemon]
-        I[Berkeley DB Files]
-    end
-    
-    subgraph "Filesystem"
-        J[Unix Filesystem]
-        K[Volume Root]
-    end
-    
-    A --> D
-    B --> E
-    C --> F
-    D --> G
-    E --> G
-    F --> G
-    G --> H
-    H --> I
-    H --> J
-    I --> K
-```
-
-### Database Daemon Operational Flow
-
-The Database Daemon CNID system processes requests through a sophisticated 3-tier message passing architecture:
-
-```mermaid
+%%{ init: { 'themeVariables': { 'fontSize': '14px' } } }%%
 sequenceDiagram
-    participant AFP as afpd Process
-    participant Meta as cnid_metad
-    participant DB as cnid_dbd
-    participant BDB as Berkeley DB
-    participant FS as Unix Filesystem
-    
-    Note over AFP,FS: CNID Lookup Operation
-    
-    AFP->>Meta: CNID Request (lookup by path)
-    Meta->>DB: Route to appropriate volume daemon
-    DB->>BDB: Database lookup by path hash
-    BDB-->>DB: CNID + metadata
-    DB-->>Meta: Operation result
-    Meta-->>AFP: CNID response
-    AFP->>FS: Use CNID for file operations
-    
-    Note over AFP,FS: CNID Add Operation
-    
-    AFP->>Meta: CNID Request (add new file)
-    Meta->>DB: Route to volume daemon
-    DB->>BDB: Generate new CNID
-    DB->>BDB: Insert CNID record
-    DB->>FS: Verify file still exists
-    FS-->>DB: File confirmation
-    BDB-->>DB: Insert success
-    DB-->>Meta: New CNID assigned
-    Meta-->>AFP: CNID creation result
-    
-    Note over AFP,FS: CNID Update Operation
-    
-    AFP->>Meta: CNID Request (update metadata)
-    Meta->>DB: Route to volume daemon
-    DB->>BDB: Update existing record
-    DB->>FS: Verify file properties
-    FS-->>DB: File status
-    BDB-->>DB: Update success
-    DB-->>Meta: Update result
-    Meta-->>AFP: Update confirmation
-    
-    Note over Meta: Handles multiplexing & coordination
-    Note over DB: Per-volume database daemon
-    Note over BDB: Pluggable backend (dbd/mysql/sqlite)
+    participant A as afpd child
+    participant M as cnid_metad
+    participant D as cnid_dbd
+    participant B as Berkeley DB
+
+    Note over A,M: 1. TCP connection to cnid_metad
+    A->>M: Connect (vol_name, vol_path, username)
+    Note over M,D: 2. Fork cnid_dbd if needed
+    M->>D: fork+exec cnid_dbd -p path -t ctrlfd -l clntfd
+    Note over M,D: 3. Pass client fd via socketpair
+    M->>D: send_fd(control_fd, rqstfd)
+    Note over A,D: 4. Direct TCP communication
+    A->>D: CNID request (struct cnid_dbd_rqst)
+    D->>B: dbif_get / dbif_put / dbif_del
+    B-->>D: Result
+    D-->>A: CNID reply (struct cnid_dbd_rply)
 ```
 
-### CNID Backend Plugin Architecture
+### cnid_metad — Metadata Coordinator
 
-The pluggable backend system allows different database implementations while maintaining a consistent API:
+[`etc/cnid_dbd/cnid_metad.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/cnid_metad.c) is the entry point for the metadata coordinator daemon. Key aspects:
 
-```mermaid
-graph TB
-    subgraph "CNID API Layer"
-        A[cnid_open]
-        B[cnid_add]
-        C[cnid_get]
-        D[cnid_lookup]
-        E[cnid_resolve]
-        F[cnid_update]
-        G[cnid_delete]
-    end
-    
-    subgraph "Backend Registration"
-        H[cnid_init - System Init]
-        I[cnid_register - Module Registration]
-        J[Module Discovery]
-    end
-    
-    subgraph "Backend Implementations"
-        K["dbd Backend<br/>Berkeley DB<br/>Local files"]
-        L["mysql Backend<br/>MySQL Database<br/>Network storage"]
-        M["sqlite Backend<br/>SQLite Database<br/>Embedded storage"]
-    end
-    
-    subgraph "Backend Operations"
-        N[Function Pointers<br/>cnid_add, cnid_get, etc.]
-        O[Backend-specific Data<br/>cnid_db_private]
-        P[Capability Flags<br/>PERSISTENT, MANGLING, etc.]
-    end
-    
-    A --> N
-    B --> N
-    C --> N
-    D --> N
-    E --> N
-    F --> N
-    G --> N
-    
-    H --> I
-    I --> J
-    J --> K
-    J --> L
-    J --> M
-    
-    K --> N
-    L --> N
-    M --> N
-    
-    N --> O
-    N --> P
-```
+**Listening**: Binds a TCP socket on the address configured by `cnid listen` in `afp.conf` (default `localhost:4700`). Uses `tsockfd_create()` from [`etc/cnid_dbd/usockfd.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/usockfd.c) for socket setup.
 
-### CNID Error Handling and Recovery
-
-```mermaid
-stateDiagram-v2
-    [*] --> Normal
-    Normal --> DatabaseError: DB operation fails
-    Normal --> PathError: Invalid path
-    Normal --> ParameterError: Bad parameters
-    
-    DatabaseError --> Recovery: Retry operation
-    Recovery --> Normal: Success
-    Recovery --> Fatal: Max retries exceeded
-    
-    PathError --> Validation: Check filesystem
-    Validation --> Normal: Path valid
-    Validation --> Fatal: Path inaccessible
-    
-    ParameterError --> Normal: Parameter correction
-    
-    Fatal --> Disconnect: Close database
-    Disconnect --> [*]: Cleanup complete
-    
-    Note right of DatabaseError: CNID_ERR_DB<br/>0x80000003
-    Note right of PathError: CNID_ERR_PATH<br/>0x80000002
-    Note right of ParameterError: CNID_ERR_PARAM<br/>0x80000001
-```
-
-## Database Daemon Core Components
-
-### Implementation Files
-
-- `etc/cnid_metad/cnid_metad.c` - Metadata coordinator daemon main implementation
-- `etc/cnid_dbd/cnid_dbd.c` - Database daemon main implementation
-- `libatalk/cnid/dbd/cnid_dbd.c` - Berkeley DB backend implementation
-- `libatalk/cnid/dbd/dbif.c` - Database interface layer
-
-### 1. cnid_metad - Metadata Coordinator
-
-The metadata daemon serves as the coordination point for all CNID operations:
-
-**Implementation Files:**
-
-- `etc/cnid_metad/cnid_metad.c` - Main metadata daemon implementation
-- `etc/cnid_metad/cnid_metad.h` - Metadata daemon structures and definitions
-- `libatalk/util/server_child.c` - Child process management utilities
-
-#### Responsibilities
-
-- **Process Management**: Spawns and manages `cnid_dbd` processes
-- **Request Routing**: Routes CNID requests to appropriate database daemons
-- **Connection Multiplexing**: Handles multiple AFP daemon connections
-- **Resource Management**: Manages database daemon lifecycle
-
-#### Process Architecture
+**Volume tracking**: Maintains a static array of `struct server` entries (up to `MAXVOLS` = 4096):
 
 ```c
-// Metadata daemon state
-struct cnid_metad_state {
-    int listen_fd;              // Unix domain socket for AFP connections
-    struct pollfd *pollfds;     // Poll descriptors for connections
-    int max_connections;        // Maximum concurrent connections
-    
-    // Database daemon management
-    struct {
-        pid_t pid;              // Database daemon PID
-        char *volume_path;      // Associated volume path
-        time_t last_activity;   // Last request timestamp
-        int active_connections; // Number of active AFP connections
-    } dbd_processes[MAX_VOLUMES];
-    
-    // Configuration
-    char *config_dir;           // Configuration directory
-    uid_t db_uid;              // Database daemon user ID
-    gid_t db_gid;              // Database daemon group ID
+struct server {
+    char *v_path;       /* Volume path */
+    pid_t pid;          /* cnid_dbd PID (0 if not running) */
+    time_t tm;          /* Last respawn timestamp */
+    unsigned int count; /* Respawn count within TESTTIME window */
+    int control_fd;     /* Socketpair fd to child cnid_dbd */
 };
 ```
 
-### 2. cnid_dbd - Database Daemon
+**Spawn logic**: `maybe_start_dbd()` either passes the new client fd to an existing `cnid_dbd` via `send_fd()`, or forks a new `cnid_dbd` process. Respawn rate limiting prevents crash loops (`MAXSPAWN` = 3 within `TESTTIME` = 10 seconds).
 
-Each volume has a dedicated database daemon that provides:
+**Child reaping**: SIGCHLD handler sets a flag; the main loop calls `waitpid(-1, &status, WNOHANG)` and clears the corresponding `srv[]` slot.
 
-**Implementation Files:**
+### cnid_dbd — Per-Volume Database Daemon
 
-- `etc/cnid_dbd/cnid_dbd.c` - Main database daemon implementation
-- `etc/cnid_dbd/db_param.c` - Database parameter management
-- `etc/cnid_dbd/dbif.c` - Database interface layer
-- `etc/cnid_dbd/dbd.h` - Database daemon definitions
-- `etc/cnid_dbd/pack.c` - Data serialization utilities
+[`etc/cnid_dbd/main.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/main.c) implements the per-volume daemon:
 
-#### Core Functions
+1. **Startup**: Parses `-F` (config), `-p` (volume path), `-t` (control fd), `-l` (client fd), `-u` (username). Loads volume config, opens BDB environment with recovery.
 
-- **CNID Assignment**: Generates unique identifiers for files/directories
-- **Path Resolution**: Converts file paths to CNIDs and vice versa
-- **Database Maintenance**: Handles Berkeley DB operations and maintenance
-- **Transaction Management**: Ensures database consistency and recovery
+2. **Database open**: `open_db()` acquires an exclusive lock on `<dbpath>/.AppleDB/lock`, then calls `dbif_init()` and `dbif_env_open()` (see [`etc/cnid_dbd/dbif.h`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/dbif.h)) with `DB_CREATE | DB_INIT_LOG | DB_INIT_MPOOL | DB_INIT_LOCK | DB_INIT_TXN | DB_RECOVER`.
 
-#### Database Schema
+3. **Request loop**: `loop()` uses `comm_rcv()` (in [`etc/cnid_dbd/comm.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/comm.c)) with `pselect()` to wait for requests, dispatching to the appropriate `dbd_*` handler:
 
 ```c
-// CNID database record structure
-struct cnid_record {
-    cnid_t cnid;                // Unique catalog node ID
-    cnid_t parent_did;          // Parent directory ID
-    char *name;                 // Filename (Mac format)
-    dev_t dev;                  // Device number
-    ino_t ino;                  // Inode number
-    uint32_t type;              // File type
-    uint32_t creator;           // File creator
-    time_t ctime;               // Creation time
-    time_t mtime;               // Modification time
-};
+switch (rqst.op) {
+    case CNID_DBD_OP_ADD:        ret = dbd_add(dbd, &rqst, &rply);        break;
+    case CNID_DBD_OP_GET:        ret = dbd_get(dbd, &rqst, &rply);        break;
+    case CNID_DBD_OP_RESOLVE:    ret = dbd_resolve(dbd, &rqst, &rply);    break;
+    case CNID_DBD_OP_LOOKUP:     ret = dbd_lookup(dbd, &rqst, &rply);     break;
+    case CNID_DBD_OP_UPDATE:     ret = dbd_update(dbd, &rqst, &rply);     break;
+    case CNID_DBD_OP_DELETE:     ret = dbd_delete(dbd, &rqst, &rply, DBIF_CNID); break;
+    case CNID_DBD_OP_GETSTAMP:   ret = dbd_getstamp(dbd, &rqst, &rply);   break;
+    case CNID_DBD_OP_REBUILD_ADD:ret = dbd_rebuild_add(dbd, &rqst, &rply); break;
+    case CNID_DBD_OP_SEARCH:     ret = dbd_search(dbd, &rqst, &rply);     break;
+    case CNID_DBD_OP_WIPE:       ret = reinit_db();                        break;
+}
 ```
 
-### 3. Berkeley DB Backend
+4. **Transaction management**: Uses AUTO_COMMIT for reads. Writes trigger a transaction via `dbif_txn_begin()`. After each request, either `dbif_txn_commit()` or `dbif_txn_abort()` is called based on the handler's return code.
 
-Netatalk uses Berkeley DB for CNID storage with multiple database files:
+5. **Checkpointing**: `dbif_txn_checkpoint()` is called both on a timer (`flush_interval`, default 1800s) and after a write count threshold (`flush_frequency`, default 1000).
 
-**Implementation Files:**
+6. **Idle timeout**: Exits cleanly after `idle_timeout` seconds (default 600) with no active connections.
 
-- `libatalk/cnid/dbd/cnid_dbd.c` - Berkeley DB backend implementation
-- `libatalk/cnid/dbd/dbif.c` - Database interface and transaction management
-- `etc/cnid_dbd/db_param.c` - Berkeley DB configuration parameters
-- `bin/cnid/cnid_index.c` - Database indexing utilities
-- `bin/cnid/dbd.c` - Database maintenance tools
+### Client-Side Library
 
-#### Database Files
+[`libatalk/cnid/dbd/cnid_dbd.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/cnid/dbd/cnid_dbd.c) implements the afpd-side client that talks to `cnid_dbd`. The private state is `CNID_bdb_private` (defined in [`include/atalk/cnid_bdb_private.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid_bdb_private.h)):
 
-- **`cnid2.db`**: Main CNID-to-metadata mapping
-- **`devino.db`**: Device/inode to CNID mapping  
-- **`didname.db`**: Directory ID + name to CNID mapping
-- **`shortname.db`**: Short name (8.3) to CNID mapping
+```c
+typedef struct CNID_bdb_private {
+    struct vol *vol;
+    int       fd;               /* TCP socket to cnid_dbd */
+    char      stamp[ADEDLEN_PRIVSYN]; /* DB timestamp */
+    char      *client_stamp;
+    size_t    stamp_size;
+    int       notfirst;         /* Reconnect indicator */
+    int       changed;          /* Stamp changed */
+} CNID_bdb_private;
+```
 
-#### Database Organization
+Connection flow:
+1. `init_tsock()` connects to `cnid_metad` via TCP (`vol->v_cnidserver`:`vol->v_cnidport`), sends volume name, path, and username as opening handshake.
+2. `transmit()` handles send/receive with automatic reconnection on failure (up to `MAX_DELAY` = 20 seconds).
+3. `dbd_rpc()` sends a `cnid_dbd_rqst` header optionally followed by name data, then reads back a `cnid_dbd_rply`.
+
+### BDB Wire Protocol
+
+#### Request/Response Format
+
+The wire protocol uses raw struct transmission with optional trailing name data.
+
+**Request** (`struct cnid_dbd_rqst` in [`include/atalk/cnid_bdb_private.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid_bdb_private.h)):
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `op` | `int` | Operation code (`CNID_DBD_OP_*`) |
+| `cnid` | `cnid_t` | CNID (network byte order) |
+| `dev` | `dev_t` | Device number |
+| `ino` | `ino_t` | Inode number |
+| `type` | `uint32_t` | 0=file, 1=directory |
+| `did` | `cnid_t` | Parent directory ID (network byte order) |
+| `name` | `const char *` | Not sent in struct (pointer) |
+| `namelen` | `size_t` | Length of trailing name data |
+
+The struct is sent first, then `namelen` bytes of name data follow.
+
+**Response** (`struct cnid_dbd_rply` in [`include/atalk/cnid_bdb_private.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid_bdb_private.h)):
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `result` | `int` | Result code (`CNID_DBD_RES_*`) |
+| `cnid` | `cnid_t` | Returned CNID |
+| `did` | `cnid_t` | Parent directory ID |
+| `name` | `char *` | Not sent in struct (pointer) |
+| `namelen` | `size_t` | Length of trailing name data |
+
+#### Operation Codes
+
+Defined in [`include/atalk/cnid_bdb_private.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid_bdb_private.h):
+
+| Code | Value | Description |
+|------|-------|-------------|
+| `CNID_DBD_OP_OPEN` | `0x01` | Open (no-op) |
+| `CNID_DBD_OP_CLOSE` | `0x02` | Close (no-op) |
+| `CNID_DBD_OP_ADD` | `0x03` | Add or lookup CNID |
+| `CNID_DBD_OP_GET` | `0x04` | Get CNID by did+name |
+| `CNID_DBD_OP_RESOLVE` | `0x05` | Resolve CNID to did+name |
+| `CNID_DBD_OP_LOOKUP` | `0x06` | Lookup by dev/ino AND did/name |
+| `CNID_DBD_OP_UPDATE` | `0x07` | Update metadata for existing CNID |
+| `CNID_DBD_OP_DELETE` | `0x08` | Delete by CNID |
+| `CNID_DBD_OP_GETSTAMP` | `0x0b` | Get database stamp |
+| `CNID_DBD_OP_REBUILD_ADD` | `0x0c` | Force-insert with specific CNID |
+| `CNID_DBD_OP_SEARCH` | `0x0d` | Search by name pattern |
+| `CNID_DBD_OP_WIPE` | `0x0e` | Delete and recreate database |
+
+#### Result Codes
+
+| Code | Value | Description |
+|------|-------|-------------|
+| `CNID_DBD_RES_OK` | `0x00` | Success |
+| `CNID_DBD_RES_NOTFOUND` | `0x01` | Entry not found |
+| `CNID_DBD_RES_ERR_DB` | `0x02` | Database error |
+| `CNID_DBD_RES_ERR_MAX` | `0x03` | CNID space exhausted |
+| `CNID_DBD_RES_ERR_DUPLCNID` | `0x04` | Duplicate CNID collision |
+
+#### Data Serialization
+
+`pack_cnid_data()` in [`etc/cnid_dbd/pack.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/pack.c) serializes request data into the BDB record format. The packed layout matches [`include/atalk/cnid_private.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid_private.h):
+
+| Offset | Length | Field |
+|--------|--------|-------|
+| 0 | 4 | CNID |
+| 4 | 8 | Device number (big-endian) |
+| 12 | 8 | Inode number (big-endian) |
+| 20 | 4 | Type (file=0, dir=1, network byte order) |
+| 24 | 4 | Parent DID (network byte order) |
+| 28 | variable | Name (NUL-terminated) |
+
+Total header: `CNID_HEADER_LEN` = 28 bytes.
+
+### BDB Database Schema
+
+The Berkeley DB environment lives in `<volume_dbpath>/.AppleDB/`. The `DBD` handle (defined in [`etc/cnid_dbd/dbif.h`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/dbif.h)) manages 4 BDB databases defined by `DBIF_DB_CNT` = 4:
+
+| Index | Constant | File | Type | Key → Data |
+|-------|----------|------|------|------------|
+| 0 | `DBIF_CNID` | `cnid2.db` | Primary (B-tree) | CNID → packed record |
+| 1 | `DBIF_IDX_DEVINO` | secondary | Secondary index | dev+ino → CNID |
+| 2 | `DBIF_IDX_DIDNAME` | secondary | Secondary index | did+name → CNID |
+| 3 | `DBIF_IDX_NAME` | secondary | Secondary index | lowercased name → CNID |
+
+Secondary indexes are generated by BDB callback functions in [`etc/cnid_dbd/pack.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/pack.c):
+- `devino()` — extracts dev+ino bytes from record
+- `didname()` — extracts did+name from record
+- `idxname()` — lowercases name via charset conversion
+
+#### Rootinfo Record
+
+A special record with key `ROOTINFO_KEY` (`"\0\0\0\0"`, defined in [`include/atalk/cnid_private.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid_private.h)) stores volume metadata in `cnid2.db`:
+
+| Offset | Length | Content |
+|--------|--------|---------|
+| 0 | 4 | Zero (CNID=0) |
+| 4 | 8 | DB stamp (`st_ctime` of database file) |
+| 12 | 8 | Unused |
+| 20 | 4 | Last used CNID (network byte order) |
+| 24 | 4 | Version (network byte order) |
+| 28 | 9 | `"RootInfo"` |
+
+CNID version history (from [`include/atalk/cnid_private.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/cnid_private.h)):
+- **Version 0**: up to Netatalk 2.1.x
+- **Version 1**: Netatalk 2.2+, added name index for `cnid_find`
 
 ```mermaid
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
 graph LR
-    subgraph "Berkeley DB Files"
-        A[cnid2.db<br/>CNID → Metadata]
-        B[devino.db<br/>dev:ino → CNID]
-        C[didname.db<br/>did:name → CNID]
-        D[shortname.db<br/>shortname → CNID]
+    subgraph "cnid2.db (Primary)"
+        A["CNID → {cnid, dev, ino, type, did, name}"]:::blue
+        R["0x00000000 → Rootinfo<br/>(stamp, last CNID, version)"]:::purple
     end
-    
+
+    subgraph "Secondary Indexes"
+        B["DBIF_IDX_DEVINO<br/>dev+ino → CNID"]:::green
+        C["DBIF_IDX_DIDNAME<br/>did+name → CNID"]:::green
+        D["DBIF_IDX_NAME<br/>lowername → CNID"]:::green
+    end
+
     subgraph "Lookup Patterns"
-        E[Path Resolution]
-        F[CNID Lookup]
-        G[Duplicate Detection]
-        H[Legacy Support]
+        E["cnid_resolve:<br/>CNID → did+name"]:::yellow
+        F["cnid_get:<br/>did+name → CNID"]:::yellow
+        G["cnid_lookup:<br/>dev/ino + did/name"]:::yellow
+        H["cnid_find:<br/>name pattern search"]:::yellow
     end
-    
-    E --> C
-    F --> A
-    G --> B
+
+    E --> A
+    F --> C
+    G --> B & C
     H --> D
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#333,rx:10,ry:10
 ```
 
-## CNID Operations
+#### BDB Operation Details
 
-### Implementation Files
+**`dbd_add()`** ([`etc/cnid_dbd/dbd_add.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/dbd_add.c)): First calls `dbd_lookup()` to check for existing entry. If not found, allocates a new CNID via `get_cnid()` (reads last CNID from rootinfo, increments, checks for collision) and inserts via `add_cnid()` with `DB_NOOVERWRITE`.
 
-- `libatalk/cnid/dbd/cnid_dbd_add.c` - CNID assignment implementation
-- `libatalk/cnid/dbd/cnid_dbd_get.c` - CNID lookup operations
-- `libatalk/cnid/dbd/cnid_dbd_lookup.c` - Path resolution implementation
-- `libatalk/cnid/dbd/cnid_dbd_update.c` - CNID update operations
-- `libatalk/cnid/dbd/cnid_dbd_delete.c` - CNID deletion operations
+**`dbd_lookup()`** ([`etc/cnid_dbd/dbd_lookup.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/dbd_lookup.c)): The most complex operation. Searches both `DBIF_IDX_DEVINO` and `DBIF_IDX_DIDNAME` indexes. Handles mismatches (renamed files, reused inodes, emacs-style saves) by deleting stale entries and returning `CNID_DBD_RES_NOTFOUND`. If the CNID hint from the AppleDouble file matches `id_devino`, performs an in-place update.
 
-### 1. CNID Assignment Process
+**`dbd_update()`** ([`etc/cnid_dbd/dbd_update.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/dbd_update.c)): Deletes the existing record by CNID, dev/ino, and did/name (via three `dbd_delete()` calls), then re-inserts with updated metadata.
 
-```mermaid
-sequenceDiagram
-    participant AFP as afpd
-    participant Meta as cnid_metad
-    participant DBD as cnid_dbd
-    participant BDB as Berkeley DB
-    participant FS as Filesystem
-    
-    AFP->>Meta: Create file request
-    Meta->>DBD: Forward CNID add request
-    DBD->>FS: Stat file for dev/ino
-    FS-->>DBD: File metadata
-    DBD->>BDB: Check for existing CNID
-    BDB-->>DBD: No existing record
-    DBD->>DBD: Generate new CNID
-    DBD->>BDB: Store CNID record
-    BDB-->>DBD: Record stored
-    DBD-->>Meta: Return new CNID
-    Meta-->>AFP: CNID assigned
+**`dbd_resolve()`** ([`etc/cnid_dbd/dbd_resolve.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/dbd_resolve.c)): Simple primary key lookup on `DBIF_CNID`. Returns the did and full packed record (name at `CNID_NAME_OFS`).
+
+**`dbd_check_indexes()`** ([`etc/cnid_dbd/dbd_dbcheck.c`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/dbd_dbcheck.c)): Quick consistency check — counts entries in `DBIF_CNID`, `DBIF_IDX_DEVINO`, and `DBIF_IDX_DIDNAME` and verifies they match.
+
+---
+
+## dbd Maintenance Utility
+
+[`bin/dbd/cmd_dbd.c`](https://github.com/Netatalk/netatalk/blob/main/bin/dbd/cmd_dbd.c) provides offline database maintenance. It works with all three CNID backends.
+
+### Usage
+
+```
+dbd [-cfFstuvV] <path to netatalk volume>
 ```
 
-### 2. Path Resolution
+| Flag | Description |
+|------|-------------|
+| `-s` | Scan mode: read-only, no filesystem modifications |
+| `-c` | Convert from `adouble:v2` to `adouble:ea` |
+| `-f` | Force: delete and recreate CNID database (calls `cnid_wipe()`) |
+| `-F` | Alternate config file path |
+| `-t` | Show statistics while running |
+| `-u` | Username for volumes using `$u` variable |
+| `-v` | Verbose output |
+| `-V` | Print version |
+
+### Operation Flags
+
+Defined in [`bin/dbd/cmd_dbd.h`](https://github.com/Netatalk/netatalk/blob/main/bin/dbd/cmd_dbd.h):
 
 ```c
-// Path to CNID resolution
-cnid_t cnid_resolve_path(struct cnid_db *cdb, const char *path) {
-    char *component, *ptr;
-    cnid_t did = DIRDID_ROOT;  // Start from root directory
-    cnid_t cnid;
-    
-    // Split path into components
-    char *path_copy = strdup(path);
-    component = strtok_r(path_copy, "/", &ptr);
-    
-    while (component != NULL) {
-        // Look up component in current directory
-        cnid = cnid_get(cdb, did, component, strlen(component));
-        if (cnid == CNID_INVALID) {
-            free(path_copy);
-            return CNID_INVALID;
-        }
-        
-        // Update current directory ID
-        did = cnid;
-        component = strtok_r(NULL, "/", &ptr);
-    }
-    
-    free(path_copy);
-    return did;
-}
+#define DBD_FLAGS_SCAN     (1 << 0)   /* Read-only scan */
+#define DBD_FLAGS_FORCE    (1 << 1)   /* Wipe and recreate database */
+#define DBD_FLAGS_STATS    (1 << 2)   /* Show statistics */
+#define DBD_FLAGS_V2TOEA   (1 << 3)   /* Convert adouble:v2 to adouble:ea */
+#define DBD_FLAGS_VERBOSE  (1 << 4)   /* Verbose output */
 ```
 
-### 3. Database Lookup Operations
+### Scan Process
 
-#### Primary Operations
+`cmd_dbd_scanvol()` (in [`bin/dbd/cmd_dbd_scanvol.c`](https://github.com/Netatalk/netatalk/blob/main/bin/dbd/cmd_dbd_scanvol.c), declared in [`bin/dbd/cmd_dbd.h`](https://github.com/Netatalk/netatalk/blob/main/bin/dbd/cmd_dbd.h)) recursively walks the volume filesystem:
 
-```c
-// Core CNID operations
-cnid_t cnid_add(struct cnid_db *cdb, const struct stat *st,
-                cnid_t did, const char *name, size_t len, char *hint);
+1. Opens the volume's CNID database via `cnid_open()`
+2. If `-f` flag is set, calls `cnid_wipe()` to delete all entries
+3. Walks every file and directory, calling `cnid_lookup()` and `cnid_add()` to ensure CNID records exist and are consistent
+4. Optionally converts adouble metadata format (`-c`)
 
-cnid_t cnid_get(struct cnid_db *cdb, cnid_t did, 
-                const char *name, size_t len);
+The utility must be run as root and validates that the provided path is the actual volume root (not a subdirectory).
 
-cnid_t cnid_lookup(struct cnid_db *cdb, const struct stat *st,
-                   cnid_t did, const char *name, size_t len);
+---
 
-int cnid_update(struct cnid_db *cdb, cnid_t id, const struct stat *st,
-                cnid_t did, const char *name, size_t len);
+## Cache Hint Integration
 
-int cnid_delete(struct cnid_db *cdb, cnid_t id);
+The CNID provides persistent storage of object location information for fast file system path navigation (all users access the same CNID providing centralised coherence).
 
-cnid_t cnid_rebuild_add(struct cnid_db *cdb, const struct stat *st,
-                        cnid_t did, const char *name, size_t len, cnid_t hint);
+However, while the CNID is faster than disk, it is slower than memory — so we also maintain in-memory directory caches (per-user). As these are per-user, and the cache is used before CNID, we also need an asynchronous IPC hint notification system to inform other user processes to flush their caches — allowing them to fall back to the CNID or disk.
+
+CNID-modifying operations in afpd (file/directory create, delete, rename, move, permission changes, etc.) also trigger cross-process **IPC cache hints** to invalidate sibling processes' directory caches. This mechanism is documented in the dedicated [Caching Architecture](Dev-Docs-Caching-Architecture) page.
+
+---
+
+## Configuration
+
+### CNID Scheme Selection
+
+In `afp.conf`, per-volume or global:
+
+```ini
+[Global]
+cnid scheme = sqlite       ; default; or "mysql" or "dbd"
+cnid listen = localhost:4700  ; cnid_metad listen address (BDB only)
+
+[MyVolume]
+cnid scheme = mysql        ; per-volume override
 ```
 
-#### Database Query Patterns
+### BDB Database Parameters
 
-```c
-// Device/inode lookup for duplicate detection
-static cnid_t get_cnid_by_devino(DB *db, dev_t dev, ino_t ino) {
-    DBT key, data;
-    struct devino_key dkey;
-    cnid_t cnid;
-    int ret;
-    
-    memset(&key, 0, sizeof(key));
-    memset(&data, 0, sizeof(data));
-    
-    dkey.dev = dev;
-    dkey.ino = ino;
-    
-    key.data = &dkey;
-    key.size = sizeof(dkey);
-    data.data = &cnid;
-    data.ulen = sizeof(cnid);
-    data.flags = DB_DBT_USERMEM;
-    
-    ret = db->get(db, NULL, &key, &data, 0);
-    return (ret == 0) ? cnid : CNID_INVALID;
-}
+Read by `db_param_read()` from the `.AppleDB` directory. Defaults defined in [`etc/cnid_dbd/db_param.h`](https://github.com/Netatalk/netatalk/blob/main/etc/cnid_dbd/db_param.h):
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `logfile_autoremove` | 1 | Auto-remove BDB log files |
+| `cachesize` | 8192 KB (8 MB) | BDB memory cache |
+| `maxlocks` | 20000 | Maximum lock count |
+| `maxlockobjs` | 20000 | Maximum lock object count |
+| `flush_frequency` | 1000 | Checkpoint after N writes |
+| `flush_interval` | 1800 | Checkpoint interval (seconds) |
+| `fd_table_size` | 512 | Max concurrent client connections |
+| `idle_timeout` | 600 | Exit after N seconds idle |
+
+### MySQL Connection Options
+
+Configured in `afp.conf`:
+
+```ini
+[Global]
+cnid scheme = mysql
+cnid mysql host = localhost
+cnid mysql user = netatalk
+cnid mysql pw = password
+cnid mysql db = netatalk_cnid
 ```
-
-## Transaction Management
-
-### Implementation Files
-
-- `etc/cnid_dbd/dbif.c` - Transaction management and database interface
-- `libatalk/cnid/dbd/cnid_dbd_resolve.c` - Transaction-safe path resolution
-- `etc/cnid_dbd/db_param.c` - Transaction configuration parameters
-- `bin/cnid/dbd_rebuild.c` - Database recovery and rebuild utilities
-
-### Database Consistency
-
-The CNID system uses Berkeley DB transactions to ensure consistency:
-
-```c
-// Transaction wrapper for CNID operations
-int cnid_transaction_begin(struct cnid_db *cdb) {
-    int ret;
-    
-    if (cdb->txn != NULL) {
-        return -1;  // Transaction already active
-    }
-    
-    ret = cdb->env->txn_begin(cdb->env, NULL, &cdb->txn, 0);
-    if (ret != 0) {
-        LOG(log_error, "Failed to begin transaction: %s", db_strerror(ret));
-        return -1;
-    }
-    
-    return 0;
-}
-
-int cnid_transaction_commit(struct cnid_db *cdb) {
-    int ret;
-    
-    if (cdb->txn == NULL) {
-        return -1;  // No active transaction
-    }
-    
-    ret = cdb->txn->commit(cdb->txn, 0);
-    cdb->txn = NULL;
-    
-    if (ret != 0) {
-        LOG(log_error, "Failed to commit transaction: %s", db_strerror(ret));
-        return -1;
-    }
-    
-    return 0;
-}
-```
-
-### Recovery and Repair
-
-```c
-// Database recovery operations
-int cnid_recover_database(const char *db_dir) {
-    DB_ENV *env;
-    int ret;
-    
-    // Create database environment
-    ret = db_env_create(&env, 0);
-    if (ret != 0) {
-        return -1;
-    }
-    
-    // Run automatic recovery
-    ret = env->open(env, db_dir, 
-                    DB_CREATE | DB_INIT_MPOOL | DB_INIT_TXN | 
-                    DB_INIT_LOG | DB_RECOVER, 0);
-    
-    if (ret != 0) {
-        LOG(log_error, "Database recovery failed: %s", db_strerror(ret));
-        env->close(env, 0);
-        return -1;
-    }
-    
-    env->close(env, 0);
-    return 0;
-}
-```
-
-## Performance Optimizations
-
-### 1. Caching Strategies
-
-#### CNID Cache
-
-```c
-// CNID lookup cache
-struct cnid_cache_entry {
-    cnid_t cnid;
-    cnid_t parent_did;
-    char *name;
-    time_t access_time;
-    struct cnid_cache_entry *next;
-};
-
-// Cache implementation
-static struct cnid_cache_entry *cnid_cache[CNID_CACHE_SIZE];
-
-static cnid_t cnid_cache_lookup(cnid_t did, const char *name) {
-    unsigned int hash = hash_function(did, name) % CNID_CACHE_SIZE;
-    struct cnid_cache_entry *entry = cnid_cache[hash];
-    
-    while (entry) {
-        if (entry->parent_did == did && strcmp(entry->name, name) == 0) {
-            entry->access_time = time(NULL);  // Update LRU
-            return entry->cnid;
-        }
-        entry = entry->next;
-    }
-    
-    return CNID_INVALID;
-}
-```
-
-### 2. Database Tuning
-
-#### Berkeley DB Configuration
-
-```c
-// Database environment setup
-static int setup_db_environment(DB_ENV **env, const char *db_dir) {
-    DB_ENV *dbenv;
-    int ret;
-    
-    ret = db_env_create(&dbenv, 0);
-    if (ret != 0) return ret;
-    
-    // Set cache size (64MB)
-    ret = dbenv->set_cachesize(dbenv, 0, 64 * 1024 * 1024, 1);
-    if (ret != 0) goto error;
-    
-    // Set log buffer size
-    ret = dbenv->set_lg_bsize(dbenv, 1024 * 1024);
-    if (ret != 0) goto error;
-    
-    // Set lock detection
-    ret = dbenv->set_lk_detect(dbenv, DB_LOCK_DEFAULT);
-    if (ret != 0) goto error;
-    
-    // Open environment
-    ret = dbenv->open(dbenv, db_dir,
-                      DB_CREATE | DB_INIT_MPOOL | DB_INIT_LOCK |
-                      DB_INIT_LOG | DB_INIT_TXN | DB_RECOVER,
-                      0);
-    
-    if (ret == 0) {
-        *env = dbenv;
-        return 0;
-    }
-    
-error:
-    dbenv->close(dbenv, 0);
-    return ret;
-}
-```
-
-## Integration with AFP Operations
-
-### File Creation Flow
-
-```mermaid
-sequenceDiagram
-    participant Client as AFP Client
-    participant AFP as afpd
-    participant CNID as CNID System
-    participant FS as Filesystem
-    
-    Client->>AFP: FPCreateFile
-    AFP->>FS: Create file on filesystem
-    FS-->>AFP: File created (dev/ino)
-    AFP->>CNID: cnid_add(dev, ino, parent_did, name)
-    CNID->>CNID: Generate unique CNID
-    CNID->>CNID: Store CNID record
-    CNID-->>AFP: Return new CNID
-    AFP-->>Client: File created with CNID
-```
-
-### File Movement Handling
-
-```c
-// Handle file rename/move operations
-int cnid_move_file(struct cnid_db *cdb, cnid_t cnid, 
-                   cnid_t new_did, const char *new_name) {
-    struct cnid_record rec;
-    int ret;
-    
-    // Begin transaction
-    cnid_transaction_begin(cdb);
-    
-    // Get current record
-    ret = cnid_get_record(cdb, cnid, &rec);
-    if (ret != 0) {
-        cnid_transaction_abort(cdb);
-        return ret;
-    }
-    
-    // Update record with new location
-    rec.parent_did = new_did;
-    free(rec.name);
-    rec.name = strdup(new_name);
-    
-    // Store updated record
-    ret = cnid_update_record(cdb, cnid, &rec);
-    if (ret != 0) {
-        cnid_transaction_abort(cdb);
-        cnid_free_record(&rec);
-        return ret;
-    }
-    
-    // Commit transaction
-    ret = cnid_transaction_commit(cdb);
-    cnid_free_record(&rec);
-    
-    return ret;
-}
-```
-
-## Database Maintenance
-
-### 1. Database Compaction
-
-```c
-// Periodic database compaction
-int cnid_compact_database(struct cnid_db *cdb) {
-    DB_COMPACT c_data;
-    int ret, i;
-    
-    memset(&c_data, 0, sizeof(c_data));
-    
-    // Compact each database file
-    DB *databases[] = {cdb->cnid_db, cdb->devino_db, 
-                       cdb->didname_db, cdb->shortname_db};
-    
-    for (i = 0; i < 4; i++) {
-        if (databases[i] != NULL) {
-            ret = databases[i]->compact(databases[i], NULL, NULL, NULL, 
-                                        &c_data, DB_FREE_SPACE, NULL);
-            if (ret != 0) {
-                LOG(log_warning, "Database compaction failed: %s", 
-                    db_strerror(ret));
-            } else {
-                LOG(log_info, "Compacted database, freed %u pages", 
-                    c_data.compact_pages_free);
-            }
-        }
-    }
-    
-    return 0;
-}
-```
-
-### 2. Consistency Checking
-
-```c
-// Verify database consistency
-int cnid_verify_database(const char *db_dir) {
-    DB *db;
-    int ret;
-    char db_file[PATH_MAX];
-    
-    const char *db_files[] = {"cnid2.db", "devino.db", 
-                              "didname.db", "shortname.db"};
-    
-    for (int i = 0; i < 4; i++) {
-        snprintf(db_file, sizeof(db_file), "%s/%s", db_dir, db_files[i]);
-        
-        ret = db_create(&db, NULL, 0);
-        if (ret != 0) continue;
-        
-        ret = db->verify(db, db_file, NULL, NULL, 0);
-        db->close(db, 0);
-        
-        if (ret != 0) {
-            LOG(log_error, "Database verification failed for %s: %s", 
-                db_files[i], db_strerror(ret));
-            return ret;
-        }
-    }
-    
-    LOG(log_info, "Database verification completed successfully");
-    return 0;
-}
-```
-
-## Configuration and Tuning
-
-### Database Parameters
-
-```c
-// CNID database configuration
-struct cnid_config {
-    char *db_dir;               // Database directory
-    size_t cache_size;          // Memory cache size
-    int sync_mode;              // Synchronization mode
-    int deadlock_detection;     // Deadlock detection method
-    int checkpoint_interval;    // Automatic checkpoint interval
-    int log_autoremove;         // Automatic log file removal
-    
-    // Performance tuning
-    int page_size;              // Database page size
-    int lock_timeout;           // Lock timeout (microseconds)
-    int txn_timeout;            // Transaction timeout (microseconds)
-};
-```
-
-The CNID system provides the foundation for reliable file identification in Netatalk, ensuring that AFP clients can maintain stable references to files and directories even as they are renamed, moved, or modified on the server filesystem. Its robust Berkeley DB backend and transaction-based architecture provide excellent reliability and performance characteristics.
