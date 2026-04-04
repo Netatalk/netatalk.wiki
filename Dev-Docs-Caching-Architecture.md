@@ -166,11 +166,20 @@ AppleDouble metadata is cached **inline** in each `struct dir` entry (defined in
 
 ### `dcache_rlen` State Machine
 
-| Value | Meaning | Next transition |
-|-------|---------|-----------------|
-| **-1** | Not yet loaded | `ad_metadata()` disk read → ≥0 or -2 |
-| **-2** | Confirmed no AD file exists | Avoids repeated `getxattr()` ENOENT; ctime change → -1 |
-| **≥0** | AD loaded, resource fork length cached | ctime change → -1 (invalidated); AFP write → updated |
+```mermaid
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
+stateDiagram-v2
+    [*] --> unloaded: calloc() init
+    unloaded --> cached: ad_metadata() → rlen ≥ 0
+    unloaded --> no_ad: ad_metadata() → ENOENT
+    cached --> unloaded: ctime change → invalidate
+    cached --> cached: AFP write → update
+    no_ad --> unloaded: ctime change → re-check
+    
+    state "dcache_rlen = -1\n(not yet loaded)" as unloaded
+    state "dcache_rlen ≥ 0\n(AD cached)" as cached
+    state "dcache_rlen = -2\n(no AD file)" as no_ad
+```
 
 ### Unified AD Access: `ad_metadata_cached()`
 
@@ -315,16 +324,35 @@ Called directly from AFP command handlers (e.g., `afp_write()`, `afp_delete()`, 
 
 ### Parent Relay: Batching
 
-The parent's main event loop in `etc/afpd/main.c` implements a batching strategy:
+```mermaid
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
+graph TB
+    classDef purple fill:#a29bfe,stroke:#6c5ce7,color:#2d3436,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#fdcb6e,color:#2d3436,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#00b894,color:#2d3436,rx:10,ry:10
+    classDef cream fill:#f8f4e8,stroke:#d4c5a9,color:#2d3436,rx:10,ry:10
+    classDef cyan fill:#81ecec,stroke:#00cec9,color:#2d3436,rx:10,ry:10
+    classDef grey fill:#dfe6e9,stroke:#b2bec3,color:#2d3436,rx:10,ry:10
 
-1. `ipc_server_read()` receives hints from children, dispatches to `ipc_relay_cache_hint()` which appends to the `hint_buf[]` array (capacity `HINT_BUF_SIZE` = 128)
-2. **Poll timeout** is dynamically set: `-1` (block) when no hints buffered, `HINT_FLUSH_INTERVAL_MS` (50ms) when hints waiting
-3. **Flush triggers**: 50ms timeout (`poll()` returns 0) **or** buffer full (`hint_buf_count() >= HINT_BUF_SIZE`)
-4. `hint_flush_pending()` performs:
-   - Priority sorting: REFRESH(0) first, DELETE(1), DELETE_CHILDREN(2) last — O(n) counting sort
-   - Per-child iteration: skips source child (no self-invalidation)
-   - PIPE_BUF-safe chunked writes: messages batched up to `PIPE_BUF / 22` per `write()` call
-   - Non-blocking: `EAGAIN`/`EWOULDBLOCK` on full pipe silently skipped (next flush retries)
+    IPC["ipc_server_read()<br/>receives hint from child"]:::purple
+    RELAY["ipc_relay_cache_hint()<br/>rate check (1000/sec)<br/>append to hint_buf[]"]:::purple
+    BUF["hint_buf[128]<br/>accumulating"]:::yellow
+
+    POLL{"poll() returns?"}:::cream
+    TIMEOUT["50ms timeout<br/>(ret == 0)"]:::grey
+    FULL["buffer full<br/>(count ≥ 128)"]:::grey
+
+    FLUSH["hint_flush_pending()"]:::green
+    SORT["Priority sort:<br/>REFRESH → DELETE →<br/>DELETE_CHILDREN"]:::green
+    WRITE["Per-child: serialize<br/>skip source_pid<br/>PIPE_BUF chunked write"]:::cyan
+
+    IPC --> RELAY --> BUF
+    BUF --> POLL
+    POLL -->|"50ms timeout"| TIMEOUT --> FLUSH
+    POLL -->|"buffer full"| FULL --> FLUSH
+    POLL -->|"fd event, not full"| BUF
+    FLUSH --> SORT --> WRITE
+```
 
 ### Safety Mechanisms
 
