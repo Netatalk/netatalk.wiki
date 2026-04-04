@@ -496,6 +496,112 @@ static inline int path_isadir(struct path *o_path) {
 // 4. Volume remount            (d_vid mismatch)
 ```
 
+### Parent Main Event Loop (Poll-Driven Hint Batching)
+
+The parent `afpd` process uses a single-threaded `poll()`-based event loop
+(`etc/afpd/main.c`) to handle client connections, IPC cache hints from child workers,
+and hint batching.
+
+The poll timeout is dynamic: 50ms when hints are buffered (flush every 50ms), or infinite (`-1`) when no hints are pending. Signals are blocked
+during event processing and unblocked during `poll()`, ensuring the
+child process table is stable when iterating during hint flush.
+
+**Key ordering invariant**: SIGCHLD is always processed first (step 1),
+to remove closed children from the table before hint flush or fd events
+access it, to eliminate writes to broken pipes and enable direct
+table iteration.
+
+```mermaid
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
+flowchart TD
+    A([Main Event Loop]):::loop --> SIG[Unblock signals]:::signal
+    SIG --> B{"poll()<br/>with dynamic timeout"}:::poll
+    B --> MASK[Block signals]:::signal
+    MASK --> S["1 · child_handler()<br/>Remove dead children"]:::sigchld
+    S --> E{"2 · ret < 0 ?"}:::decision
+
+    E -->|EINTR| A
+    E -->|Error| X([break — exit loop]):::error
+
+    E -->|No error| R{"3 · reloadconfig ?"}:::decision
+    R -->|Yes| RC["Reload config<br/>Reset sockets<br/>SIGHUP children"]:::config
+    RC --> A
+
+    R -->|No| FD{"4 · ret > 0 ?"}:::decision
+
+    FD -->|"Yes: fd events"| LOOP["for each ready fd"]:::fdloop
+    LOOP --> LFD{"fd type?"}:::decision
+    LFD -->|LISTEN_FD| K["dsi_start()<br/>fork new child"]:::listen
+    LFD -->|IPC_FD| C["ipc_server_read()"]:::ipc
+    C --> D["ipc_relay_cache_hint()<br/>Append to hint_buf"]:::ipc
+    K --> FL
+    D --> FL
+
+    FD -->|"No: timeout"| FL
+
+    FL{"5 · Flush?<br/>count > 0 AND<br/>timeout OR buf full"}:::decision
+    FL -->|Yes| G["hint_flush_pending()<br/>Sort → serialize → write<br/>to child hint pipes"]:::flush
+    FL -->|No| A
+    G --> A
+
+    B -.- NOTE["timeout = 50ms when<br/>hint_buf count > 0<br/>timeout = ∞ when empty"]:::note
+
+    classDef loop fill:#4a90d9,stroke:#2c5f8a,color:#fff,rx:20,ry:20
+    classDef signal fill:#e8d44d,stroke:#b8a730,color:#333,rx:10,ry:10
+    classDef poll fill:#f5f5f5,stroke:#999,color:#333,rx:15,ry:15
+    classDef sigchld fill:#ff9f43,stroke:#cc7a2e,color:#fff,rx:10,ry:10
+    classDef decision fill:#f8f4e8,stroke:#c4a63b,color:#333
+    classDef config fill:#a8d8ea,stroke:#5fa8c8,color:#333,rx:10,ry:10
+    classDef error fill:#ee5a5a,stroke:#b83030,color:#fff,rx:20,ry:20
+    classDef fdloop fill:#dfe6e9,stroke:#636e72,color:#333,rx:10,ry:10
+    classDef listen fill:#81ecec,stroke:#00b894,color:#333,rx:10,ry:10
+    classDef ipc fill:#a29bfe,stroke:#6c5ce7,color:#fff,rx:10,ry:10
+    classDef flush fill:#55efc4,stroke:#00b894,color:#333,rx:10,ry:10
+    classDef note fill:#ffeaa7,stroke:#fdcb6e,color:#666,rx:5,ry:5,stroke-dasharray:5 5
+```
+
+### Hint Data Flow
+
+When a child `afpd` worker modifies a file or directory, it sends an
+`IPC_CACHE_HINT` message through its IPC socketpair to the parent.
+The parent buffers these hints (max 50ms) and relays them to all sibling workers
+in batched, priority-sorted writes.
+
+While `hint_flush_pending()` writes to child pipes, new IPC messages
+from children accumulate in the kernel socket buffer and are read on
+the next `poll()` iteration. No data is lost.
+
+```mermaid
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
+flowchart LR
+    subgraph children["Child Workers"]
+        CW["Child afpd<br/>modifies file/dir"]:::child
+    end
+
+    CW -->|"ipc_child_write()<br/>IPC_CACHE_HINT"| KB["Kernel<br/>socket buffer"]:::kernel
+
+    subgraph parent["Parent Process"]
+        direction TB
+        KB -->|"poll() POLLIN"| ISR["ipc_server_read()"]:::ipc
+        ISR --> RCH["ipc_relay_cache_hint()"]:::ipc
+        RCH --> BUF["hint_buf<br/>(max 128 entries)"]:::buf
+        BUF --> TRIG{"Flush trigger:<br/>50ms timeout<br/>OR buf full"}:::decision
+        TRIG --> SORT["Sort by priority:<br/>REFRESH → DELETE<br/>→ DELETE_CHILDREN"]:::flush
+        SORT --> SER["Serialize + write<br/>PIPE_BUF-safe chunks<br/>non-blocking"]:::flush
+    end
+
+    SER -->|"hint pipe<br/>(skip source)"| C1["child₁"]:::child
+    SER -->|"hint pipe<br/>(skip source)"| C2["child₂"]:::child
+    SER -->|"hint pipe<br/>(skip source)"| C3["child₃"]:::child
+
+    classDef child fill:#81ecec,stroke:#00b894,color:#333,rx:10,ry:10
+    classDef kernel fill:#dfe6e9,stroke:#636e72,color:#333,rx:10,ry:10
+    classDef ipc fill:#a29bfe,stroke:#6c5ce7,color:#fff,rx:10,ry:10
+    classDef buf fill:#ffeaa7,stroke:#fdcb6e,color:#333,rx:10,ry:10
+    classDef decision fill:#f8f4e8,stroke:#c4a63b,color:#333
+    classDef flush fill:#55efc4,stroke:#00b894,color:#333,rx:10,ry:10
+```
+
 ## CNID Database Operations
 
 ### CNID Resolution Process
