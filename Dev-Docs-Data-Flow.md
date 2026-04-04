@@ -16,7 +16,7 @@ This document describes how data flows through the Netatalk system from client r
 ## High-Level Data Flow
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 20, 'rankSpacing': 30 } } }%%
+%%{ init: { 'flowchart': { 'nodeSpacing': 20, 'rankSpacing': 45, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
 graph TB
     subgraph clients["Client Side"]
         A["AFP Client Application"]:::client
@@ -86,7 +86,7 @@ Netatalk uses AppleDouble format for storing Mac metadata on Unix filesystems. T
 - **Date Management**: `libatalk/adouble/ad_date.c` - Timestamp handling for AppleDouble entries
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 10, 'rankSpacing': 20 } } }%%
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
 graph TB
     subgraph adfile["AppleDouble File Structure"]
         Header["AppleDouble Header<br/>26 bytes"]:::header
@@ -141,7 +141,7 @@ Netatalk implements character set conversion between Mac and Unix filesystems:
 - **Path Conversion**: `etc/afpd/directory.c` - Filename conversion in directory operations
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
 flowchart TD
     MacClient["AFP Client<br/>Mac Roman / UTF-8"]:::client
 
@@ -503,7 +503,7 @@ from children accumulate in the kernel socket buffer and are read on
 the next `poll()` iteration. No data is lost.
 
 ```mermaid
-%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40, 'subGraphTitleMargin': { 'top': 10, 'bottom': 5 } } } }%%
 flowchart LR
     subgraph children["Child Workers"]
         CW["Child afpd<br/>modifies file/dir"]:::child
