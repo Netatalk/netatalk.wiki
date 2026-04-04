@@ -211,6 +211,42 @@ Logged by `log_dircache_stat()` in `dircache.c` on session close:
 
 For files with small resource forks (icons, custom metadata), the actual **resource fork content** is cached in a `malloc()`'d buffer attached to `struct dir`:
 
+```mermaid
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
+graph TB
+    classDef blue fill:#74b9ff,stroke:#0984e3,color:#2d3436,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#00b894,color:#2d3436,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#fdcb6e,color:#2d3436,rx:10,ry:10
+    classDef grey fill:#dfe6e9,stroke:#b2bec3,color:#2d3436,rx:10,ry:10
+    classDef cream fill:#f8f4e8,stroke:#d4c5a9,color:#2d3436,rx:10,ry:10
+    classDef salmon fill:#fab1a0,stroke:#e17055,color:#2d3436,rx:10,ry:10
+
+    READ["FPRead (resource fork)"]:::blue
+    CHECK{"dcache_rfork_buf<br/>!= NULL?"}:::cream
+
+    subgraph "Rfork Cache Hit"
+        HIT["memcpy from<br/>dcache_rfork_buf"]:::green
+    end
+
+    subgraph "Rfork Cache Miss"
+        AD_CHECK{"dcache_rlen > 0<br/>AND ≤ max_entry?"}:::cream
+        DISK["ad_read(adp, eid,<br/>0, buf, rlen)"]:::grey
+        BUDGET{"rfork_cache_used<br/>+ rlen ≤ budget?"}:::cream
+        EVICT["rfork_cache_evict_to_budget()<br/>LRU head → free oldest"]:::salmon
+        STORE["rfork_cache_store_from_fd()<br/>malloc, ad_read, enqueue LRU"]:::yellow
+        SKIP["Serve from fd<br/>(not cached)"]:::grey
+    end
+
+    READ --> CHECK
+    CHECK -->|"hit"| HIT
+    CHECK -->|"miss"| AD_CHECK
+    AD_CHECK -->|"yes"| BUDGET
+    AD_CHECK -->|"too large or rlen ≤ 0"| SKIP
+    BUDGET -->|"fits"| STORE
+    BUDGET -->|"over budget"| EVICT --> STORE
+    DISK -.->|"ad_read inside"| STORE
+```
+
 | Field in `struct dir` | Purpose |
 |-----------------------|---------|
 | `dcache_rfork_buf` | `malloc()`'d buffer containing rfork data, or NULL |
