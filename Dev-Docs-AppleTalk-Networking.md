@@ -1,711 +1,910 @@
-# AppleTalk Networking (atalkd)
+# AppleTalk Networking
 
 ## Overview
 
-The `atalkd` daemon implements the AppleTalk protocol suite, enabling Netatalk to support legacy Mac systems, Apple IIs, and Lisa computers. This component provides the networking foundation for classic AFP over AppleTalk connections and additional services like printer sharing and time synchronization.
+Netatalk implements the AppleTalk protocol suite, enabling file sharing, printing, time synchronization, and network booting for classic Macintosh, Apple IIgs, and Apple IIe systems. AppleTalk support is an optional build-time feature controlled by the [`with-appletalk`](https://github.com/Netatalk/netatalk/blob/main/meson_options.txt) meson option. When disabled, the preprocessor macro `NO_DDP` is defined, which guards all AppleTalk-specific headers and code paths.
 
-**Implementation Files:**
+The AppleTalk subsystem comprises five daemons and a BSD kernel module:
 
-- `etc/atalkd/main.c` - Main AppleTalk daemon entry point and initialization
-- `etc/atalkd/config.c` - AppleTalk network configuration parsing and management
-- `etc/atalkd/route.c` - RTMP routing table management and updates
-- `include/atalk/ddp.h` - DDP protocol definitions and structures
-- `include/atalk/atp.h` - ATP transaction protocol definitions
-- `include/atalk/nbp.h` - NBP name binding protocol definitions
+| Component | Location | Purpose |
+|-----------|----------|---------|
+| **atalkd** | [`etc/atalkd/`](https://github.com/Netatalk/netatalk/tree/main/etc/atalkd) | AppleTalk network manager daemon |
+| **papd** | [`etc/papd/`](https://github.com/Netatalk/netatalk/tree/main/etc/papd) | Printer Access Protocol daemon |
+| **timelord** | [`contrib/timelord/`](https://github.com/Netatalk/netatalk/tree/main/contrib/timelord) | Timelord time synchronization service |
+| **macipgw** | [`contrib/macipgw/`](https://github.com/Netatalk/netatalk/tree/main/contrib/macipgw) | MacIP gateway (IP over AppleTalk) |
+| **a2boot** | [`contrib/a2boot/`](https://github.com/Netatalk/netatalk/tree/main/contrib/a2boot) | Apple II network boot server |
+| **kernel module** | [`sys/netatalk/`](https://github.com/Netatalk/netatalk/tree/main/sys/netatalk) | BSD kernel DDP/AARP implementation |
 
-## Architecture
+---
 
-### AppleTalk Protocol Stack
+## AppleTalk Protocol Stack
 
 ```mermaid
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
 graph TB
     subgraph "Application Layer"
-        A[AFP - Apple Filing Protocol]
-        B[PAP - Printer Access Protocol]
-        C[ASP - AppleTalk Session Protocol]
+        AFP["AFP<br/>Apple Filing Protocol"]:::blue
+        PAP["PAP<br/>Printer Access Protocol"]:::blue
     end
-    
+
+    subgraph "Session Layer"
+        ASP["ASP<br/>AppleTalk Session Protocol"]:::cyan
+    end
+
     subgraph "Transport Layer"
-        D[ATP - AppleTalk Transaction Protocol]
-        E[RTMP - Routing Table Maintenance]
-        F[AEP - AppleTalk Echo Protocol]
+        ATP["ATP<br/>AppleTalk Transaction Protocol"]:::green
     end
-    
-    subgraph "Network Layer"
-        G[DDP - Datagram Delivery Protocol]
-        H[NBP - Name Binding Protocol]
-        I[ZIP - Zone Information Protocol]
+
+    subgraph "Network / Routing"
+        RTMP["RTMP<br/>Routing Table Maintenance"]:::yellow
+        NBP["NBP<br/>Name Binding Protocol"]:::yellow
+        ZIP["ZIP<br/>Zone Information Protocol"]:::yellow
+        AEP["AEP<br/>AppleTalk Echo Protocol"]:::yellow
     end
-    
+
+    subgraph "Datagram Layer"
+        DDP["DDP<br/>Datagram Delivery Protocol"]:::salmon
+    end
+
     subgraph "Data Link Layer"
-        J[EtherTalk - Ethernet]
-        K[LocalTalk - Serial]
-        L[TokenTalk - Token Ring]
+        AARP["AARP<br/>AppleTalk Address<br/>Resolution Protocol"]:::purple
+        ET["EtherTalk<br/>802.3 / Ethernet"]:::purple
     end
-    
-    A --> C
-    B --> D
-    C --> D
-    D --> G
-    E --> G
-    F --> G
-    G --> H
-    G --> I
-    H --> J
-    I --> J
-    J --> K
-    J --> L
+
+    AFP --> ASP
+    PAP --> ATP
+    ASP --> ATP
+    ATP --> DDP
+    RTMP --> DDP
+    NBP --> DDP
+    ZIP --> DDP
+    AEP --> DDP
+    DDP --> AARP
+    AARP --> ET
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef cyan fill:#81ecec,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#333,rx:10,ry:10
+    classDef salmon fill:#fab1a0,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
 ```
 
-## Core Components
+### DDP Type Constants
 
-### 1. DDP (Datagram Delivery Protocol)
+All DDP socket types are defined in [`include/atalk/ddp.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/ddp.h):
 
-DDP provides the network layer functionality for AppleTalk networking.
+| Constant | Value | Protocol |
+|----------|-------|----------|
+| `DDPTYPE_RTMPRD` | 1 | RTMP Response/Data |
+| `DDPTYPE_NBP` | 2 | Name Binding Protocol |
+| `DDPTYPE_ATP` | 3 | AppleTalk Transaction Protocol |
+| `DDPTYPE_AEP` | 4 | AppleTalk Echo Protocol |
+| `DDPTYPE_RTMPR` | 5 | RTMP Request |
+| `DDPTYPE_ZIP` | 6 | Zone Information Protocol |
+| `DDPTYPE_ADSP` | 7 | AppleTalk Data Stream Protocol |
 
-**Implementation Files:**
+---
 
-- `libatalk/ddp/ddp.c` - DDP packet handling and socket operations
-- `include/atalk/ddp.h` - DDP protocol structures and constants
-- `etc/atalkd/ddp.c` - DDP daemon implementation and packet routing
-- `libatalk/ddp/ddp_addr.c` - AppleTalk address manipulation functions
+## atalkd — AppleTalk Network Manager Daemon
 
-#### Network Address Structure
+The [`atalkd`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/main.c) daemon is the core AppleTalk networking component. It manages interface configuration, address acquisition, routing, zone management, and service dispatch for four AppleTalk protocols.
+
+### Source Files
+
+| File | Purpose |
+|------|---------|
+| [`etc/atalkd/main.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/main.c) | Daemon entry point, event loop, signal handlers, address bootstrap |
+| [`etc/atalkd/config.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) | Configuration file parsing ([`readconf()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c)), writing ([`writeconf()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c)), and interface discovery ([`getifconf()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c)) |
+| [`etc/atalkd/rtmp.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c) | RTMP packet processing ([`rtmp_packet()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c)), routing table management |
+| [`etc/atalkd/nbp.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/nbp.c) | NBP packet processing ([`nbp_packet()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/nbp.c)) |
+| [`etc/atalkd/zip.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.c) | ZIP packet processing ([`zip_packet()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.c)), zone management ([`addzone()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.c)) |
+| [`etc/atalkd/aep.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/aep.c) | AEP echo handler ([`aep_packet()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/aep.c)) |
+| [`etc/atalkd/multicast.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/multicast.c) | EtherTalk multicast address setup ([`addmulti()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/multicast.c)) |
+| [`etc/atalkd/route.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/route.c) | Kernel routing table manipulation ([`route()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/route.c)) |
+
+### Internal Headers
+
+| Header | Key Contents |
+|--------|-------------|
+| [`etc/atalkd/interface.h`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/interface.h) | [`struct interface`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/interface.h), `IFACE_*` flags |
+| [`etc/atalkd/rtmp.h`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.h) | [`struct rtmptab`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.h), [`struct rtmp_head`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.h), [`struct rtmp_tuple`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.h) |
+| [`etc/atalkd/zip.h`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.h) | [`struct ziptab`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.h), zone table globals |
+| [`etc/atalkd/gate.h`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/gate.h) | [`struct gate`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/gate.h) — gateway (router) tracking |
+| [`etc/atalkd/atserv.h`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/atserv.h) | [`struct atport`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/atserv.h), [`struct atserv`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/atserv.h) — service dispatch |
+
+### Architecture
+
+```mermaid
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
+graph TB
+    CONF["atalkd.conf<br/>Configuration File"]:::yellow
+    MAIN["main()<br/>Event Loop + select()"]:::blue
+    TIMER["as_timer()<br/>10-second SIGALRM"]:::salmon
+    BOOT["bootaddr()<br/>Address Bootstrap"]:::green
+    SET["setaddr()<br/>Interface Setup + Bind"]:::green
+
+    subgraph "Protocol Handlers"
+        RTMP_H["rtmp_packet()<br/>DDP socket 1"]:::purple
+        NBP_H["nbp_packet()<br/>DDP socket 2"]:::purple
+        AEP_H["aep_packet()<br/>DDP socket 4"]:::purple
+        ZIP_H["zip_packet()<br/>DDP socket 6"]:::purple
+    end
+
+    CONF --> MAIN
+    MAIN --> BOOT
+    BOOT --> SET
+    MAIN -->|"recvfrom()"| RTMP_H
+    MAIN -->|"recvfrom()"| NBP_H
+    MAIN -->|"recvfrom()"| AEP_H
+    MAIN -->|"recvfrom()"| ZIP_H
+    TIMER -->|"RTMP broadcasts<br/>ZIP queries"| MAIN
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#333,rx:10,ry:10
+    classDef salmon fill:#fab1a0,stroke:#333,rx:10,ry:10
+```
+
+### Service Dispatch Table
+
+The daemon registers four protocol handlers in the [`atserv`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/main.c) array, each bound to a well-known DDP socket:
 
 ```c
-// AppleTalk network address
-struct at_addr {
-    uint16_t s_net;     // Network number (0-65534)
-    uint8_t  s_node;    // Node number (1-254)
-};
-
-// Socket address structure
-struct sockaddr_at {
-    sa_family_t     sat_family;     // AF_APPLETALK
-    uint8_t         sat_port;       // Socket number
-    struct at_addr  sat_addr;       // Network address
-    char            sat_zero[8];    // Padding
+static struct atserv atserv[] = {
+    { "rtmp",  1, rtmp_packet },   /* DDP socket 1 — RTMP */
+    { "nbp",   2, nbp_packet },   /* DDP socket 2 — NBP  */
+    { "echo",  4, aep_packet },   /* DDP socket 4 — AEP  */
+    { "zip",   6, zip_packet },   /* DDP socket 6 — ZIP  */
 };
 ```
 
-#### Network Configuration
+Each entry's `as_port` is resolved via [`getservbyname()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/main.c) at startup, falling back to the hardcoded value. The daemon opens `AF_APPLETALK` / `SOCK_DGRAM` sockets, binds them, and dispatches incoming packets through the [`ap_packet`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/atserv.h) function pointer.
+
+### Interface Data Model
+
+The [`struct interface`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/interface.h) tracks each AppleTalk network interface:
 
 ```c
-// Interface configuration
 struct interface {
-    char            *i_name;        // Interface name (e.g., "eth0")
-    int             i_flags;        // Interface flags
-    struct at_addr  i_addr;         // Our AppleTalk address
-    struct at_addr  i_caddr;        // Cable range start
-    struct at_addr  i_daddr;        // Cable range end
-    
-    // Zone information
-    char            *i_zone;        // Default zone name
-    struct ziptab   *i_zones;       // Available zones
-    
-    // Network parameters
-    int             i_time;         // Routing update timer
-    int             i_acquire;      // Address acquisition state
-    struct rtmptab  *i_rt;          // Routing table
-    
-    struct interface *i_next;       // Next interface
+    struct interface  *i_next;
+    char               i_name[IFNAMSIZ];   /* e.g., "eth0" */
+    int                i_flags;            /* IFACE_* bitmask */
+    int                i_time;             /* timer for configuration */
+    int                i_group;            /* isolated AppleTalk domain */
+    struct sockaddr_at i_addr;             /* assigned AppleTalk address */
+    struct sockaddr_at i_caddr;            /* configured address hint */
+    struct ziptab     *i_czt;              /* configured zone list (seed) */
+    struct rtmptab    *i_rt;               /* routing table for this iface */
+    struct gate       *i_gate;             /* known routers on this iface */
+    struct atport     *i_ports;            /* bound DDP sockets */
 };
 ```
 
-### 2. RTMP (Routing Table Maintenance Protocol)
+Key [`IFACE_*` flags](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/interface.h):
 
-RTMP manages routing between AppleTalk networks.
+| Flag | Value | Meaning |
+|------|-------|---------|
+| `IFACE_PHASE1` | `0x001` | AppleTalk Phase 1 (single network) |
+| `IFACE_PHASE2` | `0x002` | AppleTalk Phase 2 (extended networks) |
+| `IFACE_LOOPBACK` | `0x004` | Loopback interface |
+| `IFACE_SEED` | `0x008` | Seed router — provides authoritative config |
+| `IFACE_ADDR` | `0x010` | Address has been set |
+| `IFACE_CONFIG` | `0x020` | Fully configured |
+| `IFACE_NOROUTER` | `0x040` | No router detected on interface |
+| `IFACE_LOOP` | `0x080` | Loopback route installed |
+| `IFACE_RSEED` | `0x100` | Router seed (implies `-router` switch) |
+| `IFACE_DONTROUTE` | `0x200` | Don't route this interface |
+| `IFACE_ISROUTER` | `0x400` | Acting as a router |
+| `IFACE_ERROR` | `0x2000` | Send error occurred |
 
-**Implementation Files:**
+### Configuration File Format
 
-- `etc/atalkd/rtmp.c` - RTMP packet processing and route management
-- `etc/atalkd/route.c` - Routing table manipulation and maintenance
-- `include/atalk/rtmp.h` - RTMP protocol definitions and structures
-- `libatalk/rtmp/rtmp_send.c` - RTMP packet transmission functions
+Parsed by [`readconf()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) from `atalkd.conf`:
 
-#### Routing Table Management
+```
+# interface [-seed|-router] [-dontroute] [-phase 1|2]
+#   [-net N[-M]] [-addr N.N] [-zone "name"]...
+eth0 -phase 2 -net 8043-8044 -addr 8043.142 -zone "Engineering"
+eth1 -seed -phase 2 -net 100-100 -zone "Lab"
+```
+
+The [`params`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) table maps option names to handler functions:
+
+| Option | Handler | Effect |
+|--------|---------|--------|
+| `-router` | [`router()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) | Seed + route (sets `IFACE_RSEED \| IFACE_SEED \| IFACE_ISROUTER`) |
+| `-dontroute` | [`dontroute()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) | Don't route this interface |
+| `-seed` | [`seed()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) | Act as seed router |
+| `-phase` | [`phase()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) | Set Phase 1 or Phase 2 |
+| `-net` | [`net()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) | Set network range |
+| `-addr` | [`addr()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) | Set AppleTalk address |
+| `-zone` | [`zone()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) | Add zone name (requires `-seed`) |
+
+### Startup and Address Acquisition
+
+1. **[`main()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/main.c)** parses options (`-1`, `-2`, `-d`, `-f`, `-P`, `-t`, `-v`), initializes loopback, calls [`readconf()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c) or [`getifconf()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/config.c)
+2. **[`bootaddr()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/main.c)** begins address acquisition per interface:
+   - Phase 1: calls [`rtmp_request()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c) to discover network number
+   - Phase 2: calls [`zip_getnetinfo()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.c) to query net range and zone
+3. **[`setaddr()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/main.c)** configures the kernel interface via [`ifconfig()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/main.c) (`SIOCSIFADDR`/`SIOCGIFADDR`), opens and binds all DDP sockets
+4. **[`as_timer()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/main.c)** fires every 10 seconds via `SIGALRM`, handling:
+   - Router timeouts and route poisoning (`RTMPHOPS_POISON`)
+   - ZIP queries for missing zone information
+   - RTMP broadcast generation (for routers)
+   - Stability detection — writes config when stable
+
+### RTMP — Routing Table Maintenance Protocol
+
+RTMP manages inter-network routing. The routing table uses [`struct rtmptab`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.h):
 
 ```c
-// Routing table entry
 struct rtmptab {
-    struct at_addr  rt_firstnet;    // First network in range
-    struct at_addr  rt_lastnet;     // Last network in range
-    struct at_addr  rt_router;      // Next hop router
-    int             rt_flags;       // Route flags
-    int             rt_hops;        // Hop count
-    int             rt_time;        // Age timer
-    
-    struct interface *rt_iface;     // Output interface
-    struct rtmptab  *rt_next;       // Next route
-};
-
-// Route flags
-#define RTF_UP      0x01    // Route is up
-#define RTF_HOST    0x02    // Host route
-#define RTF_GATEWAY 0x04    // Route via gateway
-#define RTF_STATIC  0x08    // Static route
-
-// RTMP packet processing
-static int rtmp_packet(struct interface *iface, char *packet, int len) {
-    struct rtmp_hdr *hdr = (struct rtmp_hdr *)packet;
-    struct rtmp_tuple *tuple;
-    int tuples, i;
-    
-    // Validate packet
-    if (len < sizeof(struct rtmp_hdr)) {
-        return -1;
-    }
-    
-    tuples = (len - sizeof(struct rtmp_hdr)) / sizeof(struct rtmp_tuple);
-    tuple = (struct rtmp_tuple *)(packet + sizeof(struct rtmp_hdr));
-    
-    // Process routing updates
-    for (i = 0; i < tuples; i++, tuple++) {
-        if (ntohs(tuple->rt_net) != 0) {
-            rtmp_update_route(iface, ntohs(tuple->rt_net), 
-                             ntohs(tuple->rt_net), hdr->rtmp_id,
-                             tuple->rt_hops & 0x7f);
-        }
-    }
-    
-    return 0;
-}
-```
-
-### 3. NBP (Name Binding Protocol)
-
-NBP provides name-to-address resolution services.
-
-**Implementation Files:**
-
-- `etc/atalkd/nbp.c` - NBP name registration and lookup implementation
-- `include/atalk/nbp.h` - NBP protocol structures and message types
-- `libatalk/nbp/nbp_name.c` - NBP name parsing and validation functions
-- `libatalk/nbp/nbp_rgstr.c` - NBP registration and confirmation handling
-
-#### Name Tuple Structure
-
-```c
-// NBP name tuple
-struct nbptuple {
-    char object[32];    // Object name (e.g., "MyServer")
-    char type[32];      // Service type (e.g., "AFPServer")
-    char zone[32];      // Zone name (e.g., "Engineering")
-};
-
-// NBP registration entry
-struct nbpentry {
-    struct nbptuple     ne_name;    // Service name
-    struct sockaddr_at  ne_addr;    // Service address
-    int                 ne_fd;      // Associated socket
-    time_t              ne_time;    // Registration time
-    
-    struct nbpentry     *ne_next;   // Next entry
+    struct rtmptab  *rt_next, *rt_prev;      /* gateway's route list */
+    struct rtmptab  *rt_inext, *rt_iprev;    /* interface's in-use list */
+    unsigned short   rt_firstnet, rt_lastnet; /* network range */
+    unsigned char    rt_hops;                 /* hop count (max 15, poison 31) */
+    unsigned char    rt_state;                /* RTMPTAB_PERM..RTMPTAB_BAD */
+    unsigned char    rt_flags;                /* RTMPTAB_ZIPQUERY|HASZONES|EXTENDED|ROUTE */
+    unsigned char    rt_nzq;                  /* ZIP query count */
+    struct gate     *rt_gate;                 /* gateway (NULL for local iface) */
+    struct list     *rt_zt;                   /* zone list */
+    const struct interface *rt_iface;         /* output interface */
 };
 ```
 
-#### Name Registration and Lookup
+Route state progression: `RTMPTAB_PERM`(0) → `RTMPTAB_GOOD`(1) → `RTMPTAB_SUSP1`(2) → `RTMPTAB_SUSP2`(3) → `RTMPTAB_BAD`(4).
+
+Key functions in [`etc/atalkd/rtmp.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c):
+
+| Function | Purpose |
+|----------|---------|
+| [`rtmp_packet()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c) | Process incoming RTMP data and requests |
+| [`rtmp_request()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c) | Send RTMP request (Phase 1 bootstrapping) |
+| [`rtmp_replace()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c) | Find alternative route when a route is poisoned |
+| [`rtmp_free()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c) | Free a routing entry |
+| [`rtmp_delzonemap()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c) | Remove zone-to-route mappings |
+| [`looproute()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c) | Add/delete loopback route in kernel |
+| [`gateroute()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.c) | Add/delete gateway route in kernel |
+
+Wire format structures from [`etc/atalkd/rtmp.h`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/rtmp.h):
 
 ```c
-// Register a service name
-int nbp_register(const char *object, const char *type, const char *zone,
-                 struct sockaddr_at *addr) {
-    struct nbpentry *ne;
-    struct nbp_hdr hdr;
-    char packet[ATP_MAXDATA];
-    int len;
-    
-    // Create registration entry
-    ne = malloc(sizeof(struct nbpentry));
-    if (ne == NULL) {
-        return -1;
-    }
-    
-    strncpy(ne->ne_name.object, object, sizeof(ne->ne_name.object) - 1);
-    strncpy(ne->ne_name.type, type, sizeof(ne->ne_name.type) - 1);
-    strncpy(ne->ne_name.zone, zone, sizeof(ne->ne_name.zone) - 1);
-    ne->ne_addr = *addr;
-    ne->ne_time = time(NULL);
-    
-    // Build NBP register packet
-    hdr.nh_op = NBP_REGISTER;
-    hdr.nh_cnt = 1;
-    hdr.nh_id = nbp_next_id++;
-    
-    len = nbp_build_packet(&hdr, &ne->ne_name, &ne->ne_addr, packet);
-    
-    // Send registration
-    if (nbp_send_packet(packet, len) == 0) {
-        // Add to local registration table
-        ne->ne_next = nbp_table;
-        nbp_table = ne;
-        return 0;
-    }
-    
-    free(ne);
-    return -1;
-}
+struct rtmp_head {                 /* RTMP response header */
+    unsigned short  rh_net;        /* sender's network number */
+    unsigned char   rh_nodelen;    /* always 8 for extended networks */
+    unsigned char   rh_node;       /* sender's node ID */
+};
 
-// Look up service names
-int nbp_lookup(const char *object, const char *type, const char *zone,
-               struct nbpentry **results, int max_results) {
-    struct nbp_hdr hdr;
-    struct nbptuple tuple;
-    char packet[ATP_MAXDATA];
-    int len, count = 0;
-    
-    // Build lookup request
-    strncpy(tuple.object, object, sizeof(tuple.object) - 1);
-    strncpy(tuple.type, type, sizeof(tuple.type) - 1);
-    strncpy(tuple.zone, zone, sizeof(tuple.zone) - 1);
-    
-    hdr.nh_op = NBP_LOOKUP;
-    hdr.nh_cnt = 1;
-    hdr.nh_id = nbp_next_id++;
-    
-    len = nbp_build_packet(&hdr, &tuple, NULL, packet);
-    
-    // Send lookup request and wait for responses
-    if (nbp_send_packet(packet, len) == 0) {
-        count = nbp_collect_responses(results, max_results, hdr.nh_id);
-    }
-    
-    return count;
-}
+struct rtmp_tuple {                /* RTMP routing tuple (3 bytes) */
+    unsigned short  rt_net;        /* network number */
+    unsigned char   rt_dist;       /* distance (hops), high bit = extended */
+};
 ```
 
-### 4. ZIP (Zone Information Protocol)
+### NBP — Name Binding Protocol
 
-ZIP manages zone information and network-to-zone mappings.
+NBP maps human-readable names (`object:type@zone`) to AppleTalk addresses. The daemon handles NBP operations in [`nbp_packet()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/nbp.c).
 
-**Implementation Files:**
-
-- `etc/atalkd/zip.c` - ZIP protocol implementation and zone management
-- `include/atalk/zip.h` - ZIP protocol definitions and zone structures
-- `libatalk/zip/zip_getzonelist.c` - Zone list retrieval functions
-- `etc/atalkd/zones.c` - Zone table management and updates
-
-#### Zone Management
+Wire format from [`include/atalk/nbp.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/nbp.h):
 
 ```c
-// Zone table entry
+struct nbphdr {
+    uint32_t  nh_cnt : 4,    /* tuple count */
+              nh_op  : 4,    /* operation code */
+              nh_id  : 8;    /* transaction ID */
+};
+
+struct nbptuple {              /* entity address portion */
+    uint16_t  nt_net;          /* network number */
+    uint8_t   nt_node;         /* node number */
+    uint8_t   nt_port;         /* socket number */
+    uint8_t   nt_enum;         /* enumerator */
+};
+```
+
+NBP operations ([`include/atalk/nbp.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/nbp.h)):
+
+| Constant | Value | Operation |
+|----------|-------|-----------|
+| `NBPOP_BRRQ` | `0x1` | Broadcast Request |
+| `NBPOP_LKUP` | `0x2` | Lookup |
+| `NBPOP_LKUPREPLY` | `0x3` | Lookup Reply |
+| `NBPOP_FWD` | `0x4` | Forward Request |
+| `NBPOP_RGSTR` | `0x7` | Register |
+| `NBPOP_UNRGSTR` | `0x8` | Unregister |
+| `NBPOP_CONFIRM` | `0x9` | Confirm |
+| `NBPOP_OK` | `0xa` | Status Reply |
+
+The Network Visible Entity ([`struct nbpnve`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/nbp.h)) stores a resolved name:
+
+```c
+struct nbpnve {
+    struct sockaddr_at  nn_sat;           /* address */
+    uint8_t             nn_objlen;
+    char                nn_obj[NBPSTRLEN]; /* object name (max 32) */
+    uint8_t             nn_typelen;
+    char                nn_type[NBPSTRLEN]; /* type name */
+    uint8_t             nn_zonelen;
+    char                nn_zone[NBPSTRLEN]; /* zone name */
+};
+```
+
+### ZIP — Zone Information Protocol
+
+ZIP manages zone names and their mapping to network ranges. Zone data is stored in [`struct ziptab`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.h):
+
+```c
 struct ziptab {
-    char            zt_name[32];    // Zone name
-    struct at_addr  zt_net;         // Network number
-    int             zt_flags;       // Zone flags
-    time_t          zt_time;        // Last update time
-    
-    struct ziptab   *zt_next;       // Next zone
+    struct ziptab  *zt_next, *zt_prev;
+    unsigned char   zt_len;        /* zone name length */
+    char           *zt_name;       /* zone name string */
+    unsigned char  *zt_bcast;      /* multicast address for zone */
+    struct list    *zt_rt;         /* routes in this zone */
+};
+```
+
+Wire format from [`include/atalk/zip.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/zip.h):
+
+```c
+struct ziphdr {
+    uint8_t  zh_op;     /* operation */
+    uint8_t  zh_cnt;    /* count / flags / zero (context-dependent) */
+};
+```
+
+ZIP operations ([`include/atalk/zip.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/zip.h)):
+
+| Constant | Value | Operation |
+|----------|-------|-----------|
+| `ZIPOP_QUERY` | 1 | Query zones for networks |
+| `ZIPOP_REPLY` | 2 | Reply with zone data |
+| `ZIPOP_GNI` | 5 | GetNetInfo request |
+| `ZIPOP_GNIREPLY` | 6 | GetNetInfo reply |
+| `ZIPOP_NOTIFY` | 7 | Zone change notification |
+| `ZIPOP_EREPLY` | 8 | Extended Reply |
+| `ZIPOP_GETMYZONE` | 7 | Get My Zone (ATP-based) |
+| `ZIPOP_GETZONELIST` | 8 | Get Zone List (ATP-based) |
+| `ZIPOP_GETLOCALZONES` | 9 | Get Local Zones (ATP-based) |
+
+Key functions in [`etc/atalkd/zip.c`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.c):
+
+| Function | Purpose |
+|----------|---------|
+| [`zip_packet()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.c) | Process ZIP packets (query, reply, GNI, notify) |
+| [`zip_getnetinfo()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.c) | Send GetNetInfo for Phase 2 bootstrapping |
+| [`addzone()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/zip.c) | Add a zone to a route's zone list |
+
+### AEP — AppleTalk Echo Protocol
+
+The simplest protocol handler. [`aep_packet()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/aep.c) receives an echo request, flips the operation byte from `AEPOP_REQUEST`(1) to `AEPOP_REPLY`(2), and sends the packet back to the sender unchanged. Defined in [`include/atalk/aep.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/aep.h).
+
+### Phase 1 / Phase 2 Compatibility
+
+Netatalk's atalkd supports both AppleTalk protocol phases, controlled per-interface via the `-phase` option in `atalkd.conf` (default: Phase 2):
+
+- **Phase 1** (original LocalTalk): single network per cable, no zones, 8-bit node addressing. Used by early Macs and Apple II systems.
+- **Phase 2** (extended AppleTalk): multiple networks per cable via network ranges, zone names, EtherTalk encapsulation. Required for all Ethernet-attached clients.
+
+The `IFACE_PHASE1` and `IFACE_PHASE2` flags in [`struct interface`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/interface.h) control per-interface behavior. Phase 2 routes are marked with `RTMPTAB_EXTENDED`. The kernel [`struct netrange`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at.h) stores the phase number and cable network range. Phase 2 uses 802.2 SNAP encapsulation defined in [`sys/netatalk/phase2.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/phase2.h).
+
+**Data Link Layers**: Netatalk supports EtherTalk (AppleTalk over Ethernet, type `0x809B`) with AARP (`0x80F3`). Multicast addresses for EtherTalk zones are configured by [`addmulti()`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/multicast.c) during interface setup.
+
+### Service Discovery via NBP
+
+All Netatalk AppleTalk services register themselves via NBP so classic Mac clients can discover them through the Chooser:
+
+| Service | NBP Object | NBP Type | Registered By |
+|---------|-----------|----------|---------------|
+| AFP file server | hostname | `AFPServer` | `afpd` (via ASP) |
+| Printer | hostname | `LaserWriter` | `papd` |
+| Time server | hostname | `TimeLord` | `timelord` |
+| Apple IIgs boot | hostname | `Apple //gs` | `a2boot` |
+| Apple IIe boot | hostname | `Apple //e Boot` | `a2boot` |
+| ProDOS16 image | hostname | `ProDOS16 Image` | `a2boot` |
+
+Registration uses [`nbp_rgstr()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/nbp.h) and unregistration uses [`nbp_unrgstr()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/nbp.h).
+
+---
+
+## Kernel Module — BSD DDP/AARP Stack
+
+The [`sys/netatalk/`](https://github.com/Netatalk/netatalk/tree/main/sys/netatalk) directory contains a BSD kernel implementation of the DDP and AARP protocols. This code targets classic BSD kernels (4.3BSD/4.4BSD) and is included in the build when AppleTalk is enabled.
+
+### Source Files
+
+| File | Purpose |
+|------|---------|
+| [`sys/netatalk/ddp_input.c`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_input.c) | DDP packet reception ([`atintr()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_input.c), [`ddp_input()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_input.c)) |
+| [`sys/netatalk/ddp_output.c`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_output.c) | DDP packet transmission ([`ddp_output()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_output.c), [`ddp_route()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_output.c)), checksum ([`at_cksum()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_output.c)) |
+| [`sys/netatalk/ddp_usrreq.c`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_usrreq.c) | Socket layer interface ([`ddp_usrreq()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_usrreq.c)), PCB management |
+| [`sys/netatalk/aarp.c`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c) | AARP address resolution ([`aarpresolve()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c), [`aarpinput()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c), [`aarpprobe()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c)) |
+| [`sys/netatalk/at_control.c`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at_control.c) | Interface ioctl handling ([`at_control()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at_control.c)), initialization ([`at_ifinit()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at_control.c)) |
+| [`sys/netatalk/at_proto.c`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at_proto.c) | Protocol switch table registration |
+
+### Kernel Headers
+
+| Header | Key Contents |
+|--------|-------------|
+| [`sys/netatalk/at.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at.h) | [`struct at_addr`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at.h) (`s_net`, `s_node`), [`struct sockaddr_at`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at.h), [`struct netrange`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at.h), port ranges, Ethernet type codes |
+| [`sys/netatalk/at_var.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at_var.h) | [`struct at_ifaddr`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at_var.h) — per-interface AppleTalk address, `AFA_*` flags |
+| [`sys/netatalk/ddp_var.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_var.h) | [`struct ddpcb`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_var.h) — DDP protocol control block, [`struct ddpstat`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_var.h) — packet counters |
+| [`sys/netatalk/aarp.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.h) | [`struct ether_aarp`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.h), [`struct aarptab`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.h), AARP operation codes |
+| [`sys/netatalk/ddp.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp.h) | DDP header format (kernel-internal) |
+| [`sys/netatalk/phase2.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/phase2.h) | Phase 2 SNAP/802.2 encapsulation |
+
+### AppleTalk Address Structure
+
+From [`sys/netatalk/at.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at.h):
+
+```c
+struct at_addr {
+    unsigned short  s_net;     /* network number (0–65534) */
+    unsigned char   s_node;    /* node number (1–254, 255=broadcast) */
 };
 
-// Get zone list for network
-static int zip_getzonelist(struct interface *iface) {
-    struct zip_hdr hdr;
-    char packet[DDP_MAXDATA];
-    int len;
-    
-    // Build zone list request
-    hdr.zh_op = ZIP_GETZONELIST;
-    hdr.zh_cnt = 0;
-    
-    memcpy(packet, &hdr, sizeof(hdr));
-    len = sizeof(hdr);
-    
-    // Send request to router
-    struct sockaddr_at router_addr;
-    router_addr.sat_family = AF_APPLETALK;
-    router_addr.sat_port = ZIP_SOCKET;
-    router_addr.sat_addr = iface->i_rt->rt_router;
-    
-    if (sendto(zip_socket, packet, len, 0, 
-              (struct sockaddr *)&router_addr, sizeof(router_addr)) < 0) {
-        perror("zip sendto");
-        return -1;
-    }
-    
-    return 0;
-}
-
-// Process zone information reply
-static int zip_reply(char *packet, int len, struct sockaddr_at *from) {
-    struct zip_hdr *hdr = (struct zip_hdr *)packet;
-    char *zone_data = packet + sizeof(struct zip_hdr);
-    int zones_count = hdr->zh_cnt;
-    int i, zone_len;
-    
-    for (i = 0; i < zones_count && zone_data < packet + len; i++) {
-        zone_len = *zone_data++;
-        if (zone_len > 0 && zone_data + zone_len <= packet + len) {
-            // Add zone to table
-            zip_add_zone(zone_data, zone_len, from->sat_addr);
-            zone_data += zone_len;
-        }
-    }
-    
-    return 0;
-}
-```
-
-### 5. ATP (AppleTalk Transaction Protocol)
-
-ATP provides reliable transaction services over DDP.
-
-**Implementation Files:**
-
-- `libatalk/atp/atp_packet.c` - ATP packet construction and parsing
-- `libatalk/atp/atp_rresp.c` - ATP response handling and retry logic
-- `include/atalk/atp.h` - ATP protocol definitions and transaction structures
-- `libatalk/atp/atp_sreq.c` - ATP request transmission and timeout management
-
-#### Transaction Management
-
-```c
-// ATP transaction control block
-struct atp_tcb {
-    uint16_t        at_tid;         // Transaction ID
-    uint8_t         at_bitmap;      // Response bitmap
-    int             at_socket;      // Socket descriptor
-    struct sockaddr_at at_addr;     // Peer address
-    
-    // Timing and retry
-    int             at_retry;       // Retry count
-    int             at_timeout;     // Timeout value
-    time_t          at_time;        // Last send time
-    
-    // Data buffers
-    char            *at_req;        // Request data
-    int             at_reqlen;      // Request length
-    char            *at_resp[8];    // Response buffers
-    int             at_resplen[8];  // Response lengths
-    
-    struct atp_tcb  *at_next;       // Next TCB
+struct sockaddr_at {
+    /* BSD4_4: sat_len, sat_family; else: short sat_family */
+    unsigned char   sat_port;  /* DDP socket number (1–254) */
+    struct at_addr  sat_addr;  /* network address */
+    char            sat_zero[8]; /* netrange stored here by convention */
 };
 
-// Send ATP request
-int atp_sendreq(int socket, struct sockaddr_at *dest, 
-                char *data, int len, uint8_t bitmap) {
-    struct atp_hdr hdr;
-    struct iovec iov[2];
-    struct msghdr msg;
-    
-    // Build ATP header
-    hdr.ah_flags = ATP_TREQ;
-    hdr.ah_bitmap = bitmap;
-    hdr.ah_tid = htons(atp_next_tid++);
-    
-    // Set up scatter-gather I/O
-    iov[0].iov_base = &hdr;
-    iov[0].iov_len = sizeof(hdr);
-    iov[1].iov_base = data;
-    iov[1].iov_len = len;
-    
-    memset(&msg, 0, sizeof(msg));
-    msg.msg_name = dest;
-    msg.msg_namelen = sizeof(struct sockaddr_at);
-    msg.msg_iov = iov;
-    msg.msg_iovlen = 2;
-    
-    return sendmsg(socket, &msg, 0);
-}
-```
-
-## AppleTalk Service Integration
-
-**Implementation Files:**
-
-- `etc/afpd/afp_asp.c` - AFP over ASP (AppleTalk Session Protocol) integration
-- `libatalk/asp/asp_getsess.c` - ASP session management functions
-- `include/atalk/asp.h` - ASP protocol definitions and session structures
-
-### 1. AFP over AppleTalk
-
-Integration with the AFP daemon for file sharing:
-
-```c
-// ASP (AppleTalk Session Protocol) support
-struct asp_session {
-    int             as_socket;      // ATP socket
-    struct sockaddr_at as_addr;     // Client address
-    uint8_t         as_session;     // Session ID
-    uint8_t         as_sequence;    // Sequence number
-    int             as_state;       // Session state
-    
-    // Buffers
-    char            as_cmdbuf[ATP_MAXDATA];
-    char            as_replybuf[ATP_MAXDATA];
-    int             as_cmdlen;
-    int             as_replylen;
+struct netrange {
+    unsigned char    nr_phase;     /* 1 or 2 */
+    unsigned short   nr_firstnet;  /* first network in cable range */
+    unsigned short   nr_lastnet;   /* last network in cable range */
 };
-
-// Handle AFP over ASP
-static int asp_handle_request(struct asp_session *session) {
-    struct asp_hdr *hdr = (struct asp_hdr *)session->as_cmdbuf;
-    char *afp_data = session->as_cmdbuf + sizeof(struct asp_hdr);
-    int afp_len = session->as_cmdlen - sizeof(struct asp_hdr);
-    int reply_len;
-    
-    // Validate ASP header
-    if (hdr->ash_flags != ASP_COMMAND) {
-        return -1;
-    }
-    
-    // Process AFP command
-    reply_len = afp_handle_command(afp_data, afp_len, 
-                                  session->as_replybuf + sizeof(struct asp_hdr),
-                                  ATP_MAXDATA - sizeof(struct asp_hdr));
-    
-    // Build ASP reply
-    struct asp_hdr *reply_hdr = (struct asp_hdr *)session->as_replybuf;
-    reply_hdr->ash_flags = ASP_REPLY;
-    reply_hdr->ash_sequence = hdr->ash_sequence;
-    reply_hdr->ash_error = (reply_len < 0) ? ASP_ERR_SERVER : ASP_ERR_OK;
-    
-    session->as_replylen = sizeof(struct asp_hdr) + 
-                          ((reply_len > 0) ? reply_len : 0);
-    
-    return 0;
-}
 ```
 
-### 2. Printer Access Protocol (PAP)
+Port ranges ([`sys/netatalk/at.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at.h)):
 
-Support for AppleTalk printer sharing:
+| Constant | Value | Meaning |
+|----------|-------|---------|
+| `ATPORT_FIRST` | 1 | First valid port |
+| `ATPORT_RESERVED` | 128 | Start of unprivileged ports |
+| `ATPORT_LAST` | 254 | Last valid port |
 
-**Implementation Files:**
+### DDP Protocol Control Block
 
-- `etc/papd/main.c` - PAP daemon main implementation
-- `etc/papd/print.c` - Print job handling and spooling
-- `libatalk/pap/pap_open.c` - PAP connection establishment
-- `include/atalk/pap.h` - PAP protocol definitions and structures
+[`struct ddpcb`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_var.h) tracks each open DDP socket:
 
 ```c
-// PAP connection state
-struct pap_conn {
-    int             pc_socket;      // ATP socket
-    struct sockaddr_at pc_printer;  // Printer address
-    uint8_t         pc_connid;      // Connection ID
-    int             pc_state;       // Connection state
-    
-    // Print job data
-    char            *pc_data;       // Print data buffer
-    int             pc_datalen;     // Data length
-    int             pc_offset;      // Current offset
+struct ddpcb {
+    struct sockaddr_at  ddp_fsat, ddp_lsat;   /* foreign and local addresses */
+    struct route        ddp_route;             /* cached route */
+    struct socket      *ddp_socket;            /* back pointer to socket */
+    struct ddpcb       *ddp_prev, *ddp_next;   /* global list */
+    struct ddpcb       *ddp_pprev, *ddp_pnext; /* per-port list */
 };
-
-// Send data to AppleTalk printer
-int pap_write(struct pap_conn *conn, const char *data, int len) {
-    struct pap_hdr hdr;
-    char packet[ATP_MAXDATA];
-    int packet_len, sent = 0;
-    
-    while (sent < len) {
-        // Calculate packet size
-        packet_len = min(len - sent, ATP_MAXDATA - sizeof(struct pap_hdr));
-        
-        // Build PAP header
-        hdr.ph_connid = conn->pc_connid;
-        hdr.ph_type = PAP_DATA;
-        hdr.ph_sequence = conn->pc_sequence++;
-        
-        // Copy data
-        memcpy(packet, &hdr, sizeof(hdr));
-        memcpy(packet + sizeof(hdr), data + sent, packet_len);
-        
-        // Send packet
-        if (atp_sendreq(conn->pc_socket, &conn->pc_printer, 
-                       packet, sizeof(hdr) + packet_len, 0x01) < 0) {
-            return -1;
-        }
-        
-        sent += packet_len;
-    }
-    
-    return sent;
-}
 ```
 
-## Network Configuration and Management
+### DDP Statistics
 
-**Implementation Files:**
-
-- `etc/atalkd/config.c` - AppleTalk network configuration parsing
-- `etc/atalkd/main.c` - Interface initialization and management
-- `etc/atalkd/interface.c` - Network interface handling and setup
-
-### 1. Interface Configuration
+[`struct ddpstat`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/ddp_var.h) tracks kernel-level counters:
 
 ```c
-// Configure AppleTalk interface  
-static int configure_interface(const char *ifname, const char *zone) {
-    struct interface *iface;
-    struct ifreq ifr;
-    int sock;
-    
-    // Allocate interface structure
-    iface = calloc(1, sizeof(struct interface));
-    if (iface == NULL) {
-        return -1;
-    }
-    
-    iface->i_name = strdup(ifname);
-    iface->i_zone = strdup(zone);
-    
-    // Get interface index and flags
-    sock = socket(AF_APPLETALK, SOCK_DGRAM, 0);
-    if (sock < 0) {
-        free(iface);
-        return -1;
-    }
-    
-    strncpy(ifr.ifr_name, ifname, IFNAMSIZ);
-    if (ioctl(sock, SIOCGIFFLAGS, &ifr) == 0) {
-        iface->i_flags = ifr.ifr_flags;
-    }
-    
-    close(sock);
-    
-    // Add to interface list
-    iface->i_next = interfaces;
-    interfaces = iface;
-    
-    return 0;
-}
+struct ddpstat {
+    uint32_t  ddps_short;        /* short header packets received */
+    uint32_t  ddps_long;         /* long header packets received */
+    uint32_t  ddps_nosum;        /* no checksum */
+    uint32_t  ddps_badsum;       /* bad checksum */
+    uint32_t  ddps_tooshort;     /* packet too short */
+    uint32_t  ddps_toosmall;     /* not enough data */
+    uint32_t  ddps_forward;      /* packets forwarded */
+    uint32_t  ddps_encap;        /* packets encapsulated */
+    uint32_t  ddps_cantforward;  /* unreachable destination */
+    uint32_t  ddps_nosockspace;  /* no space in socket buffer */
+};
 ```
 
-### 2. Address Assignment
+### AARP — AppleTalk Address Resolution Protocol
+
+AARP maps AppleTalk addresses to Ethernet MAC addresses, analogous to ARP for IP. From [`sys/netatalk/aarp.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.h):
 
 ```c
-// Acquire AppleTalk address for interface
-static int acquire_address(struct interface *iface) {
-    struct at_addr probe_addr;
-    int attempts = 0;
-    
-    // Generate random address in valid range
-    do {
-        probe_addr.s_net = htons(random() % 65534 + 1);
-        probe_addr.s_node = random() % 254 + 1;
-        attempts++;
-    } while (attempts < 10 && address_in_use(&probe_addr));
-    
-    if (attempts >= 10) {
-        LOG(log_error, "Failed to acquire AppleTalk address");
-        return -1;
-    }
-    
-    // Verify address is not in use
-    if (aarp_probe(&probe_addr) == 0) {
-        iface->i_addr = probe_addr;
-        LOG(log_info, "Acquired AppleTalk address %u.%u",
-            ntohs(probe_addr.s_net), probe_addr.s_node);
-        return 0;
-    }
-    
-    return -1;
-}
+struct aarptab {
+    struct at_addr   aat_ataddr;   /* AppleTalk address */
+    unsigned char    aat_enaddr[6]; /* Ethernet address */
+    unsigned char    aat_timer;     /* expiry timer */
+    unsigned char    aat_flags;     /* state flags */
+    struct mbuf     *aat_hold;      /* packet waiting for resolution */
+};
 ```
 
-## Platform-Specific Implementation
+AARP operations:
 
-**Implementation Files:**
+| Constant | Value | Meaning |
+|----------|-------|---------|
+| `AARPOP_REQUEST` | `0x01` | Who has this AppleTalk address? |
+| `AARPOP_RESPONSE` | `0x02` | I have that address |
+| `AARPOP_PROBE` | `0x03` | Is this address in use? (during boot) |
 
-- `sys/generic/sys_generic.c` - Generic Unix AppleTalk socket implementation
-- `sys/linux/ddp.c` - Linux-specific DDP socket operations
-- `sys/netbsd/ddp_netbsd.c` - NetBSD AppleTalk kernel interface
-- `include/atalk/paths.h` - Platform-specific path definitions
+Key kernel functions in [`sys/netatalk/aarp.c`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c):
 
-### Linux AppleTalk Kernel Module
+| Function | Purpose |
+|----------|---------|
+| [`aarpresolve()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c) | Resolve AppleTalk address to Ethernet; queue packet if pending |
+| [`aarpinput()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c) | Process incoming AARP packets |
+| [`at_aarpinput()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c) | Handle AARP request/response/probe |
+| [`aarpwhohas()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c) | Send AARP request for an address |
+| [`aarpprobe()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c) | Probe for address uniqueness during startup |
+| [`aarptnew()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c) | Allocate new AARP table entry |
+| [`aarptimer()`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/aarp.c) | Expire stale AARP entries |
+
+---
+
+## ATP — AppleTalk Transaction Protocol
+
+ATP provides a reliable request/response layer over DDP, used by ASP, PAP, timelord, and a2boot. Defined in [`include/atalk/atp.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h).
+
+### Packet Format
 
 ```c
-// Linux-specific AppleTalk socket operations
-#ifdef __linux__
-
-static int linux_atalk_socket(void) {
-    int sock;
-    struct sockaddr_at addr;
-    
-    // Create AppleTalk socket
-    sock = socket(AF_APPLETALK, SOCK_DGRAM, 0);
-    if (sock < 0) {
-        if (errno == EPROTONOSUPPORT) {
-            LOG(log_error, "AppleTalk protocol not supported. "
-                          "Load the appletalk kernel module.");
-        }
-        return -1;
-    }
-    
-    // Bind to DDP socket
-    memset(&addr, 0, sizeof(addr));
-    addr.sat_family = AF_APPLETALK;
-    addr.sat_port = ATADDR_ANYPORT;
-    
-    if (bind(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-        close(sock);
-        return -1;
-    }
-    
-    return sock;
-}
-
-#endif /* __linux__ */
+struct atphdr {
+    uint8_t   atphd_ctrlinfo;   /* function code + flags */
+    uint8_t   atphd_bitmap;     /* response bitmap or sequence number */
+    uint16_t  atphd_tid;        /* transaction ID */
+};
 ```
 
-### NetBSD AppleTalk Support
+Function codes and flags ([`include/atalk/atp.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h)):
+
+| Constant | Value | Meaning |
+|----------|-------|---------|
+| `ATP_TREQ` | `1<<6` | Transaction Request |
+| `ATP_TRESP` | `2<<6` | Transaction Response |
+| `ATP_TREL` | `3<<6` | Transaction Release |
+| `ATP_XO` | `1<<5` | Exactly-Once mode |
+| `ATP_EOM` | `1<<4` | End of Message |
+| `ATP_STS` | `1<<3` | Send Transaction Status |
+
+Protocol parameters:
+
+| Constant | Value | Meaning |
+|----------|-------|---------|
+| `ATP_MAXDATA` | 582 | Maximum ATP data (578 + 4 user bytes) |
+| `ATP_BUFSIZ` | 587 | Maximum packet size |
+| `ATP_HDRSIZE` | 5 | Header size (includes DDP type byte) |
+
+### Handle Structure
+
+[`struct atp_handle`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h) manages an open ATP session:
 
 ```c
-// NetBSD-specific implementation
-#ifdef __NetBSD__
-
-static int netbsd_atalk_init(void) {
-    // NetBSD has built-in netatalk support in kernel
-    return 0;
-}
-
-#endif /* __NetBSD__ */
+struct atp_handle {
+    int                 atph_socket;        /* DDP socket */
+    struct sockaddr_at  atph_saddr;         /* bound address */
+    uint16_t            atph_tid;           /* last TID sent */
+    uint16_t            atph_rtid;          /* last TID received */
+    uint8_t             atph_rxo;           /* XO flag from last request */
+    int                 atph_rreltime;      /* release time (seconds) */
+    struct atpbuf      *atph_sent;          /* sent XO packets */
+    struct atpbuf      *atph_queue;         /* pending packets */
+    int                 atph_reqtries;      /* retry count */
+    int                 atph_reqto;         /* retry timeout */
+    int                 atph_rrespcount;    /* expected response count */
+    uint8_t             atph_rbitmap;       /* request bitmap */
+    struct atpbuf      *atph_reqpkt;        /* last request packet */
+    struct timeval      atph_reqtv;         /* time of last send */
+    struct atpbuf      *atph_resppkt[8];    /* response buffers */
+};
 ```
 
-## Legacy Support and Compatibility
+### API Functions
 
-**Implementation Files:**
+Declared in [`include/atalk/atp.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h):
 
-- `etc/atalkd/phase.c` - AppleTalk Phase 1/Phase 2 compatibility handling
-- `libatalk/compat/` - Compatibility functions for legacy protocol versions
-- `etc/atalkd/multicast.c` - EtherTalk multicast address management
-- `include/atalk/compat.h` - Legacy protocol compatibility definitions
+| Function | Purpose |
+|----------|---------|
+| [`atp_open()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h) | Open ATP session on a port |
+| [`atp_close()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h) | Close ATP session |
+| [`atp_sreq()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h) | Send request |
+| [`atp_rresp()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h) | Receive response |
+| [`atp_rreq()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h) | Receive request (server side) |
+| [`atp_sresp()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h) | Send response (server side) |
 
-### 1. Protocol Version Compatibility
+---
 
-AppleTalk support maintains compatibility with various protocol versions:
+## ASP — AppleTalk Session Protocol
 
-- **Phase 1**: Original LocalTalk protocol (single network)
-- **Phase 2**: Extended AppleTalk (multiple networks, zones)
-- **EtherTalk**: AppleTalk over Ethernet
-- **TokenTalk**: AppleTalk over Token Ring
+ASP provides session management over ATP, used for AFP over AppleTalk connections. Defined in [`include/atalk/asp.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/asp.h).
 
-### 2. Service Discovery
-
-Classic Mac systems rely on NBP for service discovery:
+The [`ASP` handle](https://github.com/Netatalk/netatalk/blob/main/include/atalk/asp.h) wraps an ATP handle with session state:
 
 ```c
-// Register common services
-static void register_services(void) {
-    struct sockaddr_at addr;
-    
-    // Get our address
-    get_local_address(&addr);
-    
-    // Register AFP server
-    nbp_register("Netatalk Server", "AFPServer", "*", &addr);
-    
-    // Register printer services if enabled
-    if (papd_enabled) {
-        nbp_register("Netatalk Printer", "LaserWriter", "*", &addr);
-    }
-    
-    // Register time service if enabled
-    if (timelord_enabled) {
-        nbp_register("Netatalk Time", "TimeLord", "*", &addr);
-    }
-}
+typedef struct ASP {
+    ATP              asp_atp;      /* underlying ATP handle */
+    struct sockaddr_at asp_sat;    /* peer address */
+    uint8_t          asp_wss;      /* workstation session socket */
+    uint8_t          asp_sid;      /* session ID */
+    /* ... command/data buffers ... */
+    char             cmdbuf[ASP_CMDMAXSIZ];  /* 582 bytes */
+    char             data[ASP_DATAMAXSIZ];   /* 4656 bytes */
+} *ASP;
 ```
 
-The AppleTalk implementation in Netatalk provides comprehensive support for legacy Mac networking, enabling modern Unix systems to seamlessly integrate with classic Mac environments while maintaining the authentic AppleTalk networking experience that these systems expect.
+ASP function codes ([`include/atalk/asp.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/asp.h)):
+
+| Constant | Value | Meaning |
+|----------|-------|---------|
+| `ASPFUNC_CLOSE` | 1 | Close session |
+| `ASPFUNC_CMD` | 2 | Command (carries AFP request) |
+| `ASPFUNC_STAT` | 3 | Get status |
+| `ASPFUNC_OPEN` | 4 | Open session |
+| `ASPFUNC_TICKLE` | 5 | Keep-alive tickle |
+| `ASPFUNC_WRITE` | 6 | Write data |
+| `ASPFUNC_WRTCONT` | 7 | Write continue |
+| `ASPFUNC_ATTN` | 8 | Attention |
+
+AFP-over-ASP integration is in [`etc/afpd/afp_asp.c`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_asp.c).
+
+---
+
+## papd — Printer Access Protocol Daemon
+
+The [`papd`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/main.c) daemon provides AppleTalk-based printer sharing using the PAP protocol layered on ATP.
+
+### Source Files
+
+| File | Purpose |
+|------|---------|
+| [`etc/papd/main.c`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/main.c) | Daemon entry point, ATP event loop, NBP registration |
+| [`etc/papd/session.c`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/session.c) | PAP session management |
+| [`etc/papd/lp.c`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/lp.c) | Unix spooler integration |
+| [`etc/papd/print_cups.c`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/print_cups.c) | CUPS backend integration |
+| [`etc/papd/queries.c`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/queries.c) | PostScript query handling |
+| [`etc/papd/ppd.c`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/ppd.c) | PPD (PostScript Printer Description) parsing |
+| [`etc/papd/comment.c`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/comment.c) | DSC comment processing |
+| [`etc/papd/auth.c`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/auth.c) | PAP authentication |
+| [`etc/papd/uam.c`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/uam.c) | UAM loading for PAP |
+
+### PAP Protocol
+
+PAP constants from [`include/atalk/pap.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/pap.h):
+
+| Constant | Value | Operation |
+|----------|-------|-----------|
+| `PAP_OPEN` | 1 | Open connection |
+| `PAP_OPENREPLY` | 2 | Open reply |
+| `PAP_READ` | 3 | Read (request data) |
+| `PAP_DATA` | 4 | Data transfer |
+| `PAP_TICKLE` | 5 | Keep-alive |
+| `PAP_CLOSE` | 6 | Close connection |
+| `PAP_CLOSEREPLY` | 7 | Close reply |
+| `PAP_SENDSTATUS` | 8 | Request printer status |
+| `PAP_STATUS` | 9 | Status response |
+
+Data limits: `PAP_MAXDATA` = 512 bytes per packet, `PAP_MAXQUANTUM` = 8 packets per transaction.
+
+### Printer Structure
+
+From [`etc/papd/printer.h`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/printer.h):
+
+```c
+struct printer {
+    char         *p_name;       /* NBP object name */
+    char         *p_type;       /* NBP type (default: "LaserWriter") */
+    char         *p_zone;       /* NBP zone (default: "*") */
+    char         *p_ppdfile;    /* PPD file path */
+    char          p_status[255]; /* current status string */
+    int           p_flags;      /* P_SPOOLED|P_PIPED|P_CUPS|... */
+    struct at_addr p_addr;      /* AppleTalk address */
+    ATP           p_atp;        /* ATP handle for this printer */
+    struct printer *p_next;     /* linked list */
+    /* ... spooling fields ... */
+};
+```
+
+Printer flags ([`etc/papd/printer.h`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/printer.h)):
+
+| Flag | Value | Meaning |
+|------|-------|---------|
+| `P_PIPED` | `1<<0` | Pipe print data to a command |
+| `P_SPOOLED` | `1<<1` | Spool via lp subsystem |
+| `P_REGISTERED` | `1<<2` | NBP name registered |
+| `P_CUPS` | `1<<8` | CUPS integration enabled |
+| `P_CUPS_PPD` | `1<<9` | Using CUPS auto-generated PPD |
+| `P_CUPS_AUTOADDED` | `1<<10` | Auto-discovered from CUPS |
+
+### Operation
+
+1. Reads `papd.conf` for printer definitions
+2. Opens an ATP socket per printer via [`atp_open()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/atp.h)
+3. Registers each printer via [`nbp_rgstr()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/nbp.h) (typically as `hostname:LaserWriter@*`)
+4. Accepts PAP open requests, forks a child per connection
+5. Receives PostScript data, spools via CUPS or `lp`
+6. On shutdown, calls [`nbp_unrgstr()`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/nbp.h) for each registered printer
+
+---
+
+## timelord — Time Synchronization Service
+
+[`timelord`](https://github.com/Netatalk/netatalk/blob/main/contrib/timelord/timelord.c) provides time synchronization for classic Macintosh systems using the Timelord protocol (reverse-engineered from the CAP distribution).
+
+### Protocol
+
+Uses ATP for request/response. The protocol constants ([`contrib/timelord/timelord.c`](https://github.com/Netatalk/netatalk/blob/main/contrib/timelord/timelord.c)):
+
+| Constant | Value | Meaning |
+|----------|-------|---------|
+| `TL_GETTIME` | 0 | Request current time |
+| `TL_OK` | 12 | Successful response |
+| `TL_BAD` | 10 | Error response |
+| `EPOCH` | `0x7C25B080` | Mac epoch offset (seconds from Jan 1 1904 to Jan 1 1970) |
+
+### Operation
+
+1. Opens ATP socket via [`atp_open(ATADDR_ANYPORT, ...)`](https://github.com/Netatalk/netatalk/blob/main/contrib/timelord/timelord.c)
+2. Registers as `hostname:TimeLord@*` via [`nbp_rgstr()`](https://github.com/Netatalk/netatalk/blob/main/contrib/timelord/timelord.c)
+3. Waits for `TL_GETTIME` requests via [`atp_rreq()`](https://github.com/Netatalk/netatalk/blob/main/contrib/timelord/timelord.c)
+4. Responds with Unix time + `EPOCH` offset (optionally adjusted for local timezone with `-l` flag)
+5. Sends response via [`atp_sresp()`](https://github.com/Netatalk/netatalk/blob/main/contrib/timelord/timelord.c)
+
+---
+
+## macipgw — MacIP Gateway
+
+[`macipgw`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/main.c) bridges IP traffic over AppleTalk networks, allowing classic Macs without Ethernet TCP/IP to access IP networks through a TUN/TAP tunnel.
+
+### Source Files
+
+| File | Purpose |
+|------|---------|
+| [`contrib/macipgw/main.c`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/main.c) | Daemon entry point, event loop, configuration |
+| [`contrib/macipgw/macip.c`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/macip.c) | MacIP protocol implementation |
+| [`contrib/macipgw/tunnel_linux.c`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/tunnel_linux.c) | Linux TUN device support |
+| [`contrib/macipgw/tunnel_bsd.c`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/tunnel_bsd.c) | BSD TUN device support |
+| [`contrib/macipgw/atp_input.c`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/atp_input.c) | ATP packet processing |
+| [`contrib/macipgw/nbp_lkup_async.c`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/nbp_lkup_async.c) | Asynchronous NBP lookups |
+| [`contrib/macipgw/util.c`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/util.c) | Utility functions |
+| [`contrib/macipgw/common.h`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/common.h) | [`macip_options`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/common.h) structure |
+
+### Architecture
+
+```mermaid
+%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
+graph LR
+    MAC["Classic Mac<br/>(MacIP client)"]:::yellow
+    GW["macipgw<br/>Gateway Daemon"]:::blue
+    TUN["TUN/TAP<br/>Device"]:::green
+    NET["IP Network"]:::purple
+
+    MAC -->|"DDP / MacIP<br/>packets"| GW
+    GW -->|"macip_input()"| TUN
+    TUN -->|"tunnel_input()"| GW
+    GW -->|"DDP / MacIP<br/>packets"| MAC
+    TUN <-->|"IP packets"| NET
+
+    classDef blue fill:#74b9ff,stroke:#333,rx:10,ry:10
+    classDef purple fill:#a29bfe,stroke:#333,rx:10,ry:10
+    classDef green fill:#55efc4,stroke:#333,rx:10,ry:10
+    classDef yellow fill:#ffeaa7,stroke:#333,rx:10,ry:10
+```
+
+### Configuration
+
+The [`macip_options`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/common.h) structure holds settings loaded from `macipgw.conf` via iniparser:
+
+```c
+typedef struct {
+    char *network;            /* MacIP network address */
+    char *netmask;            /* MacIP netmask */
+    char *nameserver;         /* DNS server for MacIP clients */
+    char *zone;               /* AppleTalk zone */
+    char *unprivileged_user;  /* drop privileges to this user */
+} macip_options;
+```
+
+### Operation
+
+1. Reads `macipgw.conf` or command-line options for network, netmask, nameserver, zone
+2. Opens a DDP socket and a TUN/TAP device
+3. Event loop uses [`select()`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/main.c) on both file descriptors:
+   - DDP packet → [`macip_input()`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/main.c) → extract IP → write to TUN
+   - TUN packet → [`tunnel_input()`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/main.c) → encapsulate in DDP → send to Mac
+4. [`macip_idle()`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/main.c) handles periodic maintenance
+
+Platform support: Linux (`tunnel_linux.c`), FreeBSD/NetBSD/OpenBSD (`tunnel_bsd.c`).
+
+---
+
+## a2boot — Apple II Network Boot Server
+
+[`a2boot`](https://github.com/Netatalk/netatalk/blob/main/contrib/a2boot/a2boot.c) serves boot blocks and ProDOS images to Apple IIgs and Apple IIe computers over ATP.
+
+### NBP Registrations
+
+The daemon [registers three services](https://github.com/Netatalk/netatalk/blob/main/contrib/a2boot/a2boot.c):
+
+| NBP Type | Request Code | File Served |
+|----------|-------------|-------------|
+| `Apple //gs` | `0x01000000` | ProDOS16 Boot Blocks |
+| `Apple //e Boot` | `0x02000000` | Apple IIe Boot Blocks |
+| `ProDOS16 Image` | `0x03000000` | ProDOS16 Image |
+
+### Operation
+
+1. Opens ATP socket on port 3 via [`atp_open(3, ...)`](https://github.com/Netatalk/netatalk/blob/main/contrib/a2boot/a2boot.c)
+2. Registers the three NBP service types
+3. Receives boot block requests via [`atp_rreq()`](https://github.com/Netatalk/netatalk/blob/main/contrib/a2boot/a2boot.c)
+4. Extracts block offset from request: `fileoff = ((req & 0x00ff0000) >> 7) | ((req & 0x0000ff00) << 9)`
+5. Reads 512 bytes from the boot image file via [`a2bootreq()`](https://github.com/Netatalk/netatalk/blob/main/contrib/a2boot/a2boot.c)
+6. Sends data back via [`atp_sresp()`](https://github.com/Netatalk/netatalk/blob/main/contrib/a2boot/a2boot.c)
+7. Returns `TL_OK`(`'\0'`) for success or `TL_EOF`(`'\1'`) at end of file
+
+---
+
+## Build Configuration
+
+AppleTalk support is controlled in [`meson.build`](https://github.com/Netatalk/netatalk/blob/main/meson.build):
+
+```meson
+enable_appletalk = get_option('with-appletalk')
+
+if not enable_appletalk
+    have_appletalk = false
+    cdata.set('NO_DDP', 1)     # Guards all AppleTalk headers
+else
+    have_appletalk = true
+endif
+```
+
+When `have_appletalk` is true, the following subdirectories are built:
+
+| Meson Guard | Components Built |
+|-------------|-----------------|
+| [`etc/meson.build`](https://github.com/Netatalk/netatalk/blob/main/etc/meson.build) | `atalkd`, `papd` (when `have_appletalk`) |
+| [`contrib/meson.build`](https://github.com/Netatalk/netatalk/blob/main/contrib/meson.build) | `a2boot`, `timelord`, `macipgw` (macipgw on FreeBSD/Linux/NetBSD/OpenBSD only) |
+| [`sys/meson.build`](https://github.com/Netatalk/netatalk/blob/main/sys/meson.build) | Kernel module headers (`sys/netatalk/`) |
+| [`libatalk/meson.build`](https://github.com/Netatalk/netatalk/blob/main/libatalk/meson.build) | ASP library, ATP library, NBP library, PAP library |
+| [`etc/afpd/meson.build`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/meson.build) | `afp_asp.c` added to afpd sources |
+| [`bin/meson.build`](https://github.com/Netatalk/netatalk/blob/main/bin/meson.build) | `aecho` and other AppleTalk CLI tools |
+| [`config/meson.build`](https://github.com/Netatalk/netatalk/blob/main/config/meson.build) | `atalkd.conf`, `macipgw.conf`, `papd.conf` config files |
+| [`distrib/initscripts/meson.build`](https://github.com/Netatalk/netatalk/blob/main/distrib/initscripts/meson.build) | Init scripts for atalkd, papd, timelord, a2boot, macipgw |
+
+### Meson Build Options
+
+The [`meson_options.txt`](https://github.com/Netatalk/netatalk/blob/main/meson_options.txt) file defines the toggle:
+
+```meson
+option('with-appletalk', type: 'boolean', value: false,
+       description: 'Enable AppleTalk support')
+```
+
+When CUPS is also enabled alongside AppleTalk, a PAP print backend for CUPS is optionally installed ([`meson.build`](https://github.com/Netatalk/netatalk/blob/main/meson.build)):
+
+```meson
+if get_option('with-cups') and get_option('with-appletalk')
+    spooldir = get_option('localstatedir') / 'spool' / 'netatalk'
+endif
+```
+
+### Per-Daemon Build Definitions
+
+**atalkd** ([`etc/atalkd/meson.build`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/meson.build)):
+- Sources: `aep.c`, `config.c`, `main.c`, `multicast.c`, `nbp.c`, `route.c`, `rtmp.c`, `zip.c`
+- Links: `libatalk`
+- Defines: `_PATH_ATALKDCONF` (path to `atalkd.conf`)
+
+**papd** ([`etc/papd/meson.build`](https://github.com/Netatalk/netatalk/blob/main/etc/papd/meson.build)):
+- Sources: `auth.c`, `comment.c`, `file.c`, `headers.c`, `lp.c`, `magics.c`, `main.c`, `ppd.c`, `print_cups.c`, `printcap.c`, `queries.c`, `session.c`, `uam.c`
+- Links: `libatalk`
+- Dependencies: `iniparser`, optionally `iconv`, `cups`
+- Defines: `_PATH_PAPDCONF`, `_PATH_PAPDPRINTCAP`, `_PATH_PAPDSPOOLDIR`
+
+**timelord** ([`contrib/timelord/meson.build`](https://github.com/Netatalk/netatalk/blob/main/contrib/timelord/meson.build)):
+- Sources: `timelord.c`
+- Links: `libatalk`
+
+**a2boot** ([`contrib/a2boot/meson.build`](https://github.com/Netatalk/netatalk/blob/main/contrib/a2boot/meson.build)):
+- Sources: `a2boot.c`
+- Links: `libatalk`
+- Defines: `_PATH_A_GS_BLOCKS`, `_PATH_A_2E_BLOCKS`, `_PATH_P16_IMAGE`
+
+**macipgw** ([`contrib/macipgw/meson.build`](https://github.com/Netatalk/netatalk/blob/main/contrib/macipgw/meson.build)):
+- Sources: `atp_input.c`, `macip.c`, `main.c`, `nbp_lkup_async.c`, `util.c` + `tunnel_linux.c` (Linux) or `tunnel_bsd.c` (BSD)
+- Links: `libatalk`
+- Dependencies: `iniparser`, optionally `iconv`
+- Defines: `_PATH_MACIPGWCONF`
