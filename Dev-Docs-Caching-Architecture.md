@@ -10,7 +10,7 @@ Each afpd worker child maintains its own private, per-process cache hierarchy. T
 |-----------|------|-------------|
 | Directory cache (ARC/LRU) | [`etc/afpd/dircache.c`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/dircache.c) | Core cache, eviction, ARC algorithm, hint receiver |
 | Directory cache header | [`etc/afpd/dircache.h`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/dircache.h) | Constants, API, rfork cache externs |
-| AD metadata cache | [`etc/afpd/ad_cache.c`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ad_cache.c) | AppleDouble metadata + resource fork content caching |
+| AD metadata cache | [`etc/afpd/ad_cache.c`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ad_cache.c) | AppleDouble metadata (org.netatalk.Metadata) + resource fork (org.netatalk.ResourceFork) content caching |
 | AD cache header | [`etc/afpd/ad_cache.h`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ad_cache.h) | AD cache API |
 | Cache entry struct | [`include/atalk/directory.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/directory.h) | `struct dir` — all cache fields inline |
 | IPC hint wire format | [`include/atalk/server_ipc.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/server_ipc.h) | Hint types, payload struct, buffer constants |
