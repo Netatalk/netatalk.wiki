@@ -8,21 +8,21 @@ Each afpd worker child maintains its own private, per-process cache hierarchy. T
 
 | Component | File | Description |
 |-----------|------|-------------|
-| Directory cache (ARC/LRU) | [`etc/afpd/dircache.c`](etc/afpd/dircache.c) | Core cache, eviction, ARC algorithm, hint receiver |
-| Directory cache header | [`etc/afpd/dircache.h`](etc/afpd/dircache.h) | Constants, API, rfork cache externs |
-| AD metadata cache | [`etc/afpd/ad_cache.c`](etc/afpd/ad_cache.c) | AppleDouble metadata + resource fork content caching |
-| AD cache header | [`etc/afpd/ad_cache.h`](etc/afpd/ad_cache.h) | AD cache API |
-| Cache entry struct | [`include/atalk/directory.h`](include/atalk/directory.h) | `struct dir` — all cache fields inline |
-| IPC hint wire format | [`include/atalk/server_ipc.h`](include/atalk/server_ipc.h) | Hint types, payload struct, buffer constants |
-| IPC hint sender/relay/flush | [`libatalk/util/server_ipc.c`](libatalk/util/server_ipc.c) | Child→parent sender, parent buffer+relay, batched flush |
-| Session forking (pipe setup) | [`libatalk/dsi/dsi_getsess.c`](libatalk/dsi/dsi_getsess.c) | Creates hint pipe per child |
+| Directory cache (ARC/LRU) | [`etc/afpd/dircache.c`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/dircache.c) | Core cache, eviction, ARC algorithm, hint receiver |
+| Directory cache header | [`etc/afpd/dircache.h`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/dircache.h) | Constants, API, rfork cache externs |
+| AD metadata cache | [`etc/afpd/ad_cache.c`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ad_cache.c) | AppleDouble metadata + resource fork content caching |
+| AD cache header | [`etc/afpd/ad_cache.h`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ad_cache.h) | AD cache API |
+| Cache entry struct | [`include/atalk/directory.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/directory.h) | `struct dir` — all cache fields inline |
+| IPC hint wire format | [`include/atalk/server_ipc.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/server_ipc.h) | Hint types, payload struct, buffer constants |
+| IPC hint sender/relay/flush | [`libatalk/util/server_ipc.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/util/server_ipc.c) | Child→parent sender, parent buffer+relay, batched flush |
+| Session forking (pipe setup) | [`libatalk/dsi/dsi_getsess.c`](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_getsess.c) | Creates hint pipe per child |
 
 ## Cache Tier Overview
 
 | Tier | What | Eviction | Storage |
 |------|------|----------|---------|
 | **Dircache** | `struct dir` entries (files & dirs) with stat fields | ARC (adaptive) or LRU | Hash tables + ARC/LRU queues |
-| **AD cache** | AppleDouble metadata (FinderInfo, dates, attributes) | Piggybacks on dircache entry lifecycle; invalidated by ctime change | Byte arrays inline in `struct dir` |
+| **AD cache** | AppleDouble metadata (FinderInfo, dates, attributes) inline in `struct dir` | Piggybacks on dircache entry lifecycle; invalidated by ctime change | Byte arrays inline in `struct dir` |
 | **Rfork cache** | Resource fork content buffers | Dedicated LRU with byte budget | `malloc()`'d buffers attached to `struct dir` |
 
 ```mermaid
@@ -63,7 +63,7 @@ graph TB
 
 ## Tier 1: ARC Directory Cache
 
-The directory cache ([`dircache.c`](etc/afpd/dircache.c)) implements the **Adaptive Replacement Cache (ARC)** algorithm from Megiddo & Modha (IBM, 2004). ARC automatically balances between recency and frequency by maintaining four lists:
+The directory cache (`etc/afpd/dircache.c`) implements the **Adaptive Replacement Cache (ARC)** algorithm from Megiddo & Modha (IBM, 2004). ARC automatically balances between recency and frequency by maintaining four lists:
 
 | List | Purpose | Contents |
 |------|---------|----------|
@@ -73,8 +73,8 @@ The directory cache ([`dircache.c`](etc/afpd/dircache.c)) implements the **Adapt
 | **B2** | Ghost list from T2 evictions | Full `struct dir` with `DIRF_ARC_GHOST` flag |
 
 The adaptation parameter **p** (target size for T1) shifts automatically:
-- **B1 ghost hit** → increase p (favor recency): [`arc_case_ii_adapt_and_replace()`](etc/afpd/dircache.c)
-- **B2 ghost hit** → decrease p (favor frequency): [`arc_case_iii_adapt_and_replace()`](etc/afpd/dircache.c)
+- **B1 ghost hit** → increase p (favor recency): `arc_case_ii_adapt_and_replace()`
+- **B2 ghost hit** → decrease p (favor frequency): `arc_case_iii_adapt_and_replace()`
 
 ```mermaid
 %%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
@@ -112,7 +112,7 @@ graph LR
 
 ### ARC Implementation Details
 
-**Configuration** (from [`dircache.h`](etc/afpd/dircache.h)):
+**Configuration** (from `etc/afpd/dircache.h`):
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -125,11 +125,11 @@ graph LR
 - **CNID index** (`hash_vid_did`): lookup by volume ID + directory/file CNID — FNV-1a hash
 - **DID/name index** (`hash_didname`): lookup by parent DID + Unix filename — SuperFastHash
 
-In ARC mode, hash tables are sized to **2c** (c cached entries + c ghost entries per the ARC paper). In LRU mode, sized to **c**. See [`dircache_init()`](etc/afpd/dircache.c).
+In ARC mode, hash tables are sized to **2c** (c cached entries + c ghost entries per the ARC paper). In LRU mode, sized to **c**. See `dircache_init()` in `dircache.c`.
 
-**Ghost entries** retain ALL data (full `struct dir` with `DIRF_ARC_GHOST` flag set). This differs from the IBM paper's lightweight ghosts but allows zero-allocation promotion back to T2 via [`queue_move_to_tail_of()`](etc/afpd/dircache.c). Ghost entries stay in both hash tables for O(1) lookup.
+**Ghost entries** retain ALL data (full `struct dir` with `DIRF_ARC_GHOST` flag set). This differs from the IBM paper's lightweight ghosts but allows zero-allocation promotion back to T2 via `queue_move_to_tail_of()`. Ghost entries stay in both hash tables for O(1) lookup.
 
-**ARC cases** (from the paper, implemented in [`dircache.c`](etc/afpd/dircache.c)):
+**ARC cases** (from the paper, implemented in `dircache.c`):
 
 | Case | Trigger | Action | Function |
 |------|---------|--------|----------|
@@ -145,24 +145,24 @@ In ARC mode, hash tables are sized to **2c** (c cached entries + c ghost entries
 
 Cache entries are validated against the filesystem using **probabilistic validation** to reduce `stat()` syscalls:
 
-- [`should_validate_cache_entry()`](etc/afpd/dircache.c): validates every Nth access (configurable via `dircache validation freq` in `afp.conf`)
+- `should_validate_cache_entry()` in `dircache.c`: validates every Nth access (configurable via `dircache validation freq` in `afp.conf`)
 - Default: `DEFAULT_DIRCACHE_VALIDATION_FREQ` = 1 (validate every access, backward compatible)
 - Validation checks: `st_ino` (inode) and `st_ctime` (metadata change time)
-- On mismatch: [`dir_modify(DCMOD_STAT)`](etc/afpd/dircache.c) refreshes stat fields, CNID (on inode change), and invalidates AD cache
+- On mismatch: `dir_modify(DCMOD_STAT)` refreshes stat fields, CNID (on inode change), and invalidates AD cache
 - Internal AFP operations use explicit invalidation via `dir_remove()`, so frequent validation is mainly needed for external filesystem changes
 
-**`dircache_report_invalid_entry()`** tracks entries that passed validation but were found stale on actual use — this metric helps tune the validation frequency.
+`dircache_report_invalid_entry()` tracks entries that passed validation but were found stale on actual use — this metric helps tune the validation frequency.
 
 ## Tier 1b: AD Metadata Cache
 
-AppleDouble metadata is cached **inline** in each [`struct dir`](include/atalk/directory.h) entry:
+AppleDouble metadata is cached **inline** in each `struct dir` entry (defined in `include/atalk/directory.h`):
 
 | Field | Size | AD Entry | Description |
 |-------|------|----------|-------------|
 | `dcache_finderinfo[32]` | 32 bytes | `ADEID_FINDERI` | Finder file type, creator, flags |
 | `dcache_filedatesi[16]` | 16 bytes | `ADEID_FILEDATESI` | Create/modify/backup dates (SERVED values with pre-computed mdate) |
 | `dcache_afpfilei[4]` | 4 bytes | `ADEID_AFPFILEI` | AFP file attributes |
-| `dcache_rlen` | `off_t` | Resource fork length | -1 = unloaded, -2 = confirmed no AD, ≥0 = cached |
+| `dcache_rlen` | `off_t` | Resource fork length | -1 = not yet loaded, -2 = confirmed no AD, ≥0 = cached |
 
 ### `dcache_rlen` State Machine
 
@@ -174,10 +174,10 @@ AppleDouble metadata is cached **inline** in each [`struct dir`](include/atalk/d
 
 ### Unified AD Access: `ad_metadata_cached()`
 
-[`ad_metadata_cached()`](etc/afpd/ad_cache.c) is the single entry point for read-only AD metadata:
+`ad_metadata_cached()` (in `etc/afpd/ad_cache.c`) is the single entry point for read-only AD metadata:
 
 - **`strict=false`** (default): cache-first path for enumerate, `FPGetFileDirParms`
-  - If `dcache_rlen ≥ 0`: calls [`ad_rebuild_from_cache()`](etc/afpd/ad_cache.c) → instant return
+  - If `dcache_rlen ≥ 0`: calls `ad_rebuild_from_cache()` → instant return
   - If `dcache_rlen == -2`: returns ENOENT without disk I/O
   - If `dcache_rlen == -1`: falls through to disk read
 - **`strict=true`**: validates ctime/inode before serving (used by `moveandrename`, `deletecurdir`)
@@ -190,7 +190,7 @@ AppleDouble metadata is cached **inline** in each [`struct dir`](include/atalk/d
 
 ### AD Cache Statistics
 
-Logged by [`log_dircache_stat()`](etc/afpd/dircache.c) on session close:
+Logged by `log_dircache_stat()` in `dircache.c` on session close:
 
 | Counter | Description |
 |---------|-------------|
@@ -204,14 +204,14 @@ For files with small resource forks (icons, custom metadata), the actual **resou
 
 | Field in `struct dir` | Purpose |
 |-----------------------|---------|
-| [`dcache_rfork_buf`](include/atalk/directory.h) | `malloc()`'d buffer containing rfork data, or NULL |
-| [`rfork_lru_node`](include/atalk/directory.h) | Position in dedicated rfork LRU list, or NULL |
+| `dcache_rfork_buf` | `malloc()`'d buffer containing rfork data, or NULL |
+| `rfork_lru_node` | Position in dedicated rfork LRU list, or NULL |
 
 **Invariant**: `dcache_rfork_buf != NULL` implies `dcache_rlen >= 0` (Tier 1 AD must be loaded first).
 
 ### Budget Management
 
-Globals defined in [`dircache.c`](etc/afpd/dircache.c), declared in [`dircache.h`](etc/afpd/dircache.h):
+Globals defined in `etc/afpd/dircache.c`, declared in `etc/afpd/dircache.h`:
 
 | Variable | Description |
 |----------|-------------|
@@ -220,7 +220,7 @@ Globals defined in [`dircache.c`](etc/afpd/dircache.c), declared in [`dircache.h
 | `rfork_cache_used` | Current bytes consumed |
 | `rfork_lru_count` | Number of entries in rfork LRU |
 
-### API Functions (in [`ad_cache.c`](etc/afpd/ad_cache.c))
+### API Functions (in `etc/afpd/ad_cache.c`)
 
 | Function | Description |
 |----------|-------------|
@@ -274,7 +274,7 @@ sequenceDiagram
 
 ### Communication Channels
 
-Each worker child has **two** channels to the parent (created in [`dsi_getsession()`](libatalk/dsi/dsi_getsess.c)):
+Each worker child has **two** channels to the parent (created in `dsi_getsession()` in `libatalk/dsi/dsi_getsess.c`):
 
 | Channel | Type | Direction | Purpose |
 |---------|------|-----------|---------|
@@ -290,7 +290,7 @@ Each worker child has **two** channels to the parent (created in [`dsi_getsessio
 [command:2][child_pid:4][uid:4][len:4]
 ```
 
-**Cache hint payload** ([`struct ipc_cache_hint_payload`](include/atalk/server_ipc.h), 8 bytes, `__attribute__((packed))`):
+**Cache hint payload** (`struct ipc_cache_hint_payload` in `include/atalk/server_ipc.h`, 8 bytes, `__attribute__((packed))`):
 
 | Field | Size | Description |
 |-------|------|-------------|
@@ -315,12 +315,12 @@ Called directly from AFP command handlers (e.g., `afp_write()`, `afp_delete()`, 
 
 ### Parent Relay: Batching
 
-The parent's main event loop in [`main.c`](etc/afpd/main.c) implements a batching strategy:
+The parent's main event loop in `etc/afpd/main.c` implements a batching strategy:
 
-1. **`ipc_server_read()`** receives hints from children, dispatches to [`ipc_relay_cache_hint()`](libatalk/util/server_ipc.c) which appends to the `hint_buf[]` array (capacity `HINT_BUF_SIZE` = 128)
+1. `ipc_server_read()` receives hints from children, dispatches to `ipc_relay_cache_hint()` which appends to the `hint_buf[]` array (capacity `HINT_BUF_SIZE` = 128)
 2. **Poll timeout** is dynamically set: `-1` (block) when no hints buffered, `HINT_FLUSH_INTERVAL_MS` (50ms) when hints waiting
 3. **Flush triggers**: 50ms timeout (`poll()` returns 0) **or** buffer full (`hint_buf_count() >= HINT_BUF_SIZE`)
-4. **[`hint_flush_pending()`](libatalk/util/server_ipc.c)** performs:
+4. `hint_flush_pending()` performs:
    - Priority sorting: REFRESH(0) first, DELETE(1), DELETE_CHILDREN(2) last — O(n) counting sort
    - Per-child iteration: skips source child (no self-invalidation)
    - PIPE_BUF-safe chunked writes: messages batched up to `PIPE_BUF / 22` per `write()` call
@@ -338,7 +338,7 @@ The parent's main event loop in [`main.c`](etc/afpd/main.c) implements a batchin
 
 ### Receiver: `process_cache_hints()`
 
-[`process_cache_hints()`](etc/afpd/dircache.c) runs in the worker child, called from the [`afp_over_dsi()`](etc/afpd/afp_dsi.c) event loop when the hint pipe has data:
+`process_cache_hints()` (in `etc/afpd/dircache.c`) runs in the worker child, called from the `afp_over_dsi()` event loop when the hint pipe has data:
 
 1. Bulk-reads up to `MAX_HINTS_PER_CYCLE` (32) × 22 bytes in a single `read()`
 2. Parses in 22-byte increments (IPC header + payload)
@@ -353,7 +353,7 @@ Handles partial reads via a static carry buffer for message boundary alignment.
 
 ### Hint Statistics
 
-Logged by [`log_dircache_stat()`](etc/afpd/dircache.c) on session close:
+Logged by `log_dircache_stat()` in `dircache.c` on session close:
 
 **Sender side** (per child):
 - `hints_sent`: total hints written to IPC socketpair
@@ -372,14 +372,14 @@ Logged by [`log_dircache_stat()`](etc/afpd/dircache.c) on session close:
 
 Large `dircache_remove_children()` operations (e.g., after directory rename) can be deferred to an idle worker thread that runs during `poll()` idle periods:
 
-- [`dircache_remove_children_defer()`](etc/afpd/dircache.c): O(1) enqueue to `deferred_queue[]` (capacity `MAX_DEFERRED_CLEANUPS` = 256)
-- [`dircache_process_deferred_chain()`](etc/afpd/dircache.c): processes one hash chain per call, collecting up to `DEFERRED_CHAIN_BATCH` (16) matching children per iteration
-- [`dircache_flush_deferred_for_vol()`](etc/afpd/dircache.c): synchronous flush for a specific volume (called during `afp_closevol()`)
+- `dircache_remove_children_defer()`: O(1) enqueue to `deferred_queue[]` (capacity `MAX_DEFERRED_CLEANUPS` = 256)
+- `dircache_process_deferred_chain()`: processes one hash chain per call, collecting up to `DEFERRED_CHAIN_BATCH` (16) matching children per iteration
+- `dircache_flush_deferred_for_vol()`: synchronous flush for a specific volume (called during `afp_closevol()`)
 - Falls back to synchronous `dircache_remove_children()` if idle worker is not active or queue is full
 
 ## `struct dir` Cache Fields
 
-All cache data is stored inline in [`struct dir`](include/atalk/directory.h) for cache locality. Fields grouped by alignment:
+All cache data is stored inline in `struct dir` (defined in `include/atalk/directory.h`) for cache locality. Fields grouped by alignment:
 
 ### Pointer Fields (8-byte)
 
