@@ -828,6 +828,6 @@ graph TD
 | AppleDouble | `libatalk/adouble/ad_open.c` | File handling and structure management |
 | Locking | `libatalk/adouble/ad_lock.c` | File locking mechanisms |
 | Character conversion | `libatalk/unicode/charcnv.c` | Core conversion engine |
-| Spotlight | `etc/afpd/spotlight.c` | Search integration with GNOME Tracker |
+| Spotlight | `etc/afpd/spotlight.c` | Search indexing with GNOME Localsearch |
 
 This data flow documentation provides a comprehensive view of how information moves through the Netatalk system, enabling better understanding of performance characteristics, optimization opportunities, and failure modes.
