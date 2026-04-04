@@ -7,7 +7,7 @@ This document describes how data flows through the Netatalk system from client r
 **Implementation Files**:
 
 - **Master Process Coordination**: `etc/netatalk/netatalk.c` - Service orchestration and process management
-- **AFP Worker Processes**: `etc/afpd/main.c` - Client connection handling and request processing
+- **AFP Parent Process**: `etc/afpd/main.c` - Listener, fork-per-connection model, IPC relay, hint batching
 - **Authentication Flow**: `etc/afpd/auth.c` - User authentication and session management
 - **Volume Management**: `etc/afpd/volume.c` - Volume mounting and access control
 - **File Operations**: `etc/afpd/file.c`, `etc/afpd/fork.c` - File I/O and fork handling
@@ -16,66 +16,61 @@ This document describes how data flows through the Netatalk system from client r
 ## High-Level Data Flow
 
 ```mermaid
+%%{ init: { 'flowchart': { 'nodeSpacing': 20, 'rankSpacing': 30 } } }%%
 graph TB
-    subgraph "Client Side"
-        A[AFP Client Application]
-        B[macOS Finder/Apps]
+    subgraph clients["Client Side"]
+        A["AFP Client Application"]:::client
+        B["macOS Finder / Apps"]:::client
     end
-    
-    subgraph "Network Layer"
-        C[AFP over TCP/DSI]
-        D[AFP over AppleTalk/ASP]
+
+    subgraph network["Network Layer"]
+        C["AFP over TCP/DSI"]:::network
+        D["AFP over AppleTalk/ASP"]:::network
     end
-    
-    subgraph "Netatalk Master Process"
-        E[netatalk daemon]
-        F[Configuration Manager]
-        G[Service Coordinator]
+
+    subgraph master["Netatalk Master Process"]
+        E["netatalk daemon"]:::master
+        F["Configuration Manager"]:::master
+        G["Service Coordinator"]:::master
     end
-    
-    subgraph "AFP Service Layer"
-        H[afpd Worker Process]
-        I[Authentication Handler]
-        J[Volume Manager]
-        K[File Operation Handler]
+
+    subgraph afpd["AFP Service Layer (afpd)"]
+        HP["afpd Parent Process<br/>Listener + IPC Relay"]:::afpparent
+        H["afpd Worker Process<br/>(forked per connection)"]:::worker
+        I["Authentication Handler"]:::worker
+        J["Volume Manager"]:::worker
+        K["File Operation Handler"]:::worker
     end
-    
-    subgraph "Metadata Management"
-        L[CNID Metadata Daemon]
-        M[CNID Database Daemon]
-        N[Berkeley DB]
+
+    subgraph cnid["CNID Metadata"]
+        L["cnid_metad"]:::cnid
+        M["cnid_dbd"]:::cnid
+        N["Berkeley DB / SQLite / MySQL"]:::cnid
     end
-    
-    subgraph "Storage Layer"
-        O[Unix Filesystem]
-        P[Extended Attributes]
-        Q[AppleDouble Files]
+
+    subgraph storage["Storage Layer"]
+        O["Unix Filesystem"]:::storage
+        P["Extended Attributes"]:::storage
+        Q["AppleDouble Files"]:::storage
     end
-    
-    A --> C
-    B --> C
-    A --> D
-    B --> D
-    
-    C --> H
-    D --> H
-    
-    E --> F
-    E --> G
-    G --> H
-    G --> L
-    
-    H --> I
-    H --> J
-    H --> K
-    
+
+    A & B --> C & D
+    C & D --> HP
+    E --> F & G
+    G --> HP & L
+    HP -->|"fork()"| H
+    H --> I & J & K
     K --> L
-    L --> M
-    M --> N
-    
-    K --> O
-    K --> P
-    K --> Q
+    L --> M --> N
+    K --> O & P & Q
+
+    classDef client fill:#74b9ff,stroke:#0984e3,color:#fff,rx:10,ry:10
+    classDef network fill:#a29bfe,stroke:#6c5ce7,color:#fff,rx:10,ry:10
+    classDef master fill:#fd79a8,stroke:#e84393,color:#fff,rx:10,ry:10
+    classDef afpparent fill:#ffeaa7,stroke:#fdcb6e,color:#333,rx:10,ry:10
+    classDef worker fill:#55efc4,stroke:#00b894,color:#333,rx:10,ry:10
+    classDef cnid fill:#fab1a0,stroke:#e17055,color:#333,rx:10,ry:10
+    classDef storage fill:#dfe6e9,stroke:#636e72,color:#333,rx:10,ry:10
 ```
 
 ## AppleDouble Metadata Structure
@@ -91,151 +86,117 @@ Netatalk uses AppleDouble format for storing Mac metadata on Unix filesystems. T
 - **Date Management**: `libatalk/adouble/ad_date.c` - Timestamp handling for AppleDouble entries
 
 ```mermaid
+%%{ init: { 'flowchart': { 'nodeSpacing': 10, 'rankSpacing': 20 } } }%%
 graph TB
-    subgraph "AppleDouble File Structure"
-        Header["AppleDouble Header<br/>26 bytes"]
-        Header --> NumEntries["Number of Entries<br/>2 bytes"]
-        NumEntries --> EntryDesc["Entry Descriptors<br/>12 bytes each"]
-        EntryDesc --> DataFork["Data Fork Entry<br/>(optional)"]
-        EntryDesc --> ResAttrs["Resource Fork Entry"]
-        EntryDesc --> FileName["Filename Entry"]
-        EntryDesc --> FileInfo["File Info Entry<br/>32 bytes"]
-        EntryDesc --> FinderInfo["Finder Info Entry<br/>32 bytes"]
-        EntryDesc --> Comment["Comment Entry"]
-        EntryDesc --> IconBW["Icon B&W Entry"]
-        EntryDesc --> IconColor["Icon Color Entry"]
-        EntryDesc --> FileDates["File Dates Entry<br/>16 bytes"]
-        EntryDesc --> MacInfo["Mac File Info<br/>4 bytes"]
-        EntryDesc --> ProDOS["ProDOS File Info"]
-        EntryDesc --> MSDOS["MS-DOS File Info"]
-        EntryDesc --> AFPName["AFP Short Name"]
-        EntryDesc --> AFPInfo["AFP File Info"]
-        EntryDesc --> AFPDir["AFP Directory ID"]
+    subgraph adfile["AppleDouble File Structure"]
+        Header["AppleDouble Header<br/>26 bytes"]:::header
+        Header --> NumEntries["Number of Entries<br/>2 bytes"]:::header
+        NumEntries --> EntryDesc["Entry Descriptors<br/>12 bytes each"]:::header
+        EntryDesc --> DataFork["Data Fork (ID 1)"]:::entry
+        EntryDesc --> ResAttrs["Resource Fork (ID 2)"]:::entry
+        EntryDesc --> FileName["Real Name (ID 3)"]:::entry
+        EntryDesc --> Comment["Comment (ID 4)"]:::entry
+        EntryDesc --> FinderInfo["Finder Info (ID 9)<br/>32 bytes"]:::entry
+        EntryDesc --> FileDates["File Dates (ID 8)<br/>16 bytes"]:::entry
+        EntryDesc --> AFPInfo["AFP File Info (ID 14)"]:::entry
     end
-    
-    subgraph "Entry Types"
-        ET1["ID 1: Data Fork"]
-        ET2["ID 2: Resource Fork"]
-        ET3["ID 3: Real Name"]
-        ET4["ID 4: Comment"]
-        ET5["ID 5: Icon B&W"]
-        ET6["ID 6: Icon Color"]
-        ET7["ID 7: File Info"]
-        ET8["ID 8: File Dates"]
-        ET9["ID 9: Finder Info"]
-        ET10["ID 10: Mac Info"]
-        ET11["ID 11: ProDOS Info"]
-        ET12["ID 12: MS-DOS Info"]
-        ET13["ID 13: AFP Short Name"]
-        ET14["ID 14: AFP File Info"]
-        ET15["ID 15: AFP Directory ID"]
+
+    subgraph private["Netatalk Private Entries"]
+        P1["PRIVDEV (ID 16)"]:::private
+        P2["PRIVINO (ID 17)"]:::private
+        P3["PRIVSYN (ID 18)"]:::private
+        P4["PRIVID (ID 19)"]:::private
     end
+
+    classDef header fill:#a29bfe,stroke:#6c5ce7,color:#fff,rx:10,ry:10
+    classDef entry fill:#55efc4,stroke:#00b894,color:#333,rx:10,ry:10
+    classDef private fill:#fab1a0,stroke:#e17055,color:#333,rx:10,ry:10
 ```
 
 ### AppleDouble Header Structure
 
 ```c
-// AppleDouble header format
-struct ad_header {
-    uint32_t    magic;              // 0x00051607 (AppleDouble)
-    uint32_t    version;            // 0x00020000 (version 2.0)
-    uint8_t     filler[16];         // Reserved (all zeros)
-    uint16_t    numEntries;         // Number of entries
-    // Followed by entry descriptors
-};
+// AppleDouble header format (from include/atalk/adouble.h)
+// AD_HEADER_LEN = 26 bytes: Magic(4) + Version(4) + Filler(16) + NumEntries(2)
+// AD_ENTRY_LEN  = 12 bytes per entry descriptor
 
-// Entry descriptor
+// In-memory entry representation
 struct ad_entry {
-    uint32_t    entryID;            // Entry type ID
-    uint32_t    offset;             // Offset to entry data
-    uint32_t    length;             // Length of entry data
+    off_t     ade_off;   // Offset to entry data
+    ssize_t   ade_len;   // Length of entry data
 };
 ```
 
 ## Character Conversion Pipeline
 
-Netatalk implements sophisticated character set conversion between Mac and Unix filesystems:
+Netatalk implements character set conversion between Mac and Unix filesystems:
 
 **Implementation Files**:
 
-- **Conversion Engine**: `libatalk/unicode/charset.c` - Core character set conversion system
+- **Conversion Engine**: `libatalk/unicode/charcnv.c` - Core character set conversion system
+- **iconv Integration**: `libatalk/unicode/iconv.c` - iconv-style conversion and charset registry
 - **UTF-8 Support**: `libatalk/unicode/utf8.c` - UTF-8 encoding/decoding functions
-- **Unicode Normalization**: `libatalk/unicode/precompose.c` - NFC/NFD normalization handling
-- **Character Tables**: `libatalk/unicode/charsets/` - Character mapping tables and definitions
+- **Character Tables**: `libatalk/unicode/charsets/` - Mac character set implementations (Mac Roman, CJK, etc.)
 - **Volume Integration**: `etc/afpd/volume.c` - Character conversion configuration per volume
 - **Path Conversion**: `etc/afpd/directory.c` - Filename conversion in directory operations
 
 ```mermaid
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 flowchart TD
-    MacClient["AFP Client<br/>Mac Roman/UTF-8"]
-    
-    subgraph "Character Conversion Pipeline"
-        Input["Input Character Data"]
-        DetectEnc["Detect Encoding<br/>Mac Roman vs UTF-8"]
-        
-        subgraph "Mac-to-Unix Conversion"
-            MacToUTF8["Convert to UTF-8<br/>Intermediate format"]
-            ApplyCaseM2U["Apply Case Folding<br/>AFPVOL_MTOU* flags"]
-            HandleIllegal["Handle Illegal Sequences<br/>AFPVOL_EILSEQ flag"]
-            NormalizeUTF8["UTF-8 Normalization<br/>NFC/NFD handling"]
+    MacClient["AFP Client<br/>Mac Roman / UTF-8"]:::client
+
+    subgraph pipeline["Character Conversion Pipeline"]
+        Input["Input Character Data"]:::input
+        DetectEnc["Detect Encoding<br/>Mac Roman vs UTF-8"]:::process
+
+        subgraph m2u["Mac → Unix"]
+            MacToUTF8["Convert to UTF-8"]:::convert
+            ApplyCaseM2U["Case Folding<br/>AFPVOL_MTOU* flags"]:::convert
+            HandleIllegal["Handle Illegal Sequences<br/>AFPVOL_EILSEQ"]:::convert
         end
-        
-        subgraph "Unix-to-Mac Conversion"
-            UTF8ToMac["Convert from UTF-8"]
-            ApplyCaseU2M["Apply Case Folding<br/>AFPVOL_UTOM* flags"]
-            EncodeResult["Encode for AFP Client<br/>Based on AFP version"]
+
+        subgraph u2m["Unix → Mac"]
+            UTF8ToMac["Convert from UTF-8"]:::convert
+            ApplyCaseU2M["Case Folding<br/>AFPVOL_UTOM* flags"]:::convert
+            EncodeResult["Encode for AFP Client"]:::convert
         end
-        
-        FilesystemPath["Unix Filesystem Path<br/>UTF-8 normalized"]
-        MacPath["AFP Client Path<br/>Encoded for transport"]
+
+        FilesystemPath["Unix Filesystem Path"]:::storage
+        MacPath["AFP Client Path"]:::client
     end
-    
-    MacClient --> Input
-    Input --> DetectEnc
-    DetectEnc --> MacToUTF8
-    MacToUTF8 --> ApplyCaseM2U
-    ApplyCaseM2U --> HandleIllegal
-    HandleIllegal --> NormalizeUTF8
-    NormalizeUTF8 --> FilesystemPath
-    
-    FilesystemPath --> UTF8ToMac
-    UTF8ToMac --> ApplyCaseU2M
-    ApplyCaseU2M --> EncodeResult
-    EncodeResult --> MacPath
-    MacPath --> MacClient
-    
-    subgraph "Conversion Flags"
-        CF1["AFPVOL_MTOUUPPER: Mac→Unix uppercase"]
-        CF2["AFPVOL_MTOULOWER: Mac→Unix lowercase"]
-        CF3["AFPVOL_UTOMUPPER: Unix→Mac uppercase"]
-        CF4["AFPVOL_UTOMLOWER: Unix→Mac lowercase"]
-        CF5["AFPVOL_EILSEQ: Preserve illegal sequences"]
-    end
+
+    MacClient --> Input --> DetectEnc --> MacToUTF8 --> ApplyCaseM2U --> HandleIllegal --> FilesystemPath
+    FilesystemPath --> UTF8ToMac --> ApplyCaseU2M --> EncodeResult --> MacPath --> MacClient
+
+    classDef client fill:#74b9ff,stroke:#0984e3,color:#fff,rx:10,ry:10
+    classDef input fill:#dfe6e9,stroke:#636e72,color:#333,rx:10,ry:10
+    classDef process fill:#a29bfe,stroke:#6c5ce7,color:#fff,rx:10,ry:10
+    classDef convert fill:#55efc4,stroke:#00b894,color:#333,rx:10,ry:10
+    classDef storage fill:#dfe6e9,stroke:#636e72,color:#333,rx:10,ry:10
 ```
 
 ### Character Set Implementation
 
 ```c
-// Character conversion control
+// Character conversion control (from include/atalk/unicode.h)
 struct charset_functions {
-    size_t (*to_ucs2)(const charset_t from, char *src, size_t srclen,
-                       char *dest, size_t destlen);
-    size_t (*from_ucs2)(const charset_t to, char *src, size_t srclen,
-                         char *dest, size_t destlen, char **inbuf, size_t *inbytesleft);
-    size_t (*to_utf8)(const charset_t from, char *src, size_t srclen,
-                       char *dest, size_t destlen);
-    size_t (*utf8_to_charset)(const charset_t to, char *src, size_t srclen,
-                               char *dest, size_t destlen);
+    const char *name;
+    const long kTextEncoding;
+    size_t (*pull)(void *, char **inbuf, size_t *inbytesleft,
+                   char **outbuf, size_t *outbytesleft);
+    size_t (*push)(void *, char **inbuf, size_t *inbytesleft,
+                   char **outbuf, size_t *outbytesleft);
+    uint32_t flags;
+    const char *iname;
+    struct charset_functions *prev, *next;
 };
 
-// Volume character conversion state
-typedef struct {
-    charset_t       v_volcharset;   // Volume filesystem encoding
-    charset_t       v_maccharset;   // Mac client encoding
-    uint16_t        v_mtou_flags;   // Mac-to-Unix conversion flags
-    uint16_t        v_utom_flags;   // Unix-to-Mac conversion flags
-    uint32_t        v_kTextEncoding;// Network byte order text encoding
-} charset_vol_t;
+// Volume character conversion flags (from include/atalk/volume.h)
+#define AFPVOL_MTOUUPPER    (1 << 0)  // Mac→Unix uppercase
+#define AFPVOL_MTOULOWER    (1 << 1)  // Mac→Unix lowercase
+#define AFPVOL_UTOMUPPER    (1 << 2)  // Unix→Mac uppercase
+#define AFPVOL_UTOMLOWER    (1 << 3)  // Unix→Mac lowercase
+#define AFPVOL_EILSEQ       (1 << 20) // Preserve illegal sequences
 ```
 
 ## Detailed Request Processing Flow
@@ -244,30 +205,32 @@ typedef struct {
 
 **Implementation Files**:
 
-- **Connection Handling**: `etc/afpd/main.c` - TCP connection acceptance and client process forking
+- **Connection Handling**: `etc/afpd/main.c` - TCP listener, `poll()` event loop, `fork()` per connection
 - **DSI Session Setup**: `libatalk/dsi/dsi_stream.c` - DSI session establishment and parameter negotiation
+- **Session Forking**: `libatalk/dsi/dsi_getsess.c` - `dsi_getsession()` forks child worker
 - **Authentication Processing**: `etc/afpd/auth.c` - User login and authentication flow
 - **UAM Integration**: `etc/uams/` - User Authentication Module implementations
-- **Session Management**: `etc/afpd/afp_options.c` - Session configuration and state management
 
 ```mermaid
 sequenceDiagram
     participant Client as AFP Client
-    participant Master as netatalk
-    participant AFP as afpd
+    participant Parent as afpd Parent
+    participant Worker as afpd Worker (forked)
     participant Auth as UAM Module
-    
-    Client->>AFP: TCP Connect (port 548)
-    AFP->>Master: Register new connection
-    Client->>AFP: DSI OpenSession
-    AFP-->>Client: Session parameters
-    
-    Client->>AFP: FPLogin (username/password)
-    AFP->>Auth: Authenticate user
-    Auth-->>AFP: Authentication result
-    AFP-->>Client: Login response
-    
-    Note over Client,AFP: Session established
+
+    Client->>Parent: TCP Connect (port 548)
+    Parent->>Parent: poll() detects LISTEN_FD
+    Parent->>Worker: fork() via dsi_getsession()
+
+    Client->>Worker: DSI OpenSession
+    Worker-->>Client: Session parameters
+
+    Client->>Worker: FPLogin (username/password)
+    Worker->>Auth: Authenticate user
+    Auth-->>Worker: Authentication result
+    Worker-->>Client: Login response
+
+    Note over Client,Worker: Session established
 ```
 
 ### 2. Volume Mount Process
@@ -276,18 +239,18 @@ sequenceDiagram
 
 - **Volume Operations**: `etc/afpd/volume.c` - Volume mounting, access control, and configuration
 - **Volume Discovery**: `etc/afpd/afp_config.c` - Volume configuration parsing and validation
-- **CNID Initialization**: `etc/cnid_metad/cnid_metad.c` - CNID database service initialization
-- **Database Setup**: `etc/cnid_dbd/main.c` - Berkeley DB backend initialization
+- **CNID Initialization**: `etc/cnid_dbd/cnid_metad.c` - CNID database service coordination
+- **Database Setup**: `etc/cnid_dbd/main.c` - CNID database daemon initialization
 - **Filesystem Validation**: `etc/afpd/volume.c` - Path validation and permissions checking
 
 ```mermaid
 sequenceDiagram
     participant Client as AFP Client
-    participant AFP as afpd
+    participant AFP as afpd Worker
     participant Vol as Volume Manager
     participant CNID as CNID System
     participant FS as Filesystem
-    
+
     Client->>AFP: FPOpenVol (volume name)
     AFP->>Vol: Locate volume config
     Vol->>FS: Check volume path access
@@ -307,32 +270,24 @@ sequenceDiagram
 - **File I/O**: `etc/afpd/file.c` - Core file operation implementations
 - **CNID Resolution**: `libatalk/cnid/cnid.c` - Path-to-CNID resolution and metadata lookup
 - **Buffer Management**: `libatalk/dsi/dsi_stream.c` - DSI read buffering and streaming
-- **Cache Integration**: Built into AFP daemon for frequently accessed data
 
 ```mermaid
 sequenceDiagram
     participant Client as AFP Client
-    participant AFP as afpd
+    participant AFP as afpd Worker
     participant CNID as CNID System
     participant FS as Unix Filesystem
-    participant Cache as Buffer Cache
-    
+
     Client->>AFP: FPOpenFork (file path)
     AFP->>CNID: Resolve path to CNID
     CNID-->>AFP: File CNID + metadata
     AFP->>FS: Open file descriptor
     AFP-->>Client: Fork reference number
-    
+
     Client->>AFP: FPRead (offset, length)
-    AFP->>Cache: Check buffer cache
-    alt Cache hit
-        Cache-->>AFP: Cached data
-    else Cache miss
-        AFP->>FS: Read from filesystem
-        FS-->>AFP: File data
-        AFP->>Cache: Update cache
-    end
-    AFP-->>Client: File data
+    AFP->>FS: Read from filesystem
+    FS-->>AFP: File data
+    AFP-->>Client: File data via DSI stream
 ```
 
 #### Write Operation Flow
@@ -348,21 +303,15 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant Client as AFP Client
-    participant AFP as afpd
-    participant CNID as CNID System
+    participant AFP as afpd Worker
     participant FS as Unix Filesystem
-    participant Meta as Metadata Store
-    
+    participant AD as AppleDouble
+
     Client->>AFP: FPWrite (data, offset, length)
-    AFP->>FS: Write to file
+    AFP->>FS: write() to file
     FS-->>AFP: Write confirmation
-    
-    AFP->>CNID: Update file metadata
-    CNID->>Meta: Store modification time
-    CNID->>Meta: Update file size
-    Meta-->>CNID: Metadata stored
-    
-    AFP->>FS: Sync extended attributes
+    AFP->>AD: Update modification time
+    AD->>FS: Sync metadata (xattr or ._ file)
     AFP-->>Client: Write confirmation
 ```
 
@@ -370,37 +319,36 @@ sequenceDiagram
 
 #### Core Directory Structures
 
-Netatalk implements sophisticated directory management through two primary data structures (from `include/atalk/directory.h`):
+Netatalk implements directory management through two primary data structures (from `include/atalk/directory.h`):
 
 **Implementation Files**:
 
 - **Directory Structures**: `include/atalk/directory.h` - Core directory and path structure definitions
 - **Directory Operations**: `etc/afpd/directory.c` - Directory enumeration, caching, and management
-- **Path Resolution**: `etc/afpd/directory.c` - Path parsing and CNID resolution
-- **Directory Cache**: `etc/afpd/directory.c` - Queue-based directory cache management
+- **Directory Cache**: `etc/afpd/dircache.c` - Hash-based directory cache with LRU eviction
 - **Path Utilities**: `libatalk/util/unix.c` - Path manipulation and validation utilities
 
 ```c
-// Core directory object (93 lines of implementation detail)
+// Core directory object (from include/atalk/directory.h)
 struct dir {
     bstring d_fullpath;          // Complete Unix path to directory (or file)
     bstring d_m_name;            // Mac name representation
     bstring d_u_name;            // Unix name (may share storage with d_m_name)
     ucs2_t *d_m_name_ucs2;      // Mac name as UCS2 Unicode
-    
+
     // Queue and cache management
     qnode_t *qidx_node;          // Position in directory cache queue
     time_t d_ctime;              // Inode ctime for reenumeration detection
     time_t dcache_ctime;         // Directory cache ctime
     ino_t dcache_ino;            // Inode number for change detection
-    
+
     // Directory metadata and state
     int d_flags;                 // Directory flags (filesystem type, cache state)
-    cnid_t d_pdid;              // Parent directory CNID
-    cnid_t d_did;               // Directory CNID
-    uint32_t d_offcnt;          // Offspring count (when valid)
-    uint16_t d_vid;             // Volume ID (for multi-volume cache)
-    uint32_t d_rights_cache;    // Cached access rights (mode + ACL)
+    cnid_t d_pdid;               // Parent directory CNID
+    cnid_t d_did;                // Directory CNID
+    uint32_t d_offcnt;           // Offspring count (when valid)
+    uint16_t d_vid;              // Volume ID (for multi-volume cache)
+    uint32_t d_rights_cache;     // Cached access rights (mode + ACL)
 };
 
 // Path resolution structure
@@ -410,7 +358,7 @@ struct path {
     char *u_name;                // Unix name pointer
     cnid_t id;                   // File/directory CNID (for getmetadata)
     struct dir *d_dir;           // Associated directory object
-    
+
     // Filesystem state caching
     int st_valid;                // Whether stat information is valid
     int st_errno;                // Last stat() error code
@@ -418,31 +366,31 @@ struct path {
 };
 
 // Directory flags and constants
-#define DIRF_FSMASK    (3<<0)     // Filesystem type mask
-#define DIRF_UFS       (1<<1)     // UFS filesystem
-#define DIRF_ISFILE    (1<<3)     // Cached file, not directory
-#define DIRF_OFFCNT    (1<<4)     // Offspring count is valid
-#define DIRF_CNID      (1<<5)     // Requires CNID renumeration
+#define DIRF_FSMASK    (3<<0)    // Filesystem type mask
+#define DIRF_UFS       (1<<1)    // UFS filesystem
+#define DIRF_ISFILE    (1<<3)    // Cached file, not directory
+#define DIRF_OFFCNT    (1<<4)    // Offspring count is valid
+#define DIRF_CNID      (1<<5)    // Requires CNID renumeration
 
 // Reserved directory CNIDs
 #define DIRDID_ROOT_PARENT  htonl(1)  // Parent of root directory
 #define DIRDID_ROOT         htonl(2)  // Root directory CNID
 ```
 
-#### Directory Enumeration with Implementation Detail
+#### Directory Enumeration
 
 ```mermaid
 sequenceDiagram
     participant Client as AFP Client
-    participant AFP as afpd
+    participant AFP as afpd Worker
     participant DirCache as Directory Cache
     participant CNID as CNID System
     participant FS as Unix Filesystem
-    
+
     Client->>AFP: FPOpenDir (directory path)
     AFP->>AFP: Parse path into struct path
     AFP->>DirCache: Lookup struct dir in cache
-    
+
     alt Directory cached and valid
         DirCache-->>AFP: Return cached struct dir
         Note over AFP: Check d_ctime vs dcache_ctime
@@ -450,45 +398,28 @@ sequenceDiagram
         AFP->>FS: stat() directory for metadata
         AFP->>CNID: Get/create directory CNID
         AFP->>DirCache: Create new struct dir object
-        Note over DirCache: Set d_fullpath, d_m_name, d_u_name
-        Note over DirCache: Cache in qidx_node queue position
     end
-    
+
     AFP-->>Client: Directory reference (d_did)
-    
+
     Client->>AFP: FPEnumerate (count, start index)
-    AFP->>DirCache: Check offspring count (d_offcnt)
-    
-    alt Offspring count valid (DIRF_OFFCNT set)
-        Note over DirCache: Use cached count for bounds checking
-    else Offspring count invalid
-        AFP->>FS: readdir() to count entries
-        AFP->>DirCache: Update d_offcnt, set DIRF_OFFCNT
-    end
-    
-    AFP->>FS: Read directory contents
+    AFP->>FS: readdir() directory contents
     FS-->>AFP: Directory entries
-    
+
     loop For each directory entry
-        AFP->>AFP: Create struct path for entry
         AFP->>CNID: Resolve u_name to CNID + metadata
         CNID-->>AFP: File/directory metadata
         AFP->>DirCache: Update or create child struct dir
     end
-    
+
     AFP-->>Client: Directory listing with CNIDs
 ```
 
 #### Directory Cache Management
 
-The directory cache uses a sophisticated queue-based system with change detection:
+The directory cache uses a hash-based system with LRU eviction and change detection:
 
 ```c
-// Directory cache validation (inline function)
-static inline int path_isadir(struct path *o_path) {
-    return o_path->d_dir != NULL;  // Directory if struct dir exists
-}
-
 // Cache invalidation triggers:
 // 1. d_ctime != dcache_ctime   (inode ctime changed)
 // 2. dcache_ino != current_ino (inode number changed)
@@ -496,7 +427,7 @@ static inline int path_isadir(struct path *o_path) {
 // 4. Volume remount            (d_vid mismatch)
 ```
 
-### Parent Main Event Loop (Poll-Driven Hint Batching)
+### 5. Parent Main Event Loop (Poll-Driven Hint Batching)
 
 The parent `afpd` process uses a single-threaded `poll()`-based event loop
 (`etc/afpd/main.c`) to handle client connections, IPC cache hints from child workers,
@@ -606,51 +537,65 @@ flowchart LR
 
 ### CNID Resolution Process
 
+Netatalk supports multiple CNID backends: **Berkeley DB** (via `cnid_dbd`), **SQLite**, and **MySQL**.
+
 **Implementation Files**:
 
-- **CNID Interface**: `libatalk/cnid/cnid.c` - Core CNID operations and database interface
-- **Database Backend**: `etc/cnid_dbd/dbd.c` - Berkeley DB operations and transaction management
-- **CNID Daemon**: `etc/cnid_dbd/main.c` - CNID database daemon service
-- **Metadata Daemon**: `etc/cnid_metad/cnid_metad.c` - CNID metadata service coordination
-- **Database Utilities**: `etc/cnid_dbd/cmd_dbd.c` - Database maintenance and repair utilities
+- **CNID Interface**: `libatalk/cnid/cnid.c` - Core CNID operations and backend dispatch
+- **BDB Backend**: `libatalk/cnid/dbd/` - Berkeley DB client-side operations
+- **SQLite Backend**: `libatalk/cnid/sqlite/` - SQLite embedded CNID backend
+- **MySQL Backend**: `libatalk/cnid/mysql/` - MySQL CNID backend
+- **CNID Daemon**: `etc/cnid_dbd/main.c` - CNID database daemon service (BDB backend)
+- **Metadata Daemon**: `etc/cnid_dbd/cnid_metad.c` - CNID metadata service coordination
+- **Database Utilities**: `bin/dbd/cmd_dbd.c` - Database maintenance and repair utilities
 
 ```mermaid
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 graph LR
-    A[File Path] --> B[Path Parser]
-    B --> C[Component Lookup]
-    C --> D{CNID Cache}
-    D -->|Hit| E[Return CNID]
-    D -->|Miss| F[Database Query]
-    F --> G[Berkeley DB]
-    G --> H[CNID Record]
-    H --> I[Update Cache]
-    I --> E
+    A["File Path"]:::input --> B["Path Parser"]:::process
+    B --> C["Component Lookup"]:::process
+    C --> D{"CNID Cache"}:::decision
+    D -->|Hit| E["Return CNID"]:::output
+    D -->|Miss| F{"Backend"}:::decision
+    F -->|BDB| G["cnid_dbd"]:::bdb
+    F -->|SQLite| H["SQLite DB"]:::sqlite
+    F -->|MySQL| I["MySQL DB"]:::mysql
+    G & H & I --> J["CNID Record"]:::output
+    J --> K["Update Cache"]:::process
+    K --> E
+
+    classDef input fill:#dfe6e9,stroke:#636e72,color:#333,rx:10,ry:10
+    classDef process fill:#a29bfe,stroke:#6c5ce7,color:#fff,rx:10,ry:10
+    classDef decision fill:#f8f4e8,stroke:#c4a63b,color:#333
+    classDef output fill:#55efc4,stroke:#00b894,color:#333,rx:10,ry:10
+    classDef bdb fill:#fab1a0,stroke:#e17055,color:#333,rx:10,ry:10
+    classDef sqlite fill:#fab1a0,stroke:#e17055,color:#333,rx:10,ry:10
+    classDef mysql fill:#fab1a0,stroke:#e17055,color:#333,rx:10,ry:10
 ```
 
-### Database Transaction Flow
+### Database Transaction Flow (BDB Backend)
 
 **Implementation Files**:
 
-- **Transaction Management**: `etc/cnid_dbd/dbd.c` - Database transaction handling and commit logic
-- **IPC Communication**: `libatalk/util/server_ipc.c` - Inter-process communication between AFP and CNID
-- **Request Processing**: `etc/cnid_dbd/cmd_dbd.c` - CNID request parsing and response generation
-- **Database Operations**: `etc/cnid_dbd/dbd_*.c` - Specialized database operation implementations
+- **Database Interface**: `etc/cnid_dbd/dbif.c` - Berkeley DB interface layer
+- **IPC Communication**: `libatalk/util/server_ipc.c` - Inter-process communication
+- **Database Operations**: `etc/cnid_dbd/dbd_*.c` - Specialized operations (add, delete, lookup, resolve, etc.)
 - **Error Handling**: `etc/cnid_dbd/main.c` - Database error recovery and logging
 
 ```mermaid
 sequenceDiagram
-    participant AFP as afpd
+    participant AFP as afpd Worker
     participant Meta as cnid_metad
-    participant DBD as cnid_dbd  
+    participant DBD as cnid_dbd
     participant BDB as Berkeley DB
-    
+
     AFP->>Meta: CNID request
     Meta->>DBD: Forward request
     DBD->>BDB: Begin transaction
-    
+
     DBD->>BDB: Database operation
     BDB-->>DBD: Operation result
-    
+
     alt Success
         DBD->>BDB: Commit transaction
         BDB-->>DBD: Commit success
@@ -658,7 +603,7 @@ sequenceDiagram
         DBD->>BDB: Rollback transaction
         BDB-->>DBD: Rollback complete
     end
-    
+
     DBD-->>Meta: Response
     Meta-->>AFP: CNID result
 ```
@@ -667,7 +612,7 @@ sequenceDiagram
 
 ### Core AppleDouble Structure
 
-Netatalk implements sophisticated AppleDouble metadata handling through a comprehensive 231-line structure (from `include/atalk/adouble.h`):
+Netatalk implements AppleDouble metadata handling through a comprehensive structure (from `include/atalk/adouble.h`):
 
 **Implementation Files**:
 
@@ -679,140 +624,80 @@ Netatalk implements sophisticated AppleDouble metadata handling through a compre
 - **Attribute Handling**: `libatalk/adouble/ad_attr.c` - Extended attribute management
 
 ```c
-// Core AppleDouble object (231 lines of implementation)
+// Core AppleDouble object (from include/atalk/adouble.h)
 struct adouble {
-    // Official AppleDouble header format
-    uint32_t ad_magic;              // Magic number (AD_APPLEDOUBLE_MAGIC = 0x00051607)
-    uint32_t ad_version;            // Version (AD_VERSION2 = 0x00020000, AD_VERSION_EA = 0x00020002)
-    char ad_filler[16];             // Filler bytes ("Netatalk        " or "Mac OS X")
-    
-    // Entry table for all metadata components
-    struct ad_entry ad_eid[ADEID_MAX]; // 19 possible entry types
-    
-    // File descriptor management
-    struct ad_fd ad_data_fork;      // Data fork file descriptor
-    struct ad_fd ad_resource_fork;  // Resource fork/metadata file descriptor
+    uint32_t ad_magic;              // Magic number (0x00051607)
+    uint32_t ad_version;            // AD_VERSION2=0x00020000 or AD_VERSION_EA=0x00020002
+    char ad_filler[16];
+    struct ad_entry ad_eid[ADEID_MAX]; // Entry table (19 entries max)
+
+    struct ad_fd ad_data_fork;      // Data fork fd
+    struct ad_fd ad_resource_fork;  // Resource fork fd
     struct ad_fd *ad_rfp;           // Resource fork pointer
     struct ad_fd *ad_mdp;           // Metadata pointer
-    
-    // Version and state management
-    int ad_vers;                    // Our AppleDouble version info
-    int ad_adflags;                 // Open flags (ADFLAGS_DIR, ADFLAGS_RF, etc.)
-    uint32_t ad_inited;             // Initialization state (AD_INITED = 0xad494e54)
+
+    int ad_vers;                    // Version info
+    int ad_adflags;                 // Open flags
+    uint32_t ad_inited;             // Init state (AD_INITED = 0xad494e54)
     int ad_options;                 // Volume options
-    
-    // Reference counting for multiple fork access
+
     int ad_refcount;                // Overall reference count
     int ad_data_refcount;           // Data fork references
     int ad_meta_refcount;           // Metadata references
     int ad_reso_refcount;           // Resource fork references
-    
-    // Resource fork and name handling
-    off_t ad_rlen;                  // Resource fork length (AFP 3.0+)
-    char *ad_name;                  // Mac name (maccharset or UTF8-MAC)
+
+    off_t ad_rlen;                  // Resource fork length
+    char *ad_name;                  // Mac name
     struct adouble_fops *ad_ops;    // Function operations pointer
-    uint16_t ad_open_forks;         // Open forks count (by others)
-    
-    // Data buffer management
+    uint16_t ad_open_forks;         // Open forks count
     size_t valid_data_len;          // Bytes read into ad_data
-    char ad_data[AD_DATASZ_MAX];    // Metadata buffer (1024 bytes max)
+    char ad_data[AD_DATASZ_MAX];    // Metadata buffer (1024 bytes)
 };
 
-// File descriptor structure for each fork
 struct ad_fd {
-    int adf_fd;                     // File descriptor (-1: invalid, AD_SYMLINK: symlink)
+    int adf_fd;                     // File descriptor (-1: invalid)
     char *adf_syml;                 // Symlink target
     int adf_flags;                  // Open flags
-    adf_lock_t *adf_lock;          // Lock structure
-    int adf_refcount, adf_lockcount, adf_lockmax; // Lock management
+    adf_lock_t *adf_lock;          // Lock array
+    int adf_refcount, adf_lockcount, adf_lockmax;
 };
-```
-
-### AppleDouble Entry Types and Layout
-
-AppleDouble supports 19 different metadata entry types:
-
-```c
-// Standard AppleDouble entries
-#define ADEID_DFORK         1    // Data fork
-#define ADEID_RFORK         2    // Resource fork
-#define ADEID_NAME          3    // Original filename
-#define ADEID_COMMENT       4    // File comment
-#define ADEID_ICONBW        5    // Black & white icon
-#define ADEID_ICONCOL       6    // Color icon
-#define ADEID_FILEDATESI    8    // File dates and info
-#define ADEID_FINDERI       9    // Finder info (32 bytes)
-#define ADEID_MACFILEI      10   // Mac file info (unused)
-#define ADEID_PRODOSFILEI   11   // ProDOS file info
-#define ADEID_SHORTNAME     13   // 8.3 short name
-#define ADEID_AFPFILEI      14   // AFP file info
-#define ADEID_DID           15   // Directory ID
-
-// Netatalk private entries (reuse DID for files)
-#define ADEID_PRIVDEV       16   // Device number
-#define ADEID_PRIVINO       17   // Inode number
-#define ADEID_PRIVSYN       18   // Database synchronization
-#define ADEID_PRIVID        19   // Private ID
-
-// Entry data lengths
-#define ADEDLEN_NAME        255  // Filename length
-#define ADEDLEN_COMMENT     200  // Comment length
-#define ADEDLEN_FINDERI     32   // Finder info length
-#define ADEDLEN_FILEDATESI  16   // File dates length
-#define ADEDLEN_AFPFILEI    4    // AFP file info length
 ```
 
 ### AppleDouble Format Versions
 
-Netatalk supports multiple AppleDouble formats:
-
 ```c
 // Format version data sizes (compile-time validated)
-#define AD_DATASZ2      741  // AppleDouble v2 format size
-#define AD_DATASZ_EA    402  // Extended attributes format size
-#define AD_DATASZ_OSX   82   // Mac OS X format size
-#define AD_DATASZ_MAX   1024 // Maximum buffer size
-
-// Header structure (26 bytes)
-#define AD_HEADER_LEN   26   // Magic(4) + Version(4) + Filler(16) + NumEntries(2)
-#define AD_ENTRY_LEN    12   // Each entry: ID(4) + Offset(4) + Length(4)
+#define AD_DATASZ2      741   // AppleDouble v2 format size
+#define AD_DATASZ_EA    402   // Extended attributes format size
+#define AD_DATASZ_OSX   82    // Mac OS X format size
+#define AD_DATASZ_MAX   1024  // Maximum buffer size
 ```
 
-### Metadata Read Process with Implementation Detail
+### Metadata Read Process
 
 ```mermaid
 sequenceDiagram
     participant Client as AFP Client
-    participant AFP as afpd
+    participant AFP as afpd Worker
     participant AD as AppleDouble Handler
     participant FS as Filesystem
     participant EA as Extended Attributes
-    participant Lock as File Locking
-    
+
     Client->>AFP: Request file metadata
     AFP->>AD: ad_open(path, ADFLAGS_HF)
-    
-    Note over AD: Initialize struct adouble
-    AD->>AD: ad_init() - set ad_magic, ad_version, ad_ops
-    
+    AD->>AD: ad_init() — set version, ops
+
     alt Extended Attributes mode (AD_VERSION_EA)
         AD->>FS: open() data file for metadata fd
         AD->>EA: fgetxattr() for each entry type
-        Note over AD: Store in ad_data[AD_DATASZ_EA] buffer
     else AppleDouble v2 mode (AD_VERSION2)
-        AD->>FS: open() ._filename AppleDouble file
-        AD->>Lock: ad_lock(ADLOCK_RD) for read lock
-        AD->>FS: read() AppleDouble header + entries
-        Note over AD: Parse into ad_eid[] entry table
+        AD->>FS: open() ._ AppleDouble file
+        AD->>FS: read() header + entries
     end
-    
-    AD->>AD: ad_init_offsets() - calculate entry positions
-    Note over AD: Set ad_inited = AD_INITED (0xad494e54)
-    
+
+    AD->>AD: ad_init_offsets()
     AD-->>AFP: struct adouble with metadata
-    AFP->>AD: ad_entry(ADEID_FINDERI) - get Finder info
-    AFP->>AD: ad_getdate(AD_DATE_MODIFY) - get dates
-    AFP-->>Client: File information with metadata
+    AFP-->>Client: File information
 ```
 
 ### Metadata Write Process with Locking
@@ -820,85 +705,59 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant Client as AFP Client
-    participant AFP as afpd
+    participant AFP as afpd Worker
     participant AD as AppleDouble Handler
     participant FS as Filesystem
-    participant Lock as File Locking
     participant EA as Extended Attributes
-    
+
     Client->>AFP: Set file metadata
-    AFP->>AD: ad_open(path, ADFLAGS_HF | ADFLAGS_RDWR)
-    
-    AD->>Lock: ad_lock(ADLOCK_WR) - exclusive write lock
-    Note over Lock: Lock ranges: AD_FILELOCK_BASE + offset
-    
+    AFP->>AD: ad_open(ADFLAGS_HF | ADFLAGS_RDWR)
+    AD->>AD: ad_lock(ADLOCK_WR) — exclusive
+
     AFP->>AD: ad_setattr() or ad_setdate()
-    AD->>AD: Update ad_eid[] entries and ad_data[] buffer
-    
+
     alt Extended Attributes mode
         AD->>EA: fsetxattr() for modified entries
-        Note over EA: Atomic update of extended attributes
     else AppleDouble v2 mode
-        AD->>AD: ad_rebuild_header() - reconstruct header
-        AD->>FS: lseek(0) + write() complete file
-        Note over FS: Write magic + version + filler + entries
+        AD->>AD: ad_rebuild_header()
+        AD->>FS: write() complete file
     end
-    
-    AD->>AD: ad_flush() - sync changes to disk
-    AD->>Lock: ad_unlock() - release write lock
-    AD-->>AFP: Update complete
+
+    AD->>AD: ad_flush()
+    AD->>AD: ad_unlock()
     AFP-->>Client: Success response
-```
-
-### FinderInfo and AFP Attributes
-
-The AppleDouble system manages detailed Mac file attributes:
-
-```c
-// FinderInfo flags (stored in ADEID_FINDERI entry)
-#define FINDERINFO_INVISIBLE     (1<<14)  // File is invisible
-#define FINDERINFO_HASCUSTOMICON (1<<10)  // Custom icon present
-#define FINDERINFO_ISALIAS       (1<<15)  // File is alias
-#define FINDERINFO_NAMELOCKED    (1<<12)  // Name locked
-#define FINDERINFO_HASBUNDLE     (1<<13)  // Has bundle
-
-// AFP attributes (computed from FinderInfo + filesystem)
-#define ATTRBIT_INVISIBLE        (1<<0)   // Invisible (from FinderInfo)
-#define ATTRBIT_SYSTEM           (1<<2)   // System file
-#define ATTRBIT_NOWRITE          (1<<5)   // Write protected
-#define ATTRBIT_BACKUP           (1<<6)   // Needs backup
-#define ATTRBIT_NORENAME         (1<<7)   // Cannot rename
-#define ATTRBIT_NODELETE         (1<<8)   // Cannot delete
 ```
 
 ### File Locking Architecture
 
-AppleDouble implements sophisticated file locking for fork management:
-
 ```c
-// Lock types and ranges
-#define ADLOCK_RD               (1<<0)    // Read lock
-#define ADLOCK_WR               (1<<1)    // Write lock
-#define ADLOCK_FILELOCK         (1<<3)    // File-level lock
+// Lock types (from include/atalk/adouble.h)
+#define ADLOCK_RD           (1<<0)    // Read lock
+#define ADLOCK_WR           (1<<1)    // Write lock
+#define ADLOCK_FILELOCK     (1<<3)    // File-level lock
 
-// Lock ranges (using high offset values)
-#define AD_FILELOCK_OPEN_WR     (AD_FILELOCK_BASE + 0)  // Data fork write
-#define AD_FILELOCK_OPEN_RD     (AD_FILELOCK_BASE + 1)  // Data fork read
-#define AD_FILELOCK_RSRC_OPEN_WR (AD_FILELOCK_BASE + 2) // Resource fork write
-#define AD_FILELOCK_RSRC_OPEN_RD (AD_FILELOCK_BASE + 3) // Resource fork read
+// Lock ranges (using high offset values to avoid data range conflicts)
+#define AD_FILELOCK_OPEN_WR      (AD_FILELOCK_BASE + 0)  // Data fork write
+#define AD_FILELOCK_OPEN_RD      (AD_FILELOCK_BASE + 1)  // Data fork read
+#define AD_FILELOCK_RSRC_OPEN_WR (AD_FILELOCK_BASE + 2)  // Resource fork write
+#define AD_FILELOCK_RSRC_OPEN_RD (AD_FILELOCK_BASE + 3)  // Resource fork read
 ```
 
 ## Spotlight Search Integration
 
 ### Search Request Flow
+
+Spotlight search is implemented using **GNOME Tracker** as the indexing backend with SPARQL queries:
+
 ```mermaid
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 sequenceDiagram
     participant Client as AFP Client
-    participant AFP as afpd
+    participant AFP as afpd Worker
     participant SL as Spotlight Module
     participant Tracker as GNOME Tracker
     participant Index as Search Index
-    
+
     Client->>AFP: Spotlight search query
     AFP->>SL: Parse search criteria
     SL->>Tracker: SPARQL query
@@ -910,61 +769,65 @@ sequenceDiagram
     AFP-->>Client: Search results
 ```
 
-## Performance Optimization Points
-
-### Buffer Management
-
-- **Read-ahead caching**: Anticipate sequential reads
-- **Write-behind buffering**: Batch filesystem writes  
-- **Directory caching**: Cache frequently accessed directories
-- **CNID caching**: Keep recently accessed CNIDs in memory
-
-### Connection Optimization
-
-- **Keep-alive handling**: Efficient idle connection management
-- **Request pipelining**: Process multiple requests concurrently
-- **Connection pooling**: Reuse worker processes
-- **Load balancing**: Distribute connections across workers
-
-### Database Optimization
-
-- **Transaction batching**: Group related operations
-- **Index optimization**: Efficient CNID lookups
-- **Cache warming**: Preload frequently accessed data
-- **Compaction scheduling**: Periodic database maintenance
-
 ## Error Handling and Recovery
 
 ### Connection Error Recovery
 
 ```mermaid
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 graph TD
-    A[Connection Error] --> B{Error Type}
-    B -->|Network| C[Reconnect with backoff]
-    B -->|Protocol| D[Reset session state]
-    B -->|Authentication| E[Re-authenticate user]
-    B -->|Resource| F[Free resources and retry]
-    
-    C --> G[Resume operations]
-    D --> G
-    E --> G
-    F --> G
+    A["Connection Error"]:::error --> B{"Error Type"}:::decision
+    B -->|Network| C["Reconnect with backoff"]:::recovery
+    B -->|Protocol| D["Reset session state"]:::recovery
+    B -->|Authentication| E["Re-authenticate user"]:::recovery
+    B -->|Resource| F["Free resources and retry"]:::recovery
+
+    C & D & E & F --> G["Resume operations"]:::success
+
+    classDef error fill:#ee5a5a,stroke:#b83030,color:#fff,rx:10,ry:10
+    classDef decision fill:#f8f4e8,stroke:#c4a63b,color:#333
+    classDef recovery fill:#a29bfe,stroke:#6c5ce7,color:#fff,rx:10,ry:10
+    classDef success fill:#55efc4,stroke:#00b894,color:#333,rx:10,ry:10
 ```
 
 ### Database Error Recovery
 
 ```mermaid
+%%{ init: { 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 25 } } }%%
 graph TD
-    A[Database Error] --> B{Error Type}
-    B -->|Corruption| C[Database repair]
-    B -->|Lock timeout| D[Retry with backoff]
-    B -->|Disk full| E[Alert and cleanup]
-    B -->|Permission| F[Check filesystem access]
-    
-    C --> G[Resume operations]
-    D --> G
-    E --> H[Graceful degradation]
-    F --> G
+    A["Database Error"]:::error --> B{"Error Type"}:::decision
+    B -->|Corruption| C["Database repair"]:::recovery
+    B -->|Lock timeout| D["Retry with backoff"]:::recovery
+    B -->|Disk full| E["Alert and cleanup"]:::recovery
+    B -->|Permission| F["Check filesystem access"]:::recovery
+
+    C & D & F --> G["Resume operations"]:::success
+    E --> H["Graceful degradation"]:::warning
+
+    classDef error fill:#ee5a5a,stroke:#b83030,color:#fff,rx:10,ry:10
+    classDef decision fill:#f8f4e8,stroke:#c4a63b,color:#333
+    classDef recovery fill:#a29bfe,stroke:#6c5ce7,color:#fff,rx:10,ry:10
+    classDef success fill:#55efc4,stroke:#00b894,color:#333,rx:10,ry:10
+    classDef warning fill:#ffeaa7,stroke:#fdcb6e,color:#333,rx:10,ry:10
 ```
+
+## Implementation Files Reference
+
+| Component | File | Description |
+|-----------|------|-------------|
+| Main event loop | `etc/afpd/main.c` | Poll loop, signal handling, fd dispatch |
+| Hint buffering & flush | `libatalk/util/server_ipc.c` | `ipc_relay_cache_hint()`, `hint_flush_pending()` |
+| Hint API | `include/atalk/server_ipc.h` | `HINT_BUF_SIZE`, `HINT_FLUSH_INTERVAL_MS`, public API |
+| Child table | `libatalk/util/server_child.c` | `server_child_t`, child add/remove/kill |
+| Hint receiver | `etc/afpd/dircache.c` | Child-side hint processing, dircache invalidation |
+| CNID interface | `libatalk/cnid/cnid.c` | Backend-agnostic CNID operations |
+| CNID BDB backend | `libatalk/cnid/dbd/` | Berkeley DB client library |
+| CNID SQLite backend | `libatalk/cnid/sqlite/` | SQLite embedded backend |
+| CNID MySQL backend | `libatalk/cnid/mysql/` | MySQL backend |
+| CNID daemon | `etc/cnid_dbd/main.c` | BDB-based CNID service |
+| AppleDouble | `libatalk/adouble/ad_open.c` | File handling and structure management |
+| Locking | `libatalk/adouble/ad_lock.c` | File locking mechanisms |
+| Character conversion | `libatalk/unicode/charcnv.c` | Core conversion engine |
+| Spotlight | `etc/afpd/spotlight.c` | Search integration with GNOME Tracker |
 
 This data flow documentation provides a comprehensive view of how information moves through the Netatalk system, enabling better understanding of performance characteristics, optimization opportunities, and failure modes.
