@@ -14,7 +14,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 -   Configure netatalk with manual, tests, and localization (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
 
-```
+```sh
 meson setup build -Dwith-appletalk=true -Dwith-docs-l10n=true -Dwith-docs-install-path=/path/to/cloned/netatalk.io -Dwith-subprojects=true -Dwith-website=true
 ```
 
@@ -24,14 +24,14 @@ meson setup build -Dwith-appletalk=true -Dwith-docs-l10n=true -Dwith-docs-instal
 
 -   Merge and install the localization(s)
 
-```
+```sh
 meson compile -C build
 sudo meson install -C build
 ```
 
 -   If no errors are thrown by the build system, tag the release.
 
-```
+```sh
 git tag -s netatalk-4-4-0 -m "netatalk 4.4.0"
 git push origin netatalk-4-4-0
 ```
@@ -53,13 +53,13 @@ Manual steps follow below for reference.
 
 -   Run the distribution build which will generate release tarballs in build/meson-dist
 
-```
+```sh
 meson dist -C build
 ```
 
 -   Create the Webmin Module release tarball
 
-```
+```sh
 meson setup build -Dwith-webmin=true -Dwith-init-hooks=false -Dwith-init-style=systemd -Dwith-install-hooks=false --sbindir=/usr/sbin --sysconfdir=/usr/etc --reconfigure
 meson compile -C build
 meson install -C build --tags webmin
@@ -79,7 +79,7 @@ meson install -C build --tags webmin
 
 -   Sign the release tarball
 
-```
+```sh
 gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.4.0.tar.xz
 ```
 
@@ -116,7 +116,7 @@ Build and publish netatalk Docker images.
 
 2. Create and enable a cross-compilation builder.
 
-```
+```sh
 docker buildx create --name mybuilder --bootstrap --use
 ```
 
@@ -124,13 +124,13 @@ docker buildx create --name mybuilder --bootstrap --use
 
 4. Log in with your Docker Hub user, and pass the auth token when prompted.
 
-```
+```sh
 docker login -u yourusername
 ```
 
 5. Cross compile and tag Docker images with `docker buildx` and push to the Docker Hub container registry. We currently cross compile for 32bit/64bit x86, and 32bit/64bit ARM.
 
-```
+```sh
 docker buildx build --push --platform=linux/386,linux/amd64,linux/arm/v6,linux/arm64 . -t netatalk/netatalk:latest -t netatalk/netatalk:4 -t netatalk/netatalk:4.0 -t netatalk/netatalk:4.0.0
 ```
 
@@ -140,7 +140,7 @@ docker buildx build --push --platform=linux/386,linux/amd64,linux/arm/v6,linux/a
 
 With the same environment as above, run this command to build the container for amd64 and arm64.
 
-```
+```sh
 docker buildx build --push --platform=linux/amd64,linux/arm64 . -t netatalk/webmin:latest -t netatalk/webmin:4.2.2 -f webmin_module.Dockerfile
 ```
 
@@ -173,7 +173,7 @@ When working off the latest mainline release series (e.g. 3.x) you can use `gbp`
 
 1. If you don't have a remote called "upstream", create it first
 
-```
+```sh
 git remote add upstream https://github.com/Netatalk/netatalk.git
 ```
 
@@ -181,7 +181,7 @@ git remote add upstream https://github.com/Netatalk/netatalk.git
 3. Make sure the following branches have local checkouts: `debian/latest` `upstream/latest` `pristine-tar`
 4. Merge the latest release tag
 
-```
+```sh
 gbp import-orig --upstream-vcs-tag=netatalk-x-y-z --uscan
 ```
 
@@ -189,7 +189,7 @@ gbp import-orig --upstream-vcs-tag=netatalk-x-y-z --uscan
 
 A successful run should look something like this:
 
-```
+```sh
 gbp:info: Launching uscan...
 Newest version of netatalk on remote site is 3.2.0, local version is 3.1.18
        (mangled local version is 3.1.18)
@@ -208,6 +208,12 @@ gbp:info: Source package is netatalk
 gbp:info: Upstream version is 3.2.0
 gbp:info: Replacing upstream source on 'debian/latest'
 gbp:info: Successfully imported version 3.2.0 of ../netatalk_3.2.0.orig.tar.xz
+```
+
+6. If needed push all branches to remote
+
+```sh
+gdp push
 ```
 
 ### New netatalk release (manual)
