@@ -2,7 +2,19 @@
 
 The Netatalk [Webmin](https://webmin.com/) module facilitates the administration of the AFP server via a user friendly Web GUI.
 
-As of Netatalk 4.0, the Webmin module is bundled with Netatalk proper. When building from source, pass `-Dwith-webmin=true` to the build system to build and install the module.
+As of Netatalk 4.0, the Webmin module is bundled with Netatalk proper. The module is distributed as a *.wbm.gz* with each release, e.g. *netatalk-4.4.1.wbm.gz * for Netatalk 4.4.1.
+
+## Installation
+
+Install the tarball from within the Webmin UI, or on the CLI:
+
+* From the dir where Webmin is installed, run `./install-module.pl /path/to/netatalk_webmin-x.y.z.wbm.gz`
+* From within the Webmin UI: Configuration -> Modules -> select the tarball from the local file system
+
+Hit the gear icon next to the module name to configure it.
+By default, the module will be configured to use systemd init commands and */usr* prefix directories.
+
+When building from source, pass `-Dwith-webmin=true` to the build system to build and install the module.
 
 For the old stable versions Netatalk v3 and Netatalk v2 exist, find the source code and release tarballs in the [netatalk-webmin](https://github.com/Netatalk/netatalk-webmin) Git repository.
 
