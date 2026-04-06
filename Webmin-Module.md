@@ -22,6 +22,18 @@ The module is tested on Debian, Fedora, and Solaris.
 
 This page is meant to give an overview of the feature set and usage notes of the module. Installation instructions can be found in the module's [README](https://github.com/Netatalk/netatalk/blob/main/contrib/webmin_module/README.md) file, and will not be repeated here.
 
+## Configuration
+
+By default when installed from tarball, the module will look for binaries in */usr/sbin* and config files in */usr/etc*
+and use systemd init system commands for starting and stopping the services.
+
+If needed, you can make manual adjustments in the `config` file in the installed module or via the Webmin UI,
+on the Netatalk module's Module Config page.
+The Module Config page is typically accessible through the little gear icon in the module's title bar.
+
+When installed from the Meson build system, the build scripts will attempt to detect and configure
+the correct binary and config file paths, as well as init commands, for your system.
+
 ## Run in container
 
 If you have netatalk running a container, you can deploy another container with the webmin module in the same constellation for a nice user-friendly way to manage your setup.
