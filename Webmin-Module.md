@@ -20,7 +20,7 @@ For the old stable versions Netatalk v3 and Netatalk v2 exist, find the source c
 
 The module is tested on Debian, Fedora, and Solaris.
 
-This page is meant to give an overview of the feature set and usage notes of the module. Installation instructions can be found in the module's [README](https://github.com/Netatalk/netatalk/blob/main/contrib/webmin_module/README.md) file, and will not be repeated here.
+For deeper technical information, see the Webmin module's [README](https://github.com/Netatalk/netatalk/blob/main/contrib/webmin_module/README.md) file.
 
 ## Configuration
 
