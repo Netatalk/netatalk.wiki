@@ -2,7 +2,7 @@
 
 The Netatalk [Webmin](https://webmin.com/) module facilitates the administration of the AFP server via a user friendly Web GUI.
 
-As of Netatalk 4.0, the Webmin module is bundled with Netatalk proper. The module is distributed as a *.wbm.gz* with each release, e.g. *netatalk-4.4.1.wbm.gz * for Netatalk 4.4.1.
+As of Netatalk 4.0, the Webmin module is bundled with Netatalk proper. The module is distributed as a *.wbm.gz* with each release, e.g. *netatalk-4.4.1.wbm.gz* for Netatalk 4.4.1.
 
 ## Installation
 
