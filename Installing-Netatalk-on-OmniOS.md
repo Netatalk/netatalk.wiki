@@ -9,13 +9,13 @@ For building and installing from source yourself, for instance to get a newer ve
 
 ## Dependencies
 
-Note that Netatalk requires libgcrypt for encrypted UAMs which is not distributed in the OmniOS package repository. Therefore applying the SmartOS bootstrap layer is recommended to get modern libraries and tools, including libgcrypt. This process is described in the Compile chapter linked above.
+Note that Netatalk requires libgcrypt for encrypted UAMs and iniparser for afp.conf parsing, neither of which is distributed in the OmniOS package repository. Therefore applying the SmartOS bootstrap layer is recommended to get modern libraries and tools, including the above two libraries. This process is described in the Compile chapter linked above.
 
-An alternative route is to build [libgcrypt](https://www.gnupg.org/software/libgcrypt/index.html) from scratch, which should theoretically work but has not been demonstrated (yet).
+An alternative route is to build [libgcrypt](https://www.gnupg.org/software/libgcrypt/index.html) and [iniparser](https://gitlab.com/iniparser/iniparser) from scratch, which should theoretically work but has not been demonstrated (yet).
 
-Beyond this, the following should get you started with Netatalk 4.x:
+### Install Packages
 
-## Prepare environment
+Beyond the above caveats, the following should get you started with Netatalk 4.x:
 
 ```
 pkg install bdb build-essential libev meson-313 ninja pkg-config sqlite-3
