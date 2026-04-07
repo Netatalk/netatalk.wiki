@@ -9,28 +9,27 @@ For building and installing from source yourself, for instance to get a newer ve
 
 ## Dependencies
 
-Note that Netatalk 3.x and 4.x require libevent v2 which is not distributed with vanilla OmniOS. Therefore applying the SmartOS bootstrap layer is recommended to get modern libraries, including Meson, Tracker, Libgcrypt etc. This process is described in the Compile chapter linked above.
+Note that Netatalk requires libgcrypt for encrypted UAMs which is not distributed in the OmniOS package repository. Therefore applying the SmartOS bootstrap layer is recommended to get modern libraries and tools, including libgcrypt. This process is described in the Compile chapter linked above.
 
-An alternative route is to build [libevent v2](https://github.com/libevent/libevent) from scratch, which should theoretically work but has not been demonstrated (yet). The libevent build system uses CMake.
+An alternative route is to build [libgcrypt](https://www.gnupg.org/software/libgcrypt/index.html) from scratch, which should theoretically work but has not been demonstrated (yet).
 
 Beyond this, the following should get you started with Netatalk 4.x:
 
 ## Prepare environment
 
 ```
-pkg install bdb bison build-essential flex ninja pkg-config
-/usr/lib/python3.12/bin/pip install meson
+pkg install bdb build-essential libev meson-313 ninja pkg-config sqlite-3
 ```
 
 ## Configure and compile
 
 ```
-meson setup build \
+/usr/lib/python3.13/meson setup build \
               -Dbuildtype=release \
               -Dwith-bdb-path=/opt/ooce \
               -Dwith-dbus-sysconf-path=/usr/share/dbus-1/system.d
-meson compile -C build
-meson install -C build
+/usr/lib/python3.13/meson compile -C build
+/usr/lib/python3.13/meson install -C build
 ```
 
 ## Starting and stopping
