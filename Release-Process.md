@@ -225,7 +225,7 @@ When working off older branches, i.e. 2.x, the following manual process can be u
 1. Do a merge commit with the upstream release tag
 1. Resolve any conflicts (typically due to the Debian source removing certain files.)
 1. Tag `upstream/x.y.z` (make sure you follow the naming convention)
-1. Check out the `debian/old branch (or equivalent)
+1. Check out the `debian/old` branch (or equivalent)
 1. Do a merge commit with `upstream/x.y.z`
 1. Resolve any conflicts
 1. From the root of the salsa source, run `pristine-tar commit ../netatalk2_x.y.z.orig.tar.xz upstream/x.y.z` to create a pristine tar commit in the "pristine-tar" branch
