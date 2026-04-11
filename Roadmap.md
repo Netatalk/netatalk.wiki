@@ -15,11 +15,10 @@
 | [Integrate macipgw](https://github.com/Netatalk/netatalk/issues/1204) | The macipgw MacIP gateway daemon depends on Netatalk's libatalk shared library. The project has been long-unmaintained. Bundling with Netatalk makes a lot of sense. | 4.0.0 |
 | [New cryptographic library for DHCAST128](https://github.com/Netatalk/netatalk/issues/358) | OpenSSL 3.x dropped support for 128 modulo size DHCAST keys. We need to find a new library for the DHX UAM (important for pre-OSX clients). | 3.2.0 |
 | [Move to a modern build system](https://github.com/Netatalk/netatalk/issues/707) | The Autotools build system is slow, rigid and has proven detrimental to rapid iteration, in particular for trying out new dependent libraries. We have chosen to adopt the Meson build system to address these constraints. | 3.2.0 |
-| [Support for macOS hosts](https://github.com/Netatalk/netatalk/issues/281) | The ability to run an Netatalk AFP server on macOS 11 Big Sur and later, Intel and Apple Silicon. | 3.1.15 |
 
 # Earlier Release History
 
-Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
+Summary of major features in Netatalk 1990 - 2013
 
 3.1
 
@@ -81,6 +80,7 @@ Pre-GitHub era Netatalk timeline of features. (1990 - 2013)
 * DHX (DHCAST128) UAM
 * RandNum UAMs
 * Apple II ProDOS support
+* Mac OS X host support
 
 1.4
 
