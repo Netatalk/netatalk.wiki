@@ -2,8 +2,8 @@
 
 | Feature | Discussion | Release Version |
 | -------- | ------- | ------- |
-| [UAM with strong cryptography](https://github.com/Netatalk/netatalk/issues/2475) | The strongest AFP UAM, DHX2, was introduced in 2002 and uses CAST128 cryptography that can no longer be considered secure. This is to propose and design a new secure UAM for AFP. | *TBD* |
 | [Future-proof search backend](https://github.com/Netatalk/netatalk/issues/1224) | For the Spotlight-compatible search backend, we currently use GNOME Localsearch+TinySPARQL which is designed for a desktop environment with heavy dependencies not really appropriate for a server application. It also has weak support outside of the Linux ecosystem. | *TBD* |
+| [UAM with strong cryptography](https://github.com/Netatalk/netatalk/issues/2475) | The strongest AFP UAM, DHX2, was introduced in 2002 and uses CAST128 cryptography that can no longer be considered secure. This is to propose and design a new secure UAM for AFP. | 4.5.0 |
 | [ARC cache](https://github.com/Netatalk/netatalk/issues/2642) | afpd is currently using LRU cache which is stable but conservative; ARC cache has a proven performance boost albeit at a memory cost | 4.5.0 | 
 | [Directory cache optimization](https://github.com/Netatalk/netatalk/pull/2447) | Add probabilistic validation for dramatic I/O reduction | 4.4.0 |
 | [SQLite CNID backend](https://github.com/Netatalk/netatalk/issues/1177) | The long-time primary CNID backend *dbd* (*Database Daemon*) is built on Berkeley DB. The open source version of this database software is long-unmaintained, and the commercial version is long-unsupported. SQLite is a performant and reliable embedded database technology that would offer equal speed and ease of use. | 4.3.0 |
