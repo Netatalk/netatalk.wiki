@@ -213,7 +213,7 @@ gbp:info: Successfully imported version 3.2.0 of ../netatalk_3.2.0.orig.tar.xz
 6. If needed push all branches to remote
 
 ```sh
-gdp push
+gbp push
 ```
 
 ### New netatalk release (manual)
