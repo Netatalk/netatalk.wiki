@@ -240,12 +240,13 @@ When working off older branches, i.e. 2.x, the following manual process can be u
 1. If needed, [create new patches](https://wiki.debian.org/UsingQuilt) with `dquilt` and put them under "debian/patches"
 1. From the root of the Debian source, run `dch -v x.y.z~ds-n` (with appropriate versioning numbers) to generate the changelog
 1. Write the changelog and commit
+1. Promote the target version with `dch -r --distribution unstable`
 1. From the root of the Debian source, run f.e. `debuild -i -us -b` (adapt parameters to your needs)
 1. If the build passes, check the lintian log
 1. If there are any lintian warnings or errors, fix them
 1. Test the created deb package in the parent directory by installing it with `dpgk`
-1. Tag the release `git tag x.y.z~ds-n`
-1. Push all branches (upstream/latest debian/latest pristine-tar) and tags (upstream/x.y.z debian/x.y.z~ds-n) to remote
+1. Tag the release `git tag x.y.z~ds-n` – can be done with `gbp tag`
+1. Push all branches (upstream/latest debian/latest pristine-tar) and tags (upstream/x.y.z debian/x.y.z~ds-n) to remote – can be done with `gbp push`
 1. You did it!
 
 ## Versioning Scheme
