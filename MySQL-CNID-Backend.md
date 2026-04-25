@@ -1,6 +1,6 @@
 # MySQL CNID Backend for Netatalk
 
-MySQL (or MariaDB) can provide an alternative to BerkeleyDB as the database backend for Netatalk's CNID scheme,
+MySQL (or MariaDB) can provide an alternative to BerkeleyDB or SQLite as the database backend for Netatalk's CNID scheme,
 where you provision and administer a database for use with Netatalk.
 
 Below follows an example for a production setup on FreeBSD and ZFS pool with NVMe Special Device/Vdev;
