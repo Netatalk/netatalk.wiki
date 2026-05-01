@@ -16,11 +16,22 @@ For building and installing from source yourself, for instance to get a newer ve
 ## Enabling and Starting
 
 The systemd unit file is `/lib/systemd/system/netatalk.service`.
-You must run Avahi ahead of Netatalk, if not started on boot by default.
+
+To get Zeroconf service discovery functionality, you must run Avahi ahead of Netatalk, if not started on boot by default.
 
 ```shell
 $ sudo systemctl enable avahi-daemon
 $ sudo systemctl enable netatalk
 $ sudo systemctl start avahi-daemon
+$ sudo systemctl start netatalk
+```
+
+To get AppleTalk transport layer functionality, you must run atalkd ahead of Netatalk.
+
+
+```shell
+$ sudo systemctl enable atalkd
+$ sudo systemctl enable netatalk
+$ sudo systemctl start atalkd
 $ sudo systemctl start netatalk
 ```
