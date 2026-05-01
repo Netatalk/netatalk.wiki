@@ -20,6 +20,7 @@ OS Specific Guides
 * [[Installing Netatalk on OpenBSD]]
 * [[Installing Netatalk on OpenIndiana]]
 * [[Installing Netatalk on openSUSE]]
+* [[Installing Netatalk on Raspberry Pi OS]]
 * [[Installing Netatalk on Solaris]]
 * [[Installing Netatalk on Ubuntu]]
 
