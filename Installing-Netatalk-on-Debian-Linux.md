@@ -4,7 +4,7 @@
 
 Ex. (with root privileges)
 
-```
+```shell
 apt install netatalk
 ```
 
@@ -26,7 +26,7 @@ able to use Netatalk with TCP.
 To check if your kernel has AppleTalk support, issue this command and
 inspect the output:
 
-```
+```shell
 lsmod | grep appletalk
 ```
 
@@ -41,13 +41,20 @@ topic that you can follow.
 At this point, you should be able to run the Netatalk daemons on your
 system.
 
-```
-sudo systemctl enable atalkd.service netatalk.service
-sudo systemctl start atalkd.service netatalk.service
+If you start `netatalk` on its own, you get the AFP-over-TCP transport layer only.
+
+To get AFP-over-AppleTalk, start `atalkd` before `netatalk`.
+
+```shell
+$ sudo systemctl enable atalkd
+$ sudo systemctl enable netatalk
+$ sudo systemctl start atalkd
+$ sudo systemctl start netatalk
 ```
 
-Optional services:
-```
+Afterwards, you can run optional AppleTalk services:
+
+```shell
 sudo systemctl enable papd.service timelord.service a2boot.service
 sudo systemctl start papd.service timelord.service a2boot.service
 ```
