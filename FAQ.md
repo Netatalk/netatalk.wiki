@@ -2,7 +2,7 @@
 
 Netatalk is an Open Source software package, that can be used to turn an
 inexpensive \*NIX machine into an extremely performant and reliable file
-and print server for Macintosh computers.
+and print server for Macintosh computers and cross-platform AFP clients.
 
 Using Netatalk's AFP 3 compliant file-server leads to significantly
 higher transmissions speeds for older Macs compared with accessing a
