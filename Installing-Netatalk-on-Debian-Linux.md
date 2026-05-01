@@ -2,15 +2,18 @@
 
 [Netatalk](https://tracker.debian.org/pkg/netatalk) is distributed as a deb package in all Debian releases except Debian 12 Bookworm. You can install it with `apt` and other package managers.
 
+Note that these instructions also apply to Raspberry Pi OS (*Raspbian*)
+as the two operating systems behave identically for the purpose of installing and using Netatalk.
+
 Ex. (with root privileges)
 
 ```shell
 apt install netatalk
 ```
 
-If you are running Bookworm, you can build your own debs from the [downstream Salsa repo](https://salsa.debian.org/netatalk-team/netatalk). See the [Debian deb packaging](https://github.com/Netatalk/netatalk/wiki/Release-Process#debian-deb-packaging) chapter for instructions on how to get started.
-
-For building and installing from source yourself, for instance to get a newer version, follow the guides linked here.
+For building and installing from source yourself,
+for instance as a Debian Bookworm user,
+follow the guides linked here.
 
 - **[Installation Quick Start](https://netatalk.io/install)**
 - **[Compile Netatalk from Source](https://netatalk.io/compilation)**
