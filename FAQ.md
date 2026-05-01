@@ -131,7 +131,7 @@ It depends. While Netatalk 3.x integrates almost flawlessly with Samba, there ar
     Samba's veto option. You can do the same for Mac clients too using
     Netatalk's veto option. For samba:
 
-```
+```ini
 veto files = /:2eFBCLockFolder/.FBCLockFolder/:2eFBCIndex/.FBCIndex/TheVolumeSettingsFolder/TheFindByContentFolder/Temporary Items/\
              Network Trash Folder/.AppleDB/:2eVolumeIcon.icns/.VolumeIcon.icns/Icon/.AppleDouble/.AppleDesktop/desktop.ini/RECYCLER/
 delete veto files = Yes
