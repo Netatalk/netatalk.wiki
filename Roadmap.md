@@ -45,13 +45,12 @@ Summary of major features in Netatalk 1990 - 2013
 * AFP 3.2 compliance
 * IPv6 support
 * **ad** toolsuite
-* **dbd** CNID backend as default
 
 2.0
 
-* Time Machine-compatible backups
+* Time Machine-compatible backup volumes
 * AFP 3.0/3.1 compliance
-* **dbd** CNID backend controller daemons
+* **dbd** CNID backend and controller daemons
 * CUPS backend for **papd**
 * AppleDouble v2 metadata support
 * UTF-8 filename support
