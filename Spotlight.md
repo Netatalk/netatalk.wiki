@@ -3,8 +3,8 @@
 Starting with version 3.1.0, Netatalk supports file indexing on AFP shared volumes that can be searched by
 [Finder Search](https://support.apple.com/guide/mac-help/narrow-search-results-in-finder-mh15155/mac).
 
-*NOTE:* The search widget in macOS called Spotlight, accessed by the looking glass icon in the menu bar or by pressing CMD-space can **only** be used to search on local disks.
-This is a fundamental limitation of this widget. So search remote volumes, including Netatalk AFP, use Finder Search instead.
+*NOTE:* The search widget in macOS called **Spotlight**, accessed by the looking glass icon in the menu bar or by pressing CMD-space can **only** be used to search on local disks.
+This is a fundamental limitation of this widget. To search remote volumes, including Netatalk AFP, use Finder Search instead.
 
 This feature uses a backend that is built on a metadata store, indexing
 and search engine provided by [Gnome LocalSearch](https://gnome.pages.gitlab.gnome.org/localsearch/index.html)
