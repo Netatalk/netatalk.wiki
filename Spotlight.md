@@ -7,7 +7,7 @@ This feature uses a backend that is built on a metadata store, indexing
 and search engine provided by [Gnome LocalSearch](https://gnome.pages.gitlab.gnome.org/localsearch/index.html)
 (previously: Gnome Tracker.)
 
-See the [Developers Readme](https://netatalk.io/developer) for technical documentation and implementation notes.
+See the [Developers Readme](https://netatalk.io/developer/md_developer_2indexing) for technical documentation and implementation notes.
 
 ![Mac OS X content search](https://netatalk.io/gfx/searching_for_content.png)
 
