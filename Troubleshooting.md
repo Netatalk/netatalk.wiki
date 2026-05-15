@@ -12,6 +12,10 @@ _Problem:_ I'm running a very old Mac OS version (e.g. Mac OS 8) and the file si
 
 _What to try:_ Upgrade to the latest version of the AppleShare Client that is available for your Mac OS version. For instance, AppleShare Client 3.7.x is known to have several interoperability quirks with newer AFP servers that were fixed in 3.8.x.
 
+_Problem:_ When using AppleShare 3.8.3 on Mac OS 7.6, I get a system crash when mounting the AFP volume.
+
+_What to try:_ Configure a legacy icon in afp.conf, e.g. `legacy icon = daemon`, either globally or for each volume. Certain older versions of the AppleShare Client will crash when no icon data is present.
+
 # AppleTalk Troubleshooting
 
 Getting the AppleTalk (DDP) transport layer working in modern environments can often be a steep hill to climb.
