@@ -179,7 +179,7 @@ git remote add upstream https://github.com/Netatalk/netatalk.git
 
 2. Fetch the latest references from upstream, `git fetch upstream`
 3. Make sure the following branches have local checkouts: `debian/latest` `upstream/latest` `pristine-tar`
-4. Merge the latest release tag
+4. Merge the latest release tag (you may need to run `export GPG_TTY=$(tty)` first)
 
 ```sh
 gbp import-orig --upstream-vcs-tag=netatalk-x-y-z --uscan
