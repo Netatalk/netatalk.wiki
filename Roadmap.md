@@ -45,7 +45,7 @@ Summary of major features in Netatalk 1990 - 2013
 
 * AFP 3.2 compliance
 * IPv6 support
-* **ad** toolsuite
+* **ad** (later: *nad*) toolsuite
 
 2.0
 
