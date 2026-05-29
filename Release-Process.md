@@ -12,10 +12,10 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 -   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
--   Configure netatalk with manual, tests, and localization (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
+-   Configure netatalk with documentation and localization (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
 
 ```sh
-meson setup build -Dwith-appletalk=true -Dwith-docs-l10n=true -Dwith-docs-install-path=/path/to/cloned/netatalk.io -Dwith-subprojects=true -Dwith-website=true
+meson setup build -Dwith-appletalk=true -Dwith-docs-l10n=true -Dwith-subprojects=true -Dwith-testsuite=true -Dwith-website=true
 ```
 
 -   Commit the refreshed `COMPILATION.md` file in the root
