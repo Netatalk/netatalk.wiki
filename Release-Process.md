@@ -6,35 +6,35 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 ### Step 1, preparation
 
--   Update `CONTRIBUTORS.md` if any new code contributors have emerged
+- Update `CONTRIBUTORS.md` if any new code contributors have emerged
 
--   Update `NEWS.md` and commit the changes.
+- Update `NEWS.md` and commit the changes.
 
--   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
+- Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
--   Configure netatalk for website publishing (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
+- Configure netatalk for website publishing (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
 
 ```sh
 meson setup build -Dwith-appletalk=true -Dwith-docs-l10n=true -Dwith-subprojects=true -Dwith-testsuite=true -Dwith-website=true
 ```
 
--   Update the localization po files to resolve fuzzy strings and translate new ones
+- Update the localization po files to resolve fuzzy strings and translate new ones
 
--   Merge the updated localization by reconfiguring:
+- Merge the updated localization by reconfiguring:
 
 ``sh
 meson setup build --reconfigure
 ```
 
--   Inspect the merged localizations, if further adjustments are needed repeat the above steps until there is no diff after reconfiguring
+- Inspect the merged localizations, if further adjustments are needed repeat the above steps until there is no diff after reconfiguring
 
--   Run the distribution build which will generate release tarballs in build/meson-dist
+- Run the distribution build which will generate release tarballs in build/meson-dist
 
 ```sh
 meson dist -C build
 ```
 
--   If no errors are thrown by the build system, tag the release.
+- If no errors are thrown by the build system, tag the release.
 
 ```sh
 git tag -s netatalk-4-4-0 -m "netatalk 4.4.0"
@@ -43,7 +43,7 @@ git push origin netatalk-4-4-0
 
 A GPG key is required to sign the tag (and later tarball)
 
--   Go to the netatalk.io code repo and commit the updated documentation
+- Go to the netatalk.io code repo and commit the updated documentation
 
 ### Step 2, release artifacts
 
@@ -56,7 +56,7 @@ and run it with the appropriate branch and tag parameters, e.g. netatalk-branch-
 
 Manual steps follow below for reference.
 
--   Create the Webmin Module release tarball
+- Create the Webmin Module release tarball
 
 ```sh
 meson setup build -Dwith-webmin=true -Dwith-init-hooks=false -Dwith-init-style=systemd -Dwith-install-hooks=false --sbindir=/usr/sbin --sysconfdir=/usr/etc --reconfigure
@@ -64,38 +64,38 @@ meson compile -C build
 meson install -C build --tags webmin
 ```
 
--   In the GitHub web interface, draft a new release. Choose the tag
-    that you just pushed to the remote. Name the release and generate
-    the release notes. Write a summary of the release, and touch up the changelog if needed.
+- In the GitHub web interface, draft a new release. Choose the tag
+  that you just pushed to the remote. Name the release and generate
+  the release notes. Write a summary of the release, and touch up the changelog if needed.
 
--   Upload the xz compressed tarball, checksum file(s), and the Webmin Module tarball
+- Upload the xz compressed tarball, checksum file(s), and the Webmin Module tarball
 
--   Build and publish netatalk container images. (See the Docker section below)
+- Build and publish netatalk container images. (See the Docker section below)
 
 ***END OF AUTOMATION***
 
 ### Step 3, post-release tasks
 
--   Sign the release tarball
+- Sign the release tarball
 
 ```sh
 gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.4.0.tar.xz
 ```
 
--   Upload the asc signature to the GitHub release
+- Upload the asc signature to the GitHub release
 
--   In the [netatalk.io](https://github.com/Netatalk/netatalk.io) repository, add a news story and version bump, commit and push.
+- In the [netatalk.io](https://github.com/Netatalk/netatalk.io) repository, add a news story and version bump, commit and push.
 
--   Synchronize branches and tags with the [netatalk GitLab mirror](https://gitlab.com/netatalk-team/netatalk)
+- Synchronize branches and tags with the [netatalk GitLab mirror](https://gitlab.com/netatalk-team/netatalk)
 
--   Go to [SourceForge Files](https://sourceforge.net/projects/netatalk/files/) and flag the new release tarball as the latest version
+- Go to [SourceForge Files](https://sourceforge.net/projects/netatalk/files/) and flag the new release tarball as the latest version
 
--   Reset version to the "dev" version of the next planned release, e.g. `4.4.1dev` in meson.build, and commit the changes
+- Reset version to the "dev" version of the next planned release, e.g. `4.4.1dev` in meson.build, and commit the changes
 
--   Send a release announcement email to the [netatalk-admins](https://sourceforge.net/p/netatalk/mailman/netatalk-admins/)
-    mailing list on SourceForge
+- Send a release announcement email to the [netatalk-admins](https://sourceforge.net/p/netatalk/mailman/netatalk-admins/)
+  mailing list on SourceForge
 
--   Update [netatalk wikidata](https://www.wikidata.org/wiki/Q1235942):
+- Update [netatalk wikidata](https://www.wikidata.org/wiki/Q1235942):
 
 1. Create a new *software version identifier* value
 2. Define properties *publication date* and *version type*
@@ -191,9 +191,9 @@ A successful run should look something like this:
 ```sh
 gbp:info: Launching uscan...
 Newest version of netatalk on remote site is 3.2.0, local version is 3.1.18
-       (mangled local version is 3.1.18)
+     (mangled local version is 3.1.18)
  => Newer package available from:
-        => https://github.com/Netatalk/netatalk/archive/refs/tags/netatalk-3-2-0.tar.gz
+    => https://github.com/Netatalk/netatalk/archive/refs/tags/netatalk-3-2-0.tar.gz
 uscan warn: No files matched excluded pattern as the last matching glob: etc/spotlight/sparql_parser.c
 uscan warn: No files matched excluded pattern as the last matching glob: etc/spotlight/sparql_parser.h
 uscan warn: No files matched excluded pattern as the last matching glob: etc/spotlight/spotlight_rawquery_lexer.c
