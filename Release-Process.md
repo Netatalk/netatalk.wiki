@@ -12,7 +12,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 - Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
-- Configure netatalk for website publishing (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
+- Configure netatalk for website publishing (requires `po4a`, `cmark-gfm` or `pandoc`, `doxygen`, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
 
 ```sh
 meson setup build -Dwith-appletalk=true -Dwith-docs-l10n=true -Dwith-subprojects=true -Dwith-testsuite=true -Dwith-website=true
