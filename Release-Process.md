@@ -22,7 +22,7 @@ meson setup build -Dwith-appletalk=true -Dwith-docs-l10n=true -Dwith-subprojects
 
 - Merge the updated localization by reconfiguring:
 
-``sh
+```sh
 meson setup build --reconfigure
 ```
 
