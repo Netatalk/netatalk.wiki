@@ -12,21 +12,26 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 -   Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
--   Configure netatalk with documentation and localization (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
+-   Configure netatalk for website publishing (requires `po4a`, `cmark-gfm` or `pandoc`, doxygen, and `perl` with the YAML::PP library, e.g. `libyaml-pp-perl` on Debian or `perl-YAML-PP` on Fedora)
 
 ```sh
 meson setup build -Dwith-appletalk=true -Dwith-docs-l10n=true -Dwith-subprojects=true -Dwith-testsuite=true -Dwith-website=true
 ```
 
--   Commit the refreshed `COMPILATION.md` file in the root
-
 -   Update the localization po files to resolve fuzzy strings and translate new ones
 
--   Merge and install the localization(s)
+-   Merge the updated localization by reconfiguring:
+
+``sh
+meson setup build --reconfigure
+```
+
+-   Inspect the merged localizations, if further adjustments are needed repeat the above steps until there is no diff after reconfiguring
+
+-   Run the distribution build which will generate release tarballs in build/meson-dist
 
 ```sh
-meson compile -C build
-sudo meson install -C build
+meson dist -C build
 ```
 
 -   If no errors are thrown by the build system, tag the release.
@@ -50,12 +55,6 @@ In GitHub, go to the [Release](https://github.com/Netatalk/netatalk/actions/work
 and run it with the appropriate branch and tag parameters, e.g. netatalk-branch-4-4 and netatalk-4-4-1 in this example.
 
 Manual steps follow below for reference.
-
--   Run the distribution build which will generate release tarballs in build/meson-dist
-
-```sh
-meson dist -C build
-```
 
 -   Create the Webmin Module release tarball
 
