@@ -8,7 +8,7 @@ Process for preparing and publishing Netatalk releases. The intended audience fo
 
 - Update `CONTRIBUTORS.md` if any new code contributors have emerged
 
-- Update `NEWS.md` and commit the changes.
+- Update `NEWS.md` with the changelog and commit the changes.
 
 - Bump version number by editing `meson.build` and update the "version" line near the top. Commit the changes.
 
