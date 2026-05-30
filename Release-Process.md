@@ -41,9 +41,7 @@ git tag -s netatalk-4-4-0 -m "netatalk 4.4.0"
 git push origin netatalk-4-4-0
 ```
 
-A GPG key is required to sign the tag (and later tarball)
-
-- Go to the netatalk.io code repo and commit the updated documentation
+A personal GPG key is required to sign the tag
 
 ### Step 2, release artifacts
 
@@ -76,7 +74,7 @@ meson install -C build --tags webmin
 
 ### Step 3, post-release tasks
 
-- Sign the release tarball
+- Sign the release tarball with the official Netatalk release GPG key
 
 ```sh
 gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.4.0.tar.xz
