@@ -1,8 +1,9 @@
 ## Overview
 
-This page explains the details behind the "CatSearch" functionality of
-netatalk. This is significant for performing file & folder searches from
-very old Mac clients.
+This page explains the details behind the "CatSearch" (short for *Catalog Search*) functionality of
+netatalk. This is significant for performing file & folder searches from very old Mac clients.
+The primary way to search with CatSearch on Mac OS is through the
+[Sherlock](https://en.wikipedia.org/wiki/Sherlock_(software)) app.
 
 Note that CatSearch *predates* [[Spotlight]], it
 is/was a method for providing fast/efficient filesystem search
