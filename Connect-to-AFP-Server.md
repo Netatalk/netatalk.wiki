@@ -1,15 +1,12 @@
 # Overview
 
-Getting started with Netatalk, or AFP file sharing in general, on
-Classic Mac OS and earlier OSX can be a daunting task. This page aims to
-summarize a handful of tips & tricks for getting started with and
-troubleshooting your vintage Mac network.
+So you have a Netatalk AFP server up and running and wonder: what now?
+This article will guide you through the basic use cases of the most common AFP clients!
 
-The most common use case is the native AFP client that's built in with
-most versions of Mac OS.
+The most common use case is the native AFP client that's built in with most versions of Mac OS.
+This project is also providing a cross-platform AFP client simply called [Netatalk Client](https://github.com/Netatalk/netatalk-client).
 
-On Linux and other Unix-like operating systems, you can choose between one of several open source AFP clients.
-We recommend [afpfs-ng](https://github.com/Netatalk/afpfs-ng), [afp-perl](https://github.com/demonfoo/afp-perl),
+On Linux and other Unix-like operating systems you have a handful of other options, notably [afp-perl](https://github.com/demonfoo/afp-perl),
 or the built-in AFP client in [GNOME Files](https://apps.gnome.org/Nautilus/) (a.k.a. Nautilus.)
 
 ## Mac OS Client
@@ -116,18 +113,15 @@ to reach the shared drive through TCP, if not DDP.
 
 ## Cross-Platform Clients
 
-It is possible to connect to an AFP server from a non-Mac machine by using a cross-platform open source AFP client called `afpfs-ng`.
+The recommended way to connect to an AFP server from a non-Mac machine is using the cross-platform Netatalk Client.
+Read the [Getting Started guide](https://github.com/Netatalk/netatalk-client/blob/main/docs/GETTING_STARTED.md)
+for the basic operations.
 
-The original project has been dormant for many years. However, there are a number of forks available that aim to keep the software up to date.
-
-[One such fork is maintained by a netatalk project member](https://github.com/rdmark/afpfs-ng). It runs well on modern systems via the afpcmd CLI tool. However, the Fuse filesystem integration is unstable at the time of writing and is not recommended.
+If you're using the GNOME desktop environment, the Files app is able to connect to *afp://* URLs out of the box,
+providing a convenient way to get immediate access to any AFP server.
 
 # See Also
 
--   [Classic Mac Networking
-    Guide](http://www.applefool.com/se30/#afpnetwork) by Mk.558
--   [68kmla forum
-    thread](https://68kmla.org/bb/index.php?threads/netatalk-anomalies.6128/)
-    about configuring Netatalk for System 7.x
--   [Applefritter thread](https://www.applefritter.com/node/21988) about
-    AFP over TCP on System 7.x
+- [Classic Mac Networking Guide](http://www.applefool.com/se30/#afpnetwork) by Mk.558
+- [68kmla forum thread](https://68kmla.org/bb/index.php?threads/netatalk-anomalies.6128/) about configuring Netatalk for System 7.x
+- [Applefritter thread](https://www.applefritter.com/node/21988) about AFP over TCP on System 7.x
