@@ -1,6 +1,6 @@
 Resources
 
-* [Netatalk Manual](/manual/en)
+* [Netatalk Manual](https://netatalk.io/manual/en)
 * [[Getting Started]]
 * [[FAQ]]
 * [[Troubleshooting]]
@@ -9,9 +9,9 @@ Resources
 
 Installation
 
-* [Quick Start](/install.html)
-* [Compile from Source](/compilation.html)
-* [Container Deployment](/containers.html)
+* [Quick Start](https://netatalk.io/install.html)
+* [Compile from Source](https://netatalk.io/compilation.html)
+* [Container Deployment](https://netatalk.io/containers.html)
 * [[Installing Netatalk on Alpine Linux]]
 * [[Installing Netatalk on Debian Linux]]
 * [[Installing Netatalk on Fedora Linux]]
@@ -37,8 +37,8 @@ Tech Notes
 * [[Slow AFP read performance]]
 * [[Limiting Time Machine volumes]]
 * [[Netatalk and ZFS nbmand property]]
-* [SpotlightRPC Community Specification](/spec/FPSpotlightRPC.html)
-* [SRP UAM Community Specification](/spec/SRP_UAM.html)
+* [SpotlightRPC Community Specification](https://netatalk.io/spec/FPSpotlightRPC.html)
+* [SRP UAM Community Specification](https://netatalk.io/spec/SRP_UAM.html)
 
 Retro AFP
 
@@ -50,7 +50,7 @@ Retro AFP
 
 Development
 
-* [Code Documentation](/developer) (Doxygen)
+* [Code Documentation](https://netatalk.io/developer) (Doxygen)
 * [[Dev Docs]]
 * [[Roadmap]]
 * [[Developer Notes]]
