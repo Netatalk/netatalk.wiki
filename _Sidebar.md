@@ -1,15 +1,17 @@
 Resources
 
+* [Netatalk Manual](/manual/en)
 * [[Getting Started]]
 * [[FAQ]]
 * [[Troubleshooting]]
 * [[Connect to AFP Server]]
 * [[Webmin Module]]
-* [[Benchmarks]]
-* [[Interoperability with Samba]]
 
-OS Specific Guides
+Installation
 
+* [Quick Start](/install.html)
+* [Compile from Source](/compilation.html)
+* [Container Deployment](/containers.html)
 * [[Installing Netatalk on Alpine Linux]]
 * [[Installing Netatalk on Debian Linux]]
 * [[Installing Netatalk on Fedora Linux]]
@@ -26,6 +28,7 @@ OS Specific Guides
 
 Tech Notes
 
+* [[Benchmarks]]
 * [[Capturing AFP network traffic]]
 * [[Kerberos]]
 * [[Special Files and Folders]]
@@ -34,6 +37,8 @@ Tech Notes
 * [[Slow AFP read performance]]
 * [[Limiting Time Machine volumes]]
 * [[Netatalk and ZFS nbmand property]]
+* [SpotlightRPC Community Specification](/spec/FPSpotlightRPC.html)
+* [SRP UAM Community Specification](/spec/SRP_UAM.html)
 
 Retro AFP
 
@@ -45,6 +50,7 @@ Retro AFP
 
 Development
 
+* [Code Documentation](/developer) (Doxygen)
 * [[Dev Docs]]
 * [[Roadmap]]
 * [[Developer Notes]]
