@@ -1,6 +1,6 @@
-# Netatalk Knowledge Base
+# Netatalk Documentation
 
-Here you can find articles covering topics regarding Netatalk features as well as Mac and Apple II file sharing and networking.
+Here you can find articles covering topics regarding Netatalk, AFP, as well as Mac and Apple II file sharing and networking.
 
 ## What is Netatalk?
 
@@ -64,14 +64,3 @@ latest version of Netatalk provides.
 | AppleTalk Router | Yes (via `atalkd`) |
 | [MacIP](https://en.wikipedia.org/wiki/MacIP) Gateway | Yes (via `macipgw`) |
 | Administrative GUI | [Webmin](https://webmin.com/) module |
-
-## External Links
-
-- [netatalk.org](https://www.netatalk.org/) (original UMich homepage, still online as of Nov 2024)
-- [Netatalk 1.3.3 era FAQ](https://websites.umich.edu/~rsug/netatalk/faq.html)
-- [sunsite.org.uk mirror with netatalk-admins ML 1992-2001 archive](http://web.archive.org/web/20010702130020/http://sunsite.org.uk/packages/netatalk/)
-- [Linux Netatalk-HOWTO ca. 1999](https://web.archive.org/web/19990203173815/http://www.thehamptons.com/anders/netatalk/)
-- [Exploiting an 18 Year Old Bug](https://medium.com/tenable-techblog/exploiting-an-18-year-old-bug-b47afe54172)
-- [Fix Time Machine Sparsebundle NAS Based Backup Errors](https://www.garth.org/archives/2011,08,27,169,fix-time-machine-sparsebundle-nas-based-backup-errors.html)
-
-See also [Netatalk Links](https://netatalk.io/links)
