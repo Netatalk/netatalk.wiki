@@ -12,7 +12,7 @@ At the time of writing, AFP is one of several file sharing protocols with client
 Most Unix-like operating systems also have 3rd party / open source AFP clients available.
 
 The Netatalk software runs on a *NIX host machine (Linux distro, *BSD distro, Solaris, or macOS)
-while a client would connect to the file server via the Network drawer / Locations (on macOS), the Chooser (on Classic Mac OS), or a 3rd party AFP client ([GNOME Files](https://apps.gnome.org/Nautilus/), [KDE Dolphin](https://github.com/Netatalk/kio-afp), [afpfs-ng FUSE client](https://github.com/Netatalk/afpfs-ng), etc.)
+while a client would connect to the file server via the Network drawer / Locations (on macOS), the Chooser (on Classic Mac OS), or a 3rd party AFP client ([GNOME Files](https://apps.gnome.org/Nautilus/), [KDE Dolphin](https://github.com/Netatalk/kio-afp), [Netatalk Client FUSE](https://github.com/Netatalk/netatalk-client), etc.)
 
 <img src="https://netatalk.io/gfx/gnome-nautilus-afp.png" alt="macOS Network Drawer screenshot" width="600" style="border: 2px solid #333;">
 
