@@ -2,7 +2,7 @@
 
 Here you can find articles covering topics regarding Netatalk, AFP, as well as Mac and Apple II file sharing and networking.
 
-The authoritative source of Netatalk information is the [Manual](https://netatalk.io/manual/en) ([Japanese translation](https://netatalk.io/manual/ja)), while the rest of this space contains a range of supportive documentation for specific use cases.
+The authoritative source of Netatalk information is the [Manual](https://netatalk.io/manual/en) ([Japanese translation | 日本語訳](https://netatalk.io/manual/ja)). The rest of this space contains a range of supportive documentation for specific use cases.
 
 ## What is Netatalk?
 
