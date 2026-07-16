@@ -74,7 +74,7 @@ meson install -C build --tags webmin
 
 ### Step 3, post-release tasks
 
-- Sign the release tarballs with the official Netatalk release GPG key (netatalk, webmin, etc.)
+- Sign the release tarballs with the official Netatalk release GPG key (at the time of writing: netatalk, webmin)
 
 ```sh
 gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.4.0.tar.xz
@@ -131,7 +131,7 @@ docker login -u yourusername
 docker buildx build --push --platform=linux/386,linux/amd64,linux/arm/v6,linux/arm64 . -t netatalk/netatalk:latest -t netatalk/netatalk:4 -t netatalk/netatalk:4.0 -t netatalk/netatalk:4.0.0
 ```
 
-7. That's it! Confirm that the new image is published in the right repository: https://hub.docker.com/u/netatalk
+7. That's it! Confirm that the new image is published in the right repository: <https://hub.docker.com/u/netatalk>
 
 ### Build and publish the webmin module container
 
