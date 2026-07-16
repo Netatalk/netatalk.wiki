@@ -74,7 +74,7 @@ meson install -C build --tags webmin
 
 ### Step 3, post-release tasks
 
-- Sign the release tarball with the official Netatalk release GPG key
+- Sign the release tarballs with the official Netatalk release GPG key (netatalk, webmin, etc.)
 
 ```sh
 gpg --armor --detach-sign -u KEYFINGERPRINT netatalk-4.4.0.tar.xz
