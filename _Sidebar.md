@@ -1,6 +1,12 @@
+* [Netatalk Manual](https://netatalk.io/manual/en)
+* [Quick Start](https://netatalk.io/install.html)
+* [Compile from Source](https://netatalk.io/compilation.html)
+* [Container Deployment](https://netatalk.io/containers.html)
+
+---
+
 Resources
 
-* [Netatalk Manual](https://netatalk.io/manual/en)
 * [[Getting Started]]
 * [[FAQ]]
 * [[Troubleshooting]]
@@ -9,9 +15,6 @@ Resources
 
 Installation
 
-* [Quick Start](https://netatalk.io/install.html)
-* [Compile from Source](https://netatalk.io/compilation.html)
-* [Container Deployment](https://netatalk.io/containers.html)
 * [[Installing Netatalk on Alpine Linux]]
 * [[Installing Netatalk on Debian Linux]]
 * [[Installing Netatalk on Fedora Linux]]
