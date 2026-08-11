@@ -1,6 +1,6 @@
 * [Netatalk Manual](https://netatalk.io/manual/en)
-* [Quick Start](https://netatalk.io/install.html)
-* [Compile from Source](https://netatalk.io/compilation.html)
+* [Install From Source](https://netatalk.io/install.html)
+* [OS Specific Guides](https://netatalk.io/compilation.html)
 * [Container Deployment](https://netatalk.io/containers.html)
 
 ---
