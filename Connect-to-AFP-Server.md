@@ -114,7 +114,7 @@ to reach the shared drive through TCP, if not DDP.
 ## Cross-Platform Clients
 
 The recommended way to connect to an AFP server from a non-Mac machine is using the cross-platform Netatalk Client.
-Read the [Getting Started guide](https://github.com/Netatalk/netatalk-client/blob/main/docs/GETTING_STARTED.md)
+Read the [Getting Started guide](https://netatalk.io/client/getting_started)
 for the basic operations.
 
 If you're using the GNOME desktop environment, the Files app is able to connect to *afp://* URLs out of the box,
