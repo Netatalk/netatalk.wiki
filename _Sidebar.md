@@ -4,13 +4,18 @@
 
 ---
 
-Resources
+Netatalk Server
 
 * [[Getting Started]]
 * [[FAQ]]
 * [[Troubleshooting]]
-* [[Connect to AFP Server]]
 * [[Webmin Module]]
+
+Netatalk Client
+
+* [[Connect to AFP Server]]
+* [Getting Started](https://netatalk.io/client/getting_started.html)
+* [Features](https://netatalk.io/client/features.html)
 
 Installation
 
@@ -52,7 +57,8 @@ Retro AFP
 
 Development
 
-* [Code Documentation](https://netatalk.io/developer) (Doxygen)
+* [Doxygen Docs](https://netatalk.io/developer)
+* [Netatalk Client Dev Docs](https://netatalk.io/client/developer)
 * [[Dev Docs]]
 * [[Roadmap]]
 * [[Developer Notes]]
