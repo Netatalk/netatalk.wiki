@@ -47,7 +47,7 @@ Tech Notes
 * [SpotlightRPC Community Specification](https://netatalk.io/spec/FPSpotlightRPC.html)
 * [SRP UAM Community Specification](https://netatalk.io/spec/SRP_UAM.html)
 
-Retro AFP
+Legacy Features
 
 * [[AppleTalk Kernel Module]]
 * [[CatalogSearch]]
