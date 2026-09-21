@@ -1,1 +1,1 @@
-Moved to [[Installing Netatalk 2 on macOS]]
+Moved to [[Installing Netatalk on macOS]]
