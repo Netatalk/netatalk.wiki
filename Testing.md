@@ -574,14 +574,12 @@ However configuring and bootstrapping a usable environment from scratch is a tal
 
 The [multiarch](https://github.com/multiarch) project provides pre-bootstrapped container images that we can use for this purpose.
 
-How to set up a one-off s390x dev environment using Docker:
+How to set up a one-off s390x dev environment using Docker. This has proven working on at least amd64 and aarch64 hosts.
 
 ```
 docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 docker run --rm -it --platform linux/s390x s390x/debian:testing /bin/bash
 ```
-
-Note that this only works on Intel hosts. The multiarch project doesn't ship aarch64 containers at the time of writing.
 
 Also note that the s390x Debian container doesn't come with pkg-config and cmake out of the box. They're hidden requirements for Meson.
 
