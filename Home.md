@@ -5,6 +5,7 @@ Here you can find articles covering topics regarding Netatalk, AFP, as well as M
 User resources:
 
 * [Netatalk Manual](https://netatalk.io/manual/en) ([Japanese translation | 日本語訳](https://netatalk.io/manual/ja))
+* [Netatalk Client Manual](https://netatalk.io/client/manual/en)
 * [Install Netatalk From Source](https://netatalk.io/install.html)
 * [Netatalk Container Deployment](https://netatalk.io/containers.html)
 
