@@ -1,21 +1,10 @@
-* [Netatalk Manual](https://netatalk.io/manual/en)
-* [Install From Source](https://netatalk.io/install.html)
-* [Container Deployment](https://netatalk.io/containers.html)
-
----
-
-Netatalk Server
+Netatalk
 
 * [[Getting Started]]
 * [[FAQ]]
 * [[Troubleshooting]]
 * [[Webmin Module]]
-
-Netatalk Client
-
 * [[Connect to AFP Server]]
-* [Getting Started](https://netatalk.io/client/getting_started.html)
-* [Features](https://netatalk.io/client/features.html)
 
 Installation
 
@@ -44,8 +33,6 @@ Tech Notes
 * [[Slow AFP read performance]]
 * [[Limiting Time Machine volumes]]
 * [[Netatalk and ZFS nbmand property]]
-* [SpotlightRPC Community Specification](https://netatalk.io/spec/FPSpotlightRPC.html)
-* [SRP UAM Community Specification](https://netatalk.io/spec/SRP_UAM.html)
 
 Legacy Features
 
@@ -57,8 +44,6 @@ Legacy Features
 
 Development
 
-* [Doxygen Docs](https://netatalk.io/developer)
-* [Netatalk Client Dev Docs](https://netatalk.io/client/developer)
 * [[Dev Docs]]
 * [[Roadmap]]
 * [[Developer Notes]]
