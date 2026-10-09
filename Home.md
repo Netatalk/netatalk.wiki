@@ -2,7 +2,17 @@
 
 Here you can find articles covering topics regarding Netatalk, AFP, as well as Mac and Apple II file sharing and networking.
 
-The authoritative source of Netatalk information is the [Manual](https://netatalk.io/manual/en) ([Japanese translation | 日本語訳](https://netatalk.io/manual/ja)). The rest of this space contains a range of supportive documentation for specific use cases.
+User resources:
+
+* [Netatalk Manual](https://netatalk.io/manual/en) ([Japanese translation | 日本語訳](https://netatalk.io/manual/ja))
+* [Install Netatalk From Source](https://netatalk.io/install.html)
+* [Netatalk Container Deployment](https://netatalk.io/containers.html)
+
+Developer resources:
+
+* [Netatalk Doxygen Docs](https://netatalk.io/developer)
+* [SpotlightRPC Community Specification](https://netatalk.io/spec/FPSpotlightRPC.html)
+* [SRP UAM Community Specification](https://netatalk.io/spec/SRP_UAM.html)
 
 ## What is Netatalk?
 
