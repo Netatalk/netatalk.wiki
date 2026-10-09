@@ -1,5 +1,3 @@
-Netatalk
-
 * [[Getting Started]]
 * [[FAQ]]
 * [[Troubleshooting]]
