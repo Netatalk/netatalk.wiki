@@ -1,6 +1,6 @@
 # Netatalk Project Developer Docs
 
-These pages describe Netatalk's source organization, processes, data structures, and implementation contracts. They supplement the [user manual](https://netatalk.io/manual/en/) and link directly to the code needed to investigate behavior or contribute changes. Mermaid diagrams illustrate selected process and request paths.
+These pages describe Netatalk's source organization, data structures, and implementation contracts. They supplement the [user manual](https://netatalk.io/manual/en/) and [Doxygen docs](https://netatalk.io/developer/).
 
 > Audited against Netatalk `d63155e13` on 2026-10-10. This describes the current source checkout; older releases may differ. See the [audit report](Dev-Docs-Audit) for findings and verification limits.
 
