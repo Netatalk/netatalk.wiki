@@ -73,10 +73,10 @@ The `virtual_icon_init()` function maps the `legacy icon` config value to icon d
 | `declogo` | `declogo_icon` | `declogo_icon_icl4` | `declogo_icon_icl8` |
 | `fileserver` | `fileserver_icon` | `fileserver_icon_icl4` | `fileserver_icon_icl8` |
 | `globe` | `globe_icon` | `globe_icon_icl4` | `globe_icon_icl8` |
-| `hagar` | `hagar_icon` | `hagar_icon_icl4` | `hagar_icon_icl8` |
 | `nas` | `nas_icon` | `nas_icon_icl4` | `nas_icon_icl8` |
 | `sdcard` | `sdcard_icon` | `sdcard_icon_icl4` | `sdcard_icon_icl8` |
 | `sunlogo` | `sunlogo_icon` | `sunlogo_icon_icl4` | `sunlogo_icon_icl8` |
+| `viking` | `viking_icon` | `viking_icon_icl4` | `viking_icon_icl8` |
 
 All arrays are declared in [etc/afpd/icon.h](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/icon.h) and defined in [etc/afpd/icon.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/icon.c).
 
@@ -429,7 +429,7 @@ path = /path/to/volume
 legacy icon = globe
 ```
 
-Set the value to one of the available icon themes: `daemon`, `declogo`, `fileserver`, `globe`, `hagar`, `nas`, `sdcard`, `sunlogo`.
+Set the value to one of the available icon themes: `daemon`, `declogo`, `fileserver`, `globe`, `nas`, `sdcard`, `sunlogo`, `viking`.
 
 To disable (default), either omit the option or set it to an empty string.
 
