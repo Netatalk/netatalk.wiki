@@ -278,15 +278,15 @@ struct file_key {
 };
 
 struct ofork {
-    struct file_key     key;           // dev_t dev + ino_t inode
-    struct adouble      *of_ad;        // AppleDouble metadata handle
-    struct vol          *of_vol;       // volume
-    cnid_t              of_did;        // parent directory CNID
-    uint16_t            of_refnum;     // AFP fork reference number
-    int                 of_flags;      // AFPFORK_* flags
-    const unsigned char *of_virtual_data;  // virtual file data pointer
-    off_t               of_virtual_len;    // virtual file length
-    struct ofork        **prevp, *next;    // hash chain pointers
+    struct file_key     key;           /* dev_t dev + ino_t inode */
+    struct adouble      *of_ad;        /* AppleDouble metadata handle */
+    struct vol          *of_vol;       /* volume */
+    cnid_t              of_did;        /* parent directory CNID */
+    uint16_t            of_refnum;     /* AFP fork reference number */
+    int                 of_flags;      /* AFPFORK_* flags */
+    const unsigned char *of_virtual_data;  /* virtual file data pointer */
+    off_t               of_virtual_len;    /* virtual file length */
+    struct ofork        **prevp, *next;    /* hash chain pointers */
 };
 ```
 
@@ -409,9 +409,9 @@ The child process table is managed by [`server_child.c`](https://github.com/Neta
 
 ```c
 typedef struct {
-    int             servch_count;     // Current active session count
-    int             servch_nsessions; // Maximum allowed sessions
-    afp_child_t    *servch_table[CHILD_HASHSIZE]; // Hash table (32 buckets)
+    int             servch_count;     /* Current active session count */
+    int             servch_nsessions; /* Maximum allowed sessions */
+    afp_child_t    *servch_table[CHILD_HASHSIZE]; /* Hash table (32 buckets) */
 } server_child_t;
 ```
 
@@ -419,21 +419,21 @@ typedef struct {
 
 ```c
 typedef struct afp_child {
-    pid_t     afpch_pid;       // Worker process PID
-    uid_t     afpch_uid;       // Connected user ID
-    int       afpch_valid;     // 1 if clientid is set
-    int       afpch_killed;    // 1 if SIGTERM already sent
-    uint32_t  afpch_boottime;  // Client boot time
-    time_t    afpch_logintime; // Time child was added
-    uint32_t  afpch_idlen;     // Client ID length
-    char     *afpch_clientid;  // Client ID string
-    size_t    afpch_sessiontoken_len; // Reconnect token length
-    char     *afpch_sessiontoken;     // Opaque random reconnect token
-    int       afpch_ipc_fd;    // IPC socketpair (parent end)
-    int       afpch_hint_fd;   // Hint pipe (parent write end)
-    char     *afpch_hostname;  // Client hostname/address
-    int16_t   afpch_state;     // Session state (active/sleeping/disconnected)
-    char     *afpch_volumes;   // Mounted volumes string
+    pid_t     afpch_pid;       /* Worker process PID */
+    uid_t     afpch_uid;       /* Connected user ID */
+    int       afpch_valid;     /* 1 if clientid is set */
+    int       afpch_killed;    /* 1 if SIGTERM already sent */
+    uint32_t  afpch_boottime;  /* Client boot time */
+    time_t    afpch_logintime; /* Time child was added */
+    uint32_t  afpch_idlen;     /* Client ID length */
+    char     *afpch_clientid;  /* Client ID string */
+    size_t    afpch_sessiontoken_len; /* Reconnect token length */
+    char     *afpch_sessiontoken;     /* Opaque random reconnect token */
+    int       afpch_ipc_fd;    /* IPC socketpair (parent end) */
+    int       afpch_hint_fd;   /* Hint pipe (parent write end) */
+    char     *afpch_hostname;  /* Client hostname/address */
+    int16_t   afpch_state;     /* Session state (active/sleeping/disconnected) */
+    char     *afpch_volumes;   /* Mounted volumes string */
     struct afp_child **afpch_prevp;
     struct afp_child *afpch_next;
 } afp_child_t;
