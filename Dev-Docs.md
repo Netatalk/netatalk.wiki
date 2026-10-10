@@ -72,7 +72,9 @@ The controller uses libevent or libev. The AFP parent uses `poll()` for listener
 
 ## Project Information and Contributing
 
-The project is primarily C, with Meson selecting C11; the optional Xapian wrapper uses C++. Build details and platform feature detection are in [meson.build](https://github.com/Netatalk/netatalk/blob/main/meson.build). Consult [COPYING](https://github.com/Netatalk/netatalk/blob/main/COPYING), [COPYRIGHT](https://github.com/Netatalk/netatalk/blob/main/COPYRIGHT), and individual source headers for licensing terms.
+The project is primarily C, with Meson selecting C11; the optional Xapian wrapper uses C++. Build details and platform feature detection are in [meson.build](https://github.com/Netatalk/netatalk/blob/main/meson.build). Bin scripts are Perl 5 strict, alternatively POSIX compatible shell scripts.
+
+Consult [COPYING](https://github.com/Netatalk/netatalk/blob/main/COPYING), [COPYRIGHT](https://github.com/Netatalk/netatalk/blob/main/COPYRIGHT), and individual source headers for licensing terms.
 
 Start with [README.md](https://github.com/Netatalk/netatalk/blob/main/README.md) for project/build information and [test/README.md](https://github.com/Netatalk/netatalk/blob/main/test/README.md) for the test layout and execution instructions. Repository documentation is under [doc/manual](https://github.com/Netatalk/netatalk/tree/main/doc/manual), [doc/manpages](https://github.com/Netatalk/netatalk/tree/main/doc/manpages), and [doc/developer](https://github.com/Netatalk/netatalk/tree/main/doc/developer), with Doxygen comments alongside implementations.
 
