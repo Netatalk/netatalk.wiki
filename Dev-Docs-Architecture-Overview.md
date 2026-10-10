@@ -35,8 +35,6 @@ flowchart TD
     controller -.->|Localsearch volumes only| dbus[Private D-Bus session]
 ```
 
-There is no Berkeley DB CNID backend, `cnid_metad`, or `cnid_dbd` daemon in this checkout. The `dbd` **maintenance utility** still exists; it opens a compiled CNID backend directly.
-
 | Role | Entry points and source |
 | --- | --- |
 | Controller | `main()`, `run_afpd()`, `timer_impl()` in [etc/netatalk/netatalk.c](https://github.com/Netatalk/netatalk/blob/main/etc/netatalk/netatalk.c) |
