@@ -2,7 +2,7 @@
 
 | Feature | Discussion | Release Version |
 | -------- | ------- | ------- |
-| [UAM with strong cryptography](https://github.com/Netatalk/netatalk/issues/2475) | While DHX2 and SRP provide adequate cryptographic protection today, they are rapidly becoming obsolete. This is to propose and design a new secure UAM for AFP. | *TBD* |
+| [UAM with strong cryptography](https://github.com/Netatalk/netatalk/issues/2475) | While DHX2 and SRP provide adequate cryptographic protection today, they are rapidly becoming obsolete, for instance when it comes to PQC readiness. This is to propose and design a new secure UAM for AFP. | *TBD* |
 | [Future-proof search backend](https://github.com/Netatalk/netatalk/issues/1224) | For the Spotlight-compatible search backend, we currently use GNOME Localsearch+TinySPARQL which is designed for a desktop environment with heavy dependencies not really appropriate for a server application. It also has weak support outside of the Linux ecosystem. | 4.5.0 |
 | [Support SRP UAM](https://github.com/Netatalk/netatalk/issues/2842) | Apple introduced the SRP (Secure Remote Password) UAM in 2011 with Mac OS X 10.7. We should support this stronger form of user authentication. | 4.5.0 |
 | [ARC cache](https://github.com/Netatalk/netatalk/issues/2642) | afpd is currently using LRU cache which is stable but conservative; ARC cache has a proven performance boost albeit at a memory cost | 4.5.0 | 
