@@ -1,10 +1,12 @@
 # AppleTalk Networking
 
+> Audited against Netatalk `d63155e13` on 2026-10-10. This describes the current source checkout; older releases may differ.
+
 ## Overview
 
 Netatalk implements the AppleTalk protocol suite, enabling file sharing, printing, time synchronization, and network booting for classic Macintosh, Apple IIgs, and Apple IIe systems. AppleTalk support is an optional build-time feature controlled by the [`with-appletalk`](https://github.com/Netatalk/netatalk/blob/main/meson_options.txt) meson option. When disabled, the preprocessor macro `NO_DDP` is defined, which guards all AppleTalk-specific headers and code paths.
 
-The AppleTalk subsystem comprises five daemons and a BSD kernel module:
+The AppleTalk subsystem comprises five standalone daemons plus AFP-over-ASP and historical BSD kernel sources:
 
 | Component | Location | Purpose |
 |-----------|----------|---------|
@@ -13,7 +15,7 @@ The AppleTalk subsystem comprises five daemons and a BSD kernel module:
 | **timelord** | [`contrib/timelord/`](https://github.com/Netatalk/netatalk/tree/main/contrib/timelord) | Timelord time synchronization service |
 | **macipgw** | [`contrib/macipgw/`](https://github.com/Netatalk/netatalk/tree/main/contrib/macipgw) | MacIP gateway (IP over AppleTalk) |
 | **a2boot** | [`contrib/a2boot/`](https://github.com/Netatalk/netatalk/tree/main/contrib/a2boot) | Apple II network boot server |
-| **kernel module** | [`sys/netatalk/`](https://github.com/Netatalk/netatalk/tree/main/sys/netatalk) | BSD kernel DDP/AARP implementation |
+| **historical kernel sources** | [`sys/netatalk/`](https://github.com/Netatalk/netatalk/tree/main/sys/netatalk) | BSD kernel DDP/AARP implementation |
 
 ---
 
@@ -384,8 +386,8 @@ The simplest protocol handler. [`aep_packet()`](https://github.com/Netatalk/neta
 
 Netatalk's atalkd supports both AppleTalk protocol phases, controlled per-interface via the `-phase` option in `atalkd.conf` (default: Phase 2):
 
-- **Phase 1** (original LocalTalk): single network per cable, no zones, 8-bit node addressing. Used by early Macs and Apple II systems.
-- **Phase 2** (extended AppleTalk): multiple networks per cable via network ranges, zone names, EtherTalk encapsulation. Required for all Ethernet-attached clients.
+- **Phase 1**: non-extended AppleTalk network addressing. Both phase support and the available link layer depend on the host kernel; it is not exclusively LocalTalk.
+- **Phase 2**: extended AppleTalk cable ranges and zone handling. EtherTalk Phase 2 uses SNAP encapsulation; Ethernet attachment alone does not imply every historical client uses Phase 2.
 
 The `IFACE_PHASE1` and `IFACE_PHASE2` flags in [`struct interface`](https://github.com/Netatalk/netatalk/blob/main/etc/atalkd/interface.h) control per-interface behavior. Phase 2 routes are marked with `RTMPTAB_EXTENDED`. The kernel [`struct netrange`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/at.h) stores the phase number and cable network range. Phase 2 uses 802.2 SNAP encapsulation defined in [`sys/netatalk/phase2.h`](https://github.com/Netatalk/netatalk/blob/main/sys/netatalk/phase2.h).
 
@@ -410,7 +412,7 @@ Registration uses [`nbp_rgstr()`](https://github.com/Netatalk/netatalk/blob/main
 
 ## Kernel Module — BSD DDP/AARP Stack
 
-The [`sys/netatalk/`](https://github.com/Netatalk/netatalk/tree/main/sys/netatalk) directory contains a BSD kernel implementation of the DDP and AARP protocols. This code targets classic BSD kernels (4.3BSD/4.4BSD) and is included in the build when AppleTalk is enabled.
+The [`sys/netatalk/`](https://github.com/Netatalk/netatalk/tree/main/sys/netatalk) directory contains a BSD kernel implementation of the DDP and AARP protocols. These historical sources target classic BSD kernels (4.3BSD/4.4BSD). The current Meson build installs compatibility headers from this directory; it does **not** compile or install a DDP/AARP kernel module. Runtime AppleTalk requires support from the host kernel.
 
 ### Source Files
 
@@ -464,7 +466,7 @@ Port ranges ([`sys/netatalk/at.h`](https://github.com/Netatalk/netatalk/blob/mai
 |----------|-------|---------|
 | `ATPORT_FIRST` | 1 | First valid port |
 | `ATPORT_RESERVED` | 128 | Start of unprivileged ports |
-| `ATPORT_LAST` | 254 | Last valid port |
+| `ATPORT_LAST` | 254 | Reserved upper boundary (not an assignable EtherTalk port) |
 
 ### DDP Protocol Control Block
 
@@ -844,21 +846,18 @@ AppleTalk support is controlled in [`meson.build`](https://github.com/Netatalk/n
 enable_appletalk = get_option('with-appletalk')
 
 if not enable_appletalk
-    have_appletalk = false
-    cdata.set('NO_DDP', 1)     # Guards all AppleTalk headers
-else
-    have_appletalk = true
+    cdata.set('NO_DDP', 1)
 endif
 ```
 
-When `have_appletalk` is true, the following subdirectories are built:
+When `enable_appletalk` is true, the following subdirectories are built:
 
 | Meson Guard | Components Built |
 |-------------|-----------------|
-| [`etc/meson.build`](https://github.com/Netatalk/netatalk/blob/main/etc/meson.build) | `atalkd`, `papd` (when `have_appletalk`) |
+| [`etc/meson.build`](https://github.com/Netatalk/netatalk/blob/main/etc/meson.build) | `atalkd`, `papd` (when `enable_appletalk`) |
 | [`contrib/meson.build`](https://github.com/Netatalk/netatalk/blob/main/contrib/meson.build) | `a2boot`, `timelord`, `macipgw` (macipgw on FreeBSD/Linux/NetBSD/OpenBSD only) |
-| [`sys/meson.build`](https://github.com/Netatalk/netatalk/blob/main/sys/meson.build) | Kernel module headers (`sys/netatalk/`) |
-| [`libatalk/meson.build`](https://github.com/Netatalk/netatalk/blob/main/libatalk/meson.build) | ASP library, ATP library, NBP library, PAP library |
+| [`sys/meson.build`](https://github.com/Netatalk/netatalk/blob/main/sys/meson.build) | Compatibility headers (`sys/netatalk/`); no kernel-module compilation |
+| [`libatalk/meson.build`](https://github.com/Netatalk/netatalk/blob/main/libatalk/meson.build) | ASP, ATP, NBP, and netddp libraries (PAP code is in papd/client utilities) |
 | [`etc/afpd/meson.build`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/meson.build) | `afp_asp.c` added to afpd sources |
 | [`bin/meson.build`](https://github.com/Netatalk/netatalk/blob/main/bin/meson.build) | `aecho` and other AppleTalk CLI tools |
 | [`config/meson.build`](https://github.com/Netatalk/netatalk/blob/main/config/meson.build) | `atalkd.conf`, `macipgw.conf`, `papd.conf` config files |
@@ -908,3 +907,8 @@ endif
 - Links: `libatalk`
 - Dependencies: `iniparser`, optionally `iconv`
 - Defines: `_PATH_MACIPGWCONF`
+## Build and Regression Boundaries
+
+`with-appletalk` defaults to false. The current source uses `enable_appletalk` for Meson selection and `NO_DDP` for C guards. Building userspace libraries and daemons does not add AppleTalk support to the host kernel. The controller does not supervise these standalone daemons.
+
+The current test selection in [test/meson.build](https://github.com/Netatalk/netatalk/blob/main/test/meson.build) includes NBP, papd, and macipgw tests for AppleTalk builds. ATP protocol regression helpers are in [test/afpd/subtests_atp.c](https://github.com/Netatalk/netatalk/blob/main/test/afpd/subtests_atp.c); malformed NBP inputs are exercised in [test/nbp/test_nbp_parse.c](https://github.com/Netatalk/netatalk/blob/main/test/nbp/test_nbp_parse.c). This does not imply runtime verification of every historical BSD kernel implementation.

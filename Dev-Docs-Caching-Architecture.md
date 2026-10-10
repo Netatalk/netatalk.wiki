@@ -1,5 +1,7 @@
 # Caching Architecture
 
+> Audited against Netatalk `d63155e13` on 2026-10-10. This describes the current source checkout; older releases may differ.
+
 > **Parent page:** [Architecture Overview](Dev-Docs-Architecture-Overview)
 
 Each afpd worker child maintains its own private, per-process cache hierarchy. There is no shared memory between workers — cross-process coherence is handled by the [IPC Cache Hint Relay](#cross-process-cache-invalidation-ipc-hint-system) described below.
@@ -10,7 +12,7 @@ Each afpd worker child maintains its own private, per-process cache hierarchy. T
 |-----------|------|-------------|
 | Directory cache (ARC/LRU) | [`etc/afpd/dircache.c`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/dircache.c) | Core cache, eviction, ARC algorithm, hint receiver |
 | Directory cache header | [`etc/afpd/dircache.h`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/dircache.h) | Constants, API, rfork cache externs |
-| AD metadata cache | [`etc/afpd/ad_cache.c`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ad_cache.c) | AppleDouble metadata (`org.netatalk.Metadata`) + resource fork (`org.netatalk.ResourceFork`) content caching |
+| AD metadata cache | [`etc/afpd/ad_cache.c`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ad_cache.c) | AppleDouble metadata and resource-fork content caching; backing storage is platform-dependent |
 | AD cache header | [`etc/afpd/ad_cache.h`](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ad_cache.h) | AD cache API |
 | Cache entry struct | [`include/atalk/directory.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/directory.h) | `struct dir` — all cache fields inline |
 | IPC hint wire format | [`include/atalk/server_ipc.h`](https://github.com/Netatalk/netatalk/blob/main/include/atalk/server_ipc.h) | Hint types, payload struct, buffer constants |
@@ -112,7 +114,7 @@ graph LR
 
 ### ARC Implementation Details
 
-**Configuration** (from `etc/afpd/dircache.h`):
+**Configuration** (bounds in `etc/afpd/dircache.h`, default in `include/atalk/globals.h`):
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -129,7 +131,7 @@ In ARC mode, hash tables are sized to **2c** (c cached entries + c ghost entries
 
 **Ghost entries** retain ALL data (full `struct dir` with `DIRF_ARC_GHOST` flag set). This differs from the IBM paper's lightweight ghosts but allows zero-allocation promotion back to T2 via `queue_move_to_tail_of()`. Ghost entries stay in both hash tables for O(1) lookup.
 
-**ARC cases** (from the paper, implemented in `dircache.c`):
+**ARC cases** (as implemented in `dircache.c`):
 
 | Case | Trigger | Action | Function |
 |------|---------|--------|----------|
@@ -143,10 +145,10 @@ In ARC mode, hash tables are sized to **2c** (c cached entries + c ghost entries
 
 ### Cache Validation
 
-Cache entries are validated against the filesystem using **probabilistic validation** to reduce `stat()` syscalls:
+Cache entries are validated against the filesystem using **sampled validation** to reduce `stat()` syscalls:
 
 - `should_validate_cache_entry()` in `dircache.c`: validates every Nth access (configurable via `dircache validation freq` in `afp.conf`)
-- Default: `DEFAULT_DIRCACHE_VALIDATION_FREQ` = 1 (validate every access, backward compatible)
+- Default: `DEFAULT_DIRCACHE_VALIDATION_FREQ` = 100 (sample every 100th eligible lookup); accepted range 1–100. `multi protocol = yes` defaults to 1 unless explicitly configured
 - Validation checks: `st_ino` (inode) and `st_ctime` (metadata change time)
 - On mismatch: `dir_modify(DCMOD_STAT)` refreshes stat fields, CNID (on inode change), and invalidates AD cache
 - Internal AFP operations use explicit invalidation via `dir_remove()`, so frequent validation is mainly needed for external filesystem changes
@@ -162,24 +164,21 @@ AppleDouble metadata is cached **inline** in each `struct dir` entry (defined in
 | `dcache_finderinfo[32]` | 32 bytes | `ADEID_FINDERI` | Finder file type, creator, flags |
 | `dcache_filedatesi[16]` | 16 bytes | `ADEID_FILEDATESI` | Create/modify/backup dates (SERVED values with pre-computed mdate) |
 | `dcache_afpfilei[4]` | 4 bytes | `ADEID_AFPFILEI` | AFP file attributes |
-| `dcache_rlen` | `off_t` | Resource fork length | -1 = not yet loaded, -2 = confirmed no AD, ≥0 = cached |
+| `dcache_rlen` | `off_t` | Resource fork length | -1 = not yet loaded, -2 = confirmed no AD, ≥0 = cached; -3 = resource fork exists without AD metadata |
 
 ### `dcache_rlen` State Machine
 
-```mermaid
-%%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
-stateDiagram-v2
-    [*] --> unloaded: calloc() init
-    unloaded --> cached: ad_metadata() → rlen ≥ 0
-    unloaded --> no_ad: ad_metadata() → ENOENT
-    cached --> unloaded: ctime change → invalidate
-    cached --> cached: AFP write → update
-    no_ad --> unloaded: ctime change → re-check
-    
-    state "dcache_rlen = -1\n(not yet loaded)" as unloaded
-    state "dcache_rlen ≥ 0\n(AD cached)" as cached
-    state "dcache_rlen = -2\n(no AD file)" as no_ad
-```
+Current sentinels are defined in [include/atalk/directory.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/directory.h):
+
+| Value | Constant | Meaning |
+| --- | --- | --- |
+| -1 | `AD_RLEN_UNKNOWN` | Metadata not loaded or invalidated |
+| -2 | `AD_RLEN_NO_AD` | No AD metadata and no resource fork |
+| -3 | `AD_RLEN_RFORK_ONLY` | No AD metadata, but a resource fork exists; size is not cached |
+| 0 | `AD_RLEN_NO_RFORK` | AD metadata cached; empty resource fork |
+| >0 | — | AD metadata cached with resource-fork length |
+
+`ad_rlen_meta_absent()` recognizes -2 and -3. It must not collapse a fork-only file into a file with no resource fork. `ad_metadata_cached()` can cache a negative metadata result while preserving that fork distinction.
 
 ### Unified AD Access: `ad_metadata_cached()`
 
@@ -187,11 +186,13 @@ stateDiagram-v2
 
 - **`strict=false`** (default): cache-first path for enumerate, `FPGetFileDirParms`
   - If `dcache_rlen ≥ 0`: calls `ad_rebuild_from_cache()` → instant return
-  - If `dcache_rlen == -2`: returns ENOENT without disk I/O
+  - If `dcache_rlen == -2` or `-3`: returns ENOENT without an AD metadata read; `-3` preserves the distinction that a resource fork exists
   - If `dcache_rlen == -1`: falls through to disk read
 - **`strict=true`**: validates ctime/inode before serving (used by `moveandrename`, `deletecurdir`)
   - On ctime mismatch: calls `dir_modify(DCMOD_STAT)` for coherent update, then falls through to disk
   - On match with `dcache_rlen ≥ 0`: serves from cache
+
+A non-strict call supplied with `recent_st` also checks that stat result against cached ctime/inode before serving; non-strict does not mean ignoring known changes.
 
 **On disk read** (cache miss): `ad_metadata()` → `ad_store_to_cache()` saves FinderInfo, FileDatesI, AFPFileI, and rlen into the `struct dir`. The `ad_close()` is called internally — callers needing a writable fd must call `ad_open()` separately.
 
@@ -205,7 +206,7 @@ Logged by `log_dircache_stat()` in `dircache.c` on session close:
 |---------|-------------|
 | `ad_cache_hits` | Served from `dcache_*` fields |
 | `ad_cache_misses` | Fell through to `ad_metadata()` disk read |
-| `ad_cache_no_ad` | Returned -2 "no AD" without disk I/O |
+| `ad_cache_no_ad` | Returned a cached absent-metadata state (-2 or -3) |
 
 ## Tier 2: Resource Fork Content Cache
 
@@ -260,7 +261,7 @@ Globals defined in `etc/afpd/dircache.c`, declared in `etc/afpd/dircache.h`:
 
 | Variable | Description |
 |----------|-------------|
-| `rfork_cache_budget` | Total byte budget (configured via `afp.conf`, stored in KB) |
+| `rfork_cache_budget` | Runtime byte budget; configured in KiB and converted in `dircache_init()` |
 | `rfork_max_entry_size` | Per-entry size limit (forks larger than this are never cached) |
 | `rfork_cache_used` | Current bytes consumed |
 | `rfork_lru_count` | Number of entries in rfork LRU |
@@ -326,7 +327,7 @@ Each worker child has **two** channels to the parent (created in `dsi_getsession
 | IPC socketpair | `socketpair(PF_UNIX, SOCK_STREAM)` | Bidirectional | Session transfer (`send_fd`/`recv_fd`), state updates, cache hints child→parent |
 | Hint pipe | `pipe()` | Parent→Child | Cache invalidation hint delivery |
 
-**Why separate channels?** The hint pipe is separated from the IPC socketpair to avoid interfering with `send_fd()`/`recv_fd()` + SIGURG signaling used for AFP session transfer (primary reconnect). Pipe writes ≤ PIPE_BUF (4096) are POSIX-guaranteed atomic — the 22-byte hint messages always arrive as complete messages.
+**Why separate channels?** The hint pipe is separated from the IPC socketpair to avoid interfering with `send_fd()`/`recv_fd()` + SIGURG signaling used for AFP session transfer (primary reconnect). Bounded pipe writes ≤ the platform's PIPE_BUF do not interleave. Reads can still return partial messages; the receiver maintains a carry buffer. Atomic writes do not guarantee delivery when a nonblocking channel is full.
 
 ### Wire Format
 
@@ -342,7 +343,7 @@ Each worker child has **two** channels to the parent (created in `dsi_getsession
 | `event` | 1 byte | Hint type (see below) |
 | `reserved` | 1 byte | Alignment padding |
 | `vid` | 2 bytes | Volume ID (network byte order) |
-| `cnid` | 4 bytes | CNID of affected file/dir (network byte order) |
+| `cnid` | 4 bytes | Affected CNID, or UUID-derived tag for a volume reset (network byte order) |
 
 Total message size: 14 + 8 = **22 bytes** per hint.
 
@@ -352,7 +353,8 @@ Total message size: 14 + 8 = **22 bytes** per hint.
 |----------|-------|-----------------|
 | `CACHE_HINT_REFRESH` | 0 | `ostat()` + `dir_modify(DCMOD_STAT | DCMOD_AD_INV | DCMOD_NO_PROMOTE)` — stat refresh + AD invalidation, no ARC promotion |
 | `CACHE_HINT_DELETE` | 1 | Direct `dir_remove()` by CNID |
-| `CACHE_HINT_DELETE_CHILDREN` | 2 | `dircache_remove_children()` on parent dir + remove/refresh parent itself |
+| `CACHE_HINT_DELETE_CHILDREN` | 2 | Deferred/synchronous child removal + parent refresh/removal |
+| `CACHE_HINT_VOLUME_RESET` | 3 | Match volume UUID tag and terminate affected sessions to discard stale CNIDs |
 
 ### Sender: `ipc_send_cache_hint()`
 
@@ -379,7 +381,7 @@ graph TB
     FULL["buffer full<br/>(count ≥ 128)"]:::grey
 
     FLUSH["hint_flush_pending()"]:::green
-    SORT["Priority sort:<br/>REFRESH → DELETE →<br/>DELETE_CHILDREN"]:::green
+    SORT["Priority sort:<br/>VOLUME_RESET → REFRESH →<br/>DELETE → DELETE_CHILDREN"]:::green
     WRITE["Per-child: serialize<br/>skip source_pid<br/>PIPE_BUF chunked write"]:::cyan
 
     IPC --> RELAY --> BUF
@@ -395,8 +397,8 @@ graph TB
 | Mechanism | Constant | Description |
 |-----------|----------|-------------|
 | Rate limiting | `HINT_RATE_LIMIT` = 1000/sec per child | Prevents runaway child from flooding siblings |
-| Pipe atomicity | Message ≤ `PIPE_BUF` | POSIX guarantees atomic delivery |
-| Source exclusion | `source_pid` in `hint_entry` | Source child never receives its own hints |
+| Pipe atomicity | Message ≤ `PIPE_BUF` | Bounded writes do not interleave; receiver handles partial reads |
+| Source exclusion | `source_pid` in `hint_entry` | Ordinary hints exclude the source child; reset handling has separate delivery policy |
 | Validate before use | `DCMOD_NO_PROMOTE` flag | Cross-process hints don't promote entries in ARC (avoids pollution) |
 | Dead child safety | SIGCHLD processed before flush | Parent reaps dead children before iterating child table |
 
@@ -406,7 +408,7 @@ graph TB
 
 1. Bulk-reads up to `MAX_HINTS_PER_CYCLE` (32) × 22 bytes in a single `read()`
 2. Parses in 22-byte increments (IPC header + payload)
-3. Resolves volume via `getvolbyvid(hint.vid)`
+3. For a reset, matches an open volume by UUID tag and requests session termination; ordinary hints resolve volume via `getvolbyvid(hint.vid)`
 4. Uses **direct `hash_lookup()`** on the CNID hash table (not `dircache_search_by_did()` which would remove file entries)
 5. Dispatches on `hint.event`:
    - `CACHE_HINT_REFRESH`: `ostat()` + `dir_modify(DCMOD_STAT | DCMOD_AD_INV | DCMOD_NO_PROMOTE)`
@@ -430,7 +432,7 @@ Logged by `log_dircache_stat()` in `dircache.c` on session close:
 **Receiver side** (per child):
 - `hints_received`: total hints read from pipe
 - `hints_acted_on`: hints that matched a local cache entry and triggered invalidation
-- `hints_no_match`: hints for entries not in local cache (zero cost — no work done)
+- `hints_no_match`: hints for entries not in local cache (no cache mutation)
 
 ## Deferred Cleanup (Idle Worker)
 
@@ -453,6 +455,7 @@ All cache data is stored inline in `struct dir` (defined in `include/atalk/direc
 | `d_m_name` | Mac name (bstring) |
 | `d_u_name` | Unix name (bstring, may alias `d_m_name`) |
 | `d_m_name_ucs2` | Mac name as UCS2 |
+| `d_index_node`, `d_didname_node` | This entry's nodes in the two hash indexes |
 | `qidx_node` | Position in ARC/LRU queue |
 | `dcache_rfork_buf` | Tier 2 rfork content buffer (or NULL) |
 | `rfork_lru_node` | Position in rfork LRU list (or NULL) |
@@ -466,7 +469,7 @@ All cache data is stored inline in `struct dir` (defined in `include/atalk/direc
 | `dcache_ino` | Inode number (change detection) |
 | `dcache_mtime` | `st_mtime` modification time |
 | `dcache_size` | `st_size` file size |
-| `dcache_rlen` | Resource fork length state (-1/-2/≥0) |
+| `dcache_rlen` | Resource fork length state (-1/-2/-3/≥0) |
 
 ### ID/Flag Fields (4-byte)
 
@@ -489,3 +492,27 @@ All cache data is stored inline in `struct dir` (defined in `include/atalk/direc
 | `dcache_afpfilei` | 4 bytes | `ADEID_AFPFILEI` AFP attributes |
 | `dcache_finderinfo` | 32 bytes | `ADEID_FINDERI` Finder info |
 | `dcache_filedatesi` | 16 bytes | `ADEID_FILEDATESI` dates (served values) |
+
+## Current Defaults and Multi-Protocol Access
+
+Global defaults from [libatalk/util/netatalk_conf.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/util/netatalk_conf.c) are 65,536 live entries, ARC mode, validation frequency 100, a 32,768 KiB resource-fork budget, and a 1,024 KiB per-fork limit. Runtime resource-fork globals are in bytes.
+
+`multi protocol = yes` applies process-wide strict-locking and per-access-validation defaults unless explicitly set. Its volume is excluded from resource-fork caching unless the Global budget was explicit. `ea = samba` chooses metadata format independently. These rules are implemented by `apply_multiprotocol_defaults()` and the per-volume admission gate in [etc/afpd/fork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/fork.c).
+
+## Delivery Limits and CNID Resets
+
+Ordinary hints are best effort: full sender socket buffers, relay rate limits, or full sibling pipes can drop hints. They supplement filesystem validation; they do not provide lossless or immediate cross-process coherence. The parent uses a 50 ms poll timeout when buffering, but continuous fd activity can postpone a timeout flush. Buffer-full and reset handling can force flushing.
+
+`CACHE_HINT_VOLUME_RESET` invalidates persistent identity, not just cache content. The payload's `cnid` field carries `cnid_volume_tag()`, and the receiver matches an open volume by UUID-derived tag rather than process-local `vid`. It raises SIGTERM for the affected session. Reset hints precede ordinary REFRESH/DELETE/DELETE_CHILDREN hints, have separate rate limiting/deduplication, and use bounded waits for delivery. Delivery failure is logged; even this path is not an unconditional delivery guarantee. See [libatalk/util/server_ipc.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/util/server_ipc.c) and [libatalk/util/cnid.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/util/cnid.c).
+
+## Parent-Directory Descriptor Cache
+
+[etc/afpd/pfd_cache.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/pfd_cache.c) maintains 16 MRU-ordered descriptor slots keyed by volume ID and parent DID. `pfd_ostat()` accelerates validation with a parent fd and relative stat, falling back to full-path `ostat()` when necessary. Its interface is [etc/afpd/pfd_cache.h](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/pfd_cache.h).
+
+The cache observes parent identity changes learned by dircache and re-grounds against the absolute path every `PFD_REGROUND_INTERVAL` (256) slot uses. Under concurrent parent rename/replacement there can be a convergence window; validation frequency 1 alone does not eliminate this fd-cache behavior. Removal, volume purge, and session close retire descriptors. Stats include hits, opens, refreshes, re-grounds, fallbacks, purges, and path repairs.
+
+`pfd_ostat()` is main-thread-only; purge hooks can run on the idle worker while the main thread has granted exclusive temporal access. No concurrent main/worker access is allowed. See [test/afpd/subtests_pfd.c](https://github.com/Netatalk/netatalk/blob/main/test/afpd/subtests_pfd.c) for divergence and fallback coverage.
+
+## Idle-Worker Handshake
+
+The current API uses `iw_*` names. Producers call `iw_note_work()`, main grants before `poll()` and revokes on every return, and the worker publishes/rechecks its grant before accessing queues. It wakes every 10 ms through `nanosleep()`. Queue discovery occurs only inside a validated worker window. See [AFP Daemon: Idle Worker](Dev-Docs-AFP-Daemon#8-idle-worker).

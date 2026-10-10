@@ -1,14 +1,16 @@
 # Virtual Icon — Custom Volume Icons Over AFP
 
+> Audited against Netatalk `d63155e13` on 2026-10-10. This describes the current source checkout; older releases may differ.
+
 Synthesizing `Icon\r` resource forks in memory so Classic Mac OS clients display custom volume icons without any physical file on the host filesystem. This feature was introduced in Netatalk 4.5.0.
 
 ## Overview
 
 When a classic Macintosh connects to an AFP file share, the Finder looks for a specially named file at the root of each volume called `Icon\r` (the four letters "Icon" followed by a carriage return character, 0x0D). If this file exists and the volume root directory has the `hasCustomIcon` bit set in its Finder info, the Finder uses the icon resources inside the file to display a custom volume icon instead of the generic shared folder.
 
-Netatalk synthesizes a virtual `Icon\r` file entirely in memory. No file is written to the host filesystem. The server intercepts the relevant AFP operations and serves the icon data on the fly.
+Netatalk synthesizes a virtual `Icon\r` file entirely in memory. Read-only use needs no physical file. A later write or truncate can materialize it. The server intercepts the relevant AFP operations and serves the icon data on the fly.
 
-This feature is disabled by default and can be enabled on a per-volume basis with the `legacy icon` option in `afp.conf`.
+This feature is disabled by default and can be enabled globally or on a per-volume basis with the `legacy icon` option in `afp.conf`.
 
 ### Source Files
 
@@ -224,9 +226,7 @@ flowchart TD
     CMD -->|FPOpenFork| OPEN["fork.c"]:::blue
     OPEN --> OPENCHK{"Name = Icon\\r?<br/>At volume root?<br/>Icon enabled?"}:::grey
     OPENCHK -->|No| OPENREAL["Normal open"]:::grey
-    OPENCHK -->|Yes| OPENWR{"Write access<br/>requested?"}:::grey
-    OPENWR -->|Yes| MATERIALIZE["materialize_virtual_icon()<br/>Create real file, then normal open"]:::salmon
-    OPENWR -->|No| OPENVIRT["Allocate virtual ofork<br/>flags |= AFPFORK_VIRTUAL<br/>Store rfork pointer"]:::green
+    OPENCHK -->|Yes| OPENVIRT["Allocate virtual ofork<br/>Record requested write permission<br/>Keep in-memory resource pointer"]:::green
 
     CMD -->|FPRead| READ["fork.c"]:::blue
     READ --> READCHK{"AFPFORK_VIRTUAL<br/>flag set?"}:::grey
@@ -242,7 +242,7 @@ flowchart TD
 
     CMD -->|"FPWrite /<br/>FPSetForkParms"| REJECT1["fork.c"]:::blue
     REJECT1 --> REJCHK1{"AFPFORK_VIRTUAL?"}:::grey
-    REJCHK1 -->|Yes| MATWR{"Write access?"}:::grey
+    REJCHK1 -->|Yes| MATWR{"Write access permitted?"}:::grey
     MATWR -->|Yes| MATERIALIZE2["materialize_virtual_icon()"]:::salmon
     MATWR -->|No| OLOCK1["Return AFPERR_OLOCK"]:::red
     REJCHK1 -->|No| NORMAL1["Normal write path"]:::grey
@@ -267,7 +267,7 @@ flowchart TD
 |-------------|------------|------------------|
 | **FPEnumerate** | [etc/afpd/enumerate.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/enumerate.c) | Appends one extra entry for `Icon\r` after normal directory enumeration at volume root; offspring count incremented by 1 |
 | **FPGetFilDirParms** | [etc/afpd/filedir.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/filedir.c) | When `cname()` returns `ENOENT` for `Icon\r` at volume root, or CNID matches `VIRTUAL_ICON_CNID` (16), returns synthesized file parameters via `virtual_icon_getfilparams()` |
-| **FPOpenFork** | [etc/afpd/fork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/fork.c) | Read-only: allocates a virtual `ofork` with `AFPFORK_VIRTUAL` flag, pointing to the pre-built buffer. Write access: calls `materialize_virtual_icon()` |
+| **FPOpenFork** | [etc/afpd/fork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/fork.c) | Read-only: allocates a virtual `ofork` with `AFPFORK_VIRTUAL` flag, pointing to the pre-built buffer. Write-open: records write access on the virtual fork; later write/truncate calls `materialize_virtual_icon()` |
 | **FPRead** | [etc/afpd/fork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/fork.c) | Virtual forks serve data from `of_virtual_data` via `dsi_readinit()`. Data fork reads return `AFPERR_EOF` immediately |
 | **FPCloseFork** | [etc/afpd/ofork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/ofork.c) | Virtual forks skip `ad_close`/flush and simply call `of_dealloc()` |
 | **FPWrite / FPSetForkParms** | [etc/afpd/fork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/fork.c) | With write access: calls `materialize_virtual_icon()`. Without: returns `AFPERR_OLOCK` |
@@ -357,14 +357,14 @@ sequenceDiagram
 
 ## Materialization
 
-When a client opens the virtual `Icon\r` file with write access, the server materializes it into a real file on disk. This is handled by `materialize_virtual_icon()` in [etc/afpd/fork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/fork.c).
+A write-capable open initially remains virtual. When a client later writes or truncates that fork, the server calls `materialize_virtual_icon()` to create a real file. This is handled by `materialize_virtual_icon()` in [etc/afpd/fork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/fork.c).
 
 ### Materialization Flow
 
 ```mermaid
 %%{ init: { 'themeVariables': { 'fontSize': '14px' }, 'flowchart': { 'nodeSpacing': 15, 'rankSpacing': 40 } } }%%
 flowchart TD
-    A["FPOpenFork with write access<br/><i>fork.c</i>"]:::blue
+    A["FPWrite / truncate on a<br/>write-capable virtual fork<br/><i>fork.c</i>"]:::blue
     A --> B["Create real 'Icon\\r' file on disk<br/>open(path, O_CREAT | O_WRONLY)"]:::orange
     B --> C["Seed resource fork<br/>ad_write(ADEID_RFORK) with virtual data"]:::orange
     C --> D["Set FinderInfo<br/>FINDERINFO_INVISIBLE"]:::purple
@@ -388,7 +388,7 @@ flowchart TD
 1. **Create file**: `open()` creates the physical `Icon\r` at the volume root
 2. **Seed resource fork**: `ad_write()` copies the virtual icon data into the real file's resource fork via adouble
 3. **Set FinderInfo**: Writes `FINDERINFO_INVISIBLE` flag to the adouble metadata
-4. **Flush and close**: `ad_flush()` + `ad_close()` ensures all metadata is written
+4. **Flush and close**: calls `ad_flush()` + `ad_close()`; seeding failures can be logged as warnings, so this is not an atomic, fully checked transaction
 5. **Re-open for real I/O**: Reinitializes the `adouble` structure and re-opens the fork with `ADFLAGS_SETSHRMD | ADFLAGS_RDWR`
 6. **Update ofork**: Stats the new file to update dev/inode in the ofork key
 7. **Transition**: Clears `AFPFORK_VIRTUAL`, sets `of_virtual_data = NULL`
@@ -458,4 +458,8 @@ To convert a 32×32 PNG to the Mac icon formats:
 
 If a real `Icon\r` file exists on disk at the volume root, the virtual icon feature is automatically bypassed. All checks include the `!real_icon_exists(vol)` guard, which calls `lstat()` on the path `vol->v_path/Icon\r`.
 
-Once materialized (via write-open), the `real_icon_exists()` check returns true, and the virtual interception is permanently disabled for that volume (until the real file is deleted).
+Once materialized (via write or truncate), the `real_icon_exists()` check returns true, and the virtual interception is permanently disabled for that volume (until the real file is deleted).
+
+## Materialization Limits
+
+`materialize_virtual_icon()` creates with `O_CREAT | O_WRONLY`, attempts to seed metadata/resource data, then reopens and transitions the fork. Some seed failures warn and continue; a failed reopen removes the created pathname and returns `AFPERR_MISC`. Do not infer rollback of every metadata side effect or complete validation from the lifecycle diagram. The current code path is in [etc/afpd/fork.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/fork.c).

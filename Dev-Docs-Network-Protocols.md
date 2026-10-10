@@ -1,5 +1,7 @@
 # Network Protocol Stack
 
+> Audited against Netatalk `d63155e13` on 2026-10-10. This describes the current source checkout; older releases may differ.
+
 Netatalk supports two network protocol stacks for AFP (Apple Filing Protocol) file sharing. The primary stack, **DSI** (Data Stream Interface), carries AFP over TCP/IP and is used by all modern clients. The legacy stack, **ASP** (AppleTalk Session Protocol), carries AFP over DDP and serves vintage Macintosh systems that predate TCP/IP networking.
 
 This page documents both stacks—from wire format and session management through AFP command dispatch—based on the actual implementation in the Netatalk source tree.
@@ -18,7 +20,7 @@ graph TB
         D["AFP Commands<br/><i>include/atalk/afp.h</i>"]
         E["ASP Session Layer<br/><i>libatalk/asp/</i>"]
         F["ATP Transaction Layer<br/><i>libatalk/atp/</i>"]
-        G["DDP Network Layer<br/><i>etc/atalkd/</i>"]
+        G["DDP Network Layer<br/><i>host kernel</i>"]
     end
     A --> B --> C
     D --> E --> F --> G
@@ -40,7 +42,7 @@ The protocol identifier constants are defined in [include/atalk/afp.h](https://g
 
 ## DSI Protocol (AFP over TCP)
 
-DSI is the session layer that frames AFP commands for transport over TCP/IP. It handles connection establishment, request/response message boundaries, keep-alive tickles, server attention notifications, and flow control through quantum negotiation. The DSI implementation lives in `libatalk/dsi/` and is the only actively developed transport in Netatalk.
+DSI is the session layer that frames AFP commands for transport over TCP/IP. It handles connection establishment, request/response message boundaries, keep-alive tickles, server attention notifications, and flow control through quantum negotiation. The DSI implementation lives in `libatalk/dsi/` and is built independently of optional AppleTalk support.
 
 ### Source Files
 
@@ -79,7 +81,7 @@ struct dsi_block {
 };
 ```
 
-The header is serialized by `dsi_header_pack_reply()` and deserialized by `dsi_stream_receive()`, both in [libatalk/dsi/dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c). All multi-byte fields use network byte order, as stated in the header's documentation comment:
+Reply headers are packed by `dsi_header_pack_reply()` and decoded by `dsi_stream_receive()`, both in [libatalk/dsi/dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c). Multi-byte fields are encoded in network byte order on the wire. Some fields are converted for host-order calculations during parsing; do not infer every in-memory value's byte order solely from the original header comment:
 
 > CONVENTION: anything with a dsi_ prefix is kept in network byte order.
 
@@ -150,7 +152,7 @@ Negotiated during `DSIFUNC_OPEN` in `dsi_opensession()` ([dsi_opensess.c](https:
 | `DSI_DEFQUANT` | 2 | Default attention quantum |
 | `DSI_SERVQUANT_DEF` | `0x100000L` (1 MB) | Default server quantum |
 | `DSI_SERVQUANT_MIN` | 32000 | Minimum server quantum |
-| `DSI_SERVQUANT_MAX` | `0xffffffff` | Maximum server quantum |
+| `DSI_SERVQUANT_MAX` | `0x10000000` (256 MiB) | Maximum configured server quantum |
 | `DSI_AFPOVERTCP_PORT` | 548 | Default TCP listening port |
 
 ### `DSI` Session Structure
@@ -165,7 +167,7 @@ typedef struct DSI {
     AFPObj   *AFPobj;
     int      statuslen;
     char     status[1400];        /* server status block */
-    char     *signature;
+    const void *signature;
     struct dsi_block        header;
     struct sockaddr_storage server, client;
     struct itimerval        timer;
@@ -183,9 +185,11 @@ typedef struct DSI {
     uint32_t flags;               /* DSI state flags */
     int      socket;              /* AFP session socket */
     int      serversock;          /* listening socket */
+    int      splice_pipe[2];      /* recvfile pipe, created lazily */
+    int      splice_size;         /* capacity actually granted by kernel */
 
     /* readahead buffer for dsi_peek */
-    size_t   dsireadbuf;          /* multiplier for readahead buffer */
+    size_t   dsireadbuf;          /* allocation multiplier copied from configuration */
     char     *buffer;             /* buffer start */
     char     *start;              /* current read head */
     char     *eof;                /* end of buffered data */
@@ -216,7 +220,7 @@ Defined in [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/
 | `DSI_RECONINPROG` | `1 << 8` | Reconnection in progress |
 | `DSI_AFP_LOGGED_OUT` | `1 << 9` | Client called FPLogout |
 
-The flags are tracked and logged in `alarm_handler()` ([afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c)).
+The flags are tracked and logged in main-loop `handle_alarm()` ([afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c)).
 
 ### DSI Session State Machine
 
@@ -248,7 +252,7 @@ stateDiagram-v2
 
 ### Tickle Mechanism
 
-The keep-alive system uses `SIGALRM` with a periodic interval timer. Each time the timer fires, `alarm_handler()` in [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c) runs through this decision chain:
+The keep-alive system uses `SIGALRM` with a periodic interval timer. The signal handler records the timer request and wakes the self-pipe. Main-loop `handle_alarm()` in [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c) runs through this decision chain:
 
 1. If `DSI_DATA` is set, the client recently sent traffic. Clear the flag and return—no tickle needed.
 2. Increment the `dsi->tickle` counter (counts consecutive idle intervals).
@@ -291,7 +295,7 @@ graph TB
     style H fill:#ffb74d,color:#000
 ```
 
-**Receive path** — `dsi_stream_receive()` in [dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c) first reads the 16-byte header through `dsi_buffered_stream_read()`, which checks the readahead buffer before falling through to the socket. After parsing all header fields, `cmdlen` is clamped to `server_quantum` to prevent buffer overflows. The command payload is then read into `dsi->commands`. For `DSIFUNC_WRITE` requests, the `dsi_doff` (data offset) field determines how many bytes are command parameters versus write data—write data is consumed later by the AFP write handler, not here.
+**Receive path** — `dsi_stream_receive()` in [libatalk/dsi/dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c) reads/decodes a 16-byte header and validates frame bounds. DSIWrite permits AFP request blocks of 12 bytes (FPWrite) or 20 bytes (FPWriteExt), checks offset against payload length, and bounds write data independently by the negotiated quantum. Oversized ordinary requests and command frames without an AFP function byte are rejected; lengths are not silently truncated. Write data is consumed by the AFP write handler after its request block is read.
 
 **Send path** — `dsi_stream_send()` serializes the 16-byte header into a stack buffer, then uses `writev()` to transmit the header and reply data as a single scatter/gather I/O operation, avoiding an extra copy. During the write, `block_sig()` increments `dsi->in_write` to prevent `dsi_tickle()` and `dsi_attention()` from interleaving packets on the socket.
 
@@ -309,7 +313,7 @@ dsi->eof = dsi->buffer;
 dsi->end = dsi->buffer + (dsi->dsireadbuf * dsi->server_quantum);
 ```
 
-With default quantum of 1 MB and `dsireadbuf` of 12, this creates a 12 MB readahead buffer. `dsi_peek()` logs a warning when the buffer is full:
+With the configured default quantum of 1 MiB and `dsireadbuf` of 32, the baseline is 32 MiB of incoming readahead. Session quantum alignment can change the allocation. The buffer-product limit is 1 GiB, and the multiplier is re-clamped after alignment. `dsi_peek()` logs a warning when the buffer is full:
 
 > `dsi_peek: readahead buffer is full, possibly increase -dsireadbuf option`
 
@@ -346,7 +350,7 @@ typedef struct {
 static rc_elem_t replaycache[REPLAYCACHE_SIZE];
 ```
 
-`REPLAYCACHE_SIZE` is 128 (from [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/afp.h)). Indexed by `dsi->clientID % REPLAYCACHE_SIZE`. When a request ID and command match a cache entry, the cached result is returned without re-executing the AFP function. The cache size is communicated to the client as `DSIOPT_REPLCSIZE` during `dsi_opensession()`.
+`REPLAYCACHE_SIZE` is 128 (from [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/afp.h)). Indexed by `dsi->clientID % REPLAYCACHE_SIZE`. In the DSIWrite path, when a request ID and command match a cache entry, the cached result is returned without re-executing the write. It is not a full-reply replay cache for all AFP commands. The cache size is communicated to the client as `DSIOPT_REPLCSIZE` during `dsi_opensession()`.
 
 ## AFP Protocol Layer
 
@@ -455,7 +459,7 @@ All defined in [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/m
 | `AFP_ENUMERATE_EXT2` | 68 | Further extended enumerate |
 | `AFP_SYNCDIR` | 78 | Sync directory |
 | `AFP_SYNCFORK` | 79 | Sync fork |
-| `AFP_ZZZ` | 122 | Sleep/wake |
+| `AFP_ZZZZZ` | 122 | Sleep/wake |
 | `AFP_SPOTLIGHT_PRIVATE` | 76 | Spotlight search |
 
 **AFP 3.2 Extensions (Extended Attributes / ACLs):**
@@ -530,60 +534,11 @@ Defined in [include/atalk/afp.h](https://github.com/Netatalk/netatalk/blob/main/
 | `AFPATTN_VOLCHANGED` | 0 | Volume changed (extended) |
 | `AFPATTN_TIME(x)` | 0-11 | Time in minutes (shutdown countdown) |
 
-### AFP Command Processing Loop
+### AFP Command Processing Loop and Signals
 
-The main event loop `afp_over_dsi()` in [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c):
+The DSI worker polls the client socket, parent hint pipe, and signal self-pipe. It grants idle cleanup only while blocked, then calls `iw_revoke()` before any cache access, including after EINTR. Buffered DSI requests bypass poll. Sleeping sessions continue to poll so reconnect signals can wake them.
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#4a90d9', 'primaryTextColor': '#fff', 'lineColor': '#5c6370', 'secondaryColor': '#7c4dff', 'tertiaryColor': '#e8f5e9'}, 'flowchart': {'nodeSpacing': 25, 'rankSpacing': 25}}}%%
-flowchart TD
-    A["poll() on socket + hint_fd"] --> B["dsi_stream_receive()"]
-    B --> C{cmd?}
-    C -->|"0 — error"| D{"DSI_RECONSOCKET?"}
-    D -->|Yes| A
-    D -->|No| E["dsi_disconnect()"]
-    E --> F["pause() until\nSIGURG / SIGALRM"]
-    F --> A
-    C -->|DSIFUNC_CLOSE| G["afp_dsi_close() → exit"]
-    C -->|DSIFUNC_TICKLE| H["Reset DSI_DATA flag"]
-    C -->|DSIFUNC_CMD| I["Extract function byte"]
-    I --> J{"Replay cache\nhit?"}
-    J -->|Yes| K["Return cached result"]
-    J -->|No| L["afp_switch&#91;function&#93;()"]
-    L --> M["dsi_cmdreply()"]
-    K --> M
-    C -->|DSIFUNC_WRITE| N["afp_switch&#91;function&#93;()"]
-    N --> O["dsi_wrtreply()"]
-    C -->|DSIFUNC_ATTN| P["Ignore — client ack"]
-    M --> Q["pending_request()\nfce_pending_events()"]
-    O --> Q
-    H --> Q
-    P --> Q
-    Q --> A
-    style A fill:#4a90d9,color:#fff
-    style L fill:#43a047,color:#fff
-    style G fill:#c62828,color:#fff
-    style E fill:#e65100,color:#fff
-    style M fill:#7c4dff,color:#fff
-    style O fill:#7c4dff,color:#fff
-    style K fill:#81c784,color:#000
-    style N fill:#43a047,color:#fff
-```
-
-### Signal Handlers
-
-Installed by `afp_over_dsi_sighandlers()` in [etc/afpd/afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c):
-
-| Signal | Handler | Purpose |
-|--------|---------|---------|
-| `SIGALRM` | `alarm_handler()` | Tickle timer, sleep/disconnect monitoring |
-| `SIGTERM` | `afp_dsi_die()` | Clean shutdown |
-| `SIGQUIT` | `afp_dsi_die()` | Clean shutdown |
-| `SIGUSR1` | `afp_dsi_timedown()` | Scheduled shutdown in 5 min |
-| `SIGUSR2` | `afp_dsi_getmesg()` | Send server message attention |
-| `SIGHUP` | `afp_dsi_reload()` | Reload configuration |
-| `SIGURG` | `afp_dsi_transfer_session()` | Primary reconnect — receive new socket via IPC |
-| `SIGINT` | `afp_dsi_debug()` | Toggle max debug logging |
+Signal handlers record requests; `process_deferred_signals()` performs their actions in the main loop. In particular, `afp_dsi_transfer_handler()` records SIGURG for `handle_transfer_session()`, and `alarm_handler()` records SIGALRM for `handle_alarm()`. There is no `siglongjmp()` reconnect path. See [AFP Daemon: Signal Handling](Dev-Docs-AFP-Daemon#7-signal-handling) for the current handler table.
 
 ## Connection Lifecycle
 
@@ -669,7 +624,7 @@ typedef struct ASP {
 } *ASP;
 ```
 
-The maximum data per ATP transaction is 578 bytes × 8 packets = 4,624 bytes (`ASP_DATASIZ`). This is orders of magnitude smaller than DSI's default 1 MB quantum, which is why AppleTalk file transfers are significantly slower.
+The maximum data per ATP transaction is 578 bytes × 8 packets = 4,624 bytes (`ASP_DATASIZ`). This is orders of magnitude smaller than DSI's default 1 MiB quantum, which is why AppleTalk file transfers are significantly slower.
 
 ### ASP Commands
 
@@ -865,44 +820,15 @@ Link Layer:            EtherTalk / LocalTalk / TokenTalk
 
 ## Performance Characteristics
 
-### DSI vs ASP Comparison
+| Property | DSI | ASP |
+| --- | --- | --- |
+| Write data limit | Configured 1 MiB default; 32,000 bytes–256 MiB, with bounded session alignment | 4,624-byte ASP transaction data |
+| Ordinary reply buffer | `DSI_DATASIZ` (65,536 bytes); streaming replies have a separate path | `ASP_DATAMAXSIZ` (4,624 bytes) |
+| Incoming readahead | Default multiplier 32; allocation depends on session quantum | No DSI readahead buffer |
+| Sendfile/recvfile | Optional compiled paths, eligible transfers only | No DSI transfer path |
+| Primary reconnect | Opaque token, UID check, fd transfer and deferred SIGURG processing | No DSI primary reconnect |
+| Transport | TCP, default port 548 | ATP/DDP, optional AppleTalk build |
 
-| Property | DSI (TCP/IP) | ASP (AppleTalk) |
-|----------|-------------|-----------------|
-| Max data per request | 1 MB default (configurable 32 KB – 4 GB) | 4624 bytes (578 × 8 ATP packets) |
-| Reply buffer | 64 KB (`DSI_DATASIZ`) | 4624 bytes (`ASP_DATAMAXSIZ`) |
-| Readahead buffer | `dsireadbuf × quantum` (default ~12 MB) | None |
-| Zero-copy (sendfile) | Yes, when compiled with `WITH_SENDFILE` | No |
-| Vectored I/O | Yes, `writev()` for header+data | No |
-| Replay cache | 128 entries (`REPLAYCACHE_SIZE`) | No |
-| TCP optimizations | `TCP_NODELAY`, `SO_RCVBUF`/`SO_SNDBUF` | N/A |
-| Keep-alive | DSI tickles via `SIGALRM` timer | ASP tickles via `SIGALRM` timer |
-| Reconnect | Primary reconnect via SIGURG + socket passing | Not supported |
-| Default port | 548 (`DSI_AFPOVERTCP_PORT`) | Dynamic DDP socket |
+DSI server quantum bounds incoming write data; it is not a filesystem record size or the maximum streamed read reply. `dsi_align_quantum()` in [libatalk/dsi/dsi_tcp.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_tcp.c) adjusts it to bounded page/MSS alignment, and `dsi_opensession()` advertises the session value. Receive-side buffering can grow with both quantum and `dsireadbuf`.
 
-### DSI Performance Tuning
-
-**Readahead buffer** (`dsireadbuf` afp.conf option):
-
-The total readahead buffer size is `dsireadbuf × server_quantum`. With the defaults (12 × 1 MB = 12 MB), this provides buffering for read-ahead during `dsi_peek()` operations. When the buffer fills, `dsi_peek()` in [libatalk/dsi/dsi_stream.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_stream.c) logs a warning:
-
-> `dsi_peek: readahead buffer is full, possibly increase -dsireadbuf option`
-
-Note; The default value is very low for modern file servers with fast disks and networking. For example with a 10GbE network between the client and Netatalk and fast disks, requires a total readahead buffer of at least 128MB.
-
-**Server quantum** (`server quantum` afp.conf option):
-
-The server quantum controls the maximum AFP request/reply payload size. It is stored in `dsi->server_quantum`, initialized from `obj->options.server_quantum` in `dsi_init()` ([dsi_init.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_init.c)), and communicated to the client during `DSI OpenSession`. Valid range: `DSI_SERVQUANT_MIN` (32 KB) to `DSI_SERVQUANT_MAX` (4 GB), default `DSI_SERVQUANT_DEF` (1 MB). Larger values reduce the number of round-trips needed for large file transfers.
-
-Note; For fileservers `server quantum` should rarely ever need to be smaller than 1MB. For Netatalk on ZFS if the ZFS `recordsize` is larger than 1MB, the `server quantum` can be increased to match the record size but should not be reduced.
-
-**TCP socket buffers** (`SO_RCVBUF` / `SO_SNDBUF`):
-
-Configured in `afp_over_dsi()` ([afp_dsi.c](https://github.com/Netatalk/netatalk/blob/main/etc/afpd/afp_dsi.c)) via `setsockopt()` using `obj->options.tcp_rcvbuf` and `obj->options.tcp_sndbuf`. Additionally, `TCP_NODELAY` is set on the session socket to disable Nagle's algorithm, ensuring small AFP replies are sent immediately without coalescing delay.
-
-Note; TCP Send & Recv buffer sizes are scaled automatically, and some operating systems may reject Netatalk's request to increase these values. Setting these values also fixes their size, effectively disabling the auto scaling. These should rarely need to be set.
-
-**Zeroconf / Bonjour service discovery:**
-
-When compiled with `USE_ZEROCONF`, the `DSI` struct carries a `zeroconfname` field (UTF-8 service name) and a `zeroconf_registered` flag (see [include/atalk/dsi.h](https://github.com/Netatalk/netatalk/blob/main/include/atalk/dsi.h)). This enables automatic Bonjour/mDNS service advertisement, allowing AFP clients to discover the server on the local network without manual configuration.
-
+See [Performance Tuning](Dev-Docs-Performance-Tuning) for current defaults, memory accounting, and measurement. No fixed buffer requirement can be inferred from link speed alone.
