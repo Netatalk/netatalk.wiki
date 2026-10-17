@@ -32,7 +32,7 @@ However, it is less useful for Classic Mac OS or Apple II clients,
 because AppleTalk support was removed, and with it the ability to connect with
 AFP 2.1 clients or earlier.
 
-See the [release notes for Netatalk 3.0.0](https://netatalk.io/3.0/ReleaseNotes-3.0).
+See the [release notes for Netatalk 3.0.0](https://netatalk.io/3.0/ReleaseNotes3.0).
 
 ## What changed between Netatalk 1.x and 2.x?
 
