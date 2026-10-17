@@ -40,7 +40,6 @@ The controller uses libevent or libev. The AFP parent uses `poll()` for listener
 | [Performance Tuning](Dev-Docs-Performance-Tuning) | Implemented controls, memory costs, tradeoffs, and measurement |
 | [Troubleshooting](Dev-Docs-Troubleshooting) | Build/configuration checks, logs, diagnostics, and failure contracts |
 | [Virtual Icon](Dev-Docs-Virtual-Icon) | Synthesized volume icons and write/truncate materialization |
-| [Developer Documentation Audit](Dev-Docs-Audit) | Audit baseline, corrections, verification, and known implementation limits |
 
 ## Source Code Organization
 
