@@ -80,18 +80,15 @@ processes, have a look at [[Using GDB to Analyze a Crash]].
 
 ## Which CNID scheme should I choose for my volumes?
 
-For most scenarios, use `dbd`, which is the default.
-
-As of v4.4, the new `sqlite` backend is considered stable and a drop-in replacement for `dbd` where Berkeley DB is not available.
-
-The `last` backend is only suitable for sharing HFS CD-ROMs directly
-with Netatalk. Avoid if at all possible as this backend can lead to
-duplicate IDs which can cause data loss!
+If you are running Netatalk 4.4 or later, use `sqlite`, which is the default.
 
 The `mysql` backend is useful for very large deployments with hundreds of
 thousands or millions of files shared, where performance and reliability
 is of utmost importance. The drawback is that you have to configure
 and operate a separate MySQL database instance by yourself.
+
+For users who are stuck with Netatalk 4.3 or earlier, the `dbd` backend
+based on Berkeley DB is the stable and recommended one.
 
 ## I want to create a new volume to share via Netatalk. How should I start?
 
@@ -112,7 +109,11 @@ Always follow these steps unless you know exactly what you do:
 
 ## How does Netatalk integrate with Samba?
 
-It depends. While Netatalk 3.x integrates almost flawlessly with Samba, there are a couple of problems when using Netatalk 2.x and earlier:
+It depends. If you are running Netatalk 4.6 or later, enable `multi protocol = yes`
+and `ea = samba` for seamless and optimized interoperability with Samba.
+
+Netatalk 3.x also integrates almost flawlessly with Samba,
+but there are a couple of problems when using Netatalk 2.x and earlier:
 
 -   Filename/foldername encoding: By default both Netatalk 2.x and Samba
     3.0 use UTF-8 precomposed on the server side. So at a first look,
@@ -187,10 +188,14 @@ Ah, good question! The unenlightened often mispronounce this word \'net-'a-to.k\
 
 ## What is the Netatalk logo?
 
-The Netatalk logo depicts a stylized [BSD Daemon](https://en.wikipedia.org/wiki/BSD_Daemon) on top of an [AppleShare](https://en.wikipedia.org/wiki/AppleShare) serving tray, hooked up to a daisy-chained [LocalTalk](https://en.wikipedia.org/wiki/LocalTalk) network.
+The Netatalk logo depicts stylized interlocking chain links,
+symbolizing a secure and reliable file transfer protocol.
+
+Historically, the Netatalk used the head of a [BSD Daemon](https://en.wikipedia.org/wiki/BSD_Daemon)
+on top of an [AppleShare](https://en.wikipedia.org/wiki/AppleShare) serving tray as its logo.
 
 | Logo | Description |
-|---|---|
-| <img src="https://netatalk.io/gfx/afpd-icon.gif" alt="Netatalk Logo" width="128"> | Its first appearance was as a custom AppleShare volume icon, [encoded in the project's source code](https://github.com/Netatalk/netatalk/blob/31843674b7bd32eabcce3a1ad6159b4f94921f79/etc/afpd/icon.h#L120) since at least 1994 (version 1.3). |
-| <img src="https://netatalk.io/gfx/daemon.gif" alt="Netatalk Logo"> | In the early 2000s, a colorized version of the Netatalk Daemon was featured on the [UMich project website](http://web.archive.org/web/20030207075049/http://rsug.itd.umich.edu/software/netatalk.html). |
-| <img src="https://netatalk.io/gfx/logo-new.png" alt="Netatalk Logo" width="128"> | The present design was [introduced in 2005](https://netatalk.io/2.0/Netatalk-Manual.pdf) in the documentation for Netatalk 2.0, where the Daemon has been reduced to a silhouette, overlaid with twisted network cables. |
+| --- | --- |
+| ![Netatalk Logo](https://netatalk.io/gfx/logo-mark.svg) | Secure Links, introduced with Netatalk 4.6 in September 2026 |
+| <img src="https://netatalk.io/gfx/logo-new.png" alt="Netatalk Logo" width="128"> | The previous design was [introduced in 2005](https://netatalk.io/2.0/Netatalk-Manual.pdf) with Netatalk 2.0: the silhouette of a BSD daemon overlaid with twisted network cables |
+| <img src="https://netatalk.io/gfx/daemon.gif" alt="Netatalk Logo"> | While a research project at the [University of Michigan](http://web.archive.org/web/20030207075049/http://rsug.itd.umich.edu/software/netatalk.html), a more comic book character looking BSD daemon on a tray was used (1990s until early 2000s) |
