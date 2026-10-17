@@ -18,7 +18,7 @@ It also bundles Stefan Bethke's `macipgw` MacIP Gateway daemon, which enables ne
 
 In addition, the previously separately distributed Webmin module and AFP test-suite are bundled as of v4.0.
 
-In v4.3, a SQLite CNID backend was added.
+In v4.3, a SQLite CNID backend was added, in v4.5 the SRP UAM as well as ARC cache.
 
 See the [release notes for Netatalk 4.0.0](https://netatalk.io/4.0/ReleaseNotes4.0.0).
 
