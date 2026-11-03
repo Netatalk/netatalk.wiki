@@ -36,7 +36,7 @@ Defaults come from `afp_config_parse()` in [libatalk/util/netatalk_conf.c](https
 
 `dsireadbuf` allocates incoming network readahead in [libatalk/dsi/dsi_init.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_init.c) and [libatalk/dsi/dsi_tcp.c](https://github.com/Netatalk/netatalk/blob/main/libatalk/dsi/dsi_tcp.c). The configured multiplier is bounded to 6–1,024, then reduced if necessary so the configured product fits `NETATALK_READBUF_LIMIT` (1 GiB) and address-space limits. This product limit can reduce the multiplier below 6 for a large quantum.
 
-Increasing readahead can help when `dsi_peek()` repeatedly fills its buffer, but consumes memory per session. It does not prefetch file data from disk. There is no code requirement that a 10 GbE connection allocate at least 128 MiB, nor that a ZFS record size match the quantum.
+Increasing readahead can help when `dsi_peek()` repeatedly fills its buffer, but consumes memory per session. It does not prefetch file data from disk. There is no code requirement that a 10 GbE connection increase dsireadbuf to provide at least 128 MiB (`server quantum` x `dsireadbuf`), nor that a ZFS `recordsize` match the quantum - but both are recommended for best performance.
 
 `afp_over_dsi()` applies explicit socket-buffer requests and logs configured and actual values using `getsockopt()`. The kernel can adjust or reject requests. Inspect those values and observed transfer behavior instead of assuming a requested size equals allocated kernel memory.
 
