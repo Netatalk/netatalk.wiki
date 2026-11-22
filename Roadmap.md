@@ -38,13 +38,15 @@ Summary of major features in Netatalk 1990 - 2013
 2.2
 
 * AFP 3.3 compliance
-* Filesystem Change Events (FCE) API
 * Zeroconf service discovery
+* POSIX ACLs
+* Filesystem Change Events (FCE) API
 
 2.1
 
 * AFP 3.2 compliance
 * IPv6 support
+* ZFS ACLs
 * **ad** (later: *nad*) toolsuite
 
 2.0
