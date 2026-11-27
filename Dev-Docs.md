@@ -1,6 +1,8 @@
 # Netatalk Project Developer Docs
 
-These pages describe Netatalk's source organization, data structures, and implementation contracts. They supplement the [user manual](https://netatalk.io/manual/en/) and [Doxygen docs](https://netatalk.io/developer/).
+These pages describe Netatalk's source organization, data structures, and implementation contracts.
+
+As of Netatalk 4.7, the essence of this documentation has been folded into [Doxygen docs](https://netatalk.io/developer/) and will no longer be updated.
 
 > Audited against Netatalk `d63155e13` on 2026-10-10. This describes the current source checkout; older releases may differ. See the [audit report](Dev-Docs-Audit) for findings and verification limits.
 
